@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>한의학과 기말고사 핵심정리 &amp; 기출 마스터북 포털</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<style>
+  :root {
+    --bg: #f4f6fa;
+    --surface: #ffffff;
+    --surface-alt: #f8fafd;
+    --surface-hover: #f0f4fa;
+    --text: #18202c;
+    --text-muted: #526075;
+    --border: #dde3ee;
+    --primary: #1e3a8a;
+    --primary-light: #eff6ff;
+    --accent: #0f766e;
+    --accent-light: #f0fdfa;
+    --danger: #be123c;
+    --danger-bg: #fff1f2;
+    --danger-border: #fecdd3;
+    --warn: #b45309;
+    --warn-bg: #fffbeb;
+    --warn-border: #fde68a;
+    --purple: #6d28d9;
+    --purple-bg: #f5f3ff;
+    --green: #15803d;
+    --green-bg: #f0fdf4;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    --shadow-lg: 0 10px 28px rgba(15, 23, 42, 0.10);
+    --radius: 12px;
+    --font-size: 14.5px;
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #151f32;
+    --surface-alt: #1e293b;
+    --surface-hover: #26354d;
+    --text: #e2e8f0;
+    --text-muted: #94a3b8;
+    --border: #2e3d52;
+    --primary: #60a5fa;
+    --primary-light: #172554;
+    --accent: #2dd4bf;
+    --accent-light: #112e2b;
+    --danger: #fb7185;
+    --danger-bg: #3b121d;
+    --danger-border: #881337;
+    --warn: #fbbf24;
+    --warn-bg: #332407;
+    --warn-border: #78350f;
+    --purple: #c084fc;
+    --purple-bg: #271745;
+    --green: #4ade80;
+    --green-bg: #0f2e1c;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.48);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: var(--font-size); }
+  body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.68;
+    letter-spacing: -0.015em;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    min-height: 100vh;
+    padding-bottom: calc(2.5rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Top Sticky Header */
+  .top-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 58%, #0f766e 100%);
+    color: #fff;
+    padding: 0.8rem 1.25rem;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.18);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+  .header-title { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
+  .header-title h1 { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; }
+  .badge-scope {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    padding: 0.14rem 0.58rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .badge-heart { background: #e11d48; color: #fff; border-color: #fb7185; }
+  .badge-teal { background: #0d9488; color: #fff; border-color: #5eead4; }
+
+  .header-controls { display: flex; align-items: center; gap: 0.42rem; flex-wrap: wrap; }
+  .search-wrap { position: relative; display: flex; align-items: center; }
+  .search-input {
+    width: 240px;
+    padding: 0.38rem 0.72rem 0.38rem 1.85rem;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.13);
+    color: #fff;
+    font-size: 0.83rem;
+    outline: none;
+    transition: all 0.2s;
+  }
+  .search-input::placeholder { color: rgba(255, 255, 255, 0.74); }
+  .search-input:focus {
+    background: #fff;
+    color: #111827;
+    width: 290px;
+    box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.4);
+  }
+  .search-icon { position: absolute; left: 0.55rem; font-size: 0.85rem; pointer-events: none; opacity: 0.85; }
+  .btn-ctrl {
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 0.35rem 0.65rem;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+    white-space: nowrap;
+  }
+  .btn-ctrl:hover { background: rgba(255, 255, 255, 0.26); }
+
+  /* Main Container */
+  .main-content {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 1.5rem 1.25rem 2.5rem;
+  }
+
+  /* Summary Banner */
+  .portal-summary {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.15rem 1.35rem;
+    box-shadow: var(--shadow);
+    margin-bottom: 1.4rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .summary-text h2 {
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 0.2rem;
+  }
+  .summary-text p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+  .stat-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .stat-chip {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.42rem 0.78rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .stat-chip span { color: var(--primary); margin-left: 0.22rem; }
+
+  /* Filter Bar */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 1.15rem;
+  }
+  .filter-btn {
+    background: var(--surface);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.34rem 0.82rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .filter-btn:hover { background: var(--surface-hover); color: var(--text); }
+  .filter-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  /* Subject Cards Grid */
+  .subject-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.15rem;
+  }
+  .subject-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--primary);
+    border-radius: var(--radius);
+    padding: 1.2rem 1.25rem;
+    box-shadow: var(--shadow);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  }
+  .subject-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary);
+  }
+  .subject-card.theme-teal { border-top-color: var(--accent); }
+  .subject-card.theme-rose { border-top-color: var(--danger); }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.6rem;
+    margin-bottom: 0.65rem;
+  }
+  .card-icon {
+    font-size: 1.6rem;
+    line-height: 1;
+  }
+  .card-cat {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 0.18rem 0.56rem;
+    border-radius: 999px;
+    background: var(--primary-light);
+    color: var(--primary);
+  }
+  .theme-teal .card-cat { background: var(--accent-light); color: var(--accent); }
+  .theme-rose .card-cat { background: var(--danger-bg); color: var(--danger); }
+
+  .card-title {
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 0.35rem;
+    letter-spacing: -0.02em;
+  }
+  .card-desc {
+    font-size: 0.87rem;
+    color: var(--text-muted);
+    margin-bottom: 0.85rem;
+    flex-grow: 1;
+  }
+  .card-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.38rem;
+    margin-bottom: 0.85rem;
+  }
+  .meta-badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.18rem 0.55rem;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+  .meta-badge.quiz {
+    background: var(--danger-bg);
+    border-color: var(--danger-border);
+    color: var(--danger);
+  }
+  .meta-badge.fig {
+    background: var(--accent-light);
+    border-color: transparent;
+    color: var(--accent);
+  }
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.32rem;
+    margin-bottom: 0.95rem;
+  }
+  .tag-pill {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    background: var(--surface-alt);
+    padding: 0.14rem 0.48rem;
+    border-radius: 5px;
+  }
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .theme-teal .card-footer { color: var(--accent); }
+  .theme-rose .card-footer { color: var(--danger); }
+
+  /* Feature Guide Box */
+  .note-box {
+    margin-top: 1.6rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 1rem 1.2rem;
+    box-shadow: var(--shadow);
+  }
+  .note-box h3 {
+    font-size: 0.94rem;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 0.4rem;
+  }
+  .note-box ul {
+    padding-left: 1.2rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+  .note-box li { margin-bottom: 0.22rem; }
+
+  .empty-state {
+    display: none;
+    text-align: center;
+    padding: 2.5rem 1rem;
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    color: var(--text-muted);
+    font-size: 0.92rem;
+  }
+
+  .portal-footer {
+    margin-top: 1.8rem;
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 640px) {
+    .top-header { padding: 0.7rem 0.9rem; }
+    .search-input, .search-input:focus { width: 100%; }
+    .search-wrap { width: 100%; }
+    .main-content { padding: 1.1rem 0.9rem 2rem; }
+    .subject-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top-header">
+  <div class="header-title">
+    <h1>📚 한의학과 기말고사 핵심정리 &amp; 기출 마스터북</h1>
+    <span class="badge-scope">통합 포털</span>
+    <span class="badge-scope badge-heart">기출 즉시채점</span>
+    <span class="badge-scope badge-teal">iPad · iPhone Safari 지원</span>
+  </div>
+  <div class="header-controls">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input id="portal-search" class="search-input" type="search" placeholder="과목·질환·키워드 검색 (Ctrl+K)" aria-label="과목 검색">
+    </div>
+    <button id="btn-font-up" class="btn-ctrl" type="button" title="글자 크게">가+</button>
+    <button id="btn-font-down" class="btn-ctrl" type="button" title="글자 작게">가-</button>
+    <button id="btn-theme" class="btn-ctrl" type="button" title="다크모드 전환">🌙 다크모드</button>
+  </div>
+</header>
+
+<main class="main-content">
+  <section class="portal-summary" aria-label="포털 현황 요약">
+    <div class="summary-text">
+      <h2>과목별 기말핵심 &amp; 기출 마스터북</h2>
+      <p>수업 핵심만 엄선·전 한자 독음 병기·세부 챕터 직하단 기출 즉시채점·필기툴바 탑재</p>
+    </div>
+    <div class="stat-chips">
+      <div class="stat-chip">수록 과목 <span id="stat-subjects">3과목</span></div>
+      <div class="stat-chip">기출 문항 <span id="stat-quizzes">30문항</span></div>
+      <div class="stat-chip">핵심 도판 <span id="stat-figures">134종</span></div>
+    </div>
+  </section>
+
+  <nav class="filter-bar" aria-label="과목 분류 필터">
+    <button class="filter-btn active" type="button" data-filter="all">전체 보기</button>
+    <button class="filter-btn" type="button" data-filter="internal">내과학</button>
+    <button class="filter-btn" type="button" data-filter="obgyn">산부인과학</button>
+  </nav>
+
+  <section id="subject-grid" class="subject-grid" aria-label="과목 마스터북 목록">
+    <a class="subject-card" href="./심계내과학_기말핵심_기출마스터북.html" data-cat="internal" data-keywords="심계내과학 중풍 中風(중풍) 항응고제 혈전용해제 항혈소판제 치매 뇌영상 9주차 13주차">
+      <div class="card-top">
+        <span class="card-icon">🧠</span>
+        <span class="card-cat">내과학</span>
+      </div>
+      <h3 class="card-title">심계내과학 기말핵심 &amp; 기출 마스터북</h3>
+      <p class="card-desc">中風(중풍) 한의학·임상 핵심, 항응고제·혈전용해제·항혈소판제 등 9~13주차 수업 핵심 및 임상·뇌영상 도판 총정리</p>
+      <div class="card-badges">
+        <span class="meta-badge">9~13주차</span>
+        <span class="meta-badge quiz">🔥 기출 10문항</span>
+        <span class="meta-badge fig">🖼️ 도판 64종</span>
+      </div>
+      <div class="card-tags">
+        <span class="tag-pill">中風(중풍)</span>
+        <span class="tag-pill">항응고·항혈소판</span>
+        <span class="tag-pill">임상·뇌영상</span>
+      </div>
+      <div class="card-footer">
+        <span>마스터북 열기</span>
+        <span>→</span>
+      </div>
+    </a>
+
+    <a class="subject-card theme-teal" href="./산과_기말핵심_기출마스터북.html" data-cat="obgyn" data-keywords="산과학 산과 난산 難産(난산) 포의불하 胞衣不下(포의불하) 골반협착 산후병 오로 9주차 13주차">
+      <div class="card-top">
+        <span class="card-icon">🩺</span>
+        <span class="card-cat">산부인과학</span>
+      </div>
+      <h3 class="card-title">산과학 기말핵심 &amp; 기출 마스터북</h3>
+      <p class="card-desc">골반협착·연조직 난산, 難産(난산)·胞衣不下(포의불하)·산후병 개술 등 9~13주차 핵심 정리 및 빈칸 암기 지원</p>
+      <div class="card-badges">
+        <span class="meta-badge">9~13주차</span>
+        <span class="meta-badge quiz">🔥 기출 10문항</span>
+        <span class="meta-badge fig">🖼️ 도식 19종</span>
+      </div>
+      <div class="card-tags">
+        <span class="tag-pill">難産(난산)</span>
+        <span class="tag-pill">胞衣不下(포의불하)</span>
+        <span class="tag-pill">산후병</span>
+      </div>
+      <div class="card-footer">
+        <span>마스터북 열기</span>
+        <span>→</span>
+      </div>
+    </a>
+
+    <a class="subject-card theme-rose" href="./부인과_기말핵심_기출마스터북.html" data-cat="obgyn" data-keywords="부인과학 부인과 음통 陰痛(음통) 음창 陰瘡(음창) 음양 陰痒(음양) 음냉 陰冷(음냉) 생식기 질환 10주차 14주차">
+      <div class="card-top">
+        <span class="card-icon">🩺</span>
+        <span class="card-cat">산부인과학</span>
+      </div>
+      <h3 class="card-title">부인과학 기말핵심 &amp; 기출 마스터북</h3>
+      <p class="card-desc">陰痛(음통)·陰瘡(음창)·陰痒(음양)·陰冷(음냉) 등 기타 생식기 질환 및 10~14주차 핵심 정리·빈칸 암기 지원</p>
+      <div class="card-badges">
+        <span class="meta-badge">10~14주차</span>
+        <span class="meta-badge quiz">🔥 기출 10문항</span>
+        <span class="meta-badge fig">🖼️ 도식 51종</span>
+      </div>
+      <div class="card-tags">
+        <span class="tag-pill">陰痛(음통)</span>
+        <span class="tag-pill">陰瘡(음창)</span>
+        <span class="tag-pill">陰痒(음양)</span>
+        <span class="tag-pill">陰冷(음냉)</span>
+      </div>
+      <div class="card-footer">
+        <span>마스터북 열기</span>
+        <span>→</span>
+      </div>
+    </a>
+  </section>
+
+  <div id="empty-state" class="empty-state">검색 조건에 맞는 과목이 없습니다.</div>
+
+  <section class="note-box" aria-label="공통 학습 기능 안내">
+    <h3>💡 마스터북 공통 탑재 기능</h3>
+    <ul>
+      <li><strong>즉시 채점 &amp; 세부목차</strong>: 개념 카드 직하단 기출 풀이, 상단 <code>Ctrl+K</code> 본문 검색, 도판 클릭 확대 라이트박스 지원</li>
+      <li><strong>상단바 접기 &amp; 필기툴바</strong>: 우측 상단 <code>▲ 상단바 접기</code>, 이동·도킹 가능한 형광펜·SVG 펜·텍스트 메모 툴바 및 <code>localStorage</code> 자동 저장</li>
+      <li><strong>iPhone · iPad Safari 최적화</strong>: 터치 형광펜, 홈바 안전 여백, Base64 인라인 도판 기본 적용</li>
+    </ul>
+  </section>
+
+  <footer class="portal-footer">
+    한의학과 기말고사 핵심정리 &amp; 기출 마스터북 · GitHub Pages 통합 포털
+  </footer>
+</main>
+
+<script>
+(function () {
+  const THEME_KEY = 'kmed_portal_theme';
+  const FONT_KEY = 'kmed_portal_font';
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('btn-theme');
+  const searchInput = document.getElementById('portal-search');
+  const cards = Array.from(document.querySelectorAll('.subject-card'));
+  const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+  const emptyState = document.getElementById('empty-state');
+
+  let currentCat = 'all';
+  let fontSize = 14.5;
+
+  function applyTheme(dark) {
+    if (dark) {
+      root.setAttribute('data-theme', 'dark');
+      themeBtn.textContent = '☀️ 라이트모드';
+    } else {
+      root.removeAttribute('data-theme');
+      themeBtn.textContent = '🌙 다크모드';
+    }
+    try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+  }
+
+  function applyFont(size) {
+    fontSize = Math.min(18.5, Math.max(12.5, size));
+    root.style.setProperty('--font-size', fontSize.toFixed(1) + 'px');
+    try { localStorage.setItem(FONT_KEY, String(fontSize)); } catch (e) {}
+  }
+
+  function filterCards() {
+    const q = (searchInput.value || '').trim().toLowerCase();
+    let visible = 0;
+    cards.forEach((card) => {
+      const catOk = currentCat === 'all' || card.dataset.cat === currentCat;
+      const text = (card.textContent + ' ' + (card.dataset.keywords || '')).toLowerCase();
+      const qOk = !q || text.includes(q);
+      const show = catOk && qOk;
+      card.style.display = show ? 'flex' : 'none';
+      if (show) visible += 1;
+    });
+    emptyState.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  themeBtn.addEventListener('click', () => {
+    applyTheme(root.getAttribute('data-theme') !== 'dark');
+  });
+  document.getElementById('btn-font-up').addEventListener('click', () => applyFont(fontSize + 1));
+  document.getElementById('btn-font-down').addEventListener('click', () => applyFont(fontSize - 1));
+  searchInput.addEventListener('input', filterCards);
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentCat = btn.dataset.filter || 'all';
+      filterCards();
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      searchInput.focus();
+      searchInput.select();
+    }
+  });
+
+  try {
+    if (localStorage.getItem(THEME_KEY) === 'dark') applyTheme(true);
+    const savedFont = parseFloat(localStorage.getItem(FONT_KEY));
+    if (!Number.isNaN(savedFont)) applyFont(savedFont);
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
