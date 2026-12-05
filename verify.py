@@ -2,12 +2,14 @@
 """Self-verification script for Korean Medicine Masterbook HTML files and index.html.
 
 Checks:
-1. Balanced <script> tags
-2. 0 broken #anchor links
-3. 0 missing local relative links (./...)
-4. 0 Hanja phrases missing Korean reading (visible HTML + JS string literals)
-5. 0 non-inline <img> sources (allowing empty #lightbox-img placeholder)
-6. 0 unmatched CSS classes (excluding classes referenced by JS selectors/logic)
+1. Essential closing tags (</main>, </body>, </html>) & <section> presence
+2. Balanced <script> tags
+3. 0 broken #anchor links
+4. 0 missing local relative links (./...)
+5. 0 Hanja phrases missing Korean reading (visible HTML + JS string literals)
+6. 0 non-inline or broken <img> sources (allowing empty #lightbox-img placeholder)
+7. 0 unmatched CSS classes (excluding classes referenced by JS selectors/logic)
+8. Unique per-subject STORE_KEY across all masterbooks (no cross-subject note overwrite)
 """
 import re
 import sys
@@ -36,11 +38,19 @@ def find_missing_hanja(text: str) -> list[str]:
     return missing
 
 
-def check_file(path: Path) -> list[str]:
+def check_file(path: Path) -> tuple[list[str], list[str]]:
     issues: list[str] = []
     raw = path.read_text(encoding='utf-8', errors='replace')
 
-    # 1. Script tag balance
+    # 1. Closing tags & section presence
+    for tag in ('</main>', '</body>', '</html>'):
+        if tag not in raw.lower():
+            issues.append(f'Missing required closing tag: {tag}')
+    sections = re.findall(r'<section\b[^>]*\bid=["\']([^"\']+)["\']', raw, flags=re.I)
+    if path.name != 'index.html' and len(sections) == 0:
+        issues.append('No <section id="..."> found')
+
+    # 2. Script tag balance
     open_scripts = len(re.findall(r'<script\b[^>]*>', raw, flags=re.I))
     close_scripts = len(re.findall(r'</script>', raw, flags=re.I))
     if open_scripts != close_scripts:
@@ -50,31 +60,31 @@ def check_file(path: Path) -> list[str]:
     styles = '\n'.join(re.findall(r'<style\b[^>]*>(.*?)</style>', raw, flags=re.S | re.I))
     scripts = '\n'.join(re.findall(r'<script\b[^>]*>(.*?)</script>', raw, flags=re.S | re.I))
 
-    # 2. Broken #anchor links
+    # 3. Broken #anchor links
     ids = set(re.findall(r'\bid=["\']([^"\']+)["\']', visible))
     hrefs = re.findall(r'href=["\']#([^"\']+)["\']', visible)
     broken_anchors = [h for h in hrefs if h and h not in ids]
     if broken_anchors:
         issues.append(f'Broken #anchors: {len(broken_anchors)} (e.g. {broken_anchors[:5]})')
 
-    # 3. Relative local file links (for index.html)
+    # 4. Relative local file links (for index.html)
     rel_links = re.findall(r'href=["\'](\./[^"\'#?]+)["\']', visible)
     missing_files = [l for l in rel_links if not (path.parent / l).exists()]
     if missing_files:
         issues.append(f'Missing linked files: {missing_files}')
 
-    # 4. Hanja without Korean reading (visible text + script text)
+    # 5. Hanja without Korean reading (visible text + script text)
     text_only = re.sub(r'<[^>]+>', ' ', visible)
     text_only = re.sub(r'&[a-zA-Z0-9#]+;', ' ', text_only)
     miss_html = find_missing_hanja(text_only)
     if miss_html:
-        issues.append(f'Hanja without Korean reading (HTML): {len(miss_html)} (e.g. {miss_html[:8]})')
+        issues.append(f'Hanja without Korean reading (HTML): {len(miss_html)} (e.g. {miss_html[:12]})')
 
     miss_js = find_missing_hanja(scripts)
     if miss_js:
         issues.append(f'Hanja without Korean reading (JS): {len(miss_js)} (e.g. {miss_js[:8]})')
 
-    # 5. Non-inline <img> src (allow empty lightbox placeholder img without src or src="")
+    # 6. Non-inline <img> src (allow empty lightbox placeholder img without src or src="")
     bad_imgs = []
     for tag in re.findall(r'<img\b[^>]*>', visible, flags=re.I):
         if 'id="lightbox-img"' in tag or "id='lightbox-img'" in tag:
@@ -85,7 +95,7 @@ def check_file(path: Path) -> list[str]:
     if bad_imgs:
         issues.append(f'Non-inline or broken <img>: {len(bad_imgs)} (e.g. {bad_imgs[:3]})')
 
-    # 6. Unmatched CSS classes (not in <style> AND not referenced in <script>)
+    # 7. Unmatched CSS classes (not in <style> AND not referenced in <script>)
     css_classes = set(re.findall(r'\.([a-zA-Z_-][a-zA-Z0-9_-]*)', styles))
     html_classes: set[str] = set()
     for m in re.findall(r'\bclass=["\']([^"\']+)["\']', visible):
@@ -98,17 +108,25 @@ def check_file(path: Path) -> list[str]:
     if unmatched:
         issues.append(f'Unmatched CSS classes: {len(unmatched)} (e.g. {unmatched[:8]})')
 
-    return issues
+    store_keys = re.findall(r'STORE_KEY\s*=\s*["\']([^"\']+)["\']', scripts)
+    return issues, store_keys
 
 
 def main() -> int:
     root = Path(__file__).resolve().parent
     targets = sorted(root.glob('*.html'))
     any_issue = False
+    seen_keys: dict[str, str] = {}
     for p in targets:
-        issues = check_file(p)
+        issues, store_keys = check_file(p)
+        for k in store_keys:
+            if k in seen_keys:
+                issues.append(f'Duplicate STORE_KEY "{k}" (also in {seen_keys[k]})')
+            else:
+                seen_keys[k] = p.name
         status = 'PASS' if not issues else 'WARN'
-        print(f'[{status}] {p.name}')
+        sk_info = f' | STORE_KEY={store_keys[0]}' if store_keys else ''
+        print(f'[{status}] {p.name}{sk_info}')
         for iss in issues:
             any_issue = True
             print(f'   - {iss}')

@@ -238,6 +238,7 @@
   }
   .subject-card.theme-teal { border-top-color: var(--accent); }
   .subject-card.theme-rose { border-top-color: var(--danger); }
+  .subject-card.theme-purple { border-top-color: var(--purple); }
 
   .card-top {
     display: flex;
@@ -260,6 +261,7 @@
   }
   .theme-teal .card-cat { background: var(--accent-light); color: var(--accent); }
   .theme-rose .card-cat { background: var(--danger-bg); color: var(--danger); }
+  .theme-purple .card-cat { background: var(--purple-bg); color: var(--purple); }
 
   .card-title {
     font-size: 1.12rem;
@@ -324,6 +326,7 @@
   }
   .theme-teal .card-footer { color: var(--accent); }
   .theme-rose .card-footer { color: var(--danger); }
+  .theme-purple .card-footer { color: var(--purple); }
 
   /* Feature Guide Box */
   .note-box {
@@ -402,9 +405,9 @@
       <p>수업 핵심만 엄선·전 한자 독음 병기·세부 챕터 직하단 기출 즉시채점·필기툴바 탑재</p>
     </div>
     <div class="stat-chips">
-      <div class="stat-chip">수록 과목 <span id="stat-subjects">3과목</span></div>
-      <div class="stat-chip">기출 문항 <span id="stat-quizzes">30문항</span></div>
-      <div class="stat-chip">핵심 도판 <span id="stat-figures">134종</span></div>
+      <div class="stat-chip">수록 과목 <span id="stat-subjects">4과목</span></div>
+      <div class="stat-chip">기출·확인 문항 <span id="stat-quizzes">44문항</span></div>
+      <div class="stat-chip">핵심 도판 <span id="stat-figures">210종</span></div>
     </div>
   </section>
 
@@ -412,6 +415,7 @@
     <button class="filter-btn active" type="button" data-filter="all">전체 보기</button>
     <button class="filter-btn" type="button" data-filter="internal">내과학</button>
     <button class="filter-btn" type="button" data-filter="obgyn">산부인과학</button>
+    <button class="filter-btn" type="button" data-filter="pediatrics">소아과학</button>
   </nav>
 
   <section id="subject-grid" class="subject-grid" aria-label="과목 마스터북 목록">
@@ -477,6 +481,29 @@
         <span class="tag-pill">陰痛(음통)·STI/PID</span>
         <span class="tag-pill">癥瘕(징가)·부인암</span>
         <span class="tag-pill">乳癖(유벽)·陰挺(음정)</span>
+      </div>
+      <div class="card-footer">
+        <span>마스터북 열기</span>
+        <span>→</span>
+      </div>
+    </a>
+
+    <a class="subject-card theme-purple" href="./소아과_기말핵심_기출마스터북.html" data-cat="pediatrics" data-keywords="소아과학 소아과 황달 태황 胎黃(태황) 신생아황달 담도폐쇄증 간염 Wilson Reye DILI 부종 浮腫(부종) 소변백탁 小便白濁(소변백탁) 혈뇨 血尿(혈뇨) 사구체신염 신증후군 IgA 임증 淋證(임증) UTI VUR 소변빈삭 小便頻數(소변빈삭) 유뇨증 산증 疝證(산증) JRA SLE 가와사키병 HSP 근골격 소아골절 Salter-Harris LCPD DDH 위증 痿症(위증) DMD 중증근무력증 GBS 9주차 12주차">
+      <div class="card-top">
+        <span class="card-icon">👶</span>
+        <span class="card-cat">소아과학</span>
+      </div>
+      <h3 class="card-title">소아과학 기말핵심 &amp; 확인문제 마스터북</h3>
+      <p class="card-desc">간담계(황달·간염·Wilson)·비뇨생식계(부종·사구체·임증·유뇨·疝證(산증))·면역(JRA·SLE·가와사키·HSP)·근골격(골절·DDH·痿症(위증)) 9~12주차 총정리</p>
+      <div class="card-badges">
+        <span class="meta-badge">9~12주차</span>
+        <span class="meta-badge quiz">🔥 확인문제 14문항</span>
+        <span class="meta-badge fig">🖼️ 도판 76종</span>
+      </div>
+      <div class="card-tags">
+        <span class="tag-pill">황달·간염·Wilson</span>
+        <span class="tag-pill">사구체·疝證(산증)·가와사키</span>
+        <span class="tag-pill">소아골절·DDH·痿症(위증)</span>
       </div>
       <div class="card-footer">
         <span>마스터북 열기</span>
