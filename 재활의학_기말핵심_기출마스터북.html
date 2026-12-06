@@ -1,7 +1,8 @@
 <!DOCTYPE html>
+
 <html lang="ko">
 <head>
-<meta charset="UTF-8"/>
+<meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>재활의학 기말 정리본 (10~13주차)</title>
 <!-- araseo-fonts-start -->
@@ -1611,6 +1612,49 @@ table.tbl td {
   border-right: 1px solid var(--line) !important;
 }
 table.tbl tbody tr:hover { background: var(--surface-hover) !important; }
+td.tbl-group {
+  background: var(--panel) !important;
+  color: var(--fg) !important;
+  font-weight: 800 !important;
+  vertical-align: middle !important;
+  border-right: 1px solid var(--line-strong) !important;
+  min-width: 88px;
+}
+td.has-sub-tbl {
+  padding: 0 !important;
+  vertical-align: top !important;
+}
+table.sub-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 0.84rem;
+}
+table.sub-tbl th.sub-k {
+  width: 30%;
+  min-width: 78px;
+  max-width: 165px;
+  background: color-mix(in srgb, var(--panel) 58%, transparent) !important;
+  color: var(--fg) !important;
+  font-weight: 700 !important;
+  padding: 0.36rem 0.6rem !important;
+  border-bottom: 1px solid var(--line) !important;
+  border-right: 1px solid var(--line) !important;
+  text-align: left;
+  vertical-align: top;
+  white-space: normal !important;
+}
+table.sub-tbl td.sub-v {
+  padding: 0.36rem 0.6rem !important;
+  border-bottom: 1px solid var(--line) !important;
+  border-right: none !important;
+  vertical-align: top;
+}
+table.sub-tbl tr:last-child th.sub-k,
+table.sub-tbl tr:last-child td.sub-v {
+  border-bottom: none !important;
+}
+table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 
 /* Tags, Pills & Inline Highlights */
 .tag, .rx-pill { border-radius: 2px !important; }
@@ -1970,7 +2014,7 @@ body.blank-mode .k-blank.revealed {
 <div class="card" data-exam="true" data-rx="true" id="c2-kmed">
 <div class="card-header"><span>2-2. 한의학 비만 병리 · 6대 변증시치 ★ · 사상체질 · 소아/산후/노년 비만</span><div class="tag-group"><span class="tag tag-exam">산후 마황금기 · 태음조위탕 ★</span><span class="tag tag-rx">6대 변증 완비</span></div></div>
 <div class="card-body">
-<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:27%;">구분 · 항목</th><th>핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>《靈樞·衛氣失常篇(영추·위기실상편)》</strong></td><td>肥人(비인)·膏人(고인)·肉人(육인). <strong>혈실기허(血實氣虛)=비(肥: 기허(氣虛)·한(寒)·습(濕))</strong>, 기실혈허(氣實血虛)=수(瘦: 혈허(血虛)·화(火)·조(燥)). 병리: 穀氣勝元氣(곡기승원기), 脾胃俱旺(비위구왕: 능식불상비)/脾胃俱虛(비위구허), 怒氣傷肝(노기상간) 침비토.</td></tr><tr><td><strong>성인 비만 대표방 &amp; 마황</strong></td><td><span class="rx-pill">太陰調胃湯(태음조위탕) ★</span>(단순 비만·습담정체, 여자는 조위승청탕) · <span class="rx-pill">防風通聖散(방풍통성산)</span>(변비·열증) · <span class="rx-pill">防己黃芪湯(방기황기탕)</span>. 단미 <strong>마황(ephedrine FDA 1일 150mg 이하!)</strong>.</td></tr><tr><td><strong>사상체질별</strong></td><td>태음인(肝大肺小(간대폐소)·과식: 율무/장거리, <strong>태음조위탕(太陰調胃湯)·청폐사간탕(淸肺瀉肝湯)·갈근해기탕(葛根解肌湯)</strong>) / 소양인(脾大腎小(비대신소)·스트레스: 보리/단거리, <strong>독활지황탕(獨活地黃湯)·육미지황탕(六味地黃湯)·형방지황탕(荊防地黃湯)·목통대안탕(木通大安湯)·양격산화탕(涼膈散火湯)</strong>) / 소음인(腎大脾小(신대비소): 찹쌀/탁구, <strong>관중탕(寬中湯)·양위탕(養胃湯)·곽향정기산(藿香正氣散)</strong>) / 태양인(肺大肝小(폐대간소): 메밀, <strong>獼猴藤植腸湯(미후등식장탕)</strong>).</td></tr><tr><td><strong>상황별 비만</strong></td><td>① 소아(95백분위↑ 비만·식이/운동/인지행동 우선) ② <strong>산후비만(6개월 내 감량 계획 중요, ★麻黃(마황) 금기 — 모유감소·신생아 뇌발달 저하)</strong> ③ <strong>노년비만(지나친 저체중 시 골밀도 저하·골절 위험↑ → 너무 마르면 안됨!)</strong>.</td></tr></tbody></table></div>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:27%;">구분 · 항목</th><th>핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>《靈樞·衛氣失常篇(영추·위기실상편)》</strong></td><td>肥人(비인)·膏人(고인)·肉人(육인). <strong>혈실기허(血實氣虛)=비(肥: 기허(氣虛)·한(寒)·습(濕))</strong>, 기실혈허(氣實血虛)=수(瘦: 혈허(血虛)·화(火)·조(燥)). 병리: 穀氣勝元氣(곡기승원기), 脾胃俱旺(비위구왕: 능식불상비)/脾胃俱虛(비위구허), 怒氣傷肝(노기상간) 침비토.</td></tr><tr><td><strong>성인 비만 대표방 &amp; 마황</strong></td><td><span class="rx-pill">太陰調胃湯(태음조위탕) ★</span>(단순 비만·습담정체, 여자는 조위승청탕) · <span class="rx-pill">防風通聖散(방풍통성산)</span>(변비·열증) · <span class="rx-pill">防己黃芪湯(방기황기탕)</span>. 단미 <strong>마황(ephedrine FDA 1일 150mg 이하!)</strong>.</td></tr><tr><td><strong>사상체질별</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">태음인(肝大肺小(간대폐소)·과식: 율무/장거리, <strong>태음조위탕(太陰調胃湯)·청폐사간탕(淸肺瀉肝湯)·갈근해기탕(葛根解肌湯)</strong>)</td></tr><tr><td class="sub-v">소양인(脾大腎小(비대신소)·스트레스: 보리/단거리, <strong>독활지황탕(獨活地黃湯)·육미지황탕(六味地黃湯)·형방지황탕(荊防地黃湯)·목통대안탕(木通大安湯)·양격산화탕(涼膈散火湯)</strong>)</td></tr><tr><td class="sub-v">소음인(腎大脾小(신대비소): 찹쌀/탁구, <strong>관중탕(寬中湯)·양위탕(養胃湯)·곽향정기산(藿香正氣散)</strong>)</td></tr><tr><td class="sub-v">태양인(肺大肝小(폐대간소): 메밀, <strong>獼猴藤植腸湯(미후등식장탕)</strong>).</td></tr></tbody></table></td></tr><tr><td><strong>상황별 비만</strong></td><td>① 소아(95백분위↑ 비만·식이/운동/인지행동 우선) ② <strong>산후비만(6개월 내 감량 계획 중요, ★麻黃(마황) 금기 — 모유감소·신생아 뇌발달 저하)</strong> ③ <strong>노년비만(지나친 저체중 시 골밀도 저하·골절 위험↑ → 너무 마르면 안됨!)</strong>.</td></tr></tbody></table></div>
 <h3>■ 한국한의학연구원 비만 6대 변증시치 (①증상 ②舌脈(설맥) ③治法(치법) ④처방) ★</h3>
 <div class="table-wrap" style="margin-top:6px;"><table class="tbl">
 <thead><tr><th>변증형</th><th>① 핵심 임상증상(감별 포인트)</th><th>② 舌脈(설맥)</th><th>③ 治法(치법)</th><th>④ 대표 처방</th></tr></thead>
@@ -1995,7 +2039,7 @@ body.blank-mode .k-blank.revealed {
 · <strong>목표 심박수 공식 = [강도(%) × (최대심박수 - 안정시 심박수)] + 안정시 심박수</strong>.<br/>
   (예: 40세 비단련 일반 남성·안정시 70·50% → 0.5×(180-70)+70 = 125회/분)</p>
 </div>
-<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:27%;">구분 · 항목</th><th>핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>식이요법(가장 중요)</strong></td><td>LCD 1200kcal / <strong>VLCD 400~800kcal(체단백 소실→심장질환 위험)</strong>. 영양소 기준: <strong>단백질 표준체중 kg당 1.13g</strong>(0.8~1.2g) / <strong>지방 20~25%↓</strong>(포화지방 10%↓, 콜레스테롤 300mg↓) / <strong>당질 50~60%·최소 100g/일</strong>(복합당질) / <strong>수분 1L+/일</strong>.</td></tr><tr><td colspan="2">
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:27%;">구분 · 항목</th><th>핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>식이요법(가장 중요)</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">LCD 1200kcal</td></tr><tr><td class="sub-v"><strong>VLCD 400~800kcal(체단백 소실→심장질환 위험)</strong>. 영양소 기준: <strong>단백질 표준체중 kg당 1.13g</strong>(0.8~1.2g)</td></tr><tr><td class="sub-v"><strong>지방 20~25%↓</strong>(포화지방 10%↓, 콜레스테롤 300mg↓)</td></tr><tr><td class="sub-v"><strong>당질 50~60%·최소 100g/일</strong>(복합당질)</td></tr><tr><td class="sub-v"><strong>수분 1L+/일</strong>.</td></tr></tbody></table></td></tr><tr><td colspan="2">
   - 식이 종류: <strong>황제(Atkins)</strong>(초저탄수 10%↓·단백질 1.5g/kg·케톤증/심혈관 위험) · <strong>Zone diet(탄:단:지=4:3:3)</strong> · 고탄수 <strong>Ornish(식이만) vs Pritikin(식이+운동)</strong> · <strong>GI</strong>(포도당 50g 대비 2시간 혈당=100; 고≥70, 중 56~69, 저≤55: <strong>가지 추천</strong>). 살찌는 과일(포도·멜론·바나나·수박·참외·귤) vs 살빠지는 과일(자몽·청사과·키위·감·토마토·배).</td></tr><tr><td><strong>침구치료</strong></td><td><strong>이침 주력 ★</strong>(<strong>神門(신문)·內分泌點(내분비점)·胃點(위점)·脾點(비점)·飢點(기점)·口點(구점)·肺點(폐점)</strong> 매회 4~5혈 1주 교대), 체침(족양명위경·족태음비경·章門(장문)·中脘(중완)·三陰交(삼음교)).</td></tr><tr><td><strong>서양약물(BMI ≥30 또는 ≥27+위험인자; 12~16주 내 5% 미감소 시 변경)</strong></td><td>① Orlistat(제니칼, 지방분해효소 차단→지방변/지용성비타민 결핍) ② 중추식욕억제제(펜터민/토피라메이트 등) ③ <strong>GLP-1(삭센다 1일1회 / 위고비 주1회)</strong>(10~15% 감량, 오심구토·췌장염·갑상선수질암 위험) ④ <strong>이중 GIP/GLP-1(Tirzepatide 마운자로)</strong>(약 20% 감량). 수술(BMI≥30 건보): 위조절밴드·위소매절제·루와이 위우회술.</td></tr></tbody></table></div>
 </div>
 </div>
@@ -2651,49 +2695,46 @@ const FIG_DATA = {};
   window.resetAllQuizzes = function () { cards.forEach(resetOne); };
 })();
 </script>
-
 <!-- STUDY_MARKUP_BAR_START -->
-<div id="study-markup-bar" role="toolbar" aria-label="필기·형광펜·텍스트 툴바">
-  <button type="button" class="sm-btn" id="sm-toggle-min" title="클릭: 접기/펼치기 · 꾹 눌러 드래그: 위치 자유 이동">✥ 필기툴</button>
-  <div class="sm-tools-body">
-    <button type="button" class="sm-btn" id="sm-toggle-dock" title="하단 가로 배치 ↔ 오른쪽 세로 배치 전환">↔ 오른쪽</button>
-    <span class="sm-sep"></span>
-    <button type="button" class="sm-btn active" data-sm-mode="read" title="일반 읽기·퀴즈 클릭">👆 읽기</button>
-    <button type="button" class="sm-btn" data-sm-mode="hl" title="글자 드래그 형광펜/빨간펜 밑줄">🖍️ 형광펜</button>
-    <div class="sm-swatch-group" id="sm-hl-colors" title="형광펜 색상 선택">
-      <button type="button" class="sm-swatch active" data-hl-color="yellow" style="background:#fef08a;" title="노랑 형광펜"></button>
-      <button type="button" class="sm-swatch" data-hl-color="pink" style="background:#fbcfe8;" title="분홍 형광펜"></button>
-      <button type="button" class="sm-swatch" data-hl-color="mint" style="background:#a7f3d0;" title="민트 형광펜"></button>
-      <button type="button" class="sm-swatch" data-hl-color="sky" style="background:#bae6fd;" title="하늘 형광펜"></button>
-      <button type="button" class="sm-swatch" data-hl-color="redpen" style="background:#ef4444;" title="빨간펜 밑줄·강조"></button>
-    </div>
-    <span class="sm-sep"></span>
-    <button type="button" class="sm-btn" data-sm-mode="pen" title="화면 위 자유 펜 필기">🖊️ 펜</button>
-    <div class="sm-swatch-group" id="sm-pen-colors" title="펜·텍스트 색상 5종">
-      <button type="button" class="sm-swatch active" data-pen-color="#dc2626" style="background:#dc2626;" title="빨간펜"></button>
-      <button type="button" class="sm-swatch" data-pen-color="#2563eb" style="background:#2563eb;" title="파란펜"></button>
-      <button type="button" class="sm-swatch" data-pen-color="#111827" style="background:#111827;" title="검정펜"></button>
-      <button type="button" class="sm-swatch" data-pen-color="#16a34a" style="background:#16a34a;" title="초록펜"></button>
-      <button type="button" class="sm-swatch" data-pen-color="#9333ea" style="background:#9333ea;" title="보라펜"></button>
-    </div>
-    <select id="sm-pen-width" class="sm-width-sel" title="펜 굵기">
-      <option value="2">얇게</option>
-      <option value="3.5" selected>보통</option>
-      <option value="6">굵게</option>
-    </select>
-    <span class="sm-sep"></span>
-    <button type="button" class="sm-btn" data-sm-mode="text" title="원하는 곳 클릭해 텍스트 메모 추가">🔤 텍스트</button>
-    <button type="button" class="sm-btn" data-sm-mode="erase" title="형광펜·선 클릭 삭제">🧹 지우개</button>
-    <button type="button" class="sm-btn" id="sm-undo" title="마지막 선 실행취소">↩️</button>
-    <button type="button" class="sm-btn" id="sm-clear-all" title="이 과목 필기 전체 지우기">🗑️</button>
-    <button type="button" class="sm-btn" id="sm-export" title="필기 JSON 백업">💾</button>
-    <button type="button" class="sm-btn" id="sm-import" title="필기 JSON 불러오기">📂</button>
-    <input type="file" id="sm-import-file" accept=".json" style="display:none;"/>
-  </div>
+<div aria-label="필기·형광펜·텍스트 툴바" id="study-markup-bar" role="toolbar">
+<button class="sm-btn" id="sm-toggle-min" title="클릭: 접기/펼치기 · 꾹 눌러 드래그: 위치 자유 이동" type="button">✥ 필기툴</button>
+<div class="sm-tools-body">
+<button class="sm-btn" id="sm-toggle-dock" title="하단 가로 배치 ↔ 오른쪽 세로 배치 전환" type="button">↔ 오른쪽</button>
+<span class="sm-sep"></span>
+<button class="sm-btn active" data-sm-mode="read" title="일반 읽기·퀴즈 클릭" type="button">👆 읽기</button>
+<button class="sm-btn" data-sm-mode="hl" title="글자 드래그 형광펜/빨간펜 밑줄" type="button">🖍️ 형광펜</button>
+<div class="sm-swatch-group" id="sm-hl-colors" title="형광펜 색상 선택">
+<button class="sm-swatch active" data-hl-color="yellow" style="background:#fef08a;" title="노랑 형광펜" type="button"></button>
+<button class="sm-swatch" data-hl-color="pink" style="background:#fbcfe8;" title="분홍 형광펜" type="button"></button>
+<button class="sm-swatch" data-hl-color="mint" style="background:#a7f3d0;" title="민트 형광펜" type="button"></button>
+<button class="sm-swatch" data-hl-color="sky" style="background:#bae6fd;" title="하늘 형광펜" type="button"></button>
+<button class="sm-swatch" data-hl-color="redpen" style="background:#ef4444;" title="빨간펜 밑줄·강조" type="button"></button>
+</div>
+<span class="sm-sep"></span>
+<button class="sm-btn" data-sm-mode="pen" title="화면 위 자유 펜 필기" type="button">🖊️ 펜</button>
+<div class="sm-swatch-group" id="sm-pen-colors" title="펜·텍스트 색상 5종">
+<button class="sm-swatch active" data-pen-color="#dc2626" style="background:#dc2626;" title="빨간펜" type="button"></button>
+<button class="sm-swatch" data-pen-color="#2563eb" style="background:#2563eb;" title="파란펜" type="button"></button>
+<button class="sm-swatch" data-pen-color="#111827" style="background:#111827;" title="검정펜" type="button"></button>
+<button class="sm-swatch" data-pen-color="#16a34a" style="background:#16a34a;" title="초록펜" type="button"></button>
+<button class="sm-swatch" data-pen-color="#9333ea" style="background:#9333ea;" title="보라펜" type="button"></button>
+</div>
+<select class="sm-width-sel" id="sm-pen-width" title="펜 굵기">
+<option value="2">얇게</option>
+<option selected="" value="3.5">보통</option>
+<option value="6">굵게</option>
+</select>
+<span class="sm-sep"></span>
+<button class="sm-btn" data-sm-mode="text" title="원하는 곳 클릭해 텍스트 메모 추가" type="button">🔤 텍스트</button>
+<button class="sm-btn" data-sm-mode="erase" title="형광펜·선 클릭 삭제" type="button">🧹 지우개</button>
+<button class="sm-btn" id="sm-undo" title="마지막 선 실행취소" type="button">↩️</button>
+<button class="sm-btn" id="sm-clear-all" title="이 과목 필기 전체 지우기" type="button">🗑️</button>
+<button class="sm-btn" id="sm-export" title="필기 JSON 백업" type="button">💾</button>
+<button class="sm-btn" id="sm-import" title="필기 JSON 불러오기" type="button">📂</button>
+<input accept=".json" id="sm-import-file" style="display:none;" type="file"/>
+</div>
 </div>
 <!-- STUDY_MARKUP_BAR_END -->
-
-
 <!-- STUDY_MARKUP_JS_START -->
 <script>
 (function () {
@@ -3181,10 +3222,8 @@ const FIG_DATA = {};
 })();
 </script>
 <!-- STUDY_MARKUP_JS_END -->
-
-
 <!-- COLLAPSIBLE_HEADER_BLOCK_START -->
-<button type="button" id="hdr-collapse-fab" title="상단 메뉴바 접기/펼치기 (단축키: H)">▲ 상단바 접기</button>
+<button id="hdr-collapse-fab" title="상단 메뉴바 접기/펼치기 (단축키: H)" type="button">▲ 상단바 접기</button>
 <script>
 (function () {
   const KEY = "study_hdr_collapsed_v1";
@@ -3204,6 +3243,5 @@ const FIG_DATA = {};
 })();
 </script>
 <!-- COLLAPSIBLE_HEADER_BLOCK_END -->
-
 </body>
 </html>

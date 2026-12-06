@@ -1,7 +1,8 @@
 <!DOCTYPE html>
+
 <html lang="ko">
 <head>
-<meta charset="UTF-8"/>
+<meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>침구의학(이윤규) 기말 정리본 (9~13주차·척추)</title>
 <!-- araseo-fonts-start -->
@@ -1611,6 +1612,49 @@ table.tbl td {
   border-right: 1px solid var(--line) !important;
 }
 table.tbl tbody tr:hover { background: var(--surface-hover) !important; }
+td.tbl-group {
+  background: var(--panel) !important;
+  color: var(--fg) !important;
+  font-weight: 800 !important;
+  vertical-align: middle !important;
+  border-right: 1px solid var(--line-strong) !important;
+  min-width: 88px;
+}
+td.has-sub-tbl {
+  padding: 0 !important;
+  vertical-align: top !important;
+}
+table.sub-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 0.84rem;
+}
+table.sub-tbl th.sub-k {
+  width: 30%;
+  min-width: 78px;
+  max-width: 165px;
+  background: color-mix(in srgb, var(--panel) 58%, transparent) !important;
+  color: var(--fg) !important;
+  font-weight: 700 !important;
+  padding: 0.36rem 0.6rem !important;
+  border-bottom: 1px solid var(--line) !important;
+  border-right: 1px solid var(--line) !important;
+  text-align: left;
+  vertical-align: top;
+  white-space: normal !important;
+}
+table.sub-tbl td.sub-v {
+  padding: 0.36rem 0.6rem !important;
+  border-bottom: 1px solid var(--line) !important;
+  border-right: none !important;
+  vertical-align: top;
+}
+table.sub-tbl tr:last-child th.sub-k,
+table.sub-tbl tr:last-child td.sub-v {
+  border-bottom: none !important;
+}
+table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 
 /* Tags, Pills & Inline Highlights */
 .tag, .rx-pill { border-radius: 2px !important; }
@@ -1893,7 +1937,7 @@ body.blank-mode .k-blank.revealed {
 <div class="exam-box">
 <strong>📖 한의학 원문 &amp; 경근 · 용어 구분 (p.28~30)</strong>
 <div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:27%;">구분 · 항목</th><th>핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>부위 명칭</strong></td><td>견(肩) → 노(臑, 상완) → 주(肘, 팔꿈치) → 비(臂, 전완) → 완(腕, 손목). 6경근 분포(수태음·수궐음·수소음 / 수양명·수소양·수태양).</td></tr><tr><td><strong>병변 감별 핵심 ★</strong></td><td><br/>· <span class="red">굴이불신(屈而不伸)</span>: 굽히되 펴지 못함 → <strong>건병증(가역적!)</strong>
-<br/>· <span class="red">신이불굴(伸而不屈)</span>: 펴되 굽히지 못함 → <strong>골병증(강직·불가역!)</strong></td></tr><tr><td><strong>기타 원문</strong></td><td>수장이후위(手掌以後胃, 손바닥은 위를 살핌), 심허수진(心虛手振, 심허 시 손 떨림). 병인 = 폐심(肺心) 허손 + 풍한습·어혈·칠정·상초열담.</td></tr><tr><td><strong>제한 용어 4구분</strong></td><td><strong>유연성</strong>(정적 신전 능력) / <strong>강직(Ankylosis)</strong>(관절 내 유착) / <strong>구축(Contracture)</strong>(관절 외 연부조직 단축) / <strong>경직(Spasticity)</strong>(힘줄 긴장도↑).</td></tr></tbody></table></div>
+<br/>· <span class="red">신이불굴(伸而不屈)</span>: 펴되 굽히지 못함 → <strong>골병증(강직·불가역!)</strong></td></tr><tr><td><strong>기타 원문</strong></td><td>수장이후위(手掌以後胃, 손바닥은 위를 살핌), 심허수진(心虛手振, 심허 시 손 떨림). 병인 = 폐심(肺心) 허손 + 풍한습·어혈·칠정·상초열담.</td></tr><tr><td><strong>제한 용어 4구분</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v"><strong>유연성</strong>(정적 신전 능력)</td></tr><tr><td class="sub-v"><strong>강직(Ankylosis)</strong>(관절 내 유착)</td></tr><tr><td class="sub-v"><strong>구축(Contracture)</strong>(관절 외 연부조직 단축)</td></tr><tr><td class="sub-v"><strong>경직(Spasticity)</strong>(힘줄 긴장도↑).</td></tr></tbody></table></td></tr></tbody></table></div>
 </div>
 <div class="note-box">
 <strong>🦴 주관절 골격 · 관절 · 인대 (p.31~38)</strong>
@@ -1949,7 +1993,7 @@ body.blank-mode .k-blank.revealed {
 </tr>
 <tr>
 <td><strong>기타 손상</strong></td>
-<td>· <strong>MCL 손상</strong>: 야구 투수(거상·가속기) → Tommy John 수술(<span class="red">장장근</span> 이식)<br/>· <strong>박리성 골연골염(OCD)</strong>: 관절 내 <span class="red">유리체(Loose body)</span> 유발<br/>· <strong>이두/삼두 파열</strong>: <span class="red">삼두근 파열은 수술 권고</span> / 발음성 삼두근 / 소아 요골두 후외방 탈구(<strong>Panner 병</strong>)</td>
+<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k"><strong>MCL 손상</strong></th><td class="sub-v">야구 투수(거상·가속기) → Tommy John 수술(<span class="red">장장근</span> 이식)</td></tr><tr><th class="sub-k"><strong>박리성 골연골염(OCD)</strong></th><td class="sub-v">관절 내 <span class="red">유리체(Loose body)</span> 유발</td></tr><tr><th class="sub-k"><strong>이두/삼두 파열</strong></th><td class="sub-v"><span class="red">삼두근 파열은 수술 권고</span></td></tr><tr><td class="sub-v" colspan="2">발음성 삼두근</td></tr><tr><td class="sub-v" colspan="2">소아 요골두 후외방 탈구(<strong>Panner 병</strong>)</td></tr></tbody></table></td>
 <td>· Valgus stress test(MCL)<br/>· Locking·클릭음(유리체)</td>
 <td>· 상용혈(한의고찰): <strong>곡지 · 외관 · 중저 · 후계 · 합곡</strong></td>
 </tr>
@@ -2060,7 +2104,7 @@ body.blank-mode .k-blank.revealed {
 <tr><td><strong>드퀘르뱅병 ★</strong></td><td>1구역 APL·EPB<br/><span class="red">임신말기·수유기</span></td><td><strong>Finkelstein test</strong> (능동 시행 권고)</td><td><span class="red">양계·편력·수삼리·외관(근복)</span></td></tr>
 <tr><td><strong>교차증후군 ★</strong></td><td><span class="red">리스터 결절 4~6cm 근위</span> (1·2구역 교차)</td><td>손목 배측 팽윤·마찰음</td><td><strong>외관-지구 / 수삼리-사독</strong></td></tr>
 <tr><td><strong>방아쇠수지 ★</strong></td><td><span class="red">A1 pulley</span> 협착<br/><span class="red">4&gt;3&gt;1지</span> · 45세+</td><td>딸깍거림(잠김), 수술 시 재발·강직 주의</td><td><strong>어제·노궁·pulley 천자·FDS/FDP</strong></td></tr>
-<tr><td><strong>FCU·FCR·ECU 건염</strong></td><td>수근굴/신근 부착부<br/>양곡 압통(TFCC 감별)</td><td>저항 굴곡/척측편위 시 통증</td><td>영도·통리·음극·신문 / 내관·간사 / 곡지·수삼리·사독</td></tr>
+<tr><td><strong>FCU·FCR·ECU 건염</strong></td><td>수근굴/신근 부착부<br/>양곡 압통(TFCC 감별)</td><td>저항 굴곡/척측편위 시 통증</td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">영도·통리·음극·신문</td></tr><tr><td class="sub-v">내관·간사</td></tr><tr><td class="sub-v">곡지·수삼리·사독</td></tr></tbody></table></td></tr>
 </tbody>
 </table>
 </div>
@@ -2099,7 +2143,7 @@ body.blank-mode .k-blank.revealed {
 </div>
 <div class="note-box" id="s2-tfcc">
 <strong>⚡ 수부 신경포착 &amp; TFCC · 주요 골절 ★</strong>
-<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:27%;">구분 · 항목</th><th>핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>수근관증후군(CTS)</strong></td><td>정중신경 + 9건(FPL+FDS 4+FDP 4). 1~4지 말단 저림 + <span class="red">야간 악화</span>, Phalen/Tinel 양성, <span class="red">원숭이손(Ape's hand: 무지대립 불가) 진행 시 수술</span>. 혈위 = 내관·간사·목관-골관.</td></tr><tr><td><strong>원회내근 vs AINS vs Wartenberg</strong></td><td>원회내근(무지구·전완 장측 감각↓) / AINS(Kiloh-Nevin: 운동만, <strong>1·2지 OK 포즈 불가</strong>) / Wartenberg(표재요골신경 감각).</td></tr><tr><td><strong>Guyon 관(척골신경)</strong></td><td><span class="red">척골 역설(Ulnar paradox)</span> → FDP 보존으로 주관증후군보다 <strong>갈퀴변형이 더 뚜렷</strong>!</td></tr><tr><td><strong>TFCC 손상</strong></td><td>척측 손목 통증, <strong>척측편위+축압박 검사</strong>, <strong>ECU 자극</strong> 중요.</td></tr><tr><td><strong>골절</strong></td><td><span class="red">주상골(수근골 70% 1위, Snuff box 양계혈 부종·반상출혈)</span>, <strong>Colles(배측 전위·갱년기 1위)</strong> vs <strong>Smith(수장측)</strong>, 유구골(펀치), <strong>Kienbock(월상골 AVN)</strong>.</td></tr><tr><td><strong>순경취혈(한의고찰)</strong></td><td><span class="red">요골신경=폐·대장 / 정중신경=심포 / 척골신경=심·소장경</span>.</td></tr></tbody></table></div>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:27%;">구분 · 항목</th><th>핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>수근관증후군(CTS)</strong></td><td>정중신경 + 9건(FPL+FDS 4+FDP 4). 1~4지 말단 저림 + <span class="red">야간 악화</span>, Phalen/Tinel 양성, <span class="red">원숭이손(Ape's hand: 무지대립 불가) 진행 시 수술</span>. 혈위 = 내관·간사·목관-골관.</td></tr><tr><td><strong>원회내근 vs AINS vs Wartenberg</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">원회내근(무지구·전완 장측 감각↓)</td></tr><tr><td class="sub-v">AINS(Kiloh-Nevin: 운동만, <strong>1·2지 OK 포즈 불가</strong>)</td></tr><tr><td class="sub-v">Wartenberg(표재요골신경 감각).</td></tr></tbody></table></td></tr><tr><td><strong>Guyon 관(척골신경)</strong></td><td><span class="red">척골 역설(Ulnar paradox)</span> → FDP 보존으로 주관증후군보다 <strong>갈퀴변형이 더 뚜렷</strong>!</td></tr><tr><td><strong>TFCC 손상</strong></td><td>척측 손목 통증, <strong>척측편위+축압박 검사</strong>, <strong>ECU 자극</strong> 중요.</td></tr><tr><td><strong>골절</strong></td><td><span class="red">주상골(수근골 70% 1위, Snuff box 양계혈 부종·반상출혈)</span>, <strong>Colles(배측 전위·갱년기 1위)</strong> vs <strong>Smith(수장측)</strong>, 유구골(펀치), <strong>Kienbock(월상골 AVN)</strong>.</td></tr><tr><td><strong>순경취혈(한의고찰)</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k"><span class="red">요골신경</span></th><td class="sub-v"><span class="red">폐·대장</span></td></tr><tr><th class="sub-k"><span class="red">정중신경</span></th><td class="sub-v"><span class="red">심포</span></td></tr><tr><th class="sub-k"><span class="red">척골신경</span></th><td class="sub-v"><span class="red">심·소장경</span>.</td></tr></tbody></table></td></tr></tbody></table></div>
 </div>
 </div>
 <div class="grid-3" style="margin-top:8px;">
@@ -2189,7 +2233,7 @@ body.blank-mode .k-blank.revealed {
 </div>
 <div class="note-box">
 <strong>⚡ 신경 · 근육 작용 · 생역학 하중</strong>
-<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:27%;">구분 · 항목</th><th>핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>요천신경총</strong></td><td>T12 50% + L1~4. <strong>상둔피(L1~3)/중둔피(S1~3) 후지 직접 분지</strong>. 대퇴(복재=내측)/폐쇄(L2~4)/상둔(L4~S1: 중·소둔·TFL)/하둔(L5~S2: 대둔)/이상근(S1~2)/좌골(L4~S3)/<strong>외측대퇴피(L2~3, 서혜인대 포착)</strong>.</td></tr><tr><td><strong>골반 경사 &amp; 대표 근육</strong></td><td><span class="red">장요근</span>(골반 전방경사·요추 전만) ↔ <span class="red">대둔근·복직근</span>(후방경사·후만). <strong>중둔근(가장 흔한 약화 근육)</strong>, 거위발(봉공+박근+반건양), 대퇴이두(경골 외회전) vs 반건/반막(내회전), 대퇴직근(하행)·중간광근(상행·기좌)·내측광근(buckling 방지).</td></tr><tr><td><strong>관절 부하</strong></td><td><span class="red">편측 기립 3배 / 보행 2.5~5배 / 도약 10배 / 계단 오름 3배 · 내림 7배</span>.</td></tr></tbody></table></div>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:27%;">구분 · 항목</th><th>핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>요천신경총</strong></td><td>T12 50% + L1~4. <strong>상둔피(L1~3)/중둔피(S1~3) 후지 직접 분지</strong>. 대퇴(복재=내측)/폐쇄(L2~4)/상둔(L4~S1: 중·소둔·TFL)/하둔(L5~S2: 대둔)/이상근(S1~2)/좌골(L4~S3)/<strong>외측대퇴피(L2~3, 서혜인대 포착)</strong>.</td></tr><tr><td><strong>골반 경사 &amp; 대표 근육</strong></td><td><span class="red">장요근</span>(골반 전방경사·요추 전만) ↔ <span class="red">대둔근·복직근</span>(후방경사·후만). <strong>중둔근(가장 흔한 약화 근육)</strong>, 거위발(봉공+박근+반건양), 대퇴이두(경골 외회전) vs 반건/반막(내회전), 대퇴직근(하행)·중간광근(상행·기좌)·내측광근(buckling 방지).</td></tr><tr><td><strong>관절 부하</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v"><span class="red">편측 기립 3배</span></td></tr><tr><td class="sub-v"><span class="red">보행 2.5~5배</span></td></tr><tr><td class="sub-v"><span class="red">도약 10배</span></td></tr><tr><td class="sub-v"><span class="red">계단 오름 3배 · 내림 7배</span>.</td></tr></tbody></table></td></tr></tbody></table></div>
 </div>
 </div>
 <div class="grid-3" style="margin-top:8px;">
@@ -2213,10 +2257,10 @@ body.blank-mode .k-blank.revealed {
 <thead><tr><th>검사명</th><th>평가 대상</th><th>양성 소견 · 주의 포인트</th></tr></thead>
 <tbody>
 <tr><td><strong>Allis / Ortolani</strong></td><td>선천성 고관절 탈구</td><td>무릎 높이 차 / 소전자 엄지 굴곡·외전 시 정복(클릭)</td></tr>
-<tr><td><strong>Ober / Thomas</strong></td><td>근육 단축·구축</td><td>Ober=장경인대(TFL) / Thomas=장요근 구축</td></tr>
-<tr><td><strong>Anvil / Patrick</strong></td><td>골절·관절/SIJ</td><td>Anvil=경부 골절 타진통 / Patrick(FABER)=고관절·천장</td></tr>
+<tr><td><strong>Ober / Thomas</strong></td><td>근육 단축·구축</td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">Ober</th><td class="sub-v">장경인대(TFL)</td></tr><tr><th class="sub-k">Thomas</th><td class="sub-v">장요근 구축</td></tr></tbody></table></td></tr>
+<tr><td><strong>Anvil / Patrick</strong></td><td>골절·관절/SIJ</td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">Anvil</th><td class="sub-v">경부 골절 타진통</td></tr><tr><th class="sub-k">Patrick(FABER)</th><td class="sub-v">고관절·천장</td></tr></tbody></table></td></tr>
 <tr><td><strong>Trendelenburg ★</strong></td><td>중둔근 약화 평가</td><td><span class="red">들린 쪽 골반 하강 = 지지 측(반대쪽) 중둔근 약화!</span></td></tr>
-<tr><td><strong>하지 길이 계측</strong></td><td>실제 vs 외견 길이</td><td><span class="red">실제 = ASIS~내과 / 외견 = 신궐(배꼽)~내과</span></td></tr>
+<tr><td><strong>하지 길이 계측</strong></td><td>실제 vs 외견 길이</td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k"><span class="red">실제 </span></th><td class="sub-v"><span class="red">ASIS~내과</span></td></tr><tr><th class="sub-k"><span class="red">외견 </span></th><td class="sub-v"><span class="red">신궐(배꼽)~내과</span></td></tr></tbody></table></td></tr>
 </tbody>
 </table>
 </div>
@@ -2322,7 +2366,7 @@ body.blank-mode .k-blank.revealed {
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;">
 <div class="exam-box">
 <strong>📖 원문 · 골격 · 관절낭 내/활막 외 구조</strong>
-<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:27%;">구분 · 항목</th><th>핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>한의 원문</strong></td><td>슬관절 = 비증(痺證)·학슬풍(鶴膝風)·위증(痿證) (선지구 감별, 사암침, 7~9장 수증가감).</td></tr><tr><td><strong>골격</strong></td><td>경골고평부 골절(2차성 퇴행성 관절염 유발), 외측고평부(원형·비골두 연결) vs 내측(C형·큼). <strong>슬개골 = 인체 최대 종자골</strong>(정상 외측 10° 기울기).</td></tr><tr><td><strong>관절·특이 해부 ★</strong></td><td>경대퇴관절 vs 슬개대퇴관절(접촉 깊이 4~5mm). <strong>관상인대</strong>, <strong>슬와근건(유일하게 반월판에 부착!)</strong>. <span class="red">ACL·PCL은 관절낭 내에 있으나 활막 밖에(Intracapsular extrasynovial)</span> 위치!</td></tr><tr><td><strong>점액낭 3대 병소</strong></td><td>거위발(음릉천) / 슬개전 점액낭(학정, Housemaid's knee) / <span class="red">슬와 Baker 낭종(반막양근~내측 비복근 사이 → 천자+봉침)</span>.</td></tr></tbody></table></div>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:27%;">구분 · 항목</th><th>핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>한의 원문</strong></td><td>슬관절 = 비증(痺證)·학슬풍(鶴膝風)·위증(痿證) (선지구 감별, 사암침, 7~9장 수증가감).</td></tr><tr><td><strong>골격</strong></td><td>경골고평부 골절(2차성 퇴행성 관절염 유발), 외측고평부(원형·비골두 연결) vs 내측(C형·큼). <strong>슬개골 = 인체 최대 종자골</strong>(정상 외측 10° 기울기).</td></tr><tr><td><strong>관절·특이 해부 ★</strong></td><td>경대퇴관절 vs 슬개대퇴관절(접촉 깊이 4~5mm). <strong>관상인대</strong>, <strong>슬와근건(유일하게 반월판에 부착!)</strong>. <span class="red">ACL·PCL은 관절낭 내에 있으나 활막 밖에(Intracapsular extrasynovial)</span> 위치!</td></tr><tr><td><strong>점액낭 3대 병소</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">거위발(음릉천)</td></tr><tr><td class="sub-v">슬개전 점액낭(학정, Housemaid's knee)</td></tr><tr><td class="sub-v"><span class="red">슬와 Baker 낭종(반막양근~내측 비복근 사이 → 천자+봉침)</span>.</td></tr></tbody></table></td></tr></tbody></table></div>
 </div>
 <div class="note-box">
 <strong>⚡ 4대 인대 &amp; 반월판 핵심 비교 ★</strong>
@@ -2550,7 +2594,7 @@ body.blank-mode .k-blank.revealed {
 <tr><td><strong>C1 (환추) ★</strong></td><td><span class="red">추체(Body)·극돌기(SP) 없음</span></td><td>환추후두(끄덕·신전 40%) · <strong>추나 핵심 접촉점</strong></td></tr>
 <tr><td><strong>C2 (축추)</strong></td><td>치돌기(Dens) 돌출</td><td>환축(좌우 회전 50%) · RA 시 Alar/Transverse 아탈구 주의</td></tr>
 <tr><td><strong>C7 (융추) ★</strong></td><td><span class="red">횡돌기공 추골동맥 미통과</span> · 극돌기 이분(Bifid) 없음</td><td>흉추와의 이행부 표지점</td></tr>
-<tr><td><strong>Luschka · 인대</strong></td><td>경추 특유 구상추관절(신경공 전내측) · 황색인대</td><td>경성 추간판 탈출 · <span class="red">황색인대 비후(척추관 ≤14mm 협착)</span><br/>전종(과신전 제한) / 후종(과굴곡 제한·통증 인지)</td></tr>
+<tr><td><strong>Luschka · 인대</strong></td><td>경추 특유 구상추관절(신경공 전내측) · 황색인대</td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">경성 추간판 탈출 · <span class="red">황색인대 비후(척추관 ≤14mm 협착)</span></td></tr><tr><td class="sub-v">전종(과신전 제한)</td></tr><tr><td class="sub-v">후종(과굴곡 제한·통증 인지)</td></tr></tbody></table></td></tr>
 </tbody>
 </table>
 </div>
@@ -2893,49 +2937,46 @@ const FIG_DATA = {};
   window.resetAllQuizzes = function () { cards.forEach(resetOne); };
 })();
 </script>
-
 <!-- STUDY_MARKUP_BAR_START -->
-<div id="study-markup-bar" role="toolbar" aria-label="필기·형광펜·텍스트 툴바">
-  <button type="button" class="sm-btn" id="sm-toggle-min" title="클릭: 접기/펼치기 · 꾹 눌러 드래그: 위치 자유 이동">✥ 필기툴</button>
-  <div class="sm-tools-body">
-    <button type="button" class="sm-btn" id="sm-toggle-dock" title="하단 가로 배치 ↔ 오른쪽 세로 배치 전환">↔ 오른쪽</button>
-    <span class="sm-sep"></span>
-    <button type="button" class="sm-btn active" data-sm-mode="read" title="일반 읽기·퀴즈 클릭">👆 읽기</button>
-    <button type="button" class="sm-btn" data-sm-mode="hl" title="글자 드래그 형광펜/빨간펜 밑줄">🖍️ 형광펜</button>
-    <div class="sm-swatch-group" id="sm-hl-colors" title="형광펜 색상 선택">
-      <button type="button" class="sm-swatch active" data-hl-color="yellow" style="background:#fef08a;" title="노랑 형광펜"></button>
-      <button type="button" class="sm-swatch" data-hl-color="pink" style="background:#fbcfe8;" title="분홍 형광펜"></button>
-      <button type="button" class="sm-swatch" data-hl-color="mint" style="background:#a7f3d0;" title="민트 형광펜"></button>
-      <button type="button" class="sm-swatch" data-hl-color="sky" style="background:#bae6fd;" title="하늘 형광펜"></button>
-      <button type="button" class="sm-swatch" data-hl-color="redpen" style="background:#ef4444;" title="빨간펜 밑줄·강조"></button>
-    </div>
-    <span class="sm-sep"></span>
-    <button type="button" class="sm-btn" data-sm-mode="pen" title="화면 위 자유 펜 필기">🖊️ 펜</button>
-    <div class="sm-swatch-group" id="sm-pen-colors" title="펜·텍스트 색상 5종">
-      <button type="button" class="sm-swatch active" data-pen-color="#dc2626" style="background:#dc2626;" title="빨간펜"></button>
-      <button type="button" class="sm-swatch" data-pen-color="#2563eb" style="background:#2563eb;" title="파란펜"></button>
-      <button type="button" class="sm-swatch" data-pen-color="#111827" style="background:#111827;" title="검정펜"></button>
-      <button type="button" class="sm-swatch" data-pen-color="#16a34a" style="background:#16a34a;" title="초록펜"></button>
-      <button type="button" class="sm-swatch" data-pen-color="#9333ea" style="background:#9333ea;" title="보라펜"></button>
-    </div>
-    <select id="sm-pen-width" class="sm-width-sel" title="펜 굵기">
-      <option value="2">얇게</option>
-      <option value="3.5" selected>보통</option>
-      <option value="6">굵게</option>
-    </select>
-    <span class="sm-sep"></span>
-    <button type="button" class="sm-btn" data-sm-mode="text" title="원하는 곳 클릭해 텍스트 메모 추가">🔤 텍스트</button>
-    <button type="button" class="sm-btn" data-sm-mode="erase" title="형광펜·선 클릭 삭제">🧹 지우개</button>
-    <button type="button" class="sm-btn" id="sm-undo" title="마지막 선 실행취소">↩️</button>
-    <button type="button" class="sm-btn" id="sm-clear-all" title="이 과목 필기 전체 지우기">🗑️</button>
-    <button type="button" class="sm-btn" id="sm-export" title="필기 JSON 백업">💾</button>
-    <button type="button" class="sm-btn" id="sm-import" title="필기 JSON 불러오기">📂</button>
-    <input type="file" id="sm-import-file" accept=".json" style="display:none;"/>
-  </div>
+<div aria-label="필기·형광펜·텍스트 툴바" id="study-markup-bar" role="toolbar">
+<button class="sm-btn" id="sm-toggle-min" title="클릭: 접기/펼치기 · 꾹 눌러 드래그: 위치 자유 이동" type="button">✥ 필기툴</button>
+<div class="sm-tools-body">
+<button class="sm-btn" id="sm-toggle-dock" title="하단 가로 배치 ↔ 오른쪽 세로 배치 전환" type="button">↔ 오른쪽</button>
+<span class="sm-sep"></span>
+<button class="sm-btn active" data-sm-mode="read" title="일반 읽기·퀴즈 클릭" type="button">👆 읽기</button>
+<button class="sm-btn" data-sm-mode="hl" title="글자 드래그 형광펜/빨간펜 밑줄" type="button">🖍️ 형광펜</button>
+<div class="sm-swatch-group" id="sm-hl-colors" title="형광펜 색상 선택">
+<button class="sm-swatch active" data-hl-color="yellow" style="background:#fef08a;" title="노랑 형광펜" type="button"></button>
+<button class="sm-swatch" data-hl-color="pink" style="background:#fbcfe8;" title="분홍 형광펜" type="button"></button>
+<button class="sm-swatch" data-hl-color="mint" style="background:#a7f3d0;" title="민트 형광펜" type="button"></button>
+<button class="sm-swatch" data-hl-color="sky" style="background:#bae6fd;" title="하늘 형광펜" type="button"></button>
+<button class="sm-swatch" data-hl-color="redpen" style="background:#ef4444;" title="빨간펜 밑줄·강조" type="button"></button>
+</div>
+<span class="sm-sep"></span>
+<button class="sm-btn" data-sm-mode="pen" title="화면 위 자유 펜 필기" type="button">🖊️ 펜</button>
+<div class="sm-swatch-group" id="sm-pen-colors" title="펜·텍스트 색상 5종">
+<button class="sm-swatch active" data-pen-color="#dc2626" style="background:#dc2626;" title="빨간펜" type="button"></button>
+<button class="sm-swatch" data-pen-color="#2563eb" style="background:#2563eb;" title="파란펜" type="button"></button>
+<button class="sm-swatch" data-pen-color="#111827" style="background:#111827;" title="검정펜" type="button"></button>
+<button class="sm-swatch" data-pen-color="#16a34a" style="background:#16a34a;" title="초록펜" type="button"></button>
+<button class="sm-swatch" data-pen-color="#9333ea" style="background:#9333ea;" title="보라펜" type="button"></button>
+</div>
+<select class="sm-width-sel" id="sm-pen-width" title="펜 굵기">
+<option value="2">얇게</option>
+<option selected="" value="3.5">보통</option>
+<option value="6">굵게</option>
+</select>
+<span class="sm-sep"></span>
+<button class="sm-btn" data-sm-mode="text" title="원하는 곳 클릭해 텍스트 메모 추가" type="button">🔤 텍스트</button>
+<button class="sm-btn" data-sm-mode="erase" title="형광펜·선 클릭 삭제" type="button">🧹 지우개</button>
+<button class="sm-btn" id="sm-undo" title="마지막 선 실행취소" type="button">↩️</button>
+<button class="sm-btn" id="sm-clear-all" title="이 과목 필기 전체 지우기" type="button">🗑️</button>
+<button class="sm-btn" id="sm-export" title="필기 JSON 백업" type="button">💾</button>
+<button class="sm-btn" id="sm-import" title="필기 JSON 불러오기" type="button">📂</button>
+<input accept=".json" id="sm-import-file" style="display:none;" type="file"/>
+</div>
 </div>
 <!-- STUDY_MARKUP_BAR_END -->
-
-
 <!-- STUDY_MARKUP_JS_START -->
 <script>
 (function () {
@@ -3423,10 +3464,8 @@ const FIG_DATA = {};
 })();
 </script>
 <!-- STUDY_MARKUP_JS_END -->
-
-
 <!-- COLLAPSIBLE_HEADER_BLOCK_START -->
-<button type="button" id="hdr-collapse-fab" title="상단 메뉴바 접기/펼치기 (단축키: H)">▲ 상단바 접기</button>
+<button id="hdr-collapse-fab" title="상단 메뉴바 접기/펼치기 (단축키: H)" type="button">▲ 상단바 접기</button>
 <script>
 (function () {
   const KEY = "study_hdr_collapsed_v1";
@@ -3446,6 +3485,5 @@ const FIG_DATA = {};
 })();
 </script>
 <!-- COLLAPSIBLE_HEADER_BLOCK_END -->
-
 </body>
 </html>

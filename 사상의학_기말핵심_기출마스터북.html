@@ -1,7 +1,8 @@
 <!DOCTYPE html>
+
 <html lang="ko">
 <head>
-<meta charset="UTF-8"/>
+<meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>사상의학 기말 정리본 (9~13주차)</title>
 <!-- araseo-fonts-start -->
@@ -1611,6 +1612,49 @@ table.tbl td {
   border-right: 1px solid var(--line) !important;
 }
 table.tbl tbody tr:hover { background: var(--surface-hover) !important; }
+td.tbl-group {
+  background: var(--panel) !important;
+  color: var(--fg) !important;
+  font-weight: 800 !important;
+  vertical-align: middle !important;
+  border-right: 1px solid var(--line-strong) !important;
+  min-width: 88px;
+}
+td.has-sub-tbl {
+  padding: 0 !important;
+  vertical-align: top !important;
+}
+table.sub-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 0.84rem;
+}
+table.sub-tbl th.sub-k {
+  width: 30%;
+  min-width: 78px;
+  max-width: 165px;
+  background: color-mix(in srgb, var(--panel) 58%, transparent) !important;
+  color: var(--fg) !important;
+  font-weight: 700 !important;
+  padding: 0.36rem 0.6rem !important;
+  border-bottom: 1px solid var(--line) !important;
+  border-right: 1px solid var(--line) !important;
+  text-align: left;
+  vertical-align: top;
+  white-space: normal !important;
+}
+table.sub-tbl td.sub-v {
+  padding: 0.36rem 0.6rem !important;
+  border-bottom: 1px solid var(--line) !important;
+  border-right: none !important;
+  vertical-align: top;
+}
+table.sub-tbl tr:last-child th.sub-k,
+table.sub-tbl tr:last-child td.sub-v {
+  border-bottom: none !important;
+}
+table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 
 /* Tags, Pills & Inline Highlights */
 .tag, .rx-pill { border-radius: 2px !important; }
@@ -1890,7 +1934,7 @@ body.blank-mode .k-blank.revealed {
 </div>
 <div class="exam-box">
 <strong>🚨 표병 단계별 변증·치방 매칭 (7주 TBL 필수 암기!)</strong>
-<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:27%;">구분 · 항목</th><th>핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>초기 소양상풍병(少陽傷風病) · 두통</strong></td><td><span class="rx-pill">형방패독산(荊防敗毒散)</span> = 삼신산불사약(三神山不死藥).</td></tr><tr><td><strong>결흉병(結胸病)</strong></td><td>표음 정체가 흉부까지 파급(담결림·명치 그득). 물·약을 토하면(수입즉토(水入卽吐)) <span class="red">선 감수(甘遂) → 후 형방도적산(荊防導赤散)</span> / 조갈섬어(燥渴譫語) 동반 시 <span class="red">선 감수 → 후 지황백호탕(地黃白虎湯)</span> / 못 토할 정도 아니면 감수 생략하고 <span class="rx-pill">형방도적산(가 복령·택사)</span>.</td></tr><tr><td><strong>망음병(亡陰病) [내탄외빙(內炭外氷)]</strong></td><td><br/>· <strong>신열두통설사(身熱頭痛泄瀉)</strong>(열기 위주): <span class="rx-pill">형방사백산(荊防瀉白散)</span> · <span class="rx-pill">저령차전자탕(豬苓車前子湯)</span> (+석고)
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:27%;">구분 · 항목</th><th>핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>초기 소양상풍병(少陽傷風病) · 두통</strong></td><td><span class="rx-pill">형방패독산(荊防敗毒散)</span> = 삼신산불사약(三神山不死藥).</td></tr><tr><td><strong>결흉병(結胸病)</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">표음 정체가 흉부까지 파급(담결림·명치 그득). 물·약을 토하면(수입즉토(水入卽吐)) <span class="red">선 감수(甘遂) → 후 형방도적산(荊防導赤散)</span></td></tr><tr><td class="sub-v">조갈섬어(燥渴譫語) 동반 시 <span class="red">선 감수 → 후 지황백호탕(地黃白虎湯)</span></td></tr><tr><td class="sub-v">못 토할 정도 아니면 감수 생략하고 <span class="rx-pill">형방도적산(가 복령·택사)</span>.</td></tr></tbody></table></td></tr><tr><td><strong>망음병(亡陰病) [내탄외빙(內炭外氷)]</strong></td><td><br/>· <strong>신열두통설사(身熱頭痛泄瀉)</strong>(열기 위주): <span class="rx-pill">형방사백산(荊防瀉白散)</span> · <span class="rx-pill">저령차전자탕(豬苓車前子湯)</span> (+석고)
               <br/>· <strong>신한복통설사(身寒腹痛泄瀉)</strong>(음기 정체 위주): <span class="rx-pill">활석고삼탕(滑石苦蔘湯)</span> · <span class="rx-pill">형방지황탕(荊防地黃湯)</span> (+열기 다소에 따라 석고(石膏) 1돈~1냥 가감, 황련·고삼)</td></tr></tbody></table></div>
 </div>
 </div>
@@ -2045,7 +2089,7 @@ body.blank-mode .k-blank.revealed {
 <tr><td><strong>3. 형방사백산(荊防瀉白散)</strong></td><td>생지황 3, 복령·택사 2, 지모·석고·강활·독활·형개·방풍 1</td><td><strong>두통·방광경조(膀胱煢躁)</strong>(자리 못 지키고 조급·열형 설사), 흉격열 대변 1주야 이내 통.</td></tr>
 <tr><td><strong>4. 저령차전자탕(豬苓車前子湯)</strong></td><td>택사·복령 2, 저령·차전자 1.5, 지모·석고·강활·독활·형개·방풍 1</td><td><strong>두통·열설사</strong> (이뇨·청열 겸비, 망음병 신열두통설사).</td></tr>
 <tr><td><strong>5. 활석고삼탕(滑石苦蔘湯)</strong></td><td>택사·복령·활석·고삼 2, 천황련·황백·강활·독활·형개·방풍 1</td><td><strong>복통</strong>(신한복통설사 급성기, 대장 습열 제거).</td></tr>
-<tr><td><span class="red">6. 형방지황탕(荊防地黃湯) ★</span></td><td><strong>숙지황·산수유·복령·택사 각 2, 차전자·강활·독활·형개·방풍 각 1</strong></td><td>허약자 두복통·비만·설사(신한복통망음 다용).<br/><strong>가감</strong>: 해수(+전호) / 혈증(+현삼·목단피) / 편두통(+황련·우방자) / 식체비만(+목단피) / 유화(+석고) / 두통번열·혈증에 생지황+석고 시 <strong>거 산수유</strong>!</td></tr>
+<tr><td><span class="red">6. 형방지황탕(荊防地黃湯) ★</span></td><td><strong>숙지황·산수유·복령·택사 각 2, 차전자·강활·독활·형개·방풍 각 1</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">허약자 두복통·비만·설사(신한복통망음 다용).</td></tr><tr><td class="sub-v"><strong>가감</strong>: 해수(+전호)</td></tr><tr><td class="sub-v">혈증(+현삼·목단피)</td></tr><tr><td class="sub-v">편두통(+황련·우방자)</td></tr><tr><td class="sub-v">식체비만(+목단피)</td></tr><tr><td class="sub-v">유화(+석고)</td></tr><tr><td class="sub-v">두통번열·혈증에 생지황+석고 시 <strong>거 산수유</strong>!</td></tr></tbody></table></td></tr>
 <tr><td><strong>7. 독활지황탕(獨活地黃湯)</strong></td><td>숙지황 4, 산수유 2, 복령·택사 1.5, 목단피·독활·방풍 1</td><td><strong>식체비만 · 음허오열 · 중풍·구토</strong>(음고갈 자음).</td></tr>
 <tr><td><strong>8. 십이미지황탕(十二味地黃湯)</strong></td><td>숙지황 4, 산수유 2, 백복령·택사 1.5, 목단피·지골피·현삼·구기자·복분자·차전자·형개·방풍 1</td><td><strong>음허화동(출혈·토혈) · 음허오열 · 비뇨기 화동</strong>.</td></tr>
 <tr><td><strong>9. 지황백호탕 / 10. 양독백호탕</strong></td><td>석고 5전~1냥, 생지황 4, 지모 2, 방풍·독활 1 <em>(양독: -독활 +형개·우방자)</em></td><td>지황백호탕(리열 성약·변비 1~2일↑) / 양독백호탕(양독발반·변비·피부질환).</td></tr>
@@ -2160,7 +2204,7 @@ body.blank-mode .k-blank.revealed {
 </thead>
 <tbody>
 <tr><td><strong>배추표병경증(背顀表病輕證)</strong></td><td>두통·발열·<strong>신동요통 골절개통(身疼腰痛 骨節皆痛)·오한무한(惡寒無汗)</strong>·천</td><td>혈분·표부 기액정체 (영혈불리). 한출로 해소 필요.</td><td><span class="rx-pill">마황발표탕(麻黃發表湯)</span><br/><em>길경 3돈(약성 약·다량)+마황 1.5돈(군약)</em></td></tr>
-<tr><td><strong>한궐증(寒厥證 = 장감병·사십일통·무한건병) ★</strong></td><td><strong>궐=단지 악한 부발열(수족궐역 ✕!)</strong>. 오한(무한)↔발열(유한) 6~7차 교대(약 20일). <span class="red">4일 무한=중증, 5일 무한=험증</span>, 6~7일 불발열 불한출=사(死).</td><td><span class="red">노심초사(勞心焦思)</span> 지여 → <span class="red">위완(胃脘) 쇠약·표국허박·외피 한사(寒邪) 소위·객승주약(客勝主弱)</span></td><td>· <span class="rx-pill">웅담산</span> / <span class="rx-pill">한다열소탕(가 제조 5·7·9개)</span><br/>· 대변활: <span class="red">+건율·의이인</span><br/>· 대변조: <span class="red">+갈근·대황</span></td></tr>
+<tr><td><strong>한궐증(寒厥證 = 장감병·사십일통·무한건병) ★</strong></td><td><strong>궐=단지 악한 부발열(수족궐역 ✕!)</strong>. 오한(무한)↔발열(유한) 6~7차 교대(약 20일). <span class="red">4일 무한=중증, 5일 무한=험증</span>, 6~7일 불발열 불한출=사(死).</td><td><span class="red">노심초사(勞心焦思)</span> 지여 → <span class="red">위완(胃脘) 쇠약·표국허박·외피 한사(寒邪) 소위·객승주약(客勝主弱)</span></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v" colspan="2"><span class="rx-pill">웅담산</span></td></tr><tr><td class="sub-v" colspan="2"><span class="rx-pill">한다열소탕(가 제조 5·7·9개)</span></td></tr><tr><th class="sub-k">대변활</th><td class="sub-v"><span class="red">+건율·의이인</span></td></tr><tr><th class="sub-k">대변조</th><td class="sub-v"><span class="red">+갈근·대황</span></td></tr></tbody></table></td></tr>
 <tr><td><strong>위완한증 온병 치험례 ★12-10</strong></td><td>소증: <span class="red">정충·무한·기단·결해</span>(표병 중증) + 갑작스런 설사 / 이어 온병(전염)·2일 변비</td><td>표부 기액정체가 위완까지 미쳐 설사 유발 + 외감 온역 겹침.</td><td>· 설사: <span class="rx-pill">태음조위탕 가 저근백피</span><br/>· 온병 &amp; 조리: <span class="rx-pill">태음조위탕 가 승마·황금</span>(승금조위탕)<br/>· 변비 2일: <span class="rx-pill">갈근승기탕</span></td></tr>
 <tr><td><strong>표리구병 온역 치험례 ★12-13</strong></td><td>소증: <strong>인익건조(咽嗌乾燥=간열)</strong> + <strong>면색청백 표한혹설(胃脘寒)</strong> + 온병(어눌·이롱·호흡단천·손가락 가래 제거·죽 2사발 <em>음식기거여상</em>)</td><td>간열(리)과 위완한(표)이 모두 병든 중증(소병태중). 호산지기 발현(구토·발한)으로 회복!</td><td>· 초용: <span class="rx-pill">한다열소탕(寒多熱少湯)</span><br/>· 병해 후 조리: <span class="rx-pill">조리폐원탕(調理肺元湯)</span> (40일)</td></tr>
 </tbody>
@@ -2279,7 +2323,7 @@ body.blank-mode .k-blank.revealed {
 </thead>
 <tbody>
 <tr><td><strong>양독(陽毒, 13-1~5)</strong></td><td>면적반 <span class="red">반여금문(斑如錦紋)</span>(지루성·습열 피부염)·인후통·타농혈·목동비건·불득와·조한·광섬·<strong>육맥홍대(六脈洪大)</strong></td><td>기액 과잉정체+열독(표=목동/불면 해기탕 vs 리=광섬 승기탕). 괴상한 명치 따뜻하면 흑노환.</td><td><span class="rx-pill">갈근해기탕(葛根解肌湯)</span> · <span class="rx-pill">흑노환(黑奴丸)</span></td></tr>
-<tr><td><strong>열성 온병(13-6~16)</strong></td><td>척부열심 맥성조(음양구성)·<strong>음식여고 기거여상(飮食如故 起居如常)</strong>·맥세이강·담연옹성. 공신 이성구고환(조각=개규발표, 대황=사제화 통리) <em>이제마 동의!</em><br/>· 치험례: <span class="red">소병 안병(눈병)</span>(13-13) / 10세 소아 <span class="red">열극생풍(양수궐냉·양슬신불굴)</span>+변비(13-15)</td><td>소음인(식사 불량·맥약)과 대비! 정기가 남았으면 갈근승기탕으로 사화해도 잘 회복.</td><td>· 증한장열 조삽 / 두면항협 적종: <span class="rx-pill">조각대황탕</span> · <span class="rx-pill">갈근승기탕</span><br/>· 체열복만자리: 열승 <span class="rx-pill">갈근해기탕</span> / 한승 <span class="rx-pill">승금조위탕</span><br/>· <strong>안병 소병 + 온병</strong>: <span class="rx-pill">열다한소탕</span> → 변비 시 <span class="rx-pill">갈근승기탕</span> → 조리(+대황 1돈/활설 시 거)</td></tr>
+<tr><td><strong>열성 온병(13-6~16)</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">척부열심 맥성조(음양구성)·<strong>음식여고 기거여상(飮食如故 起居如常)</strong>·맥세이강·담연옹성. 공신 이성구고환(조각=개규발표, 대황=사제화 통리) <em>이제마 동의!</em></td></tr><tr><td class="sub-v">치험례: <span class="red">소병 안병(눈병)</span>(13-13)</td></tr><tr><td class="sub-v">10세 소아 <span class="red">열극생풍(양수궐냉·양슬신불굴)</span>+변비(13-15)</td></tr></tbody></table></td><td>소음인(식사 불량·맥약)과 대비! 정기가 남았으면 갈근승기탕으로 사화해도 잘 회복.</td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v" colspan="2">증한장열 조삽</td></tr><tr><th class="sub-k">두면항협 적종</th><td class="sub-v"><span class="rx-pill">조각대황탕</span> · <span class="rx-pill">갈근승기탕</span></td></tr><tr><th class="sub-k">체열복만자리</th><td class="sub-v">열승 <span class="rx-pill">갈근해기탕</span></td></tr><tr><td class="sub-v" colspan="2">한승 <span class="rx-pill">승금조위탕</span></td></tr><tr><th class="sub-k"><strong>안병 소병 + 온병</strong></th><td class="sub-v"><span class="rx-pill">열다한소탕</span> → 변비 시 <span class="rx-pill">갈근승기탕</span> → 조리(+대황 1돈/활설 시 거)</td></tr></tbody></table></td></tr>
 <tr><td><strong>조열증(燥熱證, 13-17~25) ★</strong></td><td><span class="red">제삽고학추게(諸澁枯涸皺揭)</span>. <span class="red">면색청백 다무조증 vs 면색황적흑 다유조증(간열폐조)</span>.<br/>· <strong>수지초흑반창병</strong>(버거씨·당뇨 혈관괴사)<br/>· <strong>소갈=조열(태음인 조열(太陰人 燥熱))</strong>: 다음·다뇨(음일수이사(飮一溲二 死))·변비</td><td>간열이 심해 국소 진액 고갈. 원인: <span class="red">치락무염 욕화외치(侈樂無厭 慾火外馳) 간열대성 폐조태고(肝熱大盛 肺燥太枯)</span>.</td><td>· <span class="rx-pill">열다한소탕 가 고본2·대황1</span> = <span class="rx-pill">청폐사간탕(淸肺瀉肝湯)</span> <em>(신기환 X!)</em><br/>· 섭생: <span class="red">공경기심·탕척욕화·안정선심</span> (100~200일)</td></tr>
 <tr><td><strong>음혈모갈(13-26~28)</strong></td><td><span class="red">이롱·목암·각약·요통(耳聾 目暗 脚弱 腰痛)</span>, 품부소약</td><td>당귀·산수유 = 태음인 <span class="red">두재(蠹材)</span> (효력 미전)!</td><td>· 표증 한증 다: <span class="rx-pill">녹용대보탕(鹿茸大補湯)</span><br/>· 리증 다: <span class="rx-pill">공진흑원단(拱辰黑元丹)</span></td></tr>
 </tbody>
@@ -2295,7 +2339,7 @@ body.blank-mode .k-blank.revealed {
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;">
 <div class="note-box">
 <strong>📌 잡병 6종(13-29~34) &amp; 부종(13-35~36) · 몽설(13-37)</strong>
-<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:27%;">구분 · 항목</th><th>핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>식후비만 퇴각무력</strong></td><td>표한습(<span class="rx-pill">태음조위탕</span> · <span class="rx-pill">조위승청탕</span>) vs 허로(<span class="rx-pill">공진흑원단</span> · <span class="rx-pill">녹용대보탕</span>).</td></tr><tr><td><strong>설사</strong></td><td>표한증 <span class="rx-pill">태음조위탕</span> / 리열증(오타: 표열) <span class="rx-pill">갈근나복자탕</span>.</td></tr><tr><td colspan="2"><strong>해수</strong>(태음조위 vs 녹용대보·공진흑원단) · <strong>효천</strong>(중증 <span class="rx-pill">마황정천탕</span>) · <strong>흉복통</strong>(위험증 <span class="rx-pill">마황정통탕</span>) · <strong>소아 설사 10여 차 만경풍 예방</strong>(<span class="rx-pill">보폐원탕</span>).</td></tr><tr><td><strong>복창부종(腹脹浮腫) ★</strong></td><td>발하면 10병 9사 → <strong>부종 전조증 4가지</strong>(<span class="red">① 노심초사 누모불성 ② 구설구리 ③ 임병 소변불리 ④ 식후비만 퇴각무력</span>) 단계에서 치료! 표한 다 <span class="rx-pill">건율제조탕</span> / 리열 다 <span class="rx-pill">갈근부평탕</span> + 탕척욕화·공경기심.</td></tr><tr><td><strong>몽설병(1월 3~4발=허로중증) ★</strong></td><td>원인 <span class="red">모려태다 사상무궁</span>. 대변비 1일 → <span class="rx-pill">열다한소탕 가 대황1돈</span> / 매일 불비 → <span class="rx-pill">열다한소탕 가 용골(감 대황)</span> 또는 <span class="rx-pill">공진흑원단·녹용대보탕</span>.</td></tr></tbody></table></div>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:27%;">구분 · 항목</th><th>핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>식후비만 퇴각무력</strong></td><td>표한습(<span class="rx-pill">태음조위탕</span> · <span class="rx-pill">조위승청탕</span>) vs 허로(<span class="rx-pill">공진흑원단</span> · <span class="rx-pill">녹용대보탕</span>).</td></tr><tr><td><strong>설사</strong></td><td>표한증 <span class="rx-pill">태음조위탕</span> / 리열증(오타: 표열) <span class="rx-pill">갈근나복자탕</span>.</td></tr><tr><td colspan="2"><strong>해수</strong>(태음조위 vs 녹용대보·공진흑원단) · <strong>효천</strong>(중증 <span class="rx-pill">마황정천탕</span>) · <strong>흉복통</strong>(위험증 <span class="rx-pill">마황정통탕</span>) · <strong>소아 설사 10여 차 만경풍 예방</strong>(<span class="rx-pill">보폐원탕</span>).</td></tr><tr><td><strong>복창부종(腹脹浮腫) ★</strong></td><td>발하면 10병 9사 → <strong>부종 전조증 4가지</strong>(<span class="red">① 노심초사 누모불성 ② 구설구리 ③ 임병 소변불리 ④ 식후비만 퇴각무력</span>) 단계에서 치료! 표한 다 <span class="rx-pill">건율제조탕</span> / 리열 다 <span class="rx-pill">갈근부평탕</span> + 탕척욕화·공경기심.</td></tr><tr><td><strong>몽설병(1월 3~4발=허로중증) ★</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">원인 <span class="red">모려태다 사상무궁</span>. 대변비 1일</th><td class="sub-v"><span class="rx-pill">열다한소탕 가 대황1돈</span></td></tr><tr><th class="sub-k">매일 불비</th><td class="sub-v"><span class="rx-pill">열다한소탕 가 용골(감 대황)</span> 또는 <span class="rx-pill">공진흑원단·녹용대보탕</span>.</td></tr></tbody></table></td></tr></tbody></table></div>
 </div>
 <div class="exam-box">
 <strong>⚡ 졸중풍(13-38~39) &amp; 신정 24방(수치 포함) 핵심</strong>
@@ -2479,27 +2523,27 @@ body.blank-mode .k-blank.revealed {
       </div>
 <div class="table-wrap" style="margin-top:6px;"><table class="tbl">
 <thead>
-<tr><th>TBL 출처 · 환자 단서 (증상·소증)</th><th>체질 · 병증 판단</th><th>정답 치방 &amp; 가감 근거</th></tr>
+<tr><th>분류</th><th>TBL 출처 · 환자 단서 (증상·소증)</th><th>체질 · 병증 판단</th><th>정답 치방 &amp; 가감 근거</th></tr>
 </thead>
 <tbody>
-<tr><td><strong>7주 #5</strong> 소양 46여, 딸꾹질/식체복통 → 소합향원 후 설사 5~10회·가끔 헛소리·물 마심</td><td>소양 표병 신한복통 망음병 (+열기)</td><td><span class="rx-pill">형방지황탕 가 석고</span></td></tr>
-<tr><td><strong>7주 #6</strong> 소양(목·양유·근), 좁은 고시원 3개월, 명치 그득·옆구리/등 담·물 마시면 토함 + 폭염 후 갈증·횡설수설</td><td>소양 표병 <strong>결흉병</strong> (+조갈섬어 중증)</td><td><span class="rx-pill">선 감수 → 후 지황백호탕</span> <em>(안 토하면 감수 X 형방도적산)</em></td></tr>
-<tr><td><strong>9주 #1</strong> 흉금포세 웅장(소양) 71여, 6개월간 오후 열감 + 물 마시면 <strong>등이 차면서 헛구역질</strong></td><td>소양 리병 <strong>음허오열증</strong> (음수 배한이구)</td><td><span class="rx-pill">독활지황탕</span> · <span class="rx-pill">십이미지황탕</span> <em>(표리음양 구허손)</em></td></tr>
-<tr><td><strong>9주 #3</strong> 겁·건망증(소양) 46남, 더위/찬물·급한 성격, 권고사직 후 면적·흉민 + 4~5일 열↔반나절 추움(양궐)</td><td>소양 리병 <strong>흉격열증</strong> (변비 없으면)</td><td><span class="rx-pill">형방사백산</span> <em>(변비 시 지황백호탕)</em></td></tr>
-<tr><td><strong>9주 #6</strong> 소양 8세 남아, 더위 탐·변비 경향 + <strong>밤에 땀 많이 나 시트 젖음(도한)</strong></td><td>소양 리병 <strong>상소(上消)의 땀</strong></td><td><span class="rx-pill">양격산화탕(凉膈散火湯)</span></td></tr>
-<tr><td><strong>9주 #8</strong> 변비 시 흉격 열화(소양) 68남, 뼈마디 쑤심 + 물 적게 마시나 소변 많고 <strong>탁함(단백뇨·골수종)</strong></td><td>소양 리병 <strong>하소(下消)</strong></td><td><span class="rx-pill">숙지황고삼탕(熟地黃苦蔘湯)</span></td></tr>
-<tr><td><strong>9주 #9</strong> 소양(지우 분별) 58남, 다식·갈증·빈뇨·HbA1c 8.2% 2형 당뇨병</td><td>소양 리병 <strong>중소(中消)</strong> (옹저·안병)</td><td><span class="rx-pill">인동등지골피탕(忍冬藤地骨皮湯)</span></td></tr>
-<tr><td><strong>10주 #2</strong> 허리 웅장·학질 중 냉수 가능(태음) 38남, 3일 전 물놀이 후 오한·전신통·38.3℃·<strong>무한</strong> + 흰 얼굴·무른 살</td><td>태음 표병 <strong>배추표병경증</strong> (3일=장감병 X)</td><td><span class="rx-pill">마황발표탕(麻黃發表湯)</span></td></tr>
-<tr><td><strong>10주 #4</strong> 소장·배꼽·코·요척 발달(태음) 40남, 평소 흰 얼굴·정충·무한 + 2달 전부터 식곤증·설사 + 코로나 5일 후 약간 나른</td><td>태음 표병 위완한폐조병 (정충=중증)</td><td><span class="rx-pill">태음조위탕 가 승마·황금</span> (승금조위탕)</td></tr>
-<tr><td><strong>10주 #7</strong> 안에서 지키는 태음 53남, 오한무한 3일↔발열유한 3일↔오한무한 + <strong>1일 전 대변 불통(조)</strong> + 흰 얼굴·유순</td><td>태음 표병 <strong>한궐증(장감병)</strong> + 대변조</td><td><span class="rx-pill">한다열소탕 가 대황</span> <em>(활변=건율·의이인)</em></td></tr>
-<tr><td><strong>10주 #9</strong> 근타 분별(태음) 43여, 보름 전부터 춥고 아픔(무한) 4일↔열땀 1일↔3일↔2일 반복</td><td>태음 표병 <strong>한궐증</strong> (노심초사 영향)</td><td><span class="rx-pill">한다열소탕(가 제조)</span> / <em>열다한소탕 오답!</em></td></tr>
-<tr><td><strong>13주 #1</strong> 태음 37남, 밤샘 후 아토피 악화·눈코 열감/건조·검붉은 면색</td><td>태음 리병 <strong>간열-양독증</strong></td><td><span class="rx-pill">갈근해기탕(葛根解肌湯)</span></td></tr>
-<tr><td><strong>13주 #2</strong> 겁심·냉수·음식기거여상(태음) 34여, 인후종통·오한발열 + <strong>2일 1회 굳은 변</strong> (Covid-19)</td><td>태음 리병 <strong>간열-열성온병</strong> (+변비)</td><td><span class="rx-pill">갈근승기탕(葛根承氣湯)</span></td></tr>
-<tr><td><strong>13주 #4</strong> 태음 52남, 당뇨 10년(HbA1c 9.2%) + 손발가락 저림·검붉음·상처 난치(<strong>수지초흑반창</strong>)</td><td>태음 리병 <strong>조열증(燥熱證)</strong></td><td><span class="rx-pill">열다한소탕 가 고본2·대황1(청폐사간탕)</span></td></tr>
-<tr><td><strong>13주 #6</strong> 태음 38남, 다리 무력·이롱·목암·심장수술력·추위 탐·흰 얼굴색</td><td>태음 허로 <strong>음혈모갈</strong> (표한 성향)</td><td><span class="rx-pill">녹용대보탕(鹿茸大補湯)</span></td></tr>
-<tr><td><strong>13주 #7</strong> 태음 34여, <strong>식곤증</strong>(식후 더부룩·늘어짐)·하지검사 정상·우울증약·살 무르고 흰 피부</td><td>태음 <strong>식후비만 퇴각무력</strong> (+우울)</td><td><span class="rx-pill">조위승청탕(調胃升淸湯)</span></td></tr>
-<tr><td><strong>13주 #9</strong> 42남, 배우자 별거 2달 후 <strong>수면 중 사정(주 1~2회)</strong>·대변 매일 봄·얼굴 붉음</td><td>태음 리병 <strong>몽설병</strong>(허로중증·정신적)</td><td><span class="rx-pill">공진흑원단(拱辰黑元丹)</span></td></tr>
-<tr><td><strong>13주 #10</strong> 태음 44여, 자녀 갈등 후 <strong>심계·식후 비만·불면 3~4회 각성</strong>·참는 성정·심전도 정상</td><td>태음 조열병 <strong>심조(心燥)</strong> (노이로제)</td><td><span class="rx-pill">청심연자음(淸心蓮子飮)</span></td></tr>
+<tr><td class="tbl-group" rowspan="2"><strong>7주</strong></td><td><strong>#5</strong> 소양 46여, 딸꾹질/식체복통 → 소합향원 후 설사 5~10회·가끔 헛소리·물 마심</td><td>소양 표병 신한복통 망음병 (+열기)</td><td><span class="rx-pill">형방지황탕 가 석고</span></td></tr>
+<tr><td><strong>#6</strong> 소양(목·양유·근), 좁은 고시원 3개월, 명치 그득·옆구리/등 담·물 마시면 토함 + 폭염 후 갈증·횡설수설</td><td>소양 표병 <strong>결흉병</strong> (+조갈섬어 중증)</td><td><span class="rx-pill">선 감수 → 후 지황백호탕</span> <em>(안 토하면 감수 X 형방도적산)</em></td></tr>
+<tr><td class="tbl-group" rowspan="5"><strong>9주</strong></td><td><strong>#1</strong> 흉금포세 웅장(소양) 71여, 6개월간 오후 열감 + 물 마시면 <strong>등이 차면서 헛구역질</strong></td><td>소양 리병 <strong>음허오열증</strong> (음수 배한이구)</td><td><span class="rx-pill">독활지황탕</span> · <span class="rx-pill">십이미지황탕</span> <em>(표리음양 구허손)</em></td></tr>
+<tr><td><strong>#3</strong> 겁·건망증(소양) 46남, 더위/찬물·급한 성격, 권고사직 후 면적·흉민 + 4~5일 열↔반나절 추움(양궐)</td><td>소양 리병 <strong>흉격열증</strong> (변비 없으면)</td><td><span class="rx-pill">형방사백산</span> <em>(변비 시 지황백호탕)</em></td></tr>
+<tr><td><strong>#6</strong> 소양 8세 남아, 더위 탐·변비 경향 + <strong>밤에 땀 많이 나 시트 젖음(도한)</strong></td><td>소양 리병 <strong>상소(上消)의 땀</strong></td><td><span class="rx-pill">양격산화탕(凉膈散火湯)</span></td></tr>
+<tr><td><strong>#8</strong> 변비 시 흉격 열화(소양) 68남, 뼈마디 쑤심 + 물 적게 마시나 소변 많고 <strong>탁함(단백뇨·골수종)</strong></td><td>소양 리병 <strong>하소(下消)</strong></td><td><span class="rx-pill">숙지황고삼탕(熟地黃苦蔘湯)</span></td></tr>
+<tr><td><strong>#9</strong> 소양(지우 분별) 58남, 다식·갈증·빈뇨·HbA1c 8.2% 2형 당뇨병</td><td>소양 리병 <strong>중소(中消)</strong> (옹저·안병)</td><td><span class="rx-pill">인동등지골피탕(忍冬藤地骨皮湯)</span></td></tr>
+<tr><td class="tbl-group" rowspan="4"><strong>10주</strong></td><td><strong>#2</strong> 허리 웅장·학질 중 냉수 가능(태음) 38남, 3일 전 물놀이 후 오한·전신통·38.3℃·<strong>무한</strong> + 흰 얼굴·무른 살</td><td>태음 표병 <strong>배추표병경증</strong> (3일=장감병 X)</td><td><span class="rx-pill">마황발표탕(麻黃發表湯)</span></td></tr>
+<tr><td><strong>#4</strong> 소장·배꼽·코·요척 발달(태음) 40남, 평소 흰 얼굴·정충·무한 + 2달 전부터 식곤증·설사 + 코로나 5일 후 약간 나른</td><td>태음 표병 위완한폐조병 (정충=중증)</td><td><span class="rx-pill">태음조위탕 가 승마·황금</span> (승금조위탕)</td></tr>
+<tr><td><strong>#7</strong> 안에서 지키는 태음 53남, 오한무한 3일↔발열유한 3일↔오한무한 + <strong>1일 전 대변 불통(조)</strong> + 흰 얼굴·유순</td><td>태음 표병 <strong>한궐증(장감병)</strong> + 대변조</td><td><span class="rx-pill">한다열소탕 가 대황</span> <em>(활변=건율·의이인)</em></td></tr>
+<tr><td><strong>#9</strong> 근타 분별(태음) 43여, 보름 전부터 춥고 아픔(무한) 4일↔열땀 1일↔3일↔2일 반복</td><td>태음 표병 <strong>한궐증</strong> (노심초사 영향)</td><td><span class="rx-pill">한다열소탕(가 제조)</span> / <em>열다한소탕 오답!</em></td></tr>
+<tr><td class="tbl-group" rowspan="7"><strong>13주</strong></td><td><strong>#1</strong> 태음 37남, 밤샘 후 아토피 악화·눈코 열감/건조·검붉은 면색</td><td>태음 리병 <strong>간열-양독증</strong></td><td><span class="rx-pill">갈근해기탕(葛根解肌湯)</span></td></tr>
+<tr><td><strong>#2</strong> 겁심·냉수·음식기거여상(태음) 34여, 인후종통·오한발열 + <strong>2일 1회 굳은 변</strong> (Covid-19)</td><td>태음 리병 <strong>간열-열성온병</strong> (+변비)</td><td><span class="rx-pill">갈근승기탕(葛根承氣湯)</span></td></tr>
+<tr><td><strong>#4</strong> 태음 52남, 당뇨 10년(HbA1c 9.2%) + 손발가락 저림·검붉음·상처 난치(<strong>수지초흑반창</strong>)</td><td>태음 리병 <strong>조열증(燥熱證)</strong></td><td><span class="rx-pill">열다한소탕 가 고본2·대황1(청폐사간탕)</span></td></tr>
+<tr><td><strong>#6</strong> 태음 38남, 다리 무력·이롱·목암·심장수술력·추위 탐·흰 얼굴색</td><td>태음 허로 <strong>음혈모갈</strong> (표한 성향)</td><td><span class="rx-pill">녹용대보탕(鹿茸大補湯)</span></td></tr>
+<tr><td><strong>#7</strong> 태음 34여, <strong>식곤증</strong>(식후 더부룩·늘어짐)·하지검사 정상·우울증약·살 무르고 흰 피부</td><td>태음 <strong>식후비만 퇴각무력</strong> (+우울)</td><td><span class="rx-pill">조위승청탕(調胃升淸湯)</span></td></tr>
+<tr><td><strong>#9</strong> 42남, 배우자 별거 2달 후 <strong>수면 중 사정(주 1~2회)</strong>·대변 매일 봄·얼굴 붉음</td><td>태음 리병 <strong>몽설병</strong>(허로중증·정신적)</td><td><span class="rx-pill">공진흑원단(拱辰黑元丹)</span></td></tr>
+<tr><td><strong>#10</strong> 태음 44여, 자녀 갈등 후 <strong>심계·식후 비만·불면 3~4회 각성</strong>·참는 성정·심전도 정상</td><td>태음 조열병 <strong>심조(心燥)</strong> (노이로제)</td><td><span class="rx-pill">청심연자음(淸心蓮子飮)</span></td></tr>
 </tbody>
 </table></div>
 </div>
@@ -2774,49 +2818,46 @@ const FIG_DATA = {};
   window.resetAllQuizzes = function () { cards.forEach(resetOne); };
 })();
 </script>
-
 <!-- STUDY_MARKUP_BAR_START -->
-<div id="study-markup-bar" role="toolbar" aria-label="필기·형광펜·텍스트 툴바">
-  <button type="button" class="sm-btn" id="sm-toggle-min" title="클릭: 접기/펼치기 · 꾹 눌러 드래그: 위치 자유 이동">✥ 필기툴</button>
-  <div class="sm-tools-body">
-    <button type="button" class="sm-btn" id="sm-toggle-dock" title="하단 가로 배치 ↔ 오른쪽 세로 배치 전환">↔ 오른쪽</button>
-    <span class="sm-sep"></span>
-    <button type="button" class="sm-btn active" data-sm-mode="read" title="일반 읽기·퀴즈 클릭">👆 읽기</button>
-    <button type="button" class="sm-btn" data-sm-mode="hl" title="글자 드래그 형광펜/빨간펜 밑줄">🖍️ 형광펜</button>
-    <div class="sm-swatch-group" id="sm-hl-colors" title="형광펜 색상 선택">
-      <button type="button" class="sm-swatch active" data-hl-color="yellow" style="background:#fef08a;" title="노랑 형광펜"></button>
-      <button type="button" class="sm-swatch" data-hl-color="pink" style="background:#fbcfe8;" title="분홍 형광펜"></button>
-      <button type="button" class="sm-swatch" data-hl-color="mint" style="background:#a7f3d0;" title="민트 형광펜"></button>
-      <button type="button" class="sm-swatch" data-hl-color="sky" style="background:#bae6fd;" title="하늘 형광펜"></button>
-      <button type="button" class="sm-swatch" data-hl-color="redpen" style="background:#ef4444;" title="빨간펜 밑줄·강조"></button>
-    </div>
-    <span class="sm-sep"></span>
-    <button type="button" class="sm-btn" data-sm-mode="pen" title="화면 위 자유 펜 필기">🖊️ 펜</button>
-    <div class="sm-swatch-group" id="sm-pen-colors" title="펜·텍스트 색상 5종">
-      <button type="button" class="sm-swatch active" data-pen-color="#dc2626" style="background:#dc2626;" title="빨간펜"></button>
-      <button type="button" class="sm-swatch" data-pen-color="#2563eb" style="background:#2563eb;" title="파란펜"></button>
-      <button type="button" class="sm-swatch" data-pen-color="#111827" style="background:#111827;" title="검정펜"></button>
-      <button type="button" class="sm-swatch" data-pen-color="#16a34a" style="background:#16a34a;" title="초록펜"></button>
-      <button type="button" class="sm-swatch" data-pen-color="#9333ea" style="background:#9333ea;" title="보라펜"></button>
-    </div>
-    <select id="sm-pen-width" class="sm-width-sel" title="펜 굵기">
-      <option value="2">얇게</option>
-      <option value="3.5" selected>보통</option>
-      <option value="6">굵게</option>
-    </select>
-    <span class="sm-sep"></span>
-    <button type="button" class="sm-btn" data-sm-mode="text" title="원하는 곳 클릭해 텍스트 메모 추가">🔤 텍스트</button>
-    <button type="button" class="sm-btn" data-sm-mode="erase" title="형광펜·선 클릭 삭제">🧹 지우개</button>
-    <button type="button" class="sm-btn" id="sm-undo" title="마지막 선 실행취소">↩️</button>
-    <button type="button" class="sm-btn" id="sm-clear-all" title="이 과목 필기 전체 지우기">🗑️</button>
-    <button type="button" class="sm-btn" id="sm-export" title="필기 JSON 백업">💾</button>
-    <button type="button" class="sm-btn" id="sm-import" title="필기 JSON 불러오기">📂</button>
-    <input type="file" id="sm-import-file" accept=".json" style="display:none;"/>
-  </div>
+<div aria-label="필기·형광펜·텍스트 툴바" id="study-markup-bar" role="toolbar">
+<button class="sm-btn" id="sm-toggle-min" title="클릭: 접기/펼치기 · 꾹 눌러 드래그: 위치 자유 이동" type="button">✥ 필기툴</button>
+<div class="sm-tools-body">
+<button class="sm-btn" id="sm-toggle-dock" title="하단 가로 배치 ↔ 오른쪽 세로 배치 전환" type="button">↔ 오른쪽</button>
+<span class="sm-sep"></span>
+<button class="sm-btn active" data-sm-mode="read" title="일반 읽기·퀴즈 클릭" type="button">👆 읽기</button>
+<button class="sm-btn" data-sm-mode="hl" title="글자 드래그 형광펜/빨간펜 밑줄" type="button">🖍️ 형광펜</button>
+<div class="sm-swatch-group" id="sm-hl-colors" title="형광펜 색상 선택">
+<button class="sm-swatch active" data-hl-color="yellow" style="background:#fef08a;" title="노랑 형광펜" type="button"></button>
+<button class="sm-swatch" data-hl-color="pink" style="background:#fbcfe8;" title="분홍 형광펜" type="button"></button>
+<button class="sm-swatch" data-hl-color="mint" style="background:#a7f3d0;" title="민트 형광펜" type="button"></button>
+<button class="sm-swatch" data-hl-color="sky" style="background:#bae6fd;" title="하늘 형광펜" type="button"></button>
+<button class="sm-swatch" data-hl-color="redpen" style="background:#ef4444;" title="빨간펜 밑줄·강조" type="button"></button>
+</div>
+<span class="sm-sep"></span>
+<button class="sm-btn" data-sm-mode="pen" title="화면 위 자유 펜 필기" type="button">🖊️ 펜</button>
+<div class="sm-swatch-group" id="sm-pen-colors" title="펜·텍스트 색상 5종">
+<button class="sm-swatch active" data-pen-color="#dc2626" style="background:#dc2626;" title="빨간펜" type="button"></button>
+<button class="sm-swatch" data-pen-color="#2563eb" style="background:#2563eb;" title="파란펜" type="button"></button>
+<button class="sm-swatch" data-pen-color="#111827" style="background:#111827;" title="검정펜" type="button"></button>
+<button class="sm-swatch" data-pen-color="#16a34a" style="background:#16a34a;" title="초록펜" type="button"></button>
+<button class="sm-swatch" data-pen-color="#9333ea" style="background:#9333ea;" title="보라펜" type="button"></button>
+</div>
+<select class="sm-width-sel" id="sm-pen-width" title="펜 굵기">
+<option value="2">얇게</option>
+<option selected="" value="3.5">보통</option>
+<option value="6">굵게</option>
+</select>
+<span class="sm-sep"></span>
+<button class="sm-btn" data-sm-mode="text" title="원하는 곳 클릭해 텍스트 메모 추가" type="button">🔤 텍스트</button>
+<button class="sm-btn" data-sm-mode="erase" title="형광펜·선 클릭 삭제" type="button">🧹 지우개</button>
+<button class="sm-btn" id="sm-undo" title="마지막 선 실행취소" type="button">↩️</button>
+<button class="sm-btn" id="sm-clear-all" title="이 과목 필기 전체 지우기" type="button">🗑️</button>
+<button class="sm-btn" id="sm-export" title="필기 JSON 백업" type="button">💾</button>
+<button class="sm-btn" id="sm-import" title="필기 JSON 불러오기" type="button">📂</button>
+<input accept=".json" id="sm-import-file" style="display:none;" type="file"/>
+</div>
 </div>
 <!-- STUDY_MARKUP_BAR_END -->
-
-
 <!-- STUDY_MARKUP_JS_START -->
 <script>
 (function () {
@@ -3304,10 +3345,8 @@ const FIG_DATA = {};
 })();
 </script>
 <!-- STUDY_MARKUP_JS_END -->
-
-
 <!-- COLLAPSIBLE_HEADER_BLOCK_START -->
-<button type="button" id="hdr-collapse-fab" title="상단 메뉴바 접기/펼치기 (단축키: H)">▲ 상단바 접기</button>
+<button id="hdr-collapse-fab" title="상단 메뉴바 접기/펼치기 (단축키: H)" type="button">▲ 상단바 접기</button>
 <script>
 (function () {
   const KEY = "study_hdr_collapsed_v1";
@@ -3327,6 +3366,5 @@ const FIG_DATA = {};
 })();
 </script>
 <!-- COLLAPSIBLE_HEADER_BLOCK_END -->
-
 </body>
 </html>

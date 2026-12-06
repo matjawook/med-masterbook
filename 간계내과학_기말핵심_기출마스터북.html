@@ -1,7 +1,8 @@
 <!DOCTYPE html>
+
 <html lang="ko">
 <head>
-<meta charset="UTF-8"/>
+<meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>간계내과학 기말 정리본 (10·11·13주차)</title>
 <!-- araseo-fonts-start -->
@@ -1611,6 +1612,49 @@ table.tbl td {
   border-right: 1px solid var(--line) !important;
 }
 table.tbl tbody tr:hover { background: var(--surface-hover) !important; }
+td.tbl-group {
+  background: var(--panel) !important;
+  color: var(--fg) !important;
+  font-weight: 800 !important;
+  vertical-align: middle !important;
+  border-right: 1px solid var(--line-strong) !important;
+  min-width: 88px;
+}
+td.has-sub-tbl {
+  padding: 0 !important;
+  vertical-align: top !important;
+}
+table.sub-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 0.84rem;
+}
+table.sub-tbl th.sub-k {
+  width: 30%;
+  min-width: 78px;
+  max-width: 165px;
+  background: color-mix(in srgb, var(--panel) 58%, transparent) !important;
+  color: var(--fg) !important;
+  font-weight: 700 !important;
+  padding: 0.36rem 0.6rem !important;
+  border-bottom: 1px solid var(--line) !important;
+  border-right: 1px solid var(--line) !important;
+  text-align: left;
+  vertical-align: top;
+  white-space: normal !important;
+}
+table.sub-tbl td.sub-v {
+  padding: 0.36rem 0.6rem !important;
+  border-bottom: 1px solid var(--line) !important;
+  border-right: none !important;
+  vertical-align: top;
+}
+table.sub-tbl tr:last-child th.sub-k,
+table.sub-tbl tr:last-child td.sub-v {
+  border-bottom: none !important;
+}
+table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 
 /* Tags, Pills & Inline Highlights */
 .tag, .rx-pill { border-radius: 2px !important; }
@@ -1842,7 +1886,7 @@ body.blank-mode .k-blank.revealed {
 <a class="qnav-link qnav-ex" href="#quiz-summary-bar">🏆 확인문제 채점바</a><a class="qnav-link qnav-ex" href="#sec-ch1">01. 철대사·철결핍빈혈</a><a class="qnav-link qnav-ex" href="#sec-ch2">02. 거대적아구·재생불량</a><a class="qnav-link qnav-ex" href="#sec-ch3">03. 용혈성빈혈·PNH·AIHA</a><a class="qnav-link qnav-ex" href="#sec-ch4">04. 출혈성·적혈구증가증</a><a class="qnav-link qnav-ex" href="#sec-ch5">05. 백혈병(AML/ALL/CML)</a><a class="qnav-link qnav-ex" href="#sec-ch6">06. 림프종·다발성골수종</a>
 </div>
 <div class="toc-drawer" id="tocDrawer">
-<div class="toc-group"><span class="toc-group-label">🩸 01. 10주차①: 빈혈 개요 · 철대사 · 철결핍빈혈(IDA)</span><ul class="toc-list"><li><a href="#c1-anemia-intro" onclick="toggleTocDrawer(false)">🔥 1-1. 빈혈 개요 · WHO 기준 · 조혈 4요소</a></li><li><a href="#c1-iron-meta" onclick="toggleTocDrawer(false)">🔥 1-2. 철대사 · TIBC/UIBC · 철결핍 진행/회복 순서 ★★</a></li><li><a href="#c1-ida-clinic" onclick="toggleTocDrawer(false)">🔥 1-3. IDA 임상 · 검사 · 병용 주의 약물 4종 ★★</a></li><li><a href="#c1-ida-km" onclick="toggleTocDrawer(false)">💊 1-4. 철결핍빈혈 辨證施治(변증시치) — 2형</a></li></ul></div><div class="toc-group"><span class="toc-group-label">🧬 02. 10주차②: 거대적혈모구빈혈 · 재생불량빈혈(AA)</span><ul class="toc-list"><li><a href="#c2-megalo" onclick="toggleTocDrawer(false)">🔥 2-1. Vit B₁₂ vs 엽산 결핍 · 악성빈혈 · 무효조혈 ★★</a></li><li><a href="#c2-megalo-km" onclick="toggleTocDrawer(false)">💊 2-2. 거대적혈모구빈혈 辨證施治(변증시치) — 3형</a></li><li><a href="#c2-aplastic" onclick="toggleTocDrawer(false)">🔥 2-3. 재생불량빈혈 · Fanconi · 범혈구감소 & 3형 변증 ★★</a></li></ul></div><div class="toc-group"><span class="toc-group-label">💥 03. 11주차①: 용혈성 빈혈(HS · G6PD · PNH · AIHA)</span><ul class="toc-list"><li><a href="#c3-hemo-basic" onclick="toggleTocDrawer(false)">🔥 3-1. 혈관내 vs 혈관외 용혈 · HS · G6PD · 혈색소병증 ★★</a></li><li><a href="#c3-pnh-aiha" onclick="toggleTocDrawer(false)">🔥 3-2. PNH 야간 용혈 기전 ★★ · AIHA 온/한랭 · Coombs</a></li><li><a href="#c3-hemo-km" onclick="toggleTocDrawer(false)">💊 3-3. 용혈성 빈혈 병기 & 3형 辨證施治(변증시치)</a></li></ul></div><div class="toc-group"><span class="toc-group-label">🔴 04. 11주차②: 출혈성 빈혈 · 진성적혈구증가증(PV)</span><ul class="toc-list"><li><a href="#c4-bleed" onclick="toggleTocDrawer(false)">4-1. 출혈성 빈혈 · 초기 수치 함정 & 4형 辨證施治(변증시치)</a></li><li><a href="#c4-pv" onclick="toggleTocDrawer(false)">🔥 4-2. 진성적혈구증가증(PV) 3단계 · 사혈 Hct 45% ★★</a></li><li><a href="#c4-pv-km" onclick="toggleTocDrawer(false)">💊 4-3. 진성적혈구증가증 4형 辨證施治(변증시치)</a></li></ul></div><div class="toc-group"><span class="toc-group-label">🔬 05. 13주차①: 백혈병(AML·ALL·CML·CLL · MDS · MPD)</span><ul class="toc-list"><li><a href="#c5-leukemia-cls" onclick="toggleTocDrawer(false)">🔥 5-1. 백혈병 분류 · MPO 3% · 필라델피아 염색체 ★★</a></li><li><a href="#c5-leukemia-tx" onclick="toggleTocDrawer(false)">🔥 5-2. 백혈병 관해 4대 기준 ★★ & 5형 辨證施治(변증시치)</a></li></ul></div><div class="toc-group"><span class="toc-group-label">🛡️ 06. 13주차②: 악성림프종 · 다발성 골수종 · 통합 감별</span><ul class="toc-list"><li><a href="#c6-lymphoma" onclick="toggleTocDrawer(false)">🔥 6-1. 호지킨 vs 비호지킨 림프종 비교 ★★ · B증상 · Ann-Arbor</a></li><li><a href="#c6-lymphoma-km" onclick="toggleTocDrawer(false)">💊 6-2. 악성림프종 3형 辨證施治(변증시치)</a></li><li><a href="#c6-myeloma" onclick="toggleTocDrawer(false)">🔥 6-3. 다발성 골수종(MM) 3대 징후 · Punched-out · 補腎壯骨(보신장골) ★★</a></li><li><a href="#c6-diff-summary" onclick="toggleTocDrawer(false)">🖼️ 6-4. [참고 도식] MCV 기반 빈혈 감별 알고리즘 3종</a></li></ul></div>
+<div class="toc-group"><span class="toc-group-label">🩸 01. 10주차①: 빈혈 개요 · 철대사 · 철결핍빈혈(IDA)</span><ul class="toc-list"><li><a href="#c1-anemia-intro" onclick="toggleTocDrawer(false)">🔥 1-1. 빈혈 개요 · WHO 기준 · 조혈 4요소</a></li><li><a href="#c1-iron-meta" onclick="toggleTocDrawer(false)">🔥 1-2. 철대사 · TIBC/UIBC · 철결핍 진행/회복 순서 ★★</a></li><li><a href="#c1-ida-clinic" onclick="toggleTocDrawer(false)">🔥 1-3. IDA 임상 · 검사 · 병용 주의 약물 4종 ★★</a></li><li><a href="#c1-ida-km" onclick="toggleTocDrawer(false)">💊 1-4. 철결핍빈혈 辨證施治(변증시치) — 2형</a></li></ul></div><div class="toc-group"><span class="toc-group-label">🧬 02. 10주차②: 거대적혈모구빈혈 · 재생불량빈혈(AA)</span><ul class="toc-list"><li><a href="#c2-megalo" onclick="toggleTocDrawer(false)">🔥 2-1. Vit B₁₂ vs 엽산 결핍 · 악성빈혈 · 무효조혈 ★★</a></li><li><a href="#c2-megalo-km" onclick="toggleTocDrawer(false)">💊 2-2. 거대적혈모구빈혈 辨證施治(변증시치) — 3형</a></li><li><a href="#c2-aplastic" onclick="toggleTocDrawer(false)">🔥 2-3. 재생불량빈혈 · Fanconi · 범혈구감소 &amp; 3형 변증 ★★</a></li></ul></div><div class="toc-group"><span class="toc-group-label">💥 03. 11주차①: 용혈성 빈혈(HS · G6PD · PNH · AIHA)</span><ul class="toc-list"><li><a href="#c3-hemo-basic" onclick="toggleTocDrawer(false)">🔥 3-1. 혈관내 vs 혈관외 용혈 · HS · G6PD · 혈색소병증 ★★</a></li><li><a href="#c3-pnh-aiha" onclick="toggleTocDrawer(false)">🔥 3-2. PNH 야간 용혈 기전 ★★ · AIHA 온/한랭 · Coombs</a></li><li><a href="#c3-hemo-km" onclick="toggleTocDrawer(false)">💊 3-3. 용혈성 빈혈 병기 &amp; 3형 辨證施治(변증시치)</a></li></ul></div><div class="toc-group"><span class="toc-group-label">🔴 04. 11주차②: 출혈성 빈혈 · 진성적혈구증가증(PV)</span><ul class="toc-list"><li><a href="#c4-bleed" onclick="toggleTocDrawer(false)">4-1. 출혈성 빈혈 · 초기 수치 함정 &amp; 4형 辨證施治(변증시치)</a></li><li><a href="#c4-pv" onclick="toggleTocDrawer(false)">🔥 4-2. 진성적혈구증가증(PV) 3단계 · 사혈 Hct 45% ★★</a></li><li><a href="#c4-pv-km" onclick="toggleTocDrawer(false)">💊 4-3. 진성적혈구증가증 4형 辨證施治(변증시치)</a></li></ul></div><div class="toc-group"><span class="toc-group-label">🔬 05. 13주차①: 백혈병(AML·ALL·CML·CLL · MDS · MPD)</span><ul class="toc-list"><li><a href="#c5-leukemia-cls" onclick="toggleTocDrawer(false)">🔥 5-1. 백혈병 분류 · MPO 3% · 필라델피아 염색체 ★★</a></li><li><a href="#c5-leukemia-tx" onclick="toggleTocDrawer(false)">🔥 5-2. 백혈병 관해 4대 기준 ★★ &amp; 5형 辨證施治(변증시치)</a></li></ul></div><div class="toc-group"><span class="toc-group-label">🛡️ 06. 13주차②: 악성림프종 · 다발성 골수종 · 통합 감별</span><ul class="toc-list"><li><a href="#c6-lymphoma" onclick="toggleTocDrawer(false)">🔥 6-1. 호지킨 vs 비호지킨 림프종 비교 ★★ · B증상 · Ann-Arbor</a></li><li><a href="#c6-lymphoma-km" onclick="toggleTocDrawer(false)">💊 6-2. 악성림프종 3형 辨證施治(변증시치)</a></li><li><a href="#c6-myeloma" onclick="toggleTocDrawer(false)">🔥 6-3. 다발성 골수종(MM) 3대 징후 · Punched-out · 補腎壯骨(보신장골) ★★</a></li><li><a href="#c6-diff-summary" onclick="toggleTocDrawer(false)">🖼️ 6-4. [참고 도식] MCV 기반 빈혈 감별 알고리즘 3종</a></li></ul></div>
 </div>
 </nav>
 <!-- Filter Mode Bar -->
@@ -1957,7 +2001,7 @@ body.blank-mode .k-blank.revealed {
 <td>얼굴색 창백 또는 萎黃(위황), 권태무력, <strong>頭暈(두훈)·心悸(심계)</strong> 뚜렷. 기생충 동반 시 식욕 양호하나 복부 팽만·간헐 복통·부종</td>
 <td><strong>舌質淡·苔薄(설질담·태박) / 脈濡(맥유)</strong></td>
 <td><strong>益氣補血(익기보혈), 兼而安神(겸이안신)</strong></td>
-<td><span class="rx-pill">八物湯(팔물탕)</span> / <span class="rx-pill">益氣補血湯(익기보혈탕)</span> 陽虛(양허) 시 육계·황기 가미 / 출혈 과다 시 녹용 / 蟲積(충적) 시 안회이중탕</td>
+<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v"><span class="rx-pill">八物湯(팔물탕)</span></td></tr><tr><td class="sub-v"><span class="rx-pill">益氣補血湯(익기보혈탕)</span> 陽虛(양허) 시 육계·황기 가미</td></tr><tr><td class="sub-v">출혈 과다 시 녹용</td></tr><tr><td class="sub-v">蟲積(충적) 시 안회이중탕</td></tr></tbody></table></td>
 </tr>
 </tbody>
 </table></div>
@@ -2059,7 +2103,7 @@ body.blank-mode .k-blank.revealed {
 <td>안색 창백, <strong>설통·설염·구강염</strong> 뚜렷하며 정신 피로·어지럼증·가슴 두근거림·<strong>건망증(신경계 증상 포함)</strong></td>
 <td><strong>舌質紅(설질홍) 또는 淡紅(담홍)·舌光剝(설광박)/苔少(태소) / 脈細弱(맥세약)</strong></td>
 <td><strong>補心健脾(보심건비), 兼而淸熱(겸이청열)</strong></td>
-<td><span class="rx-pill">歸脾湯(귀비탕)</span> / <span class="rx-pill">補心健脾湯(보심건비탕)</span> 청심연자탕·가미온담탕·량격산화탕 / 설염·구강염 시 이열탕·회춘량격산 加(가)</td>
+<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v"><span class="rx-pill">歸脾湯(귀비탕)</span></td></tr><tr><td class="sub-v"><span class="rx-pill">補心健脾湯(보심건비탕)</span> 청심연자탕·가미온담탕·량격산화탕</td></tr><tr><td class="sub-v">설염·구강염 시 이열탕·회춘량격산 加(가)</td></tr></tbody></table></td>
 </tr>
 </tbody>
 </table></div>
@@ -2177,7 +2221,7 @@ body.blank-mode .k-blank.revealed {
 <tr><td><strong>한랭응집소병 (CAD)</strong></td><td><strong>IgM</strong> · 최적 <strong>0~4°C</strong></td><td><strong>혈관내 + 혈관외 모두</strong></td><td>IgM 응집으로 소혈관 폐색, Mycoplasma 폐렴·림프종</td></tr>
 </tbody>
 </table></div>
-<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:27%;">구분 · 항목</th><th>핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>Coombs 검사</strong></td><td><strong>Direct Coombs</strong>(적혈구에 직접 결합한 자가항체 검출) / <strong>Indirect Coombs</strong>(혈청에 떠 있는 자가항체 검출, 민감도 높음).</td></tr><tr><td><strong>PNH 치료</strong></td><td>혈장 속 보체가 용혈 조장 → <strong>혈장 제거 세척 적혈구 수혈</strong>, 근본치료는 <strong>조혈모세포이식</strong> (비장절제술 시행 X).</td></tr><tr><td><strong>적혈구파괴증후군(혈관내 용혈, 분열적혈구 출현)</strong></td><td>행군혈색소뇨증·스포츠빈혈 / 인공판막(심장성) / 미세혈관병용혈빈혈(TTP·HUS·DIC — 섬유소 그물에 걸려 파괴).</td></tr></tbody></table></div>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:27%;">구분 · 항목</th><th>핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>Coombs 검사</strong></td><td><strong>Direct Coombs</strong>(적혈구에 직접 결합한 자가항체 검출) / <strong>Indirect Coombs</strong>(혈청에 떠 있는 자가항체 검출, 민감도 높음).</td></tr><tr><td><strong>PNH 치료</strong></td><td>혈장 속 보체가 용혈 조장 → <strong>혈장 제거 세척 적혈구 수혈</strong>, 근본치료는 <strong>조혈모세포이식</strong> (비장절제술 시행 X).</td></tr><tr><td><strong>적혈구파괴증후군(혈관내 용혈, 분열적혈구 출현)</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">행군혈색소뇨증·스포츠빈혈</td></tr><tr><td class="sub-v">인공판막(심장성)</td></tr><tr><td class="sub-v">미세혈관병용혈빈혈(TTP·HUS·DIC — 섬유소 그물에 걸려 파괴).</td></tr></tbody></table></td></tr></tbody></table></div>
 <div class="fig-col">
 <div class="fig-box compact"><img alt="PNH 세포막 고정단백(anchor protein) 결핍 모식도" class="zoomable-fig" data-fig="w11_p05_f1" src="data:image/webp;base64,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"/><div class="fig-cap">🖼️ PNH 세포막 고정단백(anchor protein) 결핍 모식도 <span class="zoom-hint">클릭 확대</span></div></div>
 <div class="fig-box compact"><img alt="Direct vs Indirect Coombs 검사 원리 도식" class="zoomable-fig" data-fig="w11_p07_f1" src="data:image/webp;base64,UklGRhQ0AABXRUJQVlA4IAg0AACQHQGdASqZAkgBPnk4lkeko6UjqFQ78KAPCWc6nn9dIQ1Uoa/+3jgxopAbLymf3cHTcbf+Jxi/J7uP/1nhj+OfTf5X+6fkB7qmePs21Hfmn4Q/nf330b76/jh/reoL+X/0D0FYR3TmgP9H/yHgSa1Xvx+m13n1n2EfJW/0/O9+c/8krvI19Qu7SdEORlBeEFp6mf38HmXO7y+vLNtFrSGq+/mqkfldEcgIhnuibHerY1G2kJNRUWrHky1B1f1qDq/rUHV/WoOr+tQb06HOKh+/QWVPKPDlqecqWlLvFkiQrecnNjSHMBZPgR7Fzly4AKBJDTp+fGOWK+v+ym9K+q5aiTbdMbokWsuT6bkDRRSEWsuUBWr0h0eYYyq3vTLC6ddle5E60rwM3UTDV4BGeH9lgSY+oijAwmRtQrQXyWqY0+fQ7iP292GdsJ8PTtZTADROXk080CL1j3R9bwQHm7VpfCBa0V+ErWCAjUJlVGRDvJ1LW9UMyVicBbFZ0NU54GbC1aqmnabmKmj2OHswOpS36At4l6Oel8j+Xj+Y6Jg+zQEPqG4aNJi2hQd7x/LltRqeIDgwJqrUn3tXgA7otLhIJx3gdP5IX+11IfudA9C4j/jZN9wqi3EFq4ocwEkJCNtNl3FpgFjbOD/hO/GK+JGCdH8bzWsWf/1XuDa2JgGYb4bbHPWOFz9KGUlrTqHPzXde3g4SedHQOp7ngPzNLGkCx867Xi10mmrvPj292HNf0dMtJL75ZYHeQN52D9Cj7DP8A33kTk2csTWNE8I7EnDr7mELawDCYZ2VD+ybTGr7jA4CEDlXrDhCyfs7eYeL0n/UJnknY7xqB/RJp2VWCt49qtEYxUdKMIiw99ybWum5aEFhp+2c5KbiASfi6m7WdrQfuXpBDlbWWzmxnwyHnDOneMCQD/oNKwcCuyTvw0y89M6PtxetXmfp+9vCbXLW95B8/p1Wh4zjSpg0Pdwo0+a+3wPlL7SsKYe+dliAdl8m3o/YXgQsx099ZU4IScIXpYYnBg0AMuRrg3xlz6Gth2dVIZxkQ3QNN2mA7jS3+z13AIOPlQTsI+OQXjX7cLXO904l6M5+jbTG3ogyxTfiREwbmvvjfXzHVrJNxsJLDxLjCxZusLl1MdrsKksK8dQlNQyEQlDUI1z2Uj5Txc+sZj3IQ9iTViF0o3Te4HITt7fWRrX6+KmwRYrKT1tKkQAvnU2UwKI+b3/mPuYOjGJdY+oGpAPTUU/J8zznBMrQeDOq48Kt6b7yreAxFHywyf+hbhiRT58F1EaMQ3zj2/y+F38y4XuysV1AMhZMb1ixGrpt226cCIN2Uy6laqXD9coCw04yVQtXnJFmq5PXT+qRuUdYgDPHDE8TS7zw6oXmi7pFjINwaKzMHKa+dMsSO8rAZ5SH3Nmv8E4K/RtvsTR58iIAIyCX2BUsSmK0WToLWmb+Hesxn9Hp7Y/E/S4dhAcnmVFLONFZT2ie1ky1GbYZGMihGEUpayoar+y/+1SAb0JEtxY7qEsNNo2nrVrdhL05xm3yZvM4FefenQkTA3aDoMr5M2Ldb4m5ts3eTF/FEsRdJqmgUfHWMel/lBVpcoY6HFD6BsSNPrikGfXFIM+t9erG64RxSM6ZDQIP4Tx2XFybkiaT/ysf77+3uxTCg6eoUo/NsLmDDjwXyJTTsQu3dwAxgAtX2AMduMNz8zeDWr9AUB0+3eoNLGP5cnqSsUnVtsR4D2yx5ONoy8bVoSwsSsZQvgoQSkl0cUKqzb0I6nku37qjSqMJ3ng3wCtDcTXjRRsvnGXx/VbDVf6PTuaoIKbDfTo7rRoJ6zi/PQhSWXQWisgrEP5PeFYOCtvEaq5JLRr/RagPjrhk+Qdz+eeznHNQ2nYPmq3NicrKYfgUq74tfe+AURplnL4PXHWVmei4hMyaXQ2wLnSE47sME348W+B7pZWy8sSzVm6llRG0wobb8f34yiZqlxBa8F9spfO5rUoK4OMm4sYw2eLaoseRVJtLwLenolfhBKa0MGMx0ILl0och3WB1jgJ99fq7hWdp0uIBgwikdvZrxWr/Ngk6LKLpvYx0b2gO1Ay3IagtlbkPbc0p+dsRDGZCOufHAv5zBgT27F1Ozgslq9mjYEcZUztvlgQKGtLKb8+u4yO/e/gHcllj1l0moIVRey/DH5TlywX/LzI8CH3NGMQ6scnUpYEj5Mo2BKcnGVWnb+EMo98w7aR4RKDKVccl/cfRHDt762my8UiZU0bZd7IsliyNh9bKp4uepY/5qtoLLKcfm59J+ae5kyRerVkrfWEPZf/BgZ4nLKA4nG9C8rRFt738kxJ4HbFAW7sQufpHAxnEoq29MNj4SU1Gq1r8feCtcwzu6Ypn8gM40jmyvnxzqz4Aciy8akTuyYym20xy4gH/bfpAwLeno1Wg2idTSK/dW79Ds7Apyr6NTmg9cMcPaiNJV75BcOEN6wG0HDf6YQCqt85YYS9huYx0H4ArlwtF8xejW7ZFHMMGLIbz8fJSLevyggjfBZxQ6Kyarttp36VN9e3FUdp2lb7mNoFzjjtu46nD7ZNr/UOajpAigdc1QcOkNJVd2ZxbXn5pUQFiaRsrt4hdtdSBFI+CjvnTEIFw2cWJ6BbCyCrh4CrvPNkPknBi8fgQDTx18HGT26WB6G376x/4qjdwIJixksmupAZEm3PIC8cgMKx1R0GD380AK7VhzztrJdZOlHWU0nkj0+Aed0Y32+6AUxB8U5yX3TjupAwR+aIljVP1R9eAD1q4ZXsfh/ODsVauxkpe7kofTHNAz+rAaOzgKjlWuBfMBcmsjzXLiUx9GUvQH4qpRECFVmSUK2kdQ97Emosm5axTiPh55PLTe0MDmBFetHSbctUprG3OsgyldgXH3eiHZ/sBqWminszWrp1KkC0hR5ienirHv+l7m69l1aThE75RhR/XPG9xIMKDl4eRDoqT9qvM0b/Ru50tMTUr6fZ8SaSHEY+eHcjpjREyP3cJ0TsdA8UZMPcfWNVpTPhijbUhaSJi8gr+hrRr+CaVRtQjaXkXS68hD59KcXwlKOl4AP788HY6is9bg47Fqumq7YADSXmpsItX9xPXG7h09b+0rnuKkrkxQ2Op6SfctBYPQgqffsIUjLgbrmaZchSPdqL7fEyxBuIk1hxPr1qMQi3F1XdockZETf0B3QSfi8SykeH37sm/CjyTfx+zgiX+25wsc8dOAlc+ISnmgZPT8zRdQOO3aJXGN9Wewl7M2+uThHMZ+5fIK5d4Qp8vNVAG2kKIkILoOTI9nGdZLe0VADlCrmBSBQvIxbcMuJw/eUywsaU2d3dd9V9R1CjhVKa1+zUlFLoMZo6Rr0OM679NwbubrsWesapjwNA/GwLYFZ0af7a32GXAAODflHmk2NuqZv0Jk7j30Uki3JNKon+T7d3opIh6fmOinj27w5zcCYyWZcBiYYNXNz/iwK6pXWRYV+WsRXVZU1MFfEVeda3i5qc7cVDFFcTehviwMfTGvdYV2XfwFseDUSgAAAAAAdHAGFMaj7pBBNDPRD91Z0mbdNPm8SQkkYA69NShU7kgbnG56yDW+qeligsx4Xfhv8/PMMtjEgYAJmPdo4i1mWZ+7Etnye8/QCGcWAIJljDiT7Rv2sY7v9kwkUEppvFD6v8Z366lLFcVyca1PU1tZZgRwZHFpNMJk9PlEMCxo/P3HKu/abgS4Nap3ln2TRp98jGS8quIiRP0HZLKoG9Unbsz+oFJ5GO6QMJfM92hRXI2Lkx3O+7ry5LuwDor5CIUErSnZopS5FkYfGrf+xGCtWv+mS+kPtUS7k3vgFh23Qupr1eoKBZEDMa1hTEaQe6RKrqJk7a1a5htWcpJWO7vkEXT4hy7hGoZ79fhHX1Q/W5l7vvVvpSOTFhXyZwXUlLPSJCODfuCnS+c31Gi31bJSNmyOlJFuKmU63lZxW1xN3T6symeH0TiuFHU8efQal1Z2yYn6RT5Ey6Xo+p+jhg3TKHXJ55rnFMaKGs7+5iyYPogK72dr0hQ0bALlMLlz2pjTOcq+EpakLRLoAwIzwf16sV7Ae4Xm/cTG2qh5cK+Ow3J4oQFTQLXjdO/AxVJM9focGxmGEAB3oy5aUwOm1z9BSAHDrcqbQLrOLd1WFycB37dzcwBijD9Nmo7LSFVO7lVLECwgxbP3Mg9tsTbWg/UpnhduB8MKh/sF+0X5aEgv3PHqnJs0+NIw97tCLiQa+W0wI1bO53ikQK3vieo8joFho2PnAdiVh66qLCEpVm22kQTxJuryxowb6UQYfiPirymzXXjo8SOoIykF9MD459G3q1U+Pr2U+qvwCmMFG+QAcZxw3MhWTZJ1EG33wkt/iQtptf3/SWBDJvMON0pMQ7ExXRyNDsQfNLT0GjXnVoEcSZ/8i4/5PszmT33KztkgGcb3VXGshN15EWOmwcWnubbQDn8oFvlcQyA5PfsMqZo1nr/Nh0B0Ti1yIC+nXU6/8lKDnrueQDKuWMn/ZPQmWqQ+H4rgL6epzvHQ0aWoSQtAPDxsmX4sZ8xREtGZHPE987PFrV7p1Yn5hB0hFfKi7CaPpflljiRh9Rv3o44qOK5rBGaE3fWsGN3JWCa7/7KzoR++vhilXSaamCpfgWZlxxhrE1NcOpUMM/YVmQ0kkMZRXMwqeGxXvKeWGV2Dr9+cSBwog4IkUATN88CjGZd7D8O3cFnW5IRZE/lJUnF0EaUXhQgQcTr53bLjttjF2iMZ8sQxure+aM5dedMJMF0bveoXoYlFeAEuAFHnFlgOvfNFWLrPsIFGVGDkvU0qnGMrl49pDlYtQ0CFyiBOQfUjJhhljxnNLJb7Kz3o5c311cBK3pDtlxjq26N5mEcOiv+0hzwjgF1AEVY7r7aSj5zybdy+7Ob69zBnPOrnWXmTYt9YYqokCtsSNjzIw5Vif3qYATRTuwJs7UifJnIke+KbUkB3Nvqg0ceBAwts7MMRqmHSYqbYvVPIQpu1Ij/OP3Gwnp19Sd05zlArFZymiAR/LA0bfZiQgz7yQJocuEMv69u2ZFdDfJmTINZtB81uStxk1J2vrVOZhcl6s9dRFMHnEleAcTcvkhoKTja9B0j2a0YAcXwPD14li8tK75wMAfEWqPny55c4Zui4A8Qpfu9XCKPwtH10iSk8g6f3D3xSgEOVfczj00xeTu7wleLOJtsRxSoTRFYwcmAcAqtsKYfsGjWSyCl7csAJFAQVCa0D5aEMhll1lMNHgkoPLhg5nIbTjovzZtTzOFvoXHelU1VKQPvmCjuABtMXEBSmLg+FAhplnBpxS+N7H7vsSFRymo8CvibuddIWz3faiVa0ynnxwGZP/AHIvTQ3AhhnYILi7IPOJO/5sFM0DvI0U6bJKzIMNsD2YlYAlUmwhu4U2gPG0YW+3Cl/0qDnUrUK2mAHYklbhuhwdrlsWH3z7CAS2iDO9u2i44Z1F7ECd12+3FuPEjtMuZtaUD9mbAbIW+M4xzO+vs7UDbp+C2+s/yaL0d8v3lAw7LPPHiY/wye3BWGgqO2Jw9p09Rcr2vOGMGUpQJBYV/Jj8C81O/EjKqMIqNcuBdIOuaimCwpMwmGahZmLYJImmAq9fU3B3yfgVXm2o+GiokCstPXvRtMRkLw54HZCuTddd09CacojaiLkVQZVtvbyyOeP1gVv3utHJpnCLscJfjkpPgw9oOvu4hD+m6hMrO/mybB7ePTk5q3dfP1dru8feVrdKpZeypqPa91dK3y4t+oxjPCsWxChpVi8pPoIagiH6jgiLmXuIHNmAj9k2AOcWPFtKqwArQ6ScpVD/RAJLpYzjl9L/d1JrEZkcGj66ienZf00cEgiAo2rHdb3blQnyMzHGOISDBb8nwLbFIwdNRKJ+Nyv1B4YHYF87WQmklhAiMJvlmWecd2MzwDgLw9MoXzoJaUFU2C9ekrMUqpQ7UbleHnFmbJo0b3v4DM5VtJyUMhPg6loGlzbmrhCF/toV+kJZrctFh09OvCZg80J7kf4he0kEp6HAPk7jCnty/dYH++3fck3hqjv7p4CRIg+21IJlBZ6gcNNVWwSqqeZvVYoeHOjy5qa4CdeMiEmQBWC8qGzcGmH3k9XUb3b30Smc6iu9AjkpBVC+fqMa2MGzFj7tiv6qhz7f++o6ScXYJKp2YB4Uf7DAAkxbr0LpYOzBefhc/cDQEDYaZZhBlBahWMUgZWl9OR2FFoB1NSMqbMCXmnos4oqooTZrQ0rsAB4fb0lToHpTGD1pnDzf/xq5F+jvK2tR/WmcDn4Dzw078DAFAQ8d+FeWfaOq8SD9fEZYQSzrSi+/mpv7NUd6wRQ7GwyqckMaUy/nOovei/rhFhJ11Hs9+HI48VMcnEzmEQJp07cHNHpcjz75N0ouT/Jk31xCrCEbxGP84IZe+NSiH2r95tIWfbxu9t9DhzZMdYVfjxv1naKbjQXgAFgsRRnOYCovOYHM3Um15DKARSaSn4cffwAZi+jG4Fw5rhnHBgyJw+9ItvoxgIueJENfuK0pCdzxFlwWtkIUbMkECxsIX81mNWQ1Z+Lsgx0QJkwXAp9aYBR6rjEBd+DaOcujfeQy+Jf0YMWU122H6qXHLUZW5kkMcWVPMMPkSIC9cd6RH8MiRHjwbcZasbJ6bqmZY6YWfToyA3IAAqJ6wY9wVBEIkRS/G7+4xKU4tZyP1gaHRAy++5ZfL9cg9XMTC6I7Sx42Ssb6A1swE+ga+ZDdITAJXxLhR8xsc9NFcf2rz7Egt7dra7LlV2kgANKAnS9iqGvadDhhoDYOtoK8+Oq2EOjZFy/zLylHIqdSykEnAu0WClWxYSYLMSmBEl1JNnEHoh2O9znD0JNIOH3OduRCQLygbA3LxOIm8YVCGPcwIxQWArN8gQMVBXOpJr4LUZBSsWj280oRjV0Em2O+h2SYZ3oUeYzZ8/9HvGNpEUdvGAtnZIVY1OwI2MDpYoPU8Jzw1Hh4JX0RllfR3NenSC526ZyfAqSgo+ociF1OaTYJwzrQhXjrEOIshu3tPqbLoTkxdv26/QKTFCDAp2bYtVScH1QmIHO3VzMql9w/ZalDkcII5JAYHcHfrBPhoY8qe1DZf2a4SBTirVMJzp41D2ZShNtBvemnRux+Aa9sE3Rde2gw1TV9S/ug5d+fUdFt68dR8kQFknL3RwNhhCr1yJq+SQcJv/b+7EXJjPDNXPkNaSAPihG4fvP5SpMdDeno0Mi6UD4dvq2GZGXc4zTyY6w2Nwtm9hqTLKJhcO/fMxOycLAl/hxbbTXV+D3l0jwXNFSbfowEC0lziph24BPAF+Dv7CaSHNeclGasVQjo1EL+YHVIgNw6aeZ2Ha3/EaVESmXIXPYEyB/YDtnCcv0zs700yv5LlYeF2JCBCiYMZwQnQpd1YI8b/nA6ESx9sSinCiToz1su1LUkM6f6Ko7J1NnCOPqkB+uUQTPY9usV8mo/8ifAKrzx/W++tVHa9NZVCnWFW4VUnm/BtTOsRn6R6GnhmZpTlPVrHzqjUP+hvcc3qgZmPvW4oRhtPhGNCwi7YZmUn+pfN75w7TJ1HCHMzyoeF2FhbgDhIeH0MH+WggWX/TxERC6PC5BKhUMTMT0fotJUJNtUFfxGdm3Y90RlCMb4uCUbECJTCh+uOdye7BNZAQ465pdMniMfetjk3zEj1U0QKiycYKIxO+YZO3AuLFD2JHxUcb6qco3zsLywAL5SRnzEWbUD71qInrXP9ZiKYTujXH/zlXEMIzXpZQh9Uo3mJhzuQBeIX0moApH3aJ9RWZAewtnISPnvBfSK9G4VfbBtacoq9n/TLRtYRtuiyXCIZk95l7dTRaZCg5ehdPA86rjntlfdjsJKbJsJ0ZYLrLeSiBk/z1PO2ieMVWtoAEKAvbE/qgpHZvsH7mIeyqwMkL+obshyafnRiDQIF3N8wUwVAJrBu7+jBXhenXLvgCqmIDO4bgwZ5Jz7aFcjUlJcOhstKbr/EKoFVPfBioOtYf2O0aSz0gw2yvPsy5YRBVvGS8Ppo99KQvnimuXyIdDiPVArZLn4CalfoqaI76NuPXdRZwPhNMEh2j2Em524QwF89mXIDKsKiW/t4vg+4Pdf6f3sDZYi8FRk1csy9Zufhx1hjdOLqWGy2D6ZypITaQzpMjNVDECpEg6+gPZ0enEiQ2AeIYTyq1y2KbRd1gCEkIKlNRcQQE4X1YtkwtL7OH//XdK0ft3GkVu1bYMnJh1VpOX7wg/XRKlu++0I0KAmpg2Sy1TDD53R6w0bqNBFYnHMAg6CsTT3V2kkCLhPX4722H1ho4dpd2grU2QC5S9LJxEhsitrzIbNOUQDcoaK3/kq7qrcWQm8Jb6q4tvGxL1E8MeIxjD2nAkMrn11XO/7fo/YHjOKP+S0WyimczT9uAeXpavE32hxZC+PvT3AaeR8SbZ420ydYBVc3nGWAOhu706OHv/n1nSY3Ci0PsvN53ZH74Fo3GLXPhJSaCAKHldyxPGR4YhP2iJN01A2Dsv2/Fh8OFq+qZPhJ4R3AdeHBdwLdmx8CoL5JkwHeVMkXfhNAKtn+TIUYjSBKL34AlQhsrCziQXnsvdS47G7o9w/jNma+3hV3GjhS0mHkWsE6Xzm7wX9RDBd17JCAsm5faFcM3kr0oE0rGnufkuPvand+SgHcZ3GuN/y+DuNmB6DuJZ+QS9kraXBoXwLQ4sUJI4wHCVAOsJ7yZD2mfqVcQURIRUBNELnYoGUl+FKpVX6J/80DGaj47gtUkMeJeNe24pG29ZECiqnm4OPSStPAxq2yKBagtqTHVzoY0UGBm67hU7FgWTiu3NC2xgiHrUhsliieGgmjOIz6SI7XVeJWfH2MUHY8LkBAlefqKEuCchXMTDGf1MjshfzckA1j3g7ENXnmGYbEMT8dpkV6O+Wjgi1TXufvc6euPKh47U0hVT07MbxbWitWE8CuD9EvB+tVkh65sh/iuMwP63oXTlm3tye6Po8PDm6LW3RUG09kxz4inqAXVh+pZOm6OhMccGND9r5Oww/bQ2EuxTEjG1h8iZy36QyvvcbVuecyJTr7zhzv5S7TPoMIfue3qRMezLu841o/q8kexhKM4WVOLMafWU789DD8AEeFpMzUg2YyZRcLxPdOqdfeGMiABDwITIYHOAw6LhXma7dTDpXRcEZYPpLkGqlN+bqZDYWgikMI2pAGGzAXm/1+vgshUl/+zNmlJbrTyziXfo59KM+/1tINjSOkvfKRJvFUfszxdIDDdz/fHOPVXBLP6KQ/9+u4ZxT8YaYtnhYNBiIkiFGHHKd36xA1/r2PdE+Jg8Pbs7n1xd0E3yFKBx8Cx8CUCDPsL3/Iherwq1RD0FoethvS4spz4UmVlxoXgD9Xa8vg316ZMoOtDRXDKxxCcLZms93fqc3EGWxpMbP1J9crUtxalB8JUXgYRduAphXc7GN9q7fN+/tVRcjGjDNbn09UN9LJVPSewxBtXNAvylj4Y9Vy39ehrfhuwc3Meto0YExbEImNqXuMTq/cHA9r4jW9UGilCEipgcyU/meRIew3q4yWlYtpNgduUUdJ5icAAABCopa+AILwNyfV2Trc2TXKKw6SazHbg0Q2RS52O6JPZpgFGLxJRcn0K4qo96R7HoXcTNMujwiQXuA6r4Qmf8CJi/kV9m8yOBhsCH8d8O2OMfma2fx1E1fIsL1XvmHgG7kgbCoV64v0cJF8N4w2/mFMh9BgsZL+qXTy17XIB+3MQYiscMmdVc1w6tKWCu3bAvQHBOkYC2sZtxJhUKMcwewxg5mrD3mwyavt3lF+rGZX2kDNSFWRTbt09WYmyIo88xpH8PO68OcZKP/mDd3Stnxl3aUwI1vhQ++iQx3XK9Zh1+SVpWtNfHhVNPtnzlm6JNEejIggVg/iJmGSMa2QHd3ntf5/XeLojl8AiZNVDlTR8AJt6rRJK57J26c8Rg8okTeyNGxze17luTRNhWwsFPSWCRXqemWWLhAyiKyY/on+wrZBp3UxPd/pSd15p5KQQpbsygyp6hW/rsXffOC4T9xMItYeiQ2HfmYOKjyZ8TQmBV6P8HDDG2U0sK9HAji6dGGpcjj5jSJSu5ztKF20Jnlimv7CCLCw8AogPc1T7ffixLEfmu/+KJjwoQAD6y76IbusEc7a2dGznG+E+ZdrO1ojfIz7fRpAxlVOvgplXDSDCypX61df9DyRtJ4ckQx9ZsMLndUGdUpaZ83HqfpocU0DbwOQIgF2ivEtOk7HffkzZAAACSLjshppEGPC3i7RFuCFIBuLUCR3PCjxVFOU+CkLMt9Vdu6hqbjePVVr3BzvRYwRMpwlUtaU2C6OLer03+Wg5RpAFIgimcvkJ1M827vYOS91qqDFW5uw3Kp1MFoLHPnff7b8Gq8JOe/w4/zkRMkiOhvtO27w8+pg54OMhbzzWH401BGcK7rX77DEbZ49Lqato4qrFj6cI8NrNMaIR12g5uee6g8n81yyyDaJcTwcpgTbAksN9slFJoXK/0NA/0p7D8ZwHLiY0So+Her8DjBXWPlAax954nKwRUx7dOOLipZ5ynC7WR7ksg61ERteGtCKGmOUoieu+xD8f0d2u/Zs/WttksPdWB2ySPzKjZElE8iTqHA0XoR5y+4XH+7T0RiB68odKfqm0fwzhHN2me0YSzH4MvhMiUlcgmggkr1rBmOYFPOOt5ImYdq4AyfPLvZ2TZvVRjyVHsetFz3gSg5SCU4cFfzJQuAHoqNV+39XeVkkv9fq0zX31wKmVcKIeSkkahuaxgCu+++b9UcKbexZpPH4HJgQ/3Z6h0Da/7nGLHG8fbYWFg49JMTS/ZJmgDx4iptNtpnb23BJBzH7/g7O0+dGcqhRAmIGwmsHEIe2uQkj+XdryPVriNmMl4aaEqHsM2AkTXf1qv5/QmibOccBFVUi5/UkdCI9kdyNhRgpPV098nF9APk/lYjtXqiJfghZ6M/oYGglvDZ1h7SFVG45fAO6xnUmiM5thCsIkS6bfp9zI2yrtNlf0cQcvdpv5o1dKvD/511HYvV+PBqrhbTRBwrhzV1mnayT523kgrdrEZcCQ6zbYwCg39KA5J6+uGROVme6B4+IlKGPR/DhhQdiN1k6we7hqCOnnZUdVrPVyH1ivB3WbsJ9NBUZzkvz7P07NJ3nUjEabvgXixQIpNVLsCSVUfyVbyEkPmfT1YOmliHYTDfZKKOss4Yp53F1qjKS4BsMMqrw2XotJurz6dGqus2cf4AihuXb5pog8usqhc+k3oLVx3ZgWuTLe4gVcrjCIblwUS+dS06E8kzEsVTuJyHcTvprb9tM+L7/OjRDr1QFlMvYFI9IhQUukqsHBR64xpein4iqSHJ8QTrkgkDyElDr3zlWfsJE07f9is8tMKCcbhCq1xYtgnmuwf99a4fbbowGVWcZfNpm7TqEQ3KcITxy2a9V7Proahxhad85EKlcoEejfSW2KvUk3gHoiHlIDwt6KJNXV7lcuMMcRER3Tineh3B6l90a8ifxhLV7M9ZQL9q6PLAwqIO5qv2CtjjAFeHmoG3tymcAaPoqZVvIVzFzFIx1V8lV7Dse8By+Jtl1bxY1/MsJOhgOyckTez2dBJYhth30wFzw/krLObBU0QVgrgnpPbfG9a76jitmAwqpuZE8Sx+QyFJD0USRHlcS5xo/eXo7zUO+SbZXn+mWJKrkVd2y2Yb7kkgSbVZNZ+JSlXT64EYRgaQOCVGca321jJXwJB9H9xZq23Xx4jitcYuUcfWYPu+n8ndr7nnm/8YpyZ+a7qJzezrnBqJ4YsOad2gpALeF5Uud19AqlrmD0BpyCzIvNUonNcNpRbk0guwrnuFmFzIYOnUUkuax0iLBec+a78y3qtr8K4VF83BKj8k0NMDebYNlCZxgB/p3t9pPz0d0lOi++XuEPeF2ylV2Ni31KZmm2KrY+TaGKlPo78z1JIvFrRDeeY+N371Prw2Ww6Fj2DeesqFWbRR1lVI6iQRI2zSkVrox0mVkrKkzX9HjsDVKpRSfdNsQAIH69CDFDxS6LpV1AebaNhdsftPmJ130D9rN4SPKd8hWR1MDY+gY6KayTIsZ1x8A0VDZ1Puo5030NMS9J/ZpKth3NFhQEuNkcbDrE5oIvRO0FyviI0yAOj5jtBhEeWttT5XZgxE4EsRAdinaP0ukqnQt7gdPoQSclSJfkbgPJc+MDXST2lYXS+DWBOIkV89arB7ancZst2rylJlPnSK6YLQPhNQzKaCSoiXbhXPEy/KBxQhdl6Mb0VxOaAnJc8ch7/8+/YTQ90Su+e7oiGnMTCCh+HIXA4tObwGfV0NsF4Bjv3v50/45h2nUQerqzWcygxr7fCVFQUwuASDPEVpqMx0Y0taVh6ixgaYwKk7SVwc1iFB33riAp+vIZ/QgoiGb4LI0a3LKME4P46OohGSV35CxbD+qMBJ4A9busYNLOt4etFCi0CyFknKs4JAuBAnPU2mq+36RtxgvkoDMS9WMnJ3ESCNaY4V4VNjadq2Vfz8yAapzYIF+u44mhgUwRtsEXXG5VoEeS13kI1cbPBcSumRyLaFqLo2LgkB09LIf6+XVljDJKTav/pOKCeFgNES54e/b89gfyI29DOWHIeITSdh309SwoseQm716VjKN5yKEefc/1bc9MaioS8rKePWSWeBlgK9Ad8j9z3Oa5NrZYLRSyqtrrR+xEpiObCWnCS0q6ED4kBr8SK3PgD+xJu1+JvfhK0owoDqfRowwcPOpDKXoun2xS2laKW+e80Ulu1vcYVyi83tVq0DtxIf+zaByq2rx1vdUycEpiLaRxYzH9Qm7rlVHPBnvDZoCJckY/kxMH6wv3Y8PB6dAmuDFhNg8c3yGeRQpq6uHt2YXa28Jtq5MCCFc0QEWUoA18Pvqr6wF0brxATW8MJbLwBzZDOOOyeso9ldAg4z08ah9ZJXmS9R6pvs5W8I0Hnk9Xc6oJxOi1M9HHcmxSw0MC605Naz854bB4JBK69tYRmXKjuxAh3v/bYDr8mqVeW1Gp+1q3eLwlACQWwIlV5F7ne+61KcW9j+72elgmu5SUIxWH5BJZX7EgKl4rhu5GnD6nka0BNXWJl955HqCbEDi9ETKMfw80pr5CRtMYx2hrQV2kiLLlOaijm8jvZ5HdekZadLadp3OnmagXO73qreCS5bK+CdXr6jtBF+jGtLHHbXg0oc+i5nDiQQI0fkQqaHxtHQIedp11rESVUZCkb9Degr4oseNxkEvVnwApTVWUMzoc+3Mb+Nh4z1mn6UFtKnABLN6beQn+uXFItBlFjhYmPREGBMwkd9B2X5zyW4F5J3VB0LS96OpjOxr393LDzCKKzrrmlaTqtqE+NEIBr4FzUmySUyjzMVJxH9PrSKcLn6dLzRiW+EUZobpDY/tgta/ORNB2mJepW1042TSIHKPy9w32j1wEi392bvUEv/AHehWt2DgLIH9DZ48w7PzSY3BRyb4nFlkX4jL4/GqWC5EXn1q6iXkDrQWcvM72thhouX9HH3Xpkya+jt3cU783H/qu5mG9+yYsGTTiyV0rneiU6rlT8e5Gm/JCjO3x226CwjuyMgoJlNWQD0L5sNqyRj5qPXr4WkptZQHjFm2Qq7Dwzyoyq9b1WADz7ti2dkK9ypw7cE3Z8q46QB1DHofDal/CLId3c7u9M46AjEuLQL5OLT3UoK2rCfrE2ipC0m4KYNP0TeTCtpOcM6h5KlTwdWNFqUJET+eZwb+j576ouZOlCP5u49UXocqrF9zjrRsI5U97JzWpR3F/AffPnvaitlfL8TmsYAiQx6NRpvmwBOSBUUQqEJQnFWlPoMcgQ0vyg8FrQo15W298XgqOOlDb/axRZzqWAGKfmqCAWUyHIZRwJNWyvnAXDf8z8Jz7vMpQZuhK3dt2KTSYCNVhqMoAQge+T3xyVc7tMWZJSEpbsLtgY9XEGxjIxMnGxt9LFmPglwzOToR0qwd+vdyymY6UjDV6lQIok+W70CgUoNDojTWw6/pCPqWPGCl06XXGLFCTxyi4iUFCZj3HIvC0eDh6MQVAiDSQ/Qqqi3MLlRpeOTdRF0p2vMRaC0nmuZroEaUYPhnL20nr++diHuOKqq5RYnNDpHV4oiXaV6bSBYfAcCnMOnkqG0hCJu+R/OlqF461E20SIap6JvcfZQjfgnPIHAPfwrOAWRgC/ncCSsdSaWREFUhVCVQ3TeqSlnOscrnsUQcyk1aXXRWV4mnciIA0d94JDWxbHtkOz0v3RKTsrFLF224shivMJBWgM51a7V1Ml+Y+LPchMOUgdXPgBHqwz7MDaiA5LX8lx7dJzTZpHepHAtIK5RwetbbPYKBlc9prCEwZoRkTn4f9KUpH4o/qddB3tX76ZK5FaPUnmHTGSlDL3+o/RqOI57gfC0WaRNmke4svaiWuZw4Krpr8fnC0zIRibDSGgibi9cJtGVuXtHsq1C9STQr3UvaEcvAb1uh2TXrN0f1ANhW2ujA9+ttl4ZrpkyzPBmHdHh+ArOeGwvAn3Sb6fubBO4/IR3a1tb7z8fAzCUAr/CBV+zFMqHaeANwGj312DkLfswi2f0jx01ZmleuG4yHXIufeAocOq8sOPg5PNt5Sy2q+CL2uYHp8vGKjZzm5xj6vgAtePI6sYsIF6YA0Js7X9zXVR7hD60DIQZv7X87hVNy8aaXXpeWazHhhpvuMxhein+H8jI4R5IKHPfRLRoGzLCfqwVuYDA5HOt3AQsLnd0rrVM1eG1rUAeSEskKxE6QBUnicGuhXJ7U/sU25SkQlYauE8P/EGgB4aTKReVL/kjWsKk5iw+DLxMQRcAN/Du0Dn7XL0RgyZDsh1+5vpDE/Zv1R7ClCXK4hzad8XP0zWFl3YKybWixe/jz3b3Ht3gZKP1uA+neL90gnUqVV1GTiC9WXSGEu/Np4NHeFoU0ByLQktaLxRXU96kPqQmFrPO3M/JTCOuIyspGoxvqJ2aT/CXyoMqdQn4xgULWEj0yVpa82mHK433PuWCXTEbEiO+eL72k71CPkQi1aZ+qgSAywH4GrUA6kL5awiIpYo4t7RUOsR6dW/IuneCQarZxA1IY9gA65vNZ1EWbJ+V9mviHIRXuwUZuzK6s0Sl8a3rPa0FyR3MtyLlu/vY2myCOPXNf+yPGGktphtwMWvwKzUv9lSYQ7Qb0R2z6uw8pkgUDW4nOPYEd0ntJ9o6cwCV3G4kJuOOgsSF9wAa/FeUojEnJUawsU13gILXtD78VKhGYrxo+W6sxb/O2UTKbnF4SbCSSZbiPxKD9yiMxC/6wHfIVoM6lJBptLVzmVRNvgfplxi6sA0Hn8iosEYENsm8YqbjmKtjA0ozxty5FLMOBJ/z1BqdwF46W3JYug5hsRR5j68eWICE9c+uCggsSmlQtOAVBHzKjCn3urU0+PEGxoRt8fTN8wWNi84tpCbEnJAGrJsusWgPJnSdxofRHpd6/ZBYgFnlUA6KDwn0ozP0UGK13Dl7xQx9diHUpD2ln0ugHMibeR3OcsFrppp3UxdCl+VKPgBhc0YS0FAtxKdcX63NMabtARbaKUwjBCmK+vNQd7RVBnHn7W7LUnO68WxLl6E9OIN0PjNLMU+wvLqyx1g7BjUMC1Er9vhbGFCgAiuRNia+gcCTWWX6MAfgwnBytnNyiHI1GwDPvyCjOz2f61DR3IGd6hJX3jwyJ2UxZvvi4uGXGncmXZ755FTwBr4+js52CWC+jBvIk4ZJ6ZEINKt0YGul7VrM3LRUo661OM/GsOmLFs84AS3p0lPnr7/rEljHVduvrYcW+zkz8OV4LFZf+Z7Sr4SL1bzzwDOGahHltL6CCXWy9Lnty0Ns6j/OeYDTxzgcoweowkwrq02lQhtJuUSU8FQLJ1FEH1tVaioNvfNTjBlbn1paE8PgOKvQYZYmg1F1DtpBvmKCi0Av1kK63tnKpESuJgOLnWoq6Bq95oYgbY87wPLPj6E/cUdWvNbvbjnVi9k2IwonX+SN5ydfQ8YbCP3e6MsZAD5d+Gi/yxazt/kV27qw812HIevZvr1onjAcVt1mgKXNwJEUMiwXBGHjs9Nnv367s7JNf6C+xadihit6+52iYgKsv1jxhdYgyQZADNSzBQrHeL0/NExSnE7IAGdc5XNqOpv20HbyLFRkCSSLKCGG3YcMlb23tE9TEcLb72ZzQZVqtVYWAZZTs5U54xN2C1LpNXhW7DhGriZoVi9LYCBWINwcAbBJxh2fgIyDVa9o3j2TN+TwPzq+usAM6nzasoZ6dsKjwSSUhEdeagNH4HHzKjWmeJuyZAF2kcrP9ZQJsanWnwARRcmNOJUREfUxu51utAv6+AX/tSNNH3j3UY/0BRDhCdlfhSQaaVIw82qS2/rGABk67ILqWg2JxQqJbts7E2hzpGd43DD1D9t0quO1H+Xn+y6etW9du6dimsHjHb3Msoop6zYWrjGT06JTAMHoV4UqHwN4xOqxnBwp5b+IkyKvL/danPRLzQxORY5TaUAsZYBH7vtb3UAXXnWEO6CiBlyP6PRaJM+Xxk2UYKFx2LNwGbgvBBF9xK95Hhnh735XaQCAM3CFYl5kIMvyxb5/aTYB0/ADUCjn932STK+mGE75p8NWGo+xiKK1pJU2wFWPRX7TwE3PHnBwREL5bZLTyLAskqwac+/Z/3gfcvc3hx+M2dMvsV4bc7OvwoQ6ExKY0c9W+7OobgNlMrmPcbtQFu1pwnGIk2p3aKLY4aXqMIRChi+Lgezg9NT9Icha4v11zjAU6DPjhBqOnzABkzXQBiQjhz2XM5POIJS1AWgpRTBStM4Y9z3URJfejRkvf29kLirgQ4OhSU60C+1Vxt6ClT7TBxAnnYBg1Iqlgt7ZC0hGVUcDuhb54Wx8RxYi000lm8aCwo5c2Uj4fg1GKila1Xj8WgQQ1Tv+qQOYS+uMo4n/QUbVea8VJwirwQsrJoTcT5pScV/8aHCiSDJ1HqFZ5seRMTdw+/x0KBuVNpm6pYOXf4TRj9yti/hcx7VBJHdFQQIA+Md+PjDMbwRbc4MtkyG9Aove76/20wzs/TuXUKU4iy32/mr+byCi2sZ0RwQ3367a3HFNlGHysTIe1pjXL7bfI3TH+pG35dS1KIFn4Ne4rVopkeK6RrPH9RT4wMnbtCFs+ngPOU8g1T06cT74t81Ub/0i0z114cr3ySk6j/gY2SoZvOh4WvsQi6Nez2CHQ6H3J30NA7s3c1gQYEtVGchllV0FXQ2py/uV3VD5Qu8V4H333ZJEOvGlxoModPCInpeea18tYe+68/AGAhKbDHOClqcfwCDEW+CCeLn8PSpAhvt92IFDtGTyslF+g0qNm+CSYaikhk9V5boWWWjnzB4GCV1fbxDGLlhVDgpSyXEAGXMvbvHSAeyGMq9vlFwe1kl67cmA0w9P3fjbbpOL1LOVH+7imv3Wt0Tv9DnRWTWSgI1wrSiZlfYlSokeF2t9r0d8opkwWAAAAAADtfecEyqoInbgT/FmB2yXrcUCeoXQM+cKaMgLVHMTpMs8GC2QbpTLmWDiZfL/uqJmhFG99mqM0Q9JMYgAU2wYLjqIIWRLmptyz2LOcimsxkrLYzXIyHajKNGGZOkbWoSyg847O/oyR6zmdt4M+LFK0rIhov4pvGpRoK0mPp8Oe6WSg56i95mwVLdLyDYw+f4EaZcdicBw+Vfsy5PTLN9EeDulX1ZI0Y5BDUJnW072OisW2AOCqfMeaUfKCVIrK9b2RspUXtO6PEyv8VH7W0v5Rl0KSV95b1scBN0swnxafN5bJXUE0FoGwXCnGS3bI7EQAAAAA="/><div class="fig-cap">🖼️ Direct vs Indirect Coombs 검사 원리 도식 <span class="zoom-hint">클릭 확대</span></div></div>
@@ -2206,14 +2250,14 @@ body.blank-mode .k-blank.revealed {
 <td>脾氣虛(비기허) 권태무력·소화기 증상 + <strong>血虛(혈허) 증상(心悸(심계)·怔忡(정충)·두훈·안색 창백)</strong></td>
 <td><strong>舌質淡·苔薄(설질담·태박) / 脈細弱(맥세약)</strong></td>
 <td><strong>補益氣血(보익기혈), 兼以養心(겸이양심)</strong></td>
-<td><span class="rx-pill">八物湯(팔물탕)</span> / <span class="rx-pill">歸脾湯(귀비탕)</span> / <span class="rx-pill">十全大補湯(십전대보탕)</span> (단, 급성 용혈 열증 시 과도한 甘溫(감온) 주의)</td>
+<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v"><span class="rx-pill">八物湯(팔물탕)</span></td></tr><tr><td class="sub-v"><span class="rx-pill">歸脾湯(귀비탕)</span></td></tr><tr><td class="sub-v"><span class="rx-pill">十全大補湯(십전대보탕)</span> (단, 급성 용혈 열증 시 과도한 甘溫(감온) 주의)</td></tr></tbody></table></td>
 </tr>
 <tr>
 <td><strong>③ 陰虛血熱型(음허혈열형)</strong><br/><em>(급성 발증·발열 동반)</em></td>
 <td>음허증(오심번열·조열) + <strong>발열·오한·두통·전신통·呼吸困難(호흡곤란)·빈맥·황달·적갈색뇨(급성 용혈)</strong></td>
 <td><strong>舌質紅(설질홍) 또는 紅絳(홍강)·苔少(태소) / 脈細數(맥세수)</strong></td>
 <td><strong>滋陰凉血(자음량혈), 淸血解毒(청혈해독)</strong></td>
-<td><span class="rx-pill">犀角地黃湯(서각지황탕)</span> / <span class="rx-pill">淸血地黃湯(청혈지황탕)</span> / <span class="rx-pill">四六湯(사육탕)</span> (※ 滋陰降火湯(자음강화탕) 계열이 아님에 주의!)</td>
+<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v"><span class="rx-pill">犀角地黃湯(서각지황탕)</span></td></tr><tr><td class="sub-v"><span class="rx-pill">淸血地黃湯(청혈지황탕)</span></td></tr><tr><td class="sub-v"><span class="rx-pill">四六湯(사육탕)</span> (※ 滋陰降火湯(자음강화탕) 계열이 아님에 주의!)</td></tr></tbody></table></td>
 </tr>
 </tbody>
 </table></div>
@@ -2282,7 +2326,7 @@ body.blank-mode .k-blank.revealed {
 <td>만성·반복 소량 출혈(하혈·치질·피부 자반), 피로·무력·식욕부진·기운 없음</td>
 <td><strong>舌質淡·苔薄(설질담·태박) / 脈細弱(맥세약) 또는 濡(유)</strong></td>
 <td><strong>補氣攝血(보기섭혈), 升陽擧陷(승양거함)</strong></td>
-<td><span class="rx-pill">歸脾湯(귀비탕)</span> / <span class="rx-pill">補中益氣湯(보중익기탕)</span> / <span class="rx-pill">益胃升陽湯(익위승양탕)</span></td>
+<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v"><span class="rx-pill">歸脾湯(귀비탕)</span></td></tr><tr><td class="sub-v"><span class="rx-pill">補中益氣湯(보중익기탕)</span></td></tr><tr><td class="sub-v"><span class="rx-pill">益胃升陽湯(익위승양탕)</span></td></tr></tbody></table></td>
 </tr>
 <tr>
 <td><strong>③ 瘀血出血(어혈출혈)</strong></td>
@@ -2296,7 +2340,7 @@ body.blank-mode .k-blank.revealed {
 <td>선홍색 다량 출혈(뉵혈·토혈·변혈), 면적·구갈·조열/번열·변비 경향</td>
 <td><strong>舌質紅絳·苔黃(설질홍강·태황) / 脈弦數(맥현수) 또는 洪數(홍수)</strong></td>
 <td><strong>淸熱凉血(청열량혈), 止血(지혈)</strong></td>
-<td><span class="rx-pill">犀角地黃湯(서각지황탕)</span> / <span class="rx-pill">淸血地黃湯(청혈지황탕)</span> / <span class="rx-pill">十灰散(십회산)</span></td>
+<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v"><span class="rx-pill">犀角地黃湯(서각지황탕)</span></td></tr><tr><td class="sub-v"><span class="rx-pill">淸血地黃湯(청혈지황탕)</span></td></tr><tr><td class="sub-v"><span class="rx-pill">十灰散(십회산)</span></td></tr></tbody></table></td>
 </tr>
 </tbody>
 </table></div>
@@ -2351,7 +2395,7 @@ body.blank-mode .k-blank.revealed {
 <td>적혈구 증가로 다량의 담음이 심규를 막아 <strong>건망·정충·심번·실신</strong> (신경·정신계 증상)</td>
 <td><strong>舌質暗紅·苔膩(설질암홍·태니) / 脈滑(맥활) 또는 弦滑(현활)</strong></td>
 <td><strong>滌痰開竅(척담개규), 淸心安神(청심안신)</strong></td>
-<td><span class="rx-pill">陶氏導痰湯(도씨도담탕)</span> / <span class="rx-pill">加味溫膽湯(가미온담탕)</span> / <span class="rx-pill">淸心蓮子湯(청심연자탕)</span></td>
+<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v"><span class="rx-pill">陶氏導痰湯(도씨도담탕)</span></td></tr><tr><td class="sub-v"><span class="rx-pill">加味溫膽湯(가미온담탕)</span></td></tr><tr><td class="sub-v"><span class="rx-pill">淸心蓮子湯(청심연자탕)</span></td></tr></tbody></table></td>
 </tr>
 <tr>
 <td><strong>④ 氣滯血瘀型(기체혈어형)</strong><br/><em>(임상 최다 빈출!)</em></td>
@@ -2412,7 +2456,7 @@ body.blank-mode .k-blank.revealed {
 <div class="card-body">
 <div class="exam-box">
 <div class="exam-box-title">🔥 교수님 강조 핵심 (급/만성 · MPO · 필라델피아 · 모세포 비율):</div>
-<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:27%;">구분 · 항목</th><th>핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>백혈병 vs 림프종 차이</strong></td><td>백혈병은 골수에서 유래해 <strong>혈액(혈관) 속에서도 백혈병 세포가 관찰</strong> vs 림프종은 림프절에서 시작해 원칙적으로 혈관 내에 안 보임(보이면 백혈화).</td></tr><tr><td><strong>급성 vs 만성</strong></td><td>급성 = <strong>증식 O · 분화 X</strong>(미성숙 유약세포 증가, <strong>발열</strong> 뚜렷) vs 만성 = <strong>증식 O · 분화 O</strong>(성숙 세포 증가, 피로·권태 위주).</td></tr><tr><td><strong>골수 내 모세포(blast) 비율</strong></td><td>정상 &lt;5% / <strong>MDS(골수형성이상증후군) 5~20%</strong> / <strong>급성백혈병 ≥20% (WHO)</strong> (구 FAB 기준 ≥30%).</td></tr><tr><td><strong>MPO (Myeloperoxidase) 염색 ★★</strong></td><td>골수계와 림프계 감별 핵심! <strong>모세포 3% 이상 MPO 양성 → AML</strong> / <strong>3% 미만 → ALL</strong>.</td></tr><tr><td><strong>필라델피아 염색체 t(9;22)</strong></td><td>22번 장완이 9번으로 전위(bcr/abl 융합유전자 → tyrosine kinase 활성). <strong>CML의 95% 양성</strong>(관해 후에도 양성 유지; <strong>음성이면 오히려 예후 불량!</strong>) vs <strong>성인 ALL 20~30% 양성</strong>(ALL에서 양성이면 예후 매우 불량!). <strong>CML 만성기 치료제: Imatinib (Gleevec)</strong>.</td></tr></tbody></table></div>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:27%;">구분 · 항목</th><th>핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>백혈병 vs 림프종 차이</strong></td><td>백혈병은 골수에서 유래해 <strong>혈액(혈관) 속에서도 백혈병 세포가 관찰</strong> vs 림프종은 림프절에서 시작해 원칙적으로 혈관 내에 안 보임(보이면 백혈화).</td></tr><tr><td><strong>급성 vs 만성</strong></td><td>급성 = <strong>증식 O · 분화 X</strong>(미성숙 유약세포 증가, <strong>발열</strong> 뚜렷) vs 만성 = <strong>증식 O · 분화 O</strong>(성숙 세포 증가, 피로·권태 위주).</td></tr><tr><td><strong>골수 내 모세포(blast) 비율</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">정상 &lt;5%</td></tr><tr><td class="sub-v"><strong>MDS(골수형성이상증후군) 5~20%</strong></td></tr><tr><td class="sub-v"><strong>급성백혈병 ≥20% (WHO)</strong> (구 FAB 기준 ≥30%).</td></tr></tbody></table></td></tr><tr><td><strong>MPO (Myeloperoxidase) 염색 ★★</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">골수계와 림프계 감별 핵심! <strong>모세포 3% 이상 MPO 양성</strong></th><td class="sub-v"><strong>AML</strong></td></tr><tr><th class="sub-k"><strong>3% 미만</strong></th><td class="sub-v"><strong>ALL</strong>.</td></tr></tbody></table></td></tr><tr><td><strong>필라델피아 염색체 t(9;22)</strong></td><td>22번 장완이 9번으로 전위(bcr/abl 융합유전자 → tyrosine kinase 활성). <strong>CML의 95% 양성</strong>(관해 후에도 양성 유지; <strong>음성이면 오히려 예후 불량!</strong>) vs <strong>성인 ALL 20~30% 양성</strong>(ALL에서 양성이면 예후 매우 불량!). <strong>CML 만성기 치료제: Imatinib (Gleevec)</strong>.</td></tr></tbody></table></div>
 </div>
 <div class="table-wrap"><table class="tbl">
 <thead><tr><th>아형 (우리나라 빈도: AML &gt; ALL &gt; CML &gt; CLL)</th><th>호발 연령 &amp; 특징</th><th>핵심 검사 소견</th><th>사인 · 예후 · 주요 치료</th></tr></thead>
@@ -2573,14 +2617,14 @@ body.blank-mode .k-blank.revealed {
 <td>림프절 종창 + 1~2주 간격의 뚜렷한 한열 왕래, <strong>上氣(상기)·煩熱(번열)·潮熱(조열)·盜汗(도한)</strong></td>
 <td><strong>舌質紅·苔薄黃(설질홍·태박황) / 脈弦數(맥현수)</strong></td>
 <td><strong>淸肝瀉火(청간사화), 益氣補血(익기보혈)</strong></td>
-<td><span class="rx-pill">柴胡淸肝湯(시호청간탕)</span> / <span class="rx-pill">加味逍遙散(가미소요산)</span> / <span class="rx-pill">益氣養榮湯(익기양영탕)</span></td>
+<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v"><span class="rx-pill">柴胡淸肝湯(시호청간탕)</span></td></tr><tr><td class="sub-v"><span class="rx-pill">加味逍遙散(가미소요산)</span></td></tr><tr><td class="sub-v"><span class="rx-pill">益氣養榮湯(익기양영탕)</span></td></tr></tbody></table></td>
 </tr>
 <tr>
 <td><strong>③ 肝腎陰虛型(간신음허형)</strong><br/><em>(精血虧損(정혈휴손) 虛證(허증))</em></td>
 <td>진행성 빈혈·<strong>현저한 체중감소·潮熱(조열)·盜汗(도한)</strong> (간경울체보다 허증 심화)</td>
 <td><strong>舌質紅·苔少(설질홍·태소) / 脈細數(맥세수)</strong></td>
 <td><strong>滋腎養肝(자신양간), 滋陰降火(자음강화)</strong></td>
-<td><span class="rx-pill">六味地黃元(륙미지황원)·四六湯(사육탕) 加(가) 蘆薈(로회)·黃柏(황백)</span> / 십전대보탕 가 향부자·원지·패모(한열) / 하초 파징산결 <span class="rx-pill">夏枯草(하고초)</span> / 도한 시 <span class="rx-pill">當歸六黃湯(당귀육황탕)</span></td>
+<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v"><span class="rx-pill">六味地黃元(륙미지황원)·四六湯(사육탕) 加(가) 蘆薈(로회)·黃柏(황백)</span></td></tr><tr><td class="sub-v">십전대보탕 가 향부자·원지·패모(한열)</td></tr><tr><td class="sub-v">하초 파징산결 <span class="rx-pill">夏枯草(하고초)</span></td></tr><tr><td class="sub-v">도한 시 <span class="rx-pill">當歸六黃湯(당귀육황탕)</span></td></tr></tbody></table></td>
 </tr>
 </tbody>
 </table></div>
@@ -2922,49 +2966,46 @@ const FIG_DATA = {};
   window.resetAllQuizzes = function () { cards.forEach(resetOne); };
 })();
 </script>
-
 <!-- STUDY_MARKUP_BAR_START -->
-<div id="study-markup-bar" role="toolbar" aria-label="필기·형광펜·텍스트 툴바">
-  <button type="button" class="sm-btn" id="sm-toggle-min" title="클릭: 접기/펼치기 · 꾹 눌러 드래그: 위치 자유 이동">✥ 필기툴</button>
-  <div class="sm-tools-body">
-    <button type="button" class="sm-btn" id="sm-toggle-dock" title="하단 가로 배치 ↔ 오른쪽 세로 배치 전환">↔ 오른쪽</button>
-    <span class="sm-sep"></span>
-    <button type="button" class="sm-btn active" data-sm-mode="read" title="일반 읽기·퀴즈 클릭">👆 읽기</button>
-    <button type="button" class="sm-btn" data-sm-mode="hl" title="글자 드래그 형광펜/빨간펜 밑줄">🖍️ 형광펜</button>
-    <div class="sm-swatch-group" id="sm-hl-colors" title="형광펜 색상 선택">
-      <button type="button" class="sm-swatch active" data-hl-color="yellow" style="background:#fef08a;" title="노랑 형광펜"></button>
-      <button type="button" class="sm-swatch" data-hl-color="pink" style="background:#fbcfe8;" title="분홍 형광펜"></button>
-      <button type="button" class="sm-swatch" data-hl-color="mint" style="background:#a7f3d0;" title="민트 형광펜"></button>
-      <button type="button" class="sm-swatch" data-hl-color="sky" style="background:#bae6fd;" title="하늘 형광펜"></button>
-      <button type="button" class="sm-swatch" data-hl-color="redpen" style="background:#ef4444;" title="빨간펜 밑줄·강조"></button>
-    </div>
-    <span class="sm-sep"></span>
-    <button type="button" class="sm-btn" data-sm-mode="pen" title="화면 위 자유 펜 필기">🖊️ 펜</button>
-    <div class="sm-swatch-group" id="sm-pen-colors" title="펜·텍스트 색상 5종">
-      <button type="button" class="sm-swatch active" data-pen-color="#dc2626" style="background:#dc2626;" title="빨간펜"></button>
-      <button type="button" class="sm-swatch" data-pen-color="#2563eb" style="background:#2563eb;" title="파란펜"></button>
-      <button type="button" class="sm-swatch" data-pen-color="#111827" style="background:#111827;" title="검정펜"></button>
-      <button type="button" class="sm-swatch" data-pen-color="#16a34a" style="background:#16a34a;" title="초록펜"></button>
-      <button type="button" class="sm-swatch" data-pen-color="#9333ea" style="background:#9333ea;" title="보라펜"></button>
-    </div>
-    <select id="sm-pen-width" class="sm-width-sel" title="펜 굵기">
-      <option value="2">얇게</option>
-      <option value="3.5" selected>보통</option>
-      <option value="6">굵게</option>
-    </select>
-    <span class="sm-sep"></span>
-    <button type="button" class="sm-btn" data-sm-mode="text" title="원하는 곳 클릭해 텍스트 메모 추가">🔤 텍스트</button>
-    <button type="button" class="sm-btn" data-sm-mode="erase" title="형광펜·선 클릭 삭제">🧹 지우개</button>
-    <button type="button" class="sm-btn" id="sm-undo" title="마지막 선 실행취소">↩️</button>
-    <button type="button" class="sm-btn" id="sm-clear-all" title="이 과목 필기 전체 지우기">🗑️</button>
-    <button type="button" class="sm-btn" id="sm-export" title="필기 JSON 백업">💾</button>
-    <button type="button" class="sm-btn" id="sm-import" title="필기 JSON 불러오기">📂</button>
-    <input type="file" id="sm-import-file" accept=".json" style="display:none;"/>
-  </div>
+<div aria-label="필기·형광펜·텍스트 툴바" id="study-markup-bar" role="toolbar">
+<button class="sm-btn" id="sm-toggle-min" title="클릭: 접기/펼치기 · 꾹 눌러 드래그: 위치 자유 이동" type="button">✥ 필기툴</button>
+<div class="sm-tools-body">
+<button class="sm-btn" id="sm-toggle-dock" title="하단 가로 배치 ↔ 오른쪽 세로 배치 전환" type="button">↔ 오른쪽</button>
+<span class="sm-sep"></span>
+<button class="sm-btn active" data-sm-mode="read" title="일반 읽기·퀴즈 클릭" type="button">👆 읽기</button>
+<button class="sm-btn" data-sm-mode="hl" title="글자 드래그 형광펜/빨간펜 밑줄" type="button">🖍️ 형광펜</button>
+<div class="sm-swatch-group" id="sm-hl-colors" title="형광펜 색상 선택">
+<button class="sm-swatch active" data-hl-color="yellow" style="background:#fef08a;" title="노랑 형광펜" type="button"></button>
+<button class="sm-swatch" data-hl-color="pink" style="background:#fbcfe8;" title="분홍 형광펜" type="button"></button>
+<button class="sm-swatch" data-hl-color="mint" style="background:#a7f3d0;" title="민트 형광펜" type="button"></button>
+<button class="sm-swatch" data-hl-color="sky" style="background:#bae6fd;" title="하늘 형광펜" type="button"></button>
+<button class="sm-swatch" data-hl-color="redpen" style="background:#ef4444;" title="빨간펜 밑줄·강조" type="button"></button>
+</div>
+<span class="sm-sep"></span>
+<button class="sm-btn" data-sm-mode="pen" title="화면 위 자유 펜 필기" type="button">🖊️ 펜</button>
+<div class="sm-swatch-group" id="sm-pen-colors" title="펜·텍스트 색상 5종">
+<button class="sm-swatch active" data-pen-color="#dc2626" style="background:#dc2626;" title="빨간펜" type="button"></button>
+<button class="sm-swatch" data-pen-color="#2563eb" style="background:#2563eb;" title="파란펜" type="button"></button>
+<button class="sm-swatch" data-pen-color="#111827" style="background:#111827;" title="검정펜" type="button"></button>
+<button class="sm-swatch" data-pen-color="#16a34a" style="background:#16a34a;" title="초록펜" type="button"></button>
+<button class="sm-swatch" data-pen-color="#9333ea" style="background:#9333ea;" title="보라펜" type="button"></button>
+</div>
+<select class="sm-width-sel" id="sm-pen-width" title="펜 굵기">
+<option value="2">얇게</option>
+<option selected="" value="3.5">보통</option>
+<option value="6">굵게</option>
+</select>
+<span class="sm-sep"></span>
+<button class="sm-btn" data-sm-mode="text" title="원하는 곳 클릭해 텍스트 메모 추가" type="button">🔤 텍스트</button>
+<button class="sm-btn" data-sm-mode="erase" title="형광펜·선 클릭 삭제" type="button">🧹 지우개</button>
+<button class="sm-btn" id="sm-undo" title="마지막 선 실행취소" type="button">↩️</button>
+<button class="sm-btn" id="sm-clear-all" title="이 과목 필기 전체 지우기" type="button">🗑️</button>
+<button class="sm-btn" id="sm-export" title="필기 JSON 백업" type="button">💾</button>
+<button class="sm-btn" id="sm-import" title="필기 JSON 불러오기" type="button">📂</button>
+<input accept=".json" id="sm-import-file" style="display:none;" type="file"/>
+</div>
 </div>
 <!-- STUDY_MARKUP_BAR_END -->
-
-
 <!-- STUDY_MARKUP_JS_START -->
 <script>
 (function () {
@@ -3452,10 +3493,8 @@ const FIG_DATA = {};
 })();
 </script>
 <!-- STUDY_MARKUP_JS_END -->
-
-
 <!-- COLLAPSIBLE_HEADER_BLOCK_START -->
-<button type="button" id="hdr-collapse-fab" title="상단 메뉴바 접기/펼치기 (단축키: H)">▲ 상단바 접기</button>
+<button id="hdr-collapse-fab" title="상단 메뉴바 접기/펼치기 (단축키: H)" type="button">▲ 상단바 접기</button>
 <script>
 (function () {
   const KEY = "study_hdr_collapsed_v1";
@@ -3475,6 +3514,5 @@ const FIG_DATA = {};
 })();
 </script>
 <!-- COLLAPSIBLE_HEADER_BLOCK_END -->
-
 </body>
 </html>

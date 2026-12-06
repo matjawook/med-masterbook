@@ -1,7 +1,8 @@
 <!DOCTYPE html>
+
 <html lang="ko">
 <head>
-<meta charset="UTF-8"/>
+<meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>신경정신과학 기말 정리본 (9~14주차)</title>
 <!-- araseo-fonts-start -->
@@ -1611,6 +1612,49 @@ table.tbl td {
   border-right: 1px solid var(--line) !important;
 }
 table.tbl tbody tr:hover { background: var(--surface-hover) !important; }
+td.tbl-group {
+  background: var(--panel) !important;
+  color: var(--fg) !important;
+  font-weight: 800 !important;
+  vertical-align: middle !important;
+  border-right: 1px solid var(--line-strong) !important;
+  min-width: 88px;
+}
+td.has-sub-tbl {
+  padding: 0 !important;
+  vertical-align: top !important;
+}
+table.sub-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 0.84rem;
+}
+table.sub-tbl th.sub-k {
+  width: 30%;
+  min-width: 78px;
+  max-width: 165px;
+  background: color-mix(in srgb, var(--panel) 58%, transparent) !important;
+  color: var(--fg) !important;
+  font-weight: 700 !important;
+  padding: 0.36rem 0.6rem !important;
+  border-bottom: 1px solid var(--line) !important;
+  border-right: 1px solid var(--line) !important;
+  text-align: left;
+  vertical-align: top;
+  white-space: normal !important;
+}
+table.sub-tbl td.sub-v {
+  padding: 0.36rem 0.6rem !important;
+  border-bottom: 1px solid var(--line) !important;
+  border-right: none !important;
+  vertical-align: top;
+}
+table.sub-tbl tr:last-child th.sub-k,
+table.sub-tbl tr:last-child td.sub-v {
+  border-bottom: none !important;
+}
+table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 
 /* Tags, Pills & Inline Highlights */
 .tag, .rx-pill { border-radius: 2px !important; }
@@ -2043,7 +2087,7 @@ body.blank-mode .k-blank.revealed {
 </div>
 <div class="exam-box">
 <strong>🔥 고전 치료 기술 · 치료자 태도 · 동의보감 3대 도(道)</strong>
-<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:27%;">구분 · 항목</th><th>핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>성제총록(聖濟總錄) 치병지술</strong></td><td>긍정적(욕구 성취·생각 교정) + 부정적(악심 제거·두려움 경감).</td></tr><tr><td><strong>영추 사전(靈樞 師傳)</strong></td><td>개지이소고(지지·감정발산) / 어지이선(보증·암시) / 고지이패·도지이소편(설득·충고).</td></tr><tr><td><strong>소문 이정변기론(素問 移精變氣論)</strong></td><td>폐호색유 삭문기정 이종기의 → <span class="red">환기(換氣, ventilation)</span></td></tr><tr><td><strong>대의정성(大醫精誠)</strong></td><td>정밀한 마음씀, <span class="red">구하고자 함이 없고</span> 자비심·<span class="red">평등</span>·내관·너그러움·형상/징후 상세 살핌.</td></tr><tr><td><strong>양생오난(養生五難)</strong></td><td>①명리 ②희노 ③성색 ④자미 ⑤신소모. 도림양성(12가지 적게).</td></tr><tr><td><strong>Rogers 치료자 3태도</strong></td><td>① 일치성(진실성) ② 무조건적 긍정적 존중(무비판적 수용) ③ 정확한 공감적 이해.</td></tr><tr><td><strong>동의보감 3원리</strong></td><td><strong>염담허무(恬惔虛無)</strong> · <strong>이도요병(以道療病, 선치기심)</strong> · <strong>허심합도(虛心合道, 형→기→신→허 순차 수련)</strong>.</td></tr></tbody></table></div>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:27%;">구분 · 항목</th><th>핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>성제총록(聖濟總錄) 치병지술</strong></td><td>긍정적(욕구 성취·생각 교정) + 부정적(악심 제거·두려움 경감).</td></tr><tr><td><strong>영추 사전(靈樞 師傳)</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">개지이소고(지지·감정발산)</td></tr><tr><td class="sub-v">어지이선(보증·암시)</td></tr><tr><td class="sub-v">고지이패·도지이소편(설득·충고).</td></tr></tbody></table></td></tr><tr><td><strong>소문 이정변기론(素問 移精變氣論)</strong></td><td>폐호색유 삭문기정 이종기의 → <span class="red">환기(換氣, ventilation)</span></td></tr><tr><td><strong>대의정성(大醫精誠)</strong></td><td>정밀한 마음씀, <span class="red">구하고자 함이 없고</span> 자비심·<span class="red">평등</span>·내관·너그러움·형상/징후 상세 살핌.</td></tr><tr><td><strong>양생오난(養生五難)</strong></td><td>①명리 ②희노 ③성색 ④자미 ⑤신소모. 도림양성(12가지 적게).</td></tr><tr><td><strong>Rogers 치료자 3태도</strong></td><td>① 일치성(진실성) ② 무조건적 긍정적 존중(무비판적 수용) ③ 정확한 공감적 이해.</td></tr><tr><td><strong>동의보감 3원리</strong></td><td><strong>염담허무(恬惔虛無)</strong> · <strong>이도요병(以道療病, 선치기심)</strong> · <strong>허심합도(虛心合道, 형→기→신→허 순차 수련)</strong>.</td></tr></tbody></table></div>
 </div>
 </div>
 <h3 style="margin-top:12px;">📌 한의정신요법 8종 &amp; 자생력 증진 8회차 워크북</h3>
@@ -2071,7 +2115,7 @@ body.blank-mode .k-blank.revealed {
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;">
 <div class="exam-box">
 <strong>🎯 화병 진료 핵심: "Treat → Measure → Adjust" &amp; 증상표적 치료</strong>
-<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:27%;">구분 · 항목</th><th>핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>우선 확인 3축</strong></td><td>① <span class="red">안전 위험</span>(자타해·폭발·공병) 최우선 ② <span class="red">우세증상</span>(신체증상 vs 분노조절 vs 과각성 vs 관계갈등) ③ "사건–증상–심리특성(소외감·대인과민·효능감 부족)".</td></tr><tr><td><strong>우세문제별 매칭</strong></td><td>신체화(흉민·열감)→<span class="red">침·한약</span> / 분노통제 어려움→<span class="red">상담·EFT</span> / 과각성·반추→<span class="red">호흡·마음챙김·이완</span> / 관계갈등·인지융합→<span class="red">ACT·문제해결</span>.</td></tr><tr><td><strong>4가지 분노 임상상 감별</strong></td><td><br/>· <strong>화병</strong>(억눌린 분노+신체증상) → 증상타깃 한의+심신중재
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:27%;">구분 · 항목</th><th>핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>우선 확인 3축</strong></td><td>① <span class="red">안전 위험</span>(자타해·폭발·공병) 최우선 ② <span class="red">우세증상</span>(신체증상 vs 분노조절 vs 과각성 vs 관계갈등) ③ "사건–증상–심리특성(소외감·대인과민·효능감 부족)".</td></tr><tr><td><strong>우세문제별 매칭</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">신체화(흉민·열감)→<span class="red">침·한약</span></td></tr><tr><td class="sub-v">분노통제 어려움→<span class="red">상담·EFT</span></td></tr><tr><td class="sub-v">과각성·반추→<span class="red">호흡·마음챙김·이완</span></td></tr><tr><td class="sub-v">관계갈등·인지융합→<span class="red">ACT·문제해결</span>.</td></tr></tbody></table></td></tr><tr><td><strong>4가지 분노 임상상 감별</strong></td><td><br/>· <strong>화병</strong>(억눌린 분노+신체증상) → 증상타깃 한의+심신중재
               <br/>· <strong>IED(간헐적 폭발장애)</strong>(반복·불균형 폭발) → CBT+약물 협진
               <br/>· <strong>PTED(외상후 울분장애)</strong>(불공정 사건·장기 울분/반추) → 지혜치료·초인지·MBCT·ACT
               <br/>· <strong>기울화화 울증(氣鬱化火 鬱證)</strong>(우울+분노+화열) → 소간해울·청열사화+정서조절
@@ -2200,7 +2244,7 @@ body.blank-mode .k-blank.revealed {
 <tr><td><strong>우(憂)</strong> → 폐(肺)</td><td>간(癎)·전(癲)</td><td>희(喜, 화극금)</td><td>사(思, 토생금)</td></tr>
 <tr><td><strong>사(思)</strong> → 비(脾)</td><td>간(癎)·전(癲)·광(狂)</td><td>노(怒, 목극토)</td><td>희(喜, 화생토)</td></tr>
 <tr><td><strong>공(恐)</strong> → 신(腎)</td><td>전(癲)·간(癎)</td><td>사(思, 토극수)</td><td>우(憂, 금생수)</td></tr>
-<tr><td><strong>경(驚)</strong> → 담(膽) · <strong>비(悲)</strong> → 심포(心包)</td><td>전(癲)</td><td>경: 우(憂) / 비: 공(恐)</td><td>경: 공(恐) / 비: 노(怒)</td></tr>
+<tr><td><strong>경(驚)</strong> → 담(膽) · <strong>비(悲)</strong> → 심포(心包)</td><td>전(癲)</td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">경</th><td class="sub-v">우(憂)</td></tr><tr><th class="sub-k">비</th><td class="sub-v">공(恐)</td></tr></tbody></table></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">경</th><td class="sub-v">공(恐)</td></tr><tr><th class="sub-k">비</th><td class="sub-v">노(怒)</td></tr></tbody></table></td></tr>
 </tbody>
 </table></div>
 </div>
@@ -2422,7 +2466,7 @@ body.blank-mode .k-blank.revealed {
 </div>
 <div class="exam-box">
 <strong>🛠️ EFT 전체 4단계 &amp; 뇌조율(9-Gamut) 절차</strong>
-<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:27%;">구분 · 항목</th><th>핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>1. 문제확인</strong></td><td>신체/심리 증상을 구체화 + <strong>SUD(주관적 고통지수) 0~10점</strong> 평가.</td></tr><tr><td><strong>2. 준비작업(Set-up)</strong></td><td>심리적 역전 해소. <strong>손날(후계혈)</strong>을 두드리며 구체화된 <strong>수용확언 3회</strong> 반복.</td></tr><tr><td><strong>3. 연속두드리기(Sequence)</strong></td><td><span class="red">연상어구</span>를 반복하며 14경락 타점을 각 <strong>약 7회씩</strong> 두드림(<em>이성 환자 겨드랑이 생략 가능</em>).</td></tr><tr><td><strong>4. 조정과정 &amp; 뇌조율(9-Gamut)</strong></td><td>재측정 SUD=0(완료) / 불변(구체화 후 재시행) / 부분 감소(<span class="red">"여전히 ~가 남아있지만"</span>으로 수정해 5회 이상 반복).</td></tr><tr><td><strong>뇌조율(9-Gamut)</strong></td><td><span class="red">손등타점</span>을 7~9회 두드리며 ①눈감기 ②눈뜨기 ③우하단 보기 ④좌하단 보기 ⑤시계방향 눈돌리기 ⑥반시계 눈돌리기 ⑦노래 흥얼거리기('생일 축하합니다') ⑧1~5 빠르게 세기 ⑨다시 노래 흥얼거리기.</td></tr></tbody></table></div>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:27%;">구분 · 항목</th><th>핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>1. 문제확인</strong></td><td>신체/심리 증상을 구체화 + <strong>SUD(주관적 고통지수) 0~10점</strong> 평가.</td></tr><tr><td><strong>2. 준비작업(Set-up)</strong></td><td>심리적 역전 해소. <strong>손날(후계혈)</strong>을 두드리며 구체화된 <strong>수용확언 3회</strong> 반복.</td></tr><tr><td><strong>3. 연속두드리기(Sequence)</strong></td><td><span class="red">연상어구</span>를 반복하며 14경락 타점을 각 <strong>약 7회씩</strong> 두드림(<em>이성 환자 겨드랑이 생략 가능</em>).</td></tr><tr><td><strong>4. 조정과정 &amp; 뇌조율(9-Gamut)</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">재측정 SUD=0(완료)</td></tr><tr><td class="sub-v">불변(구체화 후 재시행)</td></tr><tr><td class="sub-v">부분 감소(<span class="red">"여전히 ~가 남아있지만"</span>으로 수정해 5회 이상 반복).</td></tr></tbody></table></td></tr><tr><td><strong>뇌조율(9-Gamut)</strong></td><td><span class="red">손등타점</span>을 7~9회 두드리며 ①눈감기 ②눈뜨기 ③우하단 보기 ④좌하단 보기 ⑤시계방향 눈돌리기 ⑥반시계 눈돌리기 ⑦노래 흥얼거리기('생일 축하합니다') ⑧1~5 빠르게 세기 ⑨다시 노래 흥얼거리기.</td></tr></tbody></table></div>
 </div>
 </div>
 <div class="grid-3" style="margin-top:10px;">
@@ -2539,7 +2583,7 @@ body.blank-mode .k-blank.revealed {
 <tr><td><strong>SNRI</strong> (Venlafaxine, Duloxetine)</td><td>5-HT + NE 재흡수 차단</td><td>SSRI 유사 + <strong>용량의존적 혈압·심박 상승</strong>(Venlafaxine), 초기 GI</td></tr>
 <tr><td><strong>NaSSA</strong> (Mirtazapine)</td><td>시냅스후 수용체(α2 차단 등). 신체화/통증 동반 우울</td><td>진정 강함 · 항콜린/기립성 있음 · <strong>식욕·체중 증가</strong>(성기능장애 적음)</td></tr>
 <tr><td><strong>NDRI</strong> (Bupropion)</td><td>NE + DA 재흡수 차단. 금연 치료 활용</td><td>성기능장애·체중증가 상대적으로 적음 / 불면·초조·<strong>용량의존적 간질발작 위험</strong></td></tr>
-<tr><td><strong>SARI / MAOI</strong></td><td>SARI(Trazodone[수면제 다용·<strong>Priapism</strong>], Nefazodone) / MAOI(비전형 우울: 과식·과수면)</td><td>Trazodone: 강진정·기립성저혈압 / MAOI: 약물상호작용·식이(티라민) 제한·기립성저혈압</td></tr>
+<tr><td><strong>SARI / MAOI</strong></td><td>SARI(Trazodone[수면제 다용·<strong>Priapism</strong>], Nefazodone) / MAOI(비전형 우울: 과식·과수면)</td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">Trazodone</th><td class="sub-v">강진정·기립성저혈압</td></tr><tr><th class="sub-k">MAOI</th><td class="sub-v">약물상호작용·식이(티라민) 제한·기립성저혈압</td></tr></tbody></table></td></tr>
 </tbody>
 </table></div>
 <div class="note-box" style="margin-top:8px;">
@@ -2553,8 +2597,8 @@ body.blank-mode .k-blank.revealed {
 <tbody>
 <tr><td><strong>PART 2. BZD 항불안제</strong><br/>Alprazolam(단기 30분), Lorazepam, Clonazepam(근이완), Diazepam</td><td><strong>GABA-A 양성 알로스테릭 조절</strong>(빠름: 1주 vs 8주땐 SSRI와 유사). 2개월 이상 장기 비권장</td><td>졸림·기억/집중 저하·운동실조·고령자 <strong>낙상</strong>·혼돈. <span class="red">알코올 병용 시 호흡억제 사망</span>. 갑작 중단 시 금단(불안·발한·심계·경련·섬망) → <strong>2025 CPG: gradual taper</strong>(예: 2주마다 25% 감량).</td></tr>
 <tr><td><strong>PART 3. 항정신병약물</strong><br/><em>4대 도파민 경로</em>:<br/>· Mesolimbic(양성↓)<br/>· Mesocortical(음성/인지)<br/>· Nigrostriatal(EPS)<br/>· Tuberoinfundibular(Prolactin↑)</td><td>진정 1주 이내→정신병 2주 후→4~6주 무반응 시 교체.<br/>수용체: D2(EPS/PRL) · H1(졸림/체중) · M1(구갈/변비) · α1(기립성저혈압)</td><td>· <strong>Haloperidol</strong>: EPS·akathisia · <strong>Risperidone/Paliperidone</strong>: <strong>고프로락틴</strong>(무월경·유즙·불임·골밀도↓) · <strong>Olanzapine</strong>: 체중·당지질대사 · <strong>Quetiapine</strong>: 진정·기립성(난치 불면) · <strong>Aripiprazole</strong>: akathisia(PRL/대사↓)<br/>· <strong>EPS 4종</strong>: 급성 근긴장이상 · <span class="red">Akathisia(불안 오인 증량 금지!)</span> · 파킨슨증 · 지연성 운동장애(TD)<br/>· <span class="red">Clozapine 특이</span>: <strong>발열·인후통(무과립구증) · 흉통(심근염) · 심한 변비(장폐색) · 과다 침흘림(흡인)</strong>.</td></tr>
-<tr><td><strong>PART 4. 항치매약물</strong><br/>ChEI(Donepezil 등) / Memantine / Lecanemab·Donanemab</td><td>ChEI(증상개선: 인지·기능, 치유 ✕) · Memantine(NMDA 길항, 중등도~중증) · <strong>Anti-amyloid mAb</strong>(질병수정, 진행 지연)</td><td>· <strong>ChEI</strong>: 오심/구토/설사, 식욕/체중↓, <strong>서맥·실신·QT연장 → 낙상 주의</strong><br/>· <strong>Memantine</strong>: 새 어지럼·혼돈 확인<br/>· <strong>Lecanemab·Donanemab</strong>: <strong>ARIA-E(부종)/ARIA-H(출혈)</strong> — 두통·혼돈 시 MRI 모니터링, <strong>APOE ε4 보유자(특히 homozygote)</strong> 고위험.</td></tr>
-<tr><td><strong>PART 5. 기타</strong><br/>Lithium · Valproate · Lamotrigine · ADHD · 수면제</td><td>Li(조증 유지) / Valproate·Lamotrigine(기분안정·뇌전증) / Stimulant·Non-stimulant / Z-drug·DORA</td><td>· <strong>Lithium</strong>: 갑상선저하·고칼슘·신기능저하 / <strong>독성 Red flag</strong>(심한 진전·구토/설사·ataxia·dysarthria·혼돈) — <em>탈수·NSAID·ACEi/ARB·thiazide 주의</em><br/>· <strong>Valproate</strong>: <strong>임신 신경관결손 RR 6.54</strong> / <strong>Lamotrigine</strong>: 발진+발열+점막(<strong>SJS/TEN</strong>)<br/>· <strong>ADHD</strong>: Stimulant(식욕·성장↓, HR/BP↑) vs Atomoxetine·Guanfacine/Clonidine(저혈압/서맥)<br/>· <strong>수면제</strong>: <strong>Z-drug</strong>(졸피뎀 등)도 낙상·의존 가능 vs <strong>DORA</strong>(오렉신 길항: 내성/금단 적음).</td></tr>
+<tr><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v"><strong>PART 4. 항치매약물</strong></td></tr><tr><td class="sub-v">ChEI(Donepezil 등)</td></tr><tr><td class="sub-v">Memantine</td></tr><tr><td class="sub-v">Lecanemab·Donanemab</td></tr></tbody></table></td><td>ChEI(증상개선: 인지·기능, 치유 ✕) · Memantine(NMDA 길항, 중등도~중증) · <strong>Anti-amyloid mAb</strong>(질병수정, 진행 지연)</td><td>· <strong>ChEI</strong>: 오심/구토/설사, 식욕/체중↓, <strong>서맥·실신·QT연장 → 낙상 주의</strong><br/>· <strong>Memantine</strong>: 새 어지럼·혼돈 확인<br/>· <strong>Lecanemab·Donanemab</strong>: <strong>ARIA-E(부종)/ARIA-H(출혈)</strong> — 두통·혼돈 시 MRI 모니터링, <strong>APOE ε4 보유자(특히 homozygote)</strong> 고위험.</td></tr>
+<tr><td><strong>PART 5. 기타</strong><br/>Lithium · Valproate · Lamotrigine · ADHD · 수면제</td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">Li(조증 유지)</td></tr><tr><td class="sub-v">Valproate·Lamotrigine(기분안정·뇌전증)</td></tr><tr><td class="sub-v">Stimulant·Non-stimulant</td></tr><tr><td class="sub-v">Z-drug·DORA</td></tr></tbody></table></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k"><strong>Lithium</strong></th><td class="sub-v">갑상선저하·고칼슘·신기능저하</td></tr><tr><td class="sub-v" colspan="2"><strong>독성 Red flag</strong>(심한 진전·구토/설사·ataxia·dysarthria·혼돈) — <em>탈수·NSAID·ACEi/ARB·thiazide 주의</em></td></tr><tr><th class="sub-k"><strong>Valproate</strong></th><td class="sub-v"><strong>임신 신경관결손 RR 6.54</strong></td></tr><tr><th class="sub-k"><strong>Lamotrigine</strong></th><td class="sub-v">발진+발열+점막(<strong>SJS/TEN</strong>)</td></tr><tr><th class="sub-k"><strong>ADHD</strong></th><td class="sub-v">Stimulant(식욕·성장↓, HR/BP↑) vs Atomoxetine·Guanfacine/Clonidine(저혈압/서맥)</td></tr><tr><th class="sub-k"><strong>수면제</strong></th><td class="sub-v"><strong>Z-drug</strong>(졸피뎀 등)도 낙상·의존 가능 vs <strong>DORA</strong>(오렉신 길항: 내성/금단 적음).</td></tr></tbody></table></td></tr>
 </tbody>
 </table></div>
 </div>
@@ -2881,49 +2925,46 @@ const FIG_DATA = {};
   window.resetAllQuizzes = function () { cards.forEach(resetOne); };
 })();
 </script>
-
 <!-- STUDY_MARKUP_BAR_START -->
-<div id="study-markup-bar" role="toolbar" aria-label="필기·형광펜·텍스트 툴바">
-  <button type="button" class="sm-btn" id="sm-toggle-min" title="클릭: 접기/펼치기 · 꾹 눌러 드래그: 위치 자유 이동">✥ 필기툴</button>
-  <div class="sm-tools-body">
-    <button type="button" class="sm-btn" id="sm-toggle-dock" title="하단 가로 배치 ↔ 오른쪽 세로 배치 전환">↔ 오른쪽</button>
-    <span class="sm-sep"></span>
-    <button type="button" class="sm-btn active" data-sm-mode="read" title="일반 읽기·퀴즈 클릭">👆 읽기</button>
-    <button type="button" class="sm-btn" data-sm-mode="hl" title="글자 드래그 형광펜/빨간펜 밑줄">🖍️ 형광펜</button>
-    <div class="sm-swatch-group" id="sm-hl-colors" title="형광펜 색상 선택">
-      <button type="button" class="sm-swatch active" data-hl-color="yellow" style="background:#fef08a;" title="노랑 형광펜"></button>
-      <button type="button" class="sm-swatch" data-hl-color="pink" style="background:#fbcfe8;" title="분홍 형광펜"></button>
-      <button type="button" class="sm-swatch" data-hl-color="mint" style="background:#a7f3d0;" title="민트 형광펜"></button>
-      <button type="button" class="sm-swatch" data-hl-color="sky" style="background:#bae6fd;" title="하늘 형광펜"></button>
-      <button type="button" class="sm-swatch" data-hl-color="redpen" style="background:#ef4444;" title="빨간펜 밑줄·강조"></button>
-    </div>
-    <span class="sm-sep"></span>
-    <button type="button" class="sm-btn" data-sm-mode="pen" title="화면 위 자유 펜 필기">🖊️ 펜</button>
-    <div class="sm-swatch-group" id="sm-pen-colors" title="펜·텍스트 색상 5종">
-      <button type="button" class="sm-swatch active" data-pen-color="#dc2626" style="background:#dc2626;" title="빨간펜"></button>
-      <button type="button" class="sm-swatch" data-pen-color="#2563eb" style="background:#2563eb;" title="파란펜"></button>
-      <button type="button" class="sm-swatch" data-pen-color="#111827" style="background:#111827;" title="검정펜"></button>
-      <button type="button" class="sm-swatch" data-pen-color="#16a34a" style="background:#16a34a;" title="초록펜"></button>
-      <button type="button" class="sm-swatch" data-pen-color="#9333ea" style="background:#9333ea;" title="보라펜"></button>
-    </div>
-    <select id="sm-pen-width" class="sm-width-sel" title="펜 굵기">
-      <option value="2">얇게</option>
-      <option value="3.5" selected>보통</option>
-      <option value="6">굵게</option>
-    </select>
-    <span class="sm-sep"></span>
-    <button type="button" class="sm-btn" data-sm-mode="text" title="원하는 곳 클릭해 텍스트 메모 추가">🔤 텍스트</button>
-    <button type="button" class="sm-btn" data-sm-mode="erase" title="형광펜·선 클릭 삭제">🧹 지우개</button>
-    <button type="button" class="sm-btn" id="sm-undo" title="마지막 선 실행취소">↩️</button>
-    <button type="button" class="sm-btn" id="sm-clear-all" title="이 과목 필기 전체 지우기">🗑️</button>
-    <button type="button" class="sm-btn" id="sm-export" title="필기 JSON 백업">💾</button>
-    <button type="button" class="sm-btn" id="sm-import" title="필기 JSON 불러오기">📂</button>
-    <input type="file" id="sm-import-file" accept=".json" style="display:none;"/>
-  </div>
+<div aria-label="필기·형광펜·텍스트 툴바" id="study-markup-bar" role="toolbar">
+<button class="sm-btn" id="sm-toggle-min" title="클릭: 접기/펼치기 · 꾹 눌러 드래그: 위치 자유 이동" type="button">✥ 필기툴</button>
+<div class="sm-tools-body">
+<button class="sm-btn" id="sm-toggle-dock" title="하단 가로 배치 ↔ 오른쪽 세로 배치 전환" type="button">↔ 오른쪽</button>
+<span class="sm-sep"></span>
+<button class="sm-btn active" data-sm-mode="read" title="일반 읽기·퀴즈 클릭" type="button">👆 읽기</button>
+<button class="sm-btn" data-sm-mode="hl" title="글자 드래그 형광펜/빨간펜 밑줄" type="button">🖍️ 형광펜</button>
+<div class="sm-swatch-group" id="sm-hl-colors" title="형광펜 색상 선택">
+<button class="sm-swatch active" data-hl-color="yellow" style="background:#fef08a;" title="노랑 형광펜" type="button"></button>
+<button class="sm-swatch" data-hl-color="pink" style="background:#fbcfe8;" title="분홍 형광펜" type="button"></button>
+<button class="sm-swatch" data-hl-color="mint" style="background:#a7f3d0;" title="민트 형광펜" type="button"></button>
+<button class="sm-swatch" data-hl-color="sky" style="background:#bae6fd;" title="하늘 형광펜" type="button"></button>
+<button class="sm-swatch" data-hl-color="redpen" style="background:#ef4444;" title="빨간펜 밑줄·강조" type="button"></button>
+</div>
+<span class="sm-sep"></span>
+<button class="sm-btn" data-sm-mode="pen" title="화면 위 자유 펜 필기" type="button">🖊️ 펜</button>
+<div class="sm-swatch-group" id="sm-pen-colors" title="펜·텍스트 색상 5종">
+<button class="sm-swatch active" data-pen-color="#dc2626" style="background:#dc2626;" title="빨간펜" type="button"></button>
+<button class="sm-swatch" data-pen-color="#2563eb" style="background:#2563eb;" title="파란펜" type="button"></button>
+<button class="sm-swatch" data-pen-color="#111827" style="background:#111827;" title="검정펜" type="button"></button>
+<button class="sm-swatch" data-pen-color="#16a34a" style="background:#16a34a;" title="초록펜" type="button"></button>
+<button class="sm-swatch" data-pen-color="#9333ea" style="background:#9333ea;" title="보라펜" type="button"></button>
+</div>
+<select class="sm-width-sel" id="sm-pen-width" title="펜 굵기">
+<option value="2">얇게</option>
+<option selected="" value="3.5">보통</option>
+<option value="6">굵게</option>
+</select>
+<span class="sm-sep"></span>
+<button class="sm-btn" data-sm-mode="text" title="원하는 곳 클릭해 텍스트 메모 추가" type="button">🔤 텍스트</button>
+<button class="sm-btn" data-sm-mode="erase" title="형광펜·선 클릭 삭제" type="button">🧹 지우개</button>
+<button class="sm-btn" id="sm-undo" title="마지막 선 실행취소" type="button">↩️</button>
+<button class="sm-btn" id="sm-clear-all" title="이 과목 필기 전체 지우기" type="button">🗑️</button>
+<button class="sm-btn" id="sm-export" title="필기 JSON 백업" type="button">💾</button>
+<button class="sm-btn" id="sm-import" title="필기 JSON 불러오기" type="button">📂</button>
+<input accept=".json" id="sm-import-file" style="display:none;" type="file"/>
+</div>
 </div>
 <!-- STUDY_MARKUP_BAR_END -->
-
-
 <!-- STUDY_MARKUP_JS_START -->
 <script>
 (function () {
@@ -3411,10 +3452,8 @@ const FIG_DATA = {};
 })();
 </script>
 <!-- STUDY_MARKUP_JS_END -->
-
-
 <!-- COLLAPSIBLE_HEADER_BLOCK_START -->
-<button type="button" id="hdr-collapse-fab" title="상단 메뉴바 접기/펼치기 (단축키: H)">▲ 상단바 접기</button>
+<button id="hdr-collapse-fab" title="상단 메뉴바 접기/펼치기 (단축키: H)" type="button">▲ 상단바 접기</button>
 <script>
 (function () {
   const KEY = "study_hdr_collapsed_v1";
@@ -3434,6 +3473,5 @@ const FIG_DATA = {};
 })();
 </script>
 <!-- COLLAPSIBLE_HEADER_BLOCK_END -->
-
 </body>
 </html>
