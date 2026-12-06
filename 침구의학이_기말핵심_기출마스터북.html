@@ -1336,8 +1336,8 @@ body {
   font-family: var(--kr) !important;
   background: var(--bg) !important;
   color: var(--text) !important;
-  line-height: 1.84 !important;
-  letter-spacing: 0.005em !important;
+  line-height: 1.76 !important;
+  letter-spacing: 0.004em !important;
   word-spacing: 0.02em;
   font-variant-numeric: tabular-nums;
 }
@@ -1521,20 +1521,20 @@ body {
   color: var(--fg) !important;
   font-weight: 800 !important;
   letter-spacing: 0 !important;
-  line-height: 1.5 !important;
-  padding: 0.78rem 1.1rem !important;
+  line-height: 1.46 !important;
+  padding: 0.62rem 0.95rem !important;
 }
-.card-body { padding: 1.15rem 1.25rem !important; }
+.card-body { padding: 0.92rem 1.05rem !important; }
 .card-body p, .card-body li {
-  line-height: 1.82 !important;
-  letter-spacing: 0.005em !important;
+  line-height: 1.72 !important;
+  letter-spacing: 0.004em !important;
 }
-.card-body p { margin: 0.45rem 0 0.7rem !important; }
+.card-body p { margin: 0.38rem 0 0.58rem !important; }
 .card-body ul, .card-body ol {
-  margin: 0.45rem 0 0.75rem !important;
-  padding-left: 1.35rem !important;
+  margin: 0.38rem 0 0.62rem !important;
+  padding-left: 1.25rem !important;
 }
-.card-body li + li { margin-top: 0.35rem !important; }
+.card-body li + li { margin-top: 0.28rem !important; }
 .text-col {
   background: var(--surface) !important;
   border: 1px solid var(--line) !important;
@@ -1555,9 +1555,9 @@ body {
 .exam-box, .warn-box, .note-box, .purple-box {
   border-radius: 2px !important;
   box-shadow: none !important;
-  padding: 0.85rem 1.05rem !important;
-  margin: 0.65rem 0 0.85rem !important;
-  line-height: 1.8 !important;
+  padding: 0.7rem 0.9rem !important;
+  margin: 0.5rem 0 0.7rem !important;
+  line-height: 1.66 !important;
 }
 .exam-box-title, .warn-box-title, .note-box-title, .purple-box-title {
   margin-bottom: 0.45rem !important;
@@ -1596,7 +1596,7 @@ body {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   max-width: 100%;
-  margin: 0.65rem 0 0.85rem !important;
+  margin: 0.5rem 0 0.7rem !important;
   border-radius: 2px !important;
   border: 1px solid var(--line) !important;
 }
@@ -1604,9 +1604,9 @@ table.tbl {
   width: 100%;
   height: 1px;
   border-collapse: collapse;
-  font-size: 0.89rem !important;
-  line-height: 1.72 !important;
-  letter-spacing: 0.005em !important;
+  font-size: 0.86rem !important;
+  line-height: 1.58 !important;
+  letter-spacing: 0.004em !important;
 }
 table.tbl > tbody > tr {
   height: 1px;
@@ -1617,15 +1617,15 @@ table.tbl th:not(.sub-k) {
   border-bottom: 1px solid var(--line-strong) !important;
   border-right: 1px solid var(--line) !important;
   font-weight: 800 !important;
-  padding: 0.62rem 0.82rem !important;
+  padding: 0.46rem 0.68rem !important;
   white-space: normal !important;
   word-break: keep-all;
-  line-height: 1.48 !important;
+  line-height: 1.4 !important;
   letter-spacing: 0 !important;
 }
 table.tbl td:not(.sub-v):not(.has-sub-tbl) {
-  padding: 0.58rem 0.82rem !important;
-  line-height: 1.74 !important;
+  padding: 0.44rem 0.68rem !important;
+  line-height: 1.58 !important;
   border-bottom: 1px solid var(--line) !important;
   border-right: 1px solid var(--line) !important;
   word-break: keep-all;
@@ -1658,17 +1658,17 @@ table.sub-tbl {
   height: 100%;
   border-collapse: collapse;
   margin: 0;
-  font-size: 0.86rem !important;
-  line-height: 1.68 !important;
+  font-size: 0.835rem !important;
+  line-height: 1.54 !important;
 }
 table.sub-tbl th.sub-k {
-  width: 7.4rem;
-  min-width: 76px;
-  max-width: 148px;
+  width: 7.2rem;
+  min-width: 72px;
+  max-width: 144px;
   background: color-mix(in srgb, var(--fg) 4.5%, transparent) !important;
   color: var(--fg) !important;
   font-weight: 700 !important;
-  padding: 0.46rem 0.66rem !important;
+  padding: 0.34rem 0.56rem !important;
   border-bottom: 1px solid var(--line) !important;
   border-right: 1px solid var(--line) !important;
   text-align: left;
@@ -1676,14 +1676,14 @@ table.sub-tbl th.sub-k {
   white-space: normal !important;
   word-break: keep-all;
   overflow-wrap: break-word;
-  line-height: 1.52 !important;
+  line-height: 1.42 !important;
 }
 table.sub-tbl td.sub-v {
-  padding: 0.46rem 0.72rem !important;
+  padding: 0.34rem 0.6rem !important;
   border-bottom: 1px solid var(--line) !important;
   border-right: none !important;
   vertical-align: top;
-  line-height: 1.7 !important;
+  line-height: 1.56 !important;
   word-break: keep-all;
   overflow-wrap: break-word;
 }
@@ -1776,12 +1776,14 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
   border: 1px solid var(--line-strong) !important;
 }
 .rx-pill {
+  display: inline-block;
   background: var(--panel) !important;
   color: var(--fg) !important;
   border: 1px solid var(--line-strong) !important;
-  padding: 0.1rem 0.42rem !important;
-  margin: 0.1rem 0.15rem !important;
-  line-height: 1.45 !important;
+  padding: 0.06rem 0.38rem !important;
+  margin: 0.06rem 0.1rem !important;
+  line-height: 1.38 !important;
+  font-size: 0.83rem !important;
   white-space: normal;
   word-break: keep-all;
   max-width: 100%;
@@ -2122,11 +2124,11 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;">
 <div class="exam-box">
 <strong>📖 한의학 원문 &amp; 경근 · 용어 구분 (p.28~30)</strong>
-<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:27%;">구분 · 항목</th><th>핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>부위 명칭</strong></td><td>견(肩) → 노(臑, 상완) → 주(肘, 팔꿈치) → 비(臂, 전완) → 완(腕, 손목). 6경근 분포(수태음·수궐음·수소음 / 수양명·수소양·수태양).</td></tr><tr><td><strong>병변 감별 핵심 ★</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k"><span class="red">굴이불신(屈而不伸)</span></th><td class="sub-v">굽히되 펴지 못함 → <strong>건병증(가역적!)</strong></td></tr><tr><th class="sub-k"><span class="red">신이불굴(伸而不屈)</span></th><td class="sub-v">펴되 굽히지 못함 → <strong>골병증(강직·불가역!)</strong></td></tr></tbody></table></td></tr><tr><td><strong>기타 원문</strong></td><td>수장이후위(手掌以後胃, 손바닥은 위를 살핌), 심허수진(心虛手振, 심허 시 손 떨림). 병인 = 폐심(肺心) 허손 + 풍한습·어혈·칠정·상초열담.</td></tr><tr><td><strong>제한 용어 4구분</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v"><strong>유연성</strong>(정적 신전 능력)</td></tr><tr><td class="sub-v"><strong>강직(Ankylosis)</strong>(관절 내 유착)</td></tr><tr><td class="sub-v"><strong>구축(Contracture)</strong>(관절 외 연부조직 단축)</td></tr><tr><td class="sub-v"><strong>경직(Spasticity)</strong>(힘줄 긴장도↑).</td></tr></tbody></table></td></tr></tbody></table></div>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:21%;">구분 · 항목</th><th style="width:79%;">핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>부위 명칭</strong></td><td>견(肩) → 노(臑, 상완) → 주(肘, 팔꿈치) → 비(臂, 전완) → 완(腕, 손목). 6경근 분포(수태음·수궐음·수소음 / 수양명·수소양·수태양).</td></tr><tr><td><strong>병변 감별 핵심 ★</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k"><span class="red">굴이불신(屈而不伸)</span></th><td class="sub-v">굽히되 펴지 못함 → <strong>건병증(가역적!)</strong></td></tr><tr><th class="sub-k"><span class="red">신이불굴(伸而不屈)</span></th><td class="sub-v">펴되 굽히지 못함 → <strong>골병증(강직·불가역!)</strong></td></tr></tbody></table></td></tr><tr><td><strong>기타 원문</strong></td><td>수장이후위(手掌以後胃, 손바닥은 위를 살핌), 심허수진(心虛手振, 심허 시 손 떨림). 병인 = 폐심(肺心) 허손 + 풍한습·어혈·칠정·상초열담.</td></tr><tr><td><strong>제한 용어 4구분</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v"><strong>유연성</strong>(정적 신전 능력)</td></tr><tr><td class="sub-v"><strong>강직(Ankylosis)</strong>(관절 내 유착)</td></tr><tr><td class="sub-v"><strong>구축(Contracture)</strong>(관절 외 연부조직 단축)</td></tr><tr><td class="sub-v"><strong>경직(Spasticity)</strong>(힘줄 긴장도↑).</td></tr></tbody></table></td></tr></tbody></table></div>
 </div>
 <div class="note-box">
 <strong>🦴 주관절 골격 · 관절 · 인대 (p.31~38)</strong>
-<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:27%;">구분 · 항목</th><th>핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>골격</strong></td><td>상완골·요골·척골. <strong>척골두(주두, Olecranon)</strong>, <strong>요골 원위부 척측 경사 23°</strong>. 관절 3종 = 요상완·척상완·근위요척관절.</td></tr><tr><td><strong>내측측부인대(MCL, Ulnar collateral) ★</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v"><span class="red">외반력(Valgus) 저항</span> + 후외방 탈구 방지 핵심. 정상 운반각(Carrying angle): 남 10~15°</td></tr><tr><td class="sub-v">여 13~23°(약 15~20°).</td></tr></tbody></table></td></tr><tr><td><strong>외측측부인대(LCL)</strong></td><td><span class="red">내반력(Varus) 저항</span>.</td></tr><tr><td><strong>요골윤상인대(Annular lig.)</strong></td><td>요골두를 감싸 근위요척관절 회내/회외 안정화(소아 팔 당김 시 요골두 아탈구=보모팔꿈치 유발 부위).</td></tr><tr><td><strong>외상과(공통신전건) 기시</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v" colspan="2">장·단요측수근신근(ECRL/ECRB)·총지신근(EDC)·척측수근신근(ECU)</td></tr><tr><th class="sub-k"><strong>내상과(공통굴곡건) 기시</strong></th><td class="sub-v">원회내근·FCR·장장근(인구 10% 부재)·FCU.</td></tr></tbody></table></td></tr></tbody></table></div>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:21%;">구분 · 항목</th><th style="width:79%;">핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>골격</strong></td><td>상완골·요골·척골. <strong>척골두(주두, Olecranon)</strong>, <strong>요골 원위부 척측 경사 23°</strong>. 관절 3종 = 요상완·척상완·근위요척관절.</td></tr><tr><td><strong>내측측부인대(MCL, Ulnar collateral) ★</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v"><span class="red">외반력(Valgus) 저항</span> + 후외방 탈구 방지 핵심. 정상 운반각(Carrying angle): 남 10~15°</td></tr><tr><td class="sub-v">여 13~23°(약 15~20°).</td></tr></tbody></table></td></tr><tr><td><strong>외측측부인대(LCL)</strong></td><td><span class="red">내반력(Varus) 저항</span>.</td></tr><tr><td><strong>요골윤상인대(Annular lig.)</strong></td><td>요골두를 감싸 근위요척관절 회내/회외 안정화(소아 팔 당김 시 요골두 아탈구=보모팔꿈치 유발 부위).</td></tr><tr><td><strong>외상과(공통신전건) 기시</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v" colspan="2">장·단요측수근신근(ECRL/ECRB)·총지신근(EDC)·척측수근신근(ECU)</td></tr><tr><th class="sub-k"><strong>내상과(공통굴곡건) 기시</strong></th><td class="sub-v">원회내근·FCR·장장근(인구 10% 부재)·FCU.</td></tr></tbody></table></td></tr></tbody></table></div>
 </div>
 </div>
 <div style="margin-top:8px;">
@@ -2143,7 +2145,7 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 <div class="card-body">
 <div class="table-wrap" style="margin-top:6px;"><table class="tbl">
 <thead>
-<tr><th style="width:17%;">질환</th><th style="width:31%;">해부·병태·특징 (시험 빈출)</th><th style="width:27%;">진단·이학적검사</th><th style="width:25%;">치료·한의 처치 ★</th></tr>
+<tr><th style="width:13%;">질환</th><th style="width:30%;">해부·병태·특징 (시험 빈출)</th><th style="width:23%;">진단·이학적검사</th><th style="width:34%;">치료·한의 처치 ★</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -2265,7 +2267,7 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;">
 <div class="exam-box">
 <strong>🦴 수근골 8개 &amp; 중립 축 · 인대 정리</strong>
-<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:27%;">구분 · 항목</th><th>핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>근위열(요→척)</strong></td><td><span class="red">주상골(Scaphoid) - 월상골(Lunate) - 삼각골(Triquetrum) - 두상골(Pisiform)</span>.</td></tr><tr><td><strong>원위열(요→척)</strong></td><td>대능형골 - 소능형골 - 유두골 - 유구골.</td></tr><tr><td><strong>정상 측면 정렬 일직선 ★</strong></td><td><span class="red">요골 - 월상골 - 유두골 - 제3중수골</span>.</td></tr><tr><td><strong>수완 횡/수장/윤상 인대</strong></td><td>횡수근인대(CTS), 수장수근인대(Guyon 관), A1 윤상인대(방아쇠수지), DTM(다트던지기 운동).</td></tr></tbody></table></div>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:21%;">구분 · 항목</th><th style="width:79%;">핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>근위열(요→척)</strong></td><td><span class="red">주상골(Scaphoid) - 월상골(Lunate) - 삼각골(Triquetrum) - 두상골(Pisiform)</span>.</td></tr><tr><td><strong>원위열(요→척)</strong></td><td>대능형골 - 소능형골 - 유두골 - 유구골.</td></tr><tr><td><strong>정상 측면 정렬 일직선 ★</strong></td><td><span class="red">요골 - 월상골 - 유두골 - 제3중수골</span>.</td></tr><tr><td><strong>수완 횡/수장/윤상 인대</strong></td><td>횡수근인대(CTS), 수장수근인대(Guyon 관), A1 윤상인대(방아쇠수지), DTM(다트던지기 운동).</td></tr></tbody></table></div>
 <div class="table-wrap" style="margin-top:6px;">
 <table class="tbl">
 <thead><tr><th>수배 구획</th><th>통과 힘줄 · 근육</th><th>관련 질환 · 포인트</th></tr></thead>
@@ -2284,7 +2286,7 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 <strong>📌 주요 건초염 4종 비교표</strong>
 <div class="table-wrap" style="margin-top:6px;">
 <table class="tbl">
-<thead><tr><th>질환</th><th>병변 부위 · 호발</th><th>특수검사 · 특징</th><th>핵심 치료혈</th></tr></thead>
+<thead><tr><th style="width:13%;">질환</th><th style="width:30%;">병변 부위 · 호발</th><th style="width:23%;">특수검사 · 특징</th><th style="width:34%;">핵심 치료혈</th></tr></thead>
 <tbody>
 <tr><td><strong>드퀘르뱅병 ★</strong></td><td>1구역 APL·EPB<br/><span class="red">임신말기·수유기</span></td><td><strong>Finkelstein test</strong> (능동 시행 권고)</td><td><span class="red">양계·편력·수삼리·외관(근복)</span></td></tr>
 <tr><td><strong>교차증후군 ★</strong></td><td><span class="red">리스터 결절 4~6cm 근위</span> (1·2구역 교차)</td><td>손목 배측 팽윤·마찰음</td><td><strong>외관-지구 / 수삼리-사독</strong></td></tr>
@@ -2312,7 +2314,7 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 <strong>🖐️ 수부 건파열 4대 변형 &amp; 구축 · 결절종</strong>
 <div class="table-wrap" style="margin-top:6px;">
 <table class="tbl">
-<thead><tr><th>변형</th><th>손상 구조</th><th>임상 변형 양상</th><th>치료 포인트</th></tr></thead>
+<thead><tr><th style="width:14%;">변형</th><th style="width:29%;">손상 구조</th><th style="width:23%;">임상 변형 양상</th><th style="width:34%;">치료 포인트</th></tr></thead>
 <tbody>
 <tr><td><strong>Mallet finger(추지)</strong></td><td>종말 신전건(lateral slip)</td><td><span class="red">DIP 굴곡</span> 변형</td><td>신전 부목 고정</td></tr>
 <tr><td><strong>Swan-neck(백조목)</strong></td><td>Volar plate 손상 등</td><td><span class="red">DIP 굴곡 + PIP 과신전</span></td><td>교정 부목/재활</td></tr>
@@ -2321,14 +2323,11 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 </tbody>
 </table>
 </div>
-<ul style="margin-top:6px;">
-<li><strong>결절종(Ganglion)</strong>: EDC 요골측(<span class="red">양지</span>) / FCR-APL 사이(<span class="red">태연</span>). <strong>50% 자연 소실</strong>, 흡인 시 재발률↑. (EPL·EDC 근위파열, Boxer's knuckle=sagittal band)</li>
-<li><strong>구축</strong>: <strong>Dupuytren</strong>(4·5지 수장건막) vs <span class="red">Volkmann 허혈성 구축(구획증후군 → 12시간 내 감압 응급!)</span>.</li>
-</ul>
+<div class="table-wrap"><table class="tbl"><thead><tr><th style="width:22%;">수부 연부조직</th><th>발생 부위 · 감별 · 응급처치</th></tr></thead><tbody><tr><td><strong>결절종(Ganglion)</strong></td><td>EDC 요골측(<span class="red">양지</span>) / FCR-APL 사이(<span class="red">태연</span>). <strong>50% 자연 소실</strong>, 흡인 시 재발률↑. (EPL·EDC 근위파열, Boxer's knuckle=sagittal band)</td></tr><tr><td><strong>구축</strong></td><td><strong>Dupuytren</strong>(4·5지 수장건막) vs <span class="red">Volkmann 허혈성 구축(구획증후군 → 12시간 내 감압 응급!)</span></td></tr></tbody></table></div>
 </div>
 <div class="note-box" id="s2-tfcc">
 <strong>⚡ 수부 신경포착 &amp; TFCC · 주요 골절 ★</strong>
-<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:27%;">구분 · 항목</th><th>핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>수근관증후군(CTS)</strong></td><td>정중신경 + 9건(FPL+FDS 4+FDP 4). 1~4지 말단 저림 + <span class="red">야간 악화</span>, Phalen/Tinel 양성, <span class="red">원숭이손(Ape's hand: 무지대립 불가) 진행 시 수술</span>. 혈위 = 내관·간사·목관-골관.</td></tr><tr><td><strong>원회내근 vs AINS vs Wartenberg</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">원회내근(무지구·전완 장측 감각↓)</td></tr><tr><td class="sub-v">AINS(Kiloh-Nevin: 운동만, <strong>1·2지 OK 포즈 불가</strong>)</td></tr><tr><td class="sub-v">Wartenberg(표재요골신경 감각).</td></tr></tbody></table></td></tr><tr><td><strong>Guyon 관(척골신경)</strong></td><td><span class="red">척골 역설(Ulnar paradox)</span> → FDP 보존으로 주관증후군보다 <strong>갈퀴변형이 더 뚜렷</strong>!</td></tr><tr><td><strong>TFCC 손상</strong></td><td>척측 손목 통증, <strong>척측편위+축압박 검사</strong>, <strong>ECU 자극</strong> 중요.</td></tr><tr><td><strong>골절</strong></td><td><span class="red">주상골(수근골 70% 1위, Snuff box 양계혈 부종·반상출혈)</span>, <strong>Colles(배측 전위·갱년기 1위)</strong> vs <strong>Smith(수장측)</strong>, 유구골(펀치), <strong>Kienbock(월상골 AVN)</strong>.</td></tr><tr><td><strong>순경취혈(한의고찰)</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k"><span class="red">요골신경</span></th><td class="sub-v"><span class="red">폐·대장</span></td></tr><tr><th class="sub-k"><span class="red">정중신경</span></th><td class="sub-v"><span class="red">심포</span></td></tr><tr><th class="sub-k"><span class="red">척골신경</span></th><td class="sub-v"><span class="red">심·소장경</span>.</td></tr></tbody></table></td></tr></tbody></table></div>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:21%;">구분 · 항목</th><th style="width:79%;">핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>수근관증후군(CTS)</strong></td><td>정중신경 + 9건(FPL+FDS 4+FDP 4). 1~4지 말단 저림 + <span class="red">야간 악화</span>, Phalen/Tinel 양성, <span class="red">원숭이손(Ape's hand: 무지대립 불가) 진행 시 수술</span>. 혈위 = 내관·간사·목관-골관.</td></tr><tr><td><strong>원회내근 vs AINS vs Wartenberg</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">원회내근(무지구·전완 장측 감각↓)</td></tr><tr><td class="sub-v">AINS(Kiloh-Nevin: 운동만, <strong>1·2지 OK 포즈 불가</strong>)</td></tr><tr><td class="sub-v">Wartenberg(표재요골신경 감각).</td></tr></tbody></table></td></tr><tr><td><strong>Guyon 관(척골신경)</strong></td><td><span class="red">척골 역설(Ulnar paradox)</span> → FDP 보존으로 주관증후군보다 <strong>갈퀴변형이 더 뚜렷</strong>!</td></tr><tr><td><strong>TFCC 손상</strong></td><td>척측 손목 통증, <strong>척측편위+축압박 검사</strong>, <strong>ECU 자극</strong> 중요.</td></tr><tr><td><strong>골절</strong></td><td><span class="red">주상골(수근골 70% 1위, Snuff box 양계혈 부종·반상출혈)</span>, <strong>Colles(배측 전위·갱년기 1위)</strong> vs <strong>Smith(수장측)</strong>, 유구골(펀치), <strong>Kienbock(월상골 AVN)</strong>.</td></tr><tr><td><strong>순경취혈(한의고찰)</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k"><span class="red">요골신경</span></th><td class="sub-v"><span class="red">폐·대장</span></td></tr><tr><th class="sub-k"><span class="red">정중신경</span></th><td class="sub-v"><span class="red">심포</span></td></tr><tr><th class="sub-k"><span class="red">척골신경</span></th><td class="sub-v"><span class="red">심·소장경</span>.</td></tr></tbody></table></td></tr></tbody></table></div>
 </div>
 </div>
 <div class="grid-3" style="margin-top:8px;">
@@ -2413,11 +2412,11 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;">
 <div class="exam-box">
 <strong>🦴 골학 · 인대 · 혈관 필수 암기</strong>
-<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:27%;">구분 · 항목</th><th>핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>한자 용어</strong></td><td>대퇴골=비골(髀骨), 관골(髖骨)=장골+좌골+치골(<strong>18~20세 삼방연골</strong> 유합), <strong>비구(髀臼)=장 2/5 + 좌 2/5 + 치 1/5</strong>, 비추(髀樞)·고(股).</td></tr><tr><td><strong>대퇴골 소주 삼각 2종 ★</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k"><span class="red">Ward 삼각</span></th><td class="sub-v">골소주 교차 없음 → <strong>골다공증 조기 진단 DXA ROI</strong>.</td></tr><tr><th class="sub-k"><span class="red">Babcock 삼각</span></th><td class="sub-v">혈관 통과 부위 → <strong>내고정 나사(Screw) 삽입 회피!</strong></td></tr></tbody></table></td></tr><tr><td><strong>인대</strong></td><td><span class="red">Bigelow Y인대(장대퇴인대)</span> 가장 강함(과신전·외회전 억제), 치대퇴(전방), 좌대퇴(후방), 장요인대(L4·5 횡돌기~장골능).</td></tr><tr><td><strong>혈관</strong></td><td>폐쇄동맥, 대퇴외회선, <span class="red">대퇴내회선동맥(대퇴골두 혈류 공급의 1순위 최중요!)</span>.</td></tr></tbody></table></div>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:21%;">구분 · 항목</th><th style="width:79%;">핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>한자 용어</strong></td><td>대퇴골=비골(髀骨), 관골(髖骨)=장골+좌골+치골(<strong>18~20세 삼방연골</strong> 유합), <strong>비구(髀臼)=장 2/5 + 좌 2/5 + 치 1/5</strong>, 비추(髀樞)·고(股).</td></tr><tr><td><strong>대퇴골 소주 삼각 2종 ★</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k"><span class="red">Ward 삼각</span></th><td class="sub-v">골소주 교차 없음 → <strong>골다공증 조기 진단 DXA ROI</strong>.</td></tr><tr><th class="sub-k"><span class="red">Babcock 삼각</span></th><td class="sub-v">혈관 통과 부위 → <strong>내고정 나사(Screw) 삽입 회피!</strong></td></tr></tbody></table></td></tr><tr><td><strong>인대</strong></td><td><span class="red">Bigelow Y인대(장대퇴인대)</span> 가장 강함(과신전·외회전 억제), 치대퇴(전방), 좌대퇴(후방), 장요인대(L4·5 횡돌기~장골능).</td></tr><tr><td><strong>혈관</strong></td><td>폐쇄동맥, 대퇴외회선, <span class="red">대퇴내회선동맥(대퇴골두 혈류 공급의 1순위 최중요!)</span>.</td></tr></tbody></table></div>
 </div>
 <div class="note-box">
 <strong>⚡ 신경 · 근육 작용 · 생역학 하중</strong>
-<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:27%;">구분 · 항목</th><th>핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>요천신경총</strong></td><td>T12 50% + L1~4. <strong>상둔피(L1~3)/중둔피(S1~3) 후지 직접 분지</strong>. 대퇴(복재=내측)/폐쇄(L2~4)/상둔(L4~S1: 중·소둔·TFL)/하둔(L5~S2: 대둔)/이상근(S1~2)/좌골(L4~S3)/<strong>외측대퇴피(L2~3, 서혜인대 포착)</strong>.</td></tr><tr><td><strong>골반 경사 &amp; 대표 근육</strong></td><td><span class="red">장요근</span>(골반 전방경사·요추 전만) ↔ <span class="red">대둔근·복직근</span>(후방경사·후만). <strong>중둔근(가장 흔한 약화 근육)</strong>, 거위발(봉공+박근+반건양), 대퇴이두(경골 외회전) vs 반건/반막(내회전), 대퇴직근(하행)·중간광근(상행·기좌)·내측광근(buckling 방지).</td></tr><tr><td><strong>관절 부하</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v"><span class="red">편측 기립 3배</span></td></tr><tr><td class="sub-v"><span class="red">보행 2.5~5배</span></td></tr><tr><td class="sub-v"><span class="red">도약 10배</span></td></tr><tr><td class="sub-v"><span class="red">계단 오름 3배 · 내림 7배</span>.</td></tr></tbody></table></td></tr></tbody></table></div>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:21%;">구분 · 항목</th><th style="width:79%;">핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>요천신경총</strong></td><td>T12 50% + L1~4. <strong>상둔피(L1~3)/중둔피(S1~3) 후지 직접 분지</strong>. 대퇴(복재=내측)/폐쇄(L2~4)/상둔(L4~S1: 중·소둔·TFL)/하둔(L5~S2: 대둔)/이상근(S1~2)/좌골(L4~S3)/<strong>외측대퇴피(L2~3, 서혜인대 포착)</strong>.</td></tr><tr><td><strong>골반 경사 &amp; 대표 근육</strong></td><td><span class="red">장요근</span>(골반 전방경사·요추 전만) ↔ <span class="red">대둔근·복직근</span>(후방경사·후만). <strong>중둔근(가장 흔한 약화 근육)</strong>, 거위발(봉공+박근+반건양), 대퇴이두(경골 외회전) vs 반건/반막(내회전), 대퇴직근(하행)·중간광근(상행·기좌)·내측광근(buckling 방지).</td></tr><tr><td><strong>관절 부하</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v"><span class="red">편측 기립 3배</span></td></tr><tr><td class="sub-v"><span class="red">보행 2.5~5배</span></td></tr><tr><td class="sub-v"><span class="red">도약 10배</span></td></tr><tr><td class="sub-v"><span class="red">계단 오름 3배 · 내림 7배</span>.</td></tr></tbody></table></td></tr></tbody></table></div>
 </div>
 </div>
 <div class="grid-3" style="margin-top:8px;">
@@ -2451,12 +2450,12 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 </div>
 <div class="note-box" id="s3-disease">
 <strong>🔥 대퇴골두 무혈성 괴사(ONFH) &amp; 소아 질환 ★</strong>
-<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:27%;">구분 · 항목</th><th>핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>ONFH(AVN)</strong></td><td><span class="red">30~50대 남성 &gt; 여성, 양측성 60%, 알코올·스테로이드</span> 핵심 원인. <strong>Frog-leg view Crescent sign(Ficat 3기)</strong>, MRI T1/T2 저신호 띠·이중경계선. <strong>Ficat 3·4기 THR 수술</strong>. 혈위 = 질변·환도·충문·풍시·음릉천.</td></tr><tr><td><strong>LCP 병</strong></td><td>4~8세 남아 호발(coxa plana → coxa magna), 일과성 활액막염 감별.</td></tr><tr><td><strong>SCFE</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v" colspan="2">10~16세 비만 남아(Frog-leg 진단)</td></tr><tr><th class="sub-k"><strong>연골용해증</strong></th><td class="sub-v">10대 여아(관절간격 ≤3mm).</td></tr></tbody></table></td></tr><tr><td><strong>일과성 활액막염</strong></td><td>10세 이하 <span class="red">상기도감염 후</span> 10일~4/8주 호전, 6개월 내 재발·체중부하 제한.</td></tr></tbody></table></div>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:21%;">구분 · 항목</th><th style="width:79%;">핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>ONFH(AVN)</strong></td><td><span class="red">30~50대 남성 &gt; 여성, 양측성 60%, 알코올·스테로이드</span> 핵심 원인. <strong>Frog-leg view Crescent sign(Ficat 3기)</strong>, MRI T1/T2 저신호 띠·이중경계선. <strong>Ficat 3·4기 THR 수술</strong>. 혈위 = 질변·환도·충문·풍시·음릉천.</td></tr><tr><td><strong>LCP 병</strong></td><td>4~8세 남아 호발(coxa plana → coxa magna), 일과성 활액막염 감별.</td></tr><tr><td><strong>SCFE</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v" colspan="2">10~16세 비만 남아(Frog-leg 진단)</td></tr><tr><th class="sub-k"><strong>연골용해증</strong></th><td class="sub-v">10대 여아(관절간격 ≤3mm).</td></tr></tbody></table></td></tr><tr><td><strong>일과성 활액막염</strong></td><td>10세 이하 <span class="red">상기도감염 후</span> 10일~4/8주 호전, 6개월 내 재발·체중부하 제한.</td></tr></tbody></table></div>
 </div>
 </div>
 <div class="table-wrap" style="margin-top:6px;"><table class="tbl" style="margin-top:8px;">
 <thead>
-<tr><th style="width:20%;">질환/주제</th><th style="width:45%;">핵심 감별·임상 특징</th><th style="width:35%;">치료·한의고찰 포인트</th></tr>
+<tr><th style="width:17%;">질환/주제</th><th style="width:41%;">핵심 감별·임상 특징</th><th style="width:42%;">치료·한의고찰 포인트</th></tr>
 </thead>
 <tbody>
 <tr><td><strong>고관절 OA ★</strong></td><td>학슬풍·비증·역절풍 범주. 서혜부·대퇴 전방 통증.</td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v"><span class="red">ACR 2020: 침 치료 권고</span></td></tr><tr><td class="sub-v">글루코사민·HA주사·도수 비권고!</td></tr></tbody></table></td></tr>
@@ -2550,7 +2549,7 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;">
 <div class="exam-box">
 <strong>📖 원문 · 골격 · 관절낭 내/활막 외 구조</strong>
-<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:27%;">구분 · 항목</th><th>핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>한의 원문</strong></td><td>슬관절 = 비증(痺證)·학슬풍(鶴膝風)·위증(痿證) (선지구 감별, 사암침, 7~9장 수증가감).</td></tr><tr><td><strong>골격</strong></td><td>경골고평부 골절(2차성 퇴행성 관절염 유발), 외측고평부(원형·비골두 연결) vs 내측(C형·큼). <strong>슬개골 = 인체 최대 종자골</strong>(정상 외측 10° 기울기).</td></tr><tr><td><strong>관절·특이 해부 ★</strong></td><td>경대퇴관절 vs 슬개대퇴관절(접촉 깊이 4~5mm). <strong>관상인대</strong>, <strong>슬와근건(유일하게 반월판에 부착!)</strong>. <span class="red">ACL·PCL은 관절낭 내에 있으나 활막 밖에(Intracapsular extrasynovial)</span> 위치!</td></tr><tr><td><strong>점액낭 3대 병소</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">거위발(음릉천)</td></tr><tr><td class="sub-v">슬개전 점액낭(학정, Housemaid's knee)</td></tr><tr><td class="sub-v"><span class="red">슬와 Baker 낭종(반막양근~내측 비복근 사이 → 천자+봉침)</span>.</td></tr></tbody></table></td></tr></tbody></table></div>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:21%;">구분 · 항목</th><th style="width:79%;">핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>한의 원문</strong></td><td>슬관절 = 비증(痺證)·학슬풍(鶴膝風)·위증(痿證) (선지구 감별, 사암침, 7~9장 수증가감).</td></tr><tr><td><strong>골격</strong></td><td>경골고평부 골절(2차성 퇴행성 관절염 유발), 외측고평부(원형·비골두 연결) vs 내측(C형·큼). <strong>슬개골 = 인체 최대 종자골</strong>(정상 외측 10° 기울기).</td></tr><tr><td><strong>관절·특이 해부 ★</strong></td><td>경대퇴관절 vs 슬개대퇴관절(접촉 깊이 4~5mm). <strong>관상인대</strong>, <strong>슬와근건(유일하게 반월판에 부착!)</strong>. <span class="red">ACL·PCL은 관절낭 내에 있으나 활막 밖에(Intracapsular extrasynovial)</span> 위치!</td></tr><tr><td><strong>점액낭 3대 병소</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">거위발(음릉천)</td></tr><tr><td class="sub-v">슬개전 점액낭(학정, Housemaid's knee)</td></tr><tr><td class="sub-v"><span class="red">슬와 Baker 낭종(반막양근~내측 비복근 사이 → 천자+봉침)</span>.</td></tr></tbody></table></td></tr></tbody></table></div>
 </div>
 <div class="note-box">
 <strong>⚡ 4대 인대 &amp; 반월판 핵심 비교 ★</strong>
@@ -2584,11 +2583,11 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;">
 <div class="exam-box">
 <strong>🔎 특수검사 &amp; 영상 판독</strong>
-<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:27%;">구분 · 항목</th><th>핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>반월판</strong></td><td>Apley compression(통증=반월판) vs distraction(인대), <span class="red">McMurray(MM=외회전·외반·신전 / LM=내회전·내반·신전)</span>.</td></tr><tr><td><strong>인대·슬개</strong></td><td><strong>Lachman(20~30° 굴곡, ACL 전체)</strong>, Abd/Add(30° 굴곡 MCL/LCL), Patella grinding·apprehension(탈구)·ballottement(부유슬개)·Dreyer.</td></tr><tr><td><strong>X-ray &amp; MRI</strong></td><td>AP 정상 외측 이탈 5mm 이내, Skyline view(슬개대퇴), <span class="red">MRI 시상면 'ㅅ'자(앞=ACL·뒤=PCL)</span>, Hoffa fat pad 신호 변화.</td></tr><tr><td><strong>진단 규칙</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">Ottawa</td></tr><tr><td class="sub-v">Pittsburgh knee rule. 내/외반슬(외반고 → 보상성 내반슬).</td></tr></tbody></table></td></tr></tbody></table></div>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:21%;">구분 · 항목</th><th style="width:79%;">핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>반월판</strong></td><td>Apley compression(통증=반월판) vs distraction(인대), <span class="red">McMurray(MM=외회전·외반·신전 / LM=내회전·내반·신전)</span>.</td></tr><tr><td><strong>인대·슬개</strong></td><td><strong>Lachman(20~30° 굴곡, ACL 전체)</strong>, Abd/Add(30° 굴곡 MCL/LCL), Patella grinding·apprehension(탈구)·ballottement(부유슬개)·Dreyer.</td></tr><tr><td><strong>X-ray &amp; MRI</strong></td><td>AP 정상 외측 이탈 5mm 이내, Skyline view(슬개대퇴), <span class="red">MRI 시상면 'ㅅ'자(앞=ACL·뒤=PCL)</span>, Hoffa fat pad 신호 변화.</td></tr><tr><td><strong>진단 규칙</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">Ottawa</td></tr><tr><td class="sub-v">Pittsburgh knee rule. 내/외반슬(외반고 → 보상성 내반슬).</td></tr></tbody></table></td></tr></tbody></table></div>
 </div>
 <div class="note-box">
 <strong>🏥 세부 질환 &amp; 한의고찰 ★</strong>
-<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:27%;">구분 · 항목</th><th>핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>슬관절 OA</strong></td><td>ACR 진단 기준(50세 이상 + K/L grade ≥2 등). <span class="red">인공관절(TKR) 수술 후 3~6개월 경과 뒤 직접 침습(감염 예방)</span>.</td></tr><tr><td><strong>슬개대퇴통증(PFPS)·연골연화증</strong></td><td>Q각(<span class="red">남 11° / 여 16°, ≥20° 시 학정/외측이탈</span>).</td></tr><tr><td><strong>ITBS(장경인대)</strong></td><td><span class="red">슬관절 굴곡 30° 및 Gerdy 결절</span> 마찰통.</td></tr><tr><td><strong>Osgood-Schlatter</strong></td><td>10~15세 남아 경골결절 견인 골단염. <strong>활막추벽</strong> = 내측 최다.</td></tr><tr><td><strong>근막이완/혈위 ★</strong></td><td>대퇴근막장근(거료·풍시·중독), 봉공근(충문·경골건·내과 상 8cm 복재신경), <span class="red">장요근 근막이완(앙와위 내회전 / 복와위 무릎 굴곡)</span>.</td></tr></tbody></table></div>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:21%;">구분 · 항목</th><th style="width:79%;">핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>슬관절 OA</strong></td><td>ACR 진단 기준(50세 이상 + K/L grade ≥2 등). <span class="red">인공관절(TKR) 수술 후 3~6개월 경과 뒤 직접 침습(감염 예방)</span>.</td></tr><tr><td><strong>슬개대퇴통증(PFPS)·연골연화증</strong></td><td>Q각(<span class="red">남 11° / 여 16°, ≥20° 시 학정/외측이탈</span>).</td></tr><tr><td><strong>ITBS(장경인대)</strong></td><td><span class="red">슬관절 굴곡 30° 및 Gerdy 결절</span> 마찰통.</td></tr><tr><td><strong>Osgood-Schlatter</strong></td><td>10~15세 남아 경골결절 견인 골단염. <strong>활막추벽</strong> = 내측 최다.</td></tr><tr><td><strong>근막이완/혈위 ★</strong></td><td>대퇴근막장근(거료·풍시·중독), 봉공근(충문·경골건·내과 상 8cm 복재신경), <span class="red">장요근 근막이완(앙와위 내회전 / 복와위 무릎 굴곡)</span>.</td></tr></tbody></table></div>
 </div>
 </div>
 <div class="grid-3" style="margin-top:8px;">
@@ -2654,11 +2653,11 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;">
 <div class="exam-box">
 <strong>🦴 원문 · 26골 · 관절 · 인대 · 신경</strong>
-<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:27%;">구분 · 항목</th><th>핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>원문 용어</strong></td><td>경(脛)·천단(踹)·완(踝)·과(踝). 족부 26골(+종자골 2개=28골), <strong>부주상골 증후군</strong>(후경골근건 부착).</td></tr><tr><td><strong>관절</strong></td><td><span class="red">Lisfranc(족근중족: C1-M2·하이힐 손상)</span>, Chopart(거주-종입방), 거골하(내번/외번), 거퇴(Mortise: 배굴/저굴).</td></tr><tr><td><strong>인대 ★</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">외측(<span class="red">전거비인대 ATFL 80% 최다 손상</span> · 종비 · 후거비)</td></tr><tr><td class="sub-v">내측(삼각인대). <strong>원위경비인대결합</strong>(배굴+외회전 손상 → MCS&gt;4 · TFCS&gt;5 · TFOL≤10mm).</td></tr></tbody></table></td></tr><tr><td><strong>좌골신경 분지 ★</strong></td><td>경골신경(발바닥) vs 총비골신경(<span class="red">심비골=전구획+1·2지 사이 행간</span> / <span class="red">천비골=비골근+발등</span>). 비복신경(4·5지 외측), 복재신경(내측). 단지굴근=족저근막, 단비골근=5중족골 견열골절!</td></tr></tbody></table></div>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:21%;">구분 · 항목</th><th style="width:79%;">핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>원문 용어</strong></td><td>경(脛)·천단(踹)·완(踝)·과(踝). 족부 26골(+종자골 2개=28골), <strong>부주상골 증후군</strong>(후경골근건 부착).</td></tr><tr><td><strong>관절</strong></td><td><span class="red">Lisfranc(족근중족: C1-M2·하이힐 손상)</span>, Chopart(거주-종입방), 거골하(내번/외번), 거퇴(Mortise: 배굴/저굴).</td></tr><tr><td><strong>인대 ★</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">외측(<span class="red">전거비인대 ATFL 80% 최다 손상</span> · 종비 · 후거비)</td></tr><tr><td class="sub-v">내측(삼각인대). <strong>원위경비인대결합</strong>(배굴+외회전 손상 → MCS&gt;4 · TFCS&gt;5 · TFOL≤10mm).</td></tr></tbody></table></td></tr><tr><td><strong>좌골신경 분지 ★</strong></td><td>경골신경(발바닥) vs 총비골신경(<span class="red">심비골=전구획+1·2지 사이 행간</span> / <span class="red">천비골=비골근+발등</span>). 비복신경(4·5지 외측), 복재신경(내측). 단지굴근=족저근막, 단비골근=5중족골 견열골절!</td></tr></tbody></table></div>
 </div>
 <div class="note-box">
 <strong>🩺 검사 · 염좌 Grade · 제5중족골 Jones 골절 ★</strong>
-<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:27%;">구분 · 항목</th><th>핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>검사</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">전방전위(Drawer), 내외측 안정성, Tinel(족근관), <span class="red">Thompson</span></td></tr><tr><td class="sub-v"><span class="red">Simmonds 검사</span>(비복근 압착 시 저굴 소실 = 아킬레스 파열), <span class="red">Bohler 각(정상 20~40°, &lt;20° 시 종골 골절)</span>.</td></tr></tbody></table></td></tr><tr><td><strong>발목 염좌 3단계</strong></td><td>Gr1(인대 늘어남·안정) → Gr2(부분 파열·경도 불안정) → Gr3(완전 파열·심한 불안정).</td></tr><tr><td><strong>제5중족골 기저부 골절(Jones fx) ★</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k"><strong>Zone 1</strong></th><td class="sub-v">결절부 견열(가장 흔함, 보존치료)</td></tr><tr><th class="sub-k"><span class="red">Zone 2(True Jones)</span></th><td class="sub-v">혈류 부족·불유합↑ → <strong>수술 고려!</strong></td></tr><tr><th class="sub-k"><strong>Zone 3</strong></th><td class="sub-v">근위 간부 피로골절.</td></tr></tbody></table></td></tr></tbody></table></div>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:21%;">구분 · 항목</th><th style="width:79%;">핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>검사</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">전방전위(Drawer), 내외측 안정성, Tinel(족근관), <span class="red">Thompson</span></td></tr><tr><td class="sub-v"><span class="red">Simmonds 검사</span>(비복근 압착 시 저굴 소실 = 아킬레스 파열), <span class="red">Bohler 각(정상 20~40°, &lt;20° 시 종골 골절)</span>.</td></tr></tbody></table></td></tr><tr><td><strong>발목 염좌 3단계</strong></td><td>Gr1(인대 늘어남·안정) → Gr2(부분 파열·경도 불안정) → Gr3(완전 파열·심한 불안정).</td></tr><tr><td><strong>제5중족골 기저부 골절(Jones fx) ★</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k"><strong>Zone 1</strong></th><td class="sub-v">결절부 견열(가장 흔함, 보존치료)</td></tr><tr><th class="sub-k"><span class="red">Zone 2(True Jones)</span></th><td class="sub-v">혈류 부족·불유합↑ → <strong>수술 고려!</strong></td></tr><tr><th class="sub-k"><strong>Zone 3</strong></th><td class="sub-v">근위 간부 피로골절.</td></tr></tbody></table></td></tr></tbody></table></div>
 </div>
 </div>
 <div style="margin-top:8px;">
@@ -2676,11 +2675,11 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;">
 <div class="exam-box">
 <strong>🦶 족근통 · 점액낭 · 족부 변형 · 신경포착</strong>
-<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:27%;">구분 · 항목</th><th>핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>족저근막염(신허·한습·어혈) ★</strong></td><td><span class="red">아침 기상 첫발 통증</span>. <strong>하퇴삼두근+지지대</strong> 동시 치료, 자침은 용천이 아닌 <span class="red">연곡·대종 및 발꿈치 앞쪽</span> 이동!</td></tr><tr><td><strong>종골 점액낭염 &amp; 아킬레스</strong></td><td>후종골 vs 후아킬레스 점액낭(<span class="red">아킬레스건 스테로이드 주사 금기!</span>). 아킬레스 단열 = 종골 상방 <span class="red">2~6cm</span>(혈류 빈약부).</td></tr><tr><td><strong>족부 변형</strong></td><td>편평족(과회내·<strong>후경골근 약화</strong>) vs 요족(과회외). <strong>무지외반각</strong>(경≤30°/중등30~40°/중증≥40°, 제1중족골간각 ≤13°/13~20°/20°↑, 점액낭 염증통).</td></tr><tr><td><strong>Morton 지간신경종</strong></td><td><span class="red">3·4지간 &gt; 2·3지간</span> (cf. Morton toe=제2지 긴 족형). <strong>비골신경마비</strong>(Foot drop, 비골두 위 10cm). <strong>족근관증후군</strong>(후경골신경: 태계 아닌 후하방 노란칠 부위 치료!).</td></tr></tbody></table></div>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:21%;">구분 · 항목</th><th style="width:79%;">핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>족저근막염(신허·한습·어혈) ★</strong></td><td><span class="red">아침 기상 첫발 통증</span>. <strong>하퇴삼두근+지지대</strong> 동시 치료, 자침은 용천이 아닌 <span class="red">연곡·대종 및 발꿈치 앞쪽</span> 이동!</td></tr><tr><td><strong>종골 점액낭염 &amp; 아킬레스</strong></td><td>후종골 vs 후아킬레스 점액낭(<span class="red">아킬레스건 스테로이드 주사 금기!</span>). 아킬레스 단열 = 종골 상방 <span class="red">2~6cm</span>(혈류 빈약부).</td></tr><tr><td><strong>족부 변형</strong></td><td>편평족(과회내·<strong>후경골근 약화</strong>) vs 요족(과회외). <strong>무지외반각</strong>(경≤30°/중등30~40°/중증≥40°, 제1중족골간각 ≤13°/13~20°/20°↑, 점액낭 염증통).</td></tr><tr><td><strong>Morton 지간신경종</strong></td><td><span class="red">3·4지간 &gt; 2·3지간</span> (cf. Morton toe=제2지 긴 족형). <strong>비골신경마비</strong>(Foot drop, 비골두 위 10cm). <strong>족근관증후군</strong>(후경골신경: 태계 아닌 후하방 노란칠 부위 치료!).</td></tr></tbody></table></div>
 </div>
 <div class="note-box" id="s5-gout">
 <strong>💎 당뇨발 · Ottawa 규칙 · 통풍(Gout) · 대측 자침 ★</strong>
-<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:27%;">구분 · 항목</th><th>핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>절대 금기</strong></td><td><span class="red">당뇨발(Diabetic foot)</span> &amp; <span class="red">봉와직염(Cellulitis)</span> 부위 직접 침습 금기!</td></tr><tr><td><strong>Ottawa ankle rule</strong></td><td>내/외과 후방 6cm · 제5중족골 기저부 · 주상골 압통 또는 4보 보행 불가 시 X-ray. (삼복사·거골 골절은 AVN 주의)</td></tr><tr><td><strong>통풍(Gout, 백호역절풍(白虎歷節風)) ★</strong></td><td><span class="red">제1중족지관절 90%</span>, 요산 ≥6.8mg/dL 결정화, 급성 발작 중 정상 수치 가능! X-ray = <strong>통풍결절(Tophus)·Punch-out 미란(관절강 유지)</strong>, CPPD(가성통풍) 감별. <strong>9mg/dL↑ 알로푸리놀</strong> · 급성 콜히친.</td></tr><tr><td><strong>자침 전략</strong></td><td>대측(거자/무자)·환측·양측 자침(<span class="red">구허 · 신맥 · 곤륜 / 족삼리 · 양릉천</span>).</td></tr></tbody></table></div>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:21%;">구분 · 항목</th><th style="width:79%;">핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>절대 금기</strong></td><td><span class="red">당뇨발(Diabetic foot)</span> &amp; <span class="red">봉와직염(Cellulitis)</span> 부위 직접 침습 금기!</td></tr><tr><td><strong>Ottawa ankle rule</strong></td><td>내/외과 후방 6cm · 제5중족골 기저부 · 주상골 압통 또는 4보 보행 불가 시 X-ray. (삼복사·거골 골절은 AVN 주의)</td></tr><tr><td><strong>통풍(Gout, 백호역절풍(白虎歷節風)) ★</strong></td><td><span class="red">제1중족지관절 90%</span>, 요산 ≥6.8mg/dL 결정화, 급성 발작 중 정상 수치 가능! X-ray = <strong>통풍결절(Tophus)·Punch-out 미란(관절강 유지)</strong>, CPPD(가성통풍) 감별. <strong>9mg/dL↑ 알로푸리놀</strong> · 급성 콜히친.</td></tr><tr><td><strong>자침 전략</strong></td><td>대측(거자/무자)·환측·양측 자침(<span class="red">구허 · 신맥 · 곤륜 / 족삼리 · 양릉천</span>).</td></tr></tbody></table></div>
 </div>
 </div>
 <div class="grid-3" style="margin-top:8px;">
@@ -2783,13 +2782,10 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 </div>
 <div class="note-box">
 <strong>⚡ 경추 검사 · DTR 6종 &amp; 십종요통(十種腰痛) 교과서 표</strong>
-<ul>
-<li><strong>경추 이학적 검사</strong>: <strong>Shoulder abduction relief sign</strong>(신경근), <strong>FHP vs 일자목 vs 역C자</strong>, <strong>Spurling / Distraction / O'Donoghue / Barre-Leiou</strong>(추골뇌저동맥 어지럼).</li>
-<li><strong>상지 DTR</strong>: <span class="red">Biceps(C5·6) / Brachioradialis(C6) / Triceps(C7)</span>. 피부분절(C5 상완외·C6 엄지·C7 중지·C8 소지).</li>
-</ul>
+<div class="table-wrap"><table class="tbl"><thead><tr><th style="width:22%;">경추 평가</th><th>이학적 검사 · 상지 DTR · 분절</th></tr></thead><tbody><tr><td><strong>경추 이학적 검사</strong></td><td><strong>Shoulder abduction relief sign</strong>(신경근), <strong>FHP vs 일자목 vs 역C자</strong>, <strong>Spurling / Distraction / O'Donoghue / Barre-Leiou</strong>(추골뇌저동맥 어지럼)</td></tr><tr><td><strong>상지 DTR</strong></td><td><span class="red">Biceps(C5·6) / Brachioradialis(C6) / Triceps(C7)</span>. 피부분절(C5 상완외·C6 엄지·C7 중지·C8 소지)</td></tr></tbody></table></div>
 <div class="table-wrap" style="margin-top:6px;">
 <table class="tbl">
-<thead><tr><th>십종요통</th><th>특징 증상</th><th>대표 혈위</th><th>대표 처방</th></tr></thead>
+<thead><tr><th style="width:14%;">십종요통</th><th style="width:33%;">특징 증상</th><th style="width:13%;">대표 혈위</th><th style="width:40%;">대표 처방</th></tr></thead>
 <tbody>
 <tr><td><strong>신허</strong></td><td>은은·지속통</td><td>신수·명문·위중</td><td>육미·청아원</td></tr>
 <tr><td><strong>담음</strong></td><td>유주통(돌아다님)</td><td>풍륭·음릉천</td><td>도담탕</td></tr>
@@ -2822,7 +2818,7 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;">
 <div class="exam-box">
 <strong>🦴 추간판(IVD) · 흉추 · 요추 주요 해부</strong>
-<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:27%;">구분 · 항목</th><th>핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>IVD 구조</strong></td><td>수핵 + 섬유륜(<span class="red">외측 1/3 섬유륜과 후종인대에만 신경 분포</span> → 통증 인지!). 수핵 수분↑로 <span class="red">기상 후 30분 내 무리한 허리 비틀기 금기!</span></td></tr><tr><td><strong>척수 종지</strong></td><td><strong>L1 하연에서 척수원추 종지</strong> → 하방은 마미(Cauda equina). <span class="red">L3~4 디스크 → L4 신경근 압박</span>(해당 분절 아래 번호).</td></tr><tr><td><strong>흉·요추 핵심</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v"><span class="red">T12~L1 이행부 압박골절 최다</span>. 유두돌기/부돌기(다열근·화타협척혈 자극). <strong>척추분리증</strong> = Oblique X-ray <span class="red">Scotty dog 목 부위 결손</span>. 늑골 1~7(진)/8~10(가)/11~12(부유). <strong>흉추 교정은 굴신 호흡 후 내쉬고 시술</strong>. 장골능 기준선 = 남 L4~5</td></tr><tr><td class="sub-v">여 L5~S1.</td></tr></tbody></table></td></tr></tbody></table></div>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:21%;">구분 · 항목</th><th style="width:79%;">핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>IVD 구조</strong></td><td>수핵 + 섬유륜(<span class="red">외측 1/3 섬유륜과 후종인대에만 신경 분포</span> → 통증 인지!). 수핵 수분↑로 <span class="red">기상 후 30분 내 무리한 허리 비틀기 금기!</span></td></tr><tr><td><strong>척수 종지</strong></td><td><strong>L1 하연에서 척수원추 종지</strong> → 하방은 마미(Cauda equina). <span class="red">L3~4 디스크 → L4 신경근 압박</span>(해당 분절 아래 번호).</td></tr><tr><td><strong>흉·요추 핵심</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v"><span class="red">T12~L1 이행부 압박골절 최다</span>. 유두돌기/부돌기(다열근·화타협척혈 자극). <strong>척추분리증</strong> = Oblique X-ray <span class="red">Scotty dog 목 부위 결손</span>. 늑골 1~7(진)/8~10(가)/11~12(부유). <strong>흉추 교정은 굴신 호흡 후 내쉬고 시술</strong>. 장골능 기준선 = 남 L4~5</td></tr><tr><td class="sub-v">여 L5~S1.</td></tr></tbody></table></td></tr></tbody></table></div>
 </div>
 <div class="note-box">
 <strong>📊 요추 이학적 검사 · 신경근 감별 · 영상 핵심 ★★</strong>
@@ -2836,10 +2832,7 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 <tr><td><span class="red">S1</span></td><td><strong>비골근·하퇴삼두근</strong> (족저굴곡)</td><td><strong>Achilles jerk</strong></td><td>족외측 ~ 발바닥·소지</td></tr>
 </tbody>
 </table></div>
-<ul style="margin-top:6px;">
-<li><strong>신경근 자극검사</strong>: <strong>SLR(30~70°)</strong> · <strong>Lasegue</strong> · <strong>Bragard</strong>(발목 배굴 추가) · <strong>Bechterew</strong>(앉아서) · <strong>Milgram</strong>(양측 동시 거상) · <strong>Femoral nerve stretching</strong>(상위 요추 L2~4).</li>
-<li><strong>영상 선택</strong>: CT(급성 출혈·골격 정밀) vs <span class="red">MRI(연부조직·T2 C2 기준 수핵 탈수 확인)</span>, DITI(적외선 체열 좌우차), <span class="red">EMG(손상 3~4주 후 정확!)</span>.</li>
-</ul>
+<div class="table-wrap"><table class="tbl"><thead><tr><th style="width:22%;">요추 · 영상 평가</th><th>신경근 자극검사 · 영상 선택</th></tr></thead><tbody><tr><td><strong>신경근 자극검사</strong></td><td><strong>SLR(30~70°)</strong> · <strong>Lasegue</strong> · <strong>Bragard</strong>(발목 배굴 추가) · <strong>Bechterew</strong>(앉아서) · <strong>Milgram</strong>(양측 동시 거상) · <strong>Femoral nerve stretching</strong>(상위 요추 L2~4)</td></tr><tr><td><strong>영상 선택</strong></td><td>CT(급성 출혈·골격 정밀) vs <span class="red">MRI(연부조직·T2 C2 기준 수핵 탈수 확인)</span>, DITI(적외선 체열 좌우차), <span class="red">EMG(손상 3~4주 후 정확!)</span></td></tr></tbody></table></div>
 </div>
 </div>
 <div style="margin-top:8px;">
