@@ -3,560 +3,1014 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>본과 3학년 2학기 기말고사 마스터북 통합 포털 (12/14~12/23)</title>
+<title>본과 3학년 2학기 기말 정리본 (12/14–12/23)</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap">
 <style>
   :root {
-    --bg: #f4f6fa;
-    --surface: #ffffff;
-    --surface-alt: #f8fafd;
-    --surface-hover: #f0f4fa;
-    --text: #18202c;
-    --text-muted: #526075;
-    --border: #dde3ee;
-    --primary: #1e3a8a;
-    --primary-light: #eff6ff;
-    --accent: #0f766e;
-    --accent-light: #f0fdfa;
-    --danger: #be123c;
-    --danger-bg: #fff1f2;
-    --danger-border: #fecdd3;
-    --warn: #b45309;
-    --warn-bg: #fffbeb;
-    --warn-border: #fde68a;
-    --purple: #6d28d9;
-    --purple-bg: #f5f3ff;
-    --green: #15803d;
-    --green-bg: #f0fdf4;
-    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
-    --shadow-lg: 0 10px 28px rgba(15, 23, 42, 0.10);
-    --radius: 12px;
-    --font-size: 14.5px;
+    --bg: #ECE8DF;
+    --panel: #E3DED4;
+    --surface: #F3F0E9;
+    --surface-alt: #EAE5DC;
+    --surface-hover: #E7E2D8;
+    --fg: #26231E;
+    --mut: #6F685E;
+    --line: rgba(38, 35, 30, 0.11);
+    --line-strong: rgba(38, 35, 30, 0.22);
+    --acc: #E4552A;
+    --acc-soft: rgba(228, 85, 42, 0.09);
+    --blu: #2D3BFF;
+    --upc: #006A3A;
+    --upc-bg: rgba(0, 106, 58, 0.09);
+    --dnc: #C03A2E;
+    --dnc-bg: rgba(192, 58, 46, 0.09);
+    --ease: cubic-bezier(.16, 1, .3, 1);
+    --font-size: 15px;
+    --mono: 'JetBrains Mono', ui-monospace, 'Pretendard Variable', monospace;
+    --disp: 'Inter Tight', 'Pretendard Variable', -apple-system, sans-serif;
+    --kr: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   }
   [data-theme="dark"] {
-    --bg: #0b1120;
-    --surface: #151f32;
-    --surface-alt: #1e293b;
-    --surface-hover: #26354d;
-    --text: #e2e8f0;
-    --text-muted: #94a3b8;
-    --border: #2e3d52;
-    --primary: #60a5fa;
-    --primary-light: #172554;
-    --accent: #2dd4bf;
-    --accent-light: #112e2b;
-    --danger: #fb7185;
-    --danger-bg: #3b121d;
-    --danger-border: #881337;
-    --warn: #fbbf24;
-    --warn-bg: #332407;
-    --warn-border: #78350f;
-    --purple: #c084fc;
-    --purple-bg: #271745;
-    --green: #4ade80;
-    --green-bg: #0f2e1c;
-    --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
-    --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.48);
+    --bg: #141518;
+    --panel: #1C1D21;
+    --surface: #1A1B1F;
+    --surface-alt: #202227;
+    --surface-hover: #25272D;
+    --fg: #E4E3DF;
+    --mut: #9B9CA2;
+    --line: rgba(228, 227, 223, 0.11);
+    --line-strong: rgba(228, 227, 223, 0.22);
+    --acc: #F07A50;
+    --acc-soft: rgba(240, 122, 80, 0.12);
+    --blu: #8DA2F0;
+    --upc: #2EB47C;
+    --upc-bg: rgba(46, 180, 124, 0.12);
+    --dnc: #E35D4F;
+    --dnc-bg: rgba(227, 93, 79, 0.12);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; font-size: var(--font-size); }
   body {
-    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+    font-family: var(--kr);
     background: var(--bg);
-    color: var(--text);
+    color: var(--fg);
     line-height: 1.65;
     letter-spacing: -0.015em;
     word-break: keep-all;
     overflow-wrap: break-word;
     min-height: 100vh;
+    font-variant-numeric: tabular-nums;
     padding-bottom: calc(2.5rem + env(safe-area-inset-bottom, 0px));
   }
+  :focus-visible { outline: 2px solid var(--blu); outline-offset: 2px; }
 
-  /* Top Sticky Header */
-  .top-header {
+  /* Sticky Translucent Header */
+  header.top {
     position: sticky;
     top: 0;
     z-index: 1000;
-    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 58%, #0f766e 100%);
-    color: #fff;
-    padding: 0.8rem 1.25rem;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.18);
+    height: 64px;
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .top-inner {
+    max-width: 1400px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 clamp(16px, 2vw, 32px);
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
+    gap: 16px;
   }
-  .header-title { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
-  .header-title h1 { font-size: 1.12rem; font-weight: 800; letter-spacing: -0.02em; }
-  .badge-scope {
-    background: rgba(255, 255, 255, 0.16);
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    padding: 0.14rem 0.58rem;
-    border-radius: 999px;
-    font-size: 0.74rem;
+  .brand-wrap {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--fg);
+    flex-shrink: 0;
+  }
+  .brand {
+    font-family: var(--disp);
+    font-weight: 900;
+    font-size: 21px;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .brand .dot { color: var(--acc); }
+  .brand-sub {
+    font-size: 12.5px;
     font-weight: 600;
+    color: var(--mut);
+    letter-spacing: -0.01em;
   }
-  .badge-heart { background: #e11d48; color: #fff; border-color: #fb7185; }
-  .badge-teal { background: #0d9488; color: #fff; border-color: #5eead4; }
 
-  .header-controls { display: flex; align-items: center; gap: 0.42rem; flex-wrap: wrap; }
-  .search-wrap { position: relative; display: flex; align-items: center; }
-  .search-input {
-    width: 240px;
-    padding: 0.38rem 0.72rem 0.38rem 1.85rem;
-    border-radius: 6px;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    background: rgba(255, 255, 255, 0.13);
-    color: #fff;
-    font-size: 0.83rem;
-    outline: none;
-    transition: all 0.2s;
+  .top-nav {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    overflow-x: auto;
+    scrollbar-width: none;
   }
-  .search-input::placeholder { color: rgba(255, 255, 255, 0.74); }
-  .search-input:focus {
-    background: #fff;
-    color: #111827;
-    width: 290px;
-    box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.4);
-  }
-  .search-icon { position: absolute; left: 0.55rem; font-size: 0.85rem; pointer-events: none; opacity: 0.85; }
-  .btn-ctrl {
-    background: rgba(255, 255, 255, 0.14);
-    color: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    padding: 0.35rem 0.65rem;
-    border-radius: 6px;
-    font-size: 0.78rem;
+  .top-nav::-webkit-scrollbar { display: none; }
+  .nav-link {
+    background: none;
+    border: none;
+    color: var(--mut);
+    font-family: var(--kr);
+    font-size: 13px;
     font-weight: 600;
     cursor: pointer;
-    transition: background 0.15s;
+    padding: 6px 2px;
     white-space: nowrap;
-  }
-  .btn-ctrl:hover { background: rgba(255, 255, 255, 0.26); }
-
-  /* Quick Day Jump Bar */
-  .day-jump-bar {
-    position: sticky;
-    top: 56px;
-    z-index: 900;
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    padding: 0.48rem 1.25rem;
-    overflow-x: auto;
-    white-space: nowrap;
-    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-  }
-  .day-jump-inner {
-    max-width: 1120px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-  }
-  .day-pill {
     display: inline-flex;
     align-items: center;
-    gap: 0.28rem;
-    padding: 0.24rem 0.65rem;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    background: var(--surface-alt);
-    color: var(--text);
-    font-size: 0.77rem;
-    font-weight: 700;
-    text-decoration: none;
-    transition: all 0.15s;
+    gap: 5px;
+    transition: color 0.16s var(--ease);
   }
-  .day-pill:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
-  .day-pill.has-ready { border-color: var(--accent); background: var(--accent-light); color: var(--accent); }
+  .nav-link:hover, .nav-link.active { color: var(--fg); font-weight: 700; }
+  .nav-dot {
+    display: none;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--acc);
+  }
+  .nav-link.active .nav-dot { display: inline-block; }
+
+  .tools {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .tool-btn {
+    height: 34px;
+    min-width: 34px;
+    padding: 0 10px;
+    border-radius: 2px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--fg);
+    font-family: var(--kr);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: background 0.15s var(--ease), border-color 0.15s var(--ease);
+    white-space: nowrap;
+  }
+  .tool-btn:hover { background: color-mix(in srgb, var(--fg) 7%, transparent); border-color: var(--line-strong); }
+  .tool-kbd {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--mut);
+    background: var(--panel);
+    padding: 1px 5px;
+    border-radius: 2px;
+  }
+  .tool-sep {
+    width: 1px;
+    height: 18px;
+    background: var(--line);
+    margin: 0 2px;
+  }
 
   /* Main Container */
-  .main-content {
-    max-width: 1120px;
+  .main-wrap {
+    max-width: 1400px;
     margin: 0 auto;
-    padding: 1.35rem 1.25rem 2.5rem;
+    padding: 0 clamp(16px, 2vw, 32px);
   }
 
-  /* Summary Banner */
-  .portal-summary {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 1.1rem 1.3rem;
-    box-shadow: var(--shadow);
-    margin-bottom: 1.15rem;
+  /* Top KPI Ticker Strip (.hv4-mk) */
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    border-bottom: 1px solid var(--line);
+    padding: 14px 0;
+  }
+  .kpi-cell {
+    padding: 2px 16px;
+    border-left: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .kpi-cell:first-child { border-left: none; padding-left: 0; }
+  .kpi-lbl {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--mut);
+    letter-spacing: -0.01em;
+  }
+  .kpi-val {
+    font-size: 16.5px;
+    font-weight: 800;
+    color: var(--fg);
+    letter-spacing: -0.02em;
+  }
+  .kpi-sub {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--upc);
+  }
+  .kpi-sub.acc { color: var(--acc); }
+
+  /* Asymmetric 2-Column Editorial Grid (.hv4) */
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+    border-bottom: 1px solid var(--line);
+  }
+  .hero-col-left {
+    padding: 24px 28px 24px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+  }
+  .hero-col-right {
+    padding: 24px 0 24px 28px;
+    border-left: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .hero-cover {
+    background: #141312;
+    color: #FFFFFF;
+    border-radius: 2px;
+    padding: 26px 28px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    min-height: 224px;
+    background-image: linear-gradient(155deg, rgba(228, 85, 42, 0.14) 0%, rgba(20, 19, 18, 0.96) 52%, #0E0F12 100%);
+  }
+  .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.72);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .hero-kicker .kdot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--acc);
+  }
+  .hero-title {
+    font-size: clamp(1.55rem, 2.5vw, 2.05rem);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -0.03em;
+    color: #FFFFFF;
+  }
+  .hero-title .dot { color: var(--acc); }
+  .hero-desc {
+    font-size: 13.5px;
+    color: rgba(255, 255, 255, 0.78);
+    line-height: 1.6;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 2px;
+    background: var(--acc);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.15s var(--ease);
+  }
+  .hero-cta:hover { opacity: 0.9; }
+  .hero-cta-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .hero-cta-ghost:hover { background: rgba(255, 255, 255, 0.16); }
+
+  .sec-head-inline {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  .sec-head-inline b {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    color: var(--fg);
+  }
+  .sec-head-inline span {
+    font-size: 12px;
+    color: var(--mut);
+  }
+
+  /* Timeline Schedule Rows */
+  .sched-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .sched-row {
+    display: grid;
+    grid-template-columns: 74px 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 4px;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    color: var(--fg);
+    transition: background 0.14s var(--ease), padding-left 0.14s var(--ease);
+  }
+  .sched-row:last-child { border-bottom: none; }
+  .sched-row:hover {
+    background: color-mix(in srgb, var(--fg) 4%, transparent);
+    padding-left: 8px;
+  }
+  .sched-date {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--mut);
+  }
+  .sched-name {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--fg);
+  }
+  .sched-state {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--upc);
+    white-space: nowrap;
+  }
+  .sched-state.muted { color: var(--mut); font-weight: 600; }
+
+  /* Filter & Search Bar (#/tips style) */
+  .controls-strip {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.9rem;
+    gap: 12px;
+    padding: 20px 0 16px;
+    border-bottom: 1px solid var(--line);
   }
-  .summary-text h2 {
-    font-size: 1.06rem;
-    font-weight: 800;
-    color: var(--primary);
-    margin-bottom: 0.2rem;
-  }
-  .summary-text p {
-    font-size: 0.85rem;
-    color: var(--text-muted);
-  }
-  .stat-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem;
-  }
-  .stat-chip {
-    background: var(--surface-alt);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 0.38rem 0.72rem;
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: var(--text);
-  }
-  .stat-chip span { color: var(--primary); margin-left: 0.2rem; }
-  .stat-chip.done span { color: var(--green); }
-
-  /* Filter Bar */
   .filter-bar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.42rem;
-    margin-bottom: 1.25rem;
+    gap: 6px;
   }
   .filter-btn {
-    background: var(--surface);
-    color: var(--text-muted);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    padding: 0.34rem 0.82rem;
-    font-size: 0.81rem;
-    font-weight: 700;
+    background: transparent;
+    color: var(--mut);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    padding: 6px 12px;
+    font-family: var(--kr);
+    font-size: 13px;
+    font-weight: 600;
     cursor: pointer;
-    transition: all 0.15s;
+    transition: all 0.14s var(--ease);
   }
-  .filter-btn:hover { background: var(--surface-hover); color: var(--text); }
+  .filter-btn:hover { color: var(--fg); border-color: var(--line-strong); }
   .filter-btn.active {
-    background: var(--primary);
-    color: #fff;
-    border-color: var(--primary);
+    background: var(--fg);
+    color: var(--bg);
+    border-color: var(--fg);
+    font-weight: 700;
   }
 
-  /* Day Chapter Group */
+  .search-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: 0 1 320px;
+    width: 100%;
+  }
+  .search-input {
+    width: 100%;
+    padding: 7px 54px 7px 12px;
+    border-radius: 2px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--fg);
+    font-family: var(--kr);
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.15s var(--ease), background 0.15s var(--ease);
+  }
+  .search-input::placeholder { color: var(--mut); }
+  .search-input:focus { border-color: var(--fg); background: color-mix(in srgb, var(--surface) 75%, #fff); }
+  [data-theme="dark"] .search-input:focus { background: var(--panel); }
+  .search-kbd {
+    position: absolute;
+    right: 8px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--mut);
+    background: var(--panel);
+    padding: 1px 6px;
+    border-radius: 2px;
+    pointer-events: none;
+  }
+
+  /* Day Sections */
   .day-section {
-    margin-bottom: 1.55rem;
-    scroll-margin-top: 118px;
+    padding: 26px 0 8px;
+    border-bottom: 1px solid var(--line);
+    scroll-margin-top: 76px;
   }
   .day-header {
     display: flex;
-    align-items: center;
+    align-items: baseline;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 0.72rem;
-    padding-bottom: 0.42rem;
-    border-bottom: 2px solid var(--border);
+    gap: 10px;
+    margin-bottom: 16px;
+    padding-left: 14px;
+    border-left: 2px solid var(--fg);
   }
   .day-title-wrap {
     display: flex;
-    align-items: center;
-    gap: 0.5rem;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
   }
   .day-num {
-    background: var(--primary);
-    color: #fff;
-    font-size: 0.73rem;
-    font-weight: 800;
-    padding: 0.16rem 0.52rem;
-    border-radius: 6px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--acc);
+    letter-spacing: 0.03em;
   }
   .day-header h3 {
-    font-size: 1.02rem;
+    font-size: 1.08rem;
     font-weight: 800;
-    color: var(--text);
+    color: var(--fg);
+    letter-spacing: -0.02em;
   }
   .day-status {
-    font-size: 0.76rem;
-    font-weight: 700;
-    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--mut);
   }
-  .day-status.ready { color: var(--green); }
+  .day-status.ready { color: var(--upc); }
 
   /* Subject Cards Grid */
   .subject-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+    gap: 14px;
+    padding-bottom: 18px;
   }
   .subject-card {
     display: flex;
     flex-direction: column;
     background: var(--surface);
-    border: 1px solid var(--border);
-    border-top: 4px solid var(--primary);
-    border-radius: var(--radius);
-    padding: 1.05rem 1.15rem;
-    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    padding: 16px 18px;
     text-decoration: none;
     color: inherit;
-    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    transition: border-color 0.16s var(--ease), background 0.16s var(--ease);
   }
   a.subject-card:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-lg);
-    border-color: var(--primary);
+    border-color: var(--fg);
+    background: var(--surface-hover);
   }
-  .subject-card.theme-teal { border-top-color: var(--accent); }
-  .subject-card.theme-rose { border-top-color: var(--danger); }
-  .subject-card.theme-purple { border-top-color: var(--purple); }
   .subject-card.is-pending {
+    background: transparent;
     border-style: dashed;
-    border-top: 3px dashed var(--border);
-    background: var(--surface-alt);
-    box-shadow: none;
-    opacity: 0.86;
+    opacity: 0.72;
   }
 
   .card-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 0.5rem;
-    margin-bottom: 0.52rem;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .card-top-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-idx {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--acc);
   }
   .slot-time {
-    font-size: 0.75rem;
-    font-weight: 800;
-    color: var(--primary);
-    background: var(--primary-light);
-    padding: 0.14rem 0.5rem;
-    border-radius: 6px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--mut);
+    background: var(--panel);
+    padding: 2px 7px;
+    border-radius: 2px;
   }
-  .theme-teal .slot-time { background: var(--accent-light); color: var(--accent); }
-  .theme-rose .slot-time { background: var(--danger-bg); color: var(--danger); }
-  .theme-purple .slot-time { background: var(--purple-bg); color: var(--purple); }
-  .is-pending .slot-time { background: var(--surface); color: var(--text-muted); border: 1px solid var(--border); }
-
   .card-cat {
-    font-size: 0.72rem;
+    font-size: 11.5px;
     font-weight: 700;
-    padding: 0.15rem 0.52rem;
-    border-radius: 999px;
-    background: var(--green-bg);
-    color: var(--green);
+    padding: 2px 7px;
+    border-radius: 2px;
+    background: var(--upc-bg);
+    color: var(--upc);
   }
   .is-pending .card-cat {
-    background: var(--warn-bg);
-    color: var(--warn);
+    background: var(--panel);
+    color: var(--mut);
   }
 
   .card-title {
-    font-size: 1.06rem;
+    font-size: 1.08rem;
     font-weight: 800;
-    color: var(--text);
-    margin-bottom: 0.22rem;
-    letter-spacing: -0.02em;
+    color: var(--fg);
+    margin-bottom: 4px;
+    letter-spacing: -0.025em;
+    line-height: 1.35;
   }
   .card-prof {
-    font-size: 0.79rem;
+    font-size: 12.5px;
     font-weight: 600;
-    color: var(--text-muted);
-    margin-bottom: 0.55rem;
+    color: var(--mut);
+    margin-bottom: 8px;
   }
   .card-desc {
-    font-size: 0.84rem;
-    color: var(--text-muted);
-    margin-bottom: 0.75rem;
+    font-size: 13.5px;
+    color: var(--mut);
+    line-height: 1.6;
+    margin-bottom: 12px;
     flex-grow: 1;
   }
   .card-badges {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.34rem;
-    margin-bottom: 0.72rem;
+    gap: 5px;
+    margin-bottom: 10px;
   }
   .meta-badge {
-    font-size: 0.73rem;
-    font-weight: 700;
-    padding: 0.16rem 0.5rem;
-    border-radius: 6px;
-    background: var(--surface-alt);
-    border: 1px solid var(--border);
-    color: var(--text);
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 2px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    color: var(--fg);
   }
   .meta-badge.quiz {
-    background: var(--danger-bg);
-    border-color: var(--danger-border);
-    color: var(--danger);
+    background: var(--acc-soft);
+    border-color: color-mix(in srgb, var(--acc) 28%, transparent);
+    color: var(--acc);
+    font-weight: 700;
   }
   .meta-badge.fig {
-    background: var(--accent-light);
-    border-color: transparent;
-    color: var(--accent);
+    background: var(--panel);
+    color: var(--mut);
   }
   .card-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.28rem;
-    margin-bottom: 0.75rem;
+    gap: 4px;
+    margin-bottom: 12px;
   }
   .tag-pill {
-    font-size: 0.72rem;
-    color: var(--text-muted);
-    background: var(--surface-alt);
-    padding: 0.12rem 0.44rem;
-    border-radius: 5px;
+    font-size: 11.5px;
+    color: var(--mut);
+    background: transparent;
+    border: 1px solid var(--line);
+    padding: 1px 6px;
+    border-radius: 2px;
   }
   .card-footer {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-top: 0.65rem;
-    border-top: 1px solid var(--border);
-    font-size: 0.8rem;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    font-size: 12.5px;
     font-weight: 700;
-    color: var(--primary);
+    color: var(--fg);
   }
-  .theme-teal .card-footer { color: var(--accent); }
-  .theme-rose .card-footer { color: var(--danger); }
-  .theme-purple .card-footer { color: var(--purple); }
-  .is-pending .card-footer { color: var(--text-muted); font-weight: 600; }
-
-  /* Feature Guide Box */
-  .note-box {
-    margin-top: 1.5rem;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--accent);
-    border-radius: var(--radius);
-    padding: 0.95rem 1.15rem;
-    box-shadow: var(--shadow);
-  }
-  .note-box h3 {
-    font-size: 0.92rem;
-    font-weight: 800;
-    color: var(--accent);
-    margin-bottom: 0.35rem;
-  }
-  .note-box ul {
-    padding-left: 1.2rem;
-    font-size: 0.83rem;
-    color: var(--text-muted);
-  }
-  .note-box li { margin-bottom: 0.2rem; }
+  a.subject-card:hover .card-footer { color: var(--acc); }
+  .is-pending .card-footer { color: var(--mut); font-weight: 600; }
 
   .empty-state {
     display: none;
     text-align: center;
-    padding: 2.5rem 1rem;
+    padding: 3rem 1rem;
+    margin-top: 1rem;
     background: var(--surface);
-    border: 1px dashed var(--border);
-    border-radius: var(--radius);
-    color: var(--text-muted);
-    font-size: 0.9rem;
+    border: 1px dashed var(--line-strong);
+    border-radius: 2px;
+    color: var(--mut);
+    font-size: 14px;
   }
 
+  /* Note Box */
+  .note-box {
+    margin-top: 24px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-left: 2px solid var(--fg);
+    border-radius: 2px;
+    padding: 16px 20px;
+  }
+  .note-box h3 {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--fg);
+    margin-bottom: 8px;
+  }
+  .note-box ul {
+    padding-left: 18px;
+    font-size: 13px;
+    color: var(--mut);
+    line-height: 1.75;
+  }
+  .note-box code {
+    font-family: var(--mono);
+    font-size: 12px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 1px 5px;
+    border-radius: 2px;
+    color: var(--fg);
+  }
+
+  /* Editorial Footer */
   .portal-footer {
-    margin-top: 1.6rem;
-    text-align: center;
-    font-size: 0.77rem;
-    color: var(--text-muted);
+    margin-top: 32px;
+    padding: 20px 0 12px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    font-size: 12.5px;
+  }
+  .footer-links-lbl {
+    font-weight: 700;
+    color: var(--fg);
+    margin-right: 4px;
+  }
+  .footer-links a {
+    color: var(--mut);
+    text-decoration: none;
+    transition: color 0.14s var(--ease);
+  }
+  .footer-links a:hover { color: var(--acc); text-decoration: underline; text-underline-offset: 4px; }
+  .footer-meta {
+    font-size: 12px;
+    color: var(--mut);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
   }
 
+  /* Search Command Palette (.palv2 style) */
+  .pal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(15, 14, 12, 0.56);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+    display: none;
+    align-items: flex-start;
+    justify-content: center;
+    padding: clamp(48px, 10vh, 110px) 16px 24px;
+  }
+  .pal-overlay.open { display: flex; }
+  .pal-box {
+    width: 100%;
+    max-width: 620px;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: 2px;
+    box-shadow: 0 24px 48px -20px rgba(20, 15, 10, 0.35);
+    overflow: hidden;
+  }
+  .pal-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .pal-input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--fg);
+    font-family: var(--kr);
+    font-size: 15px;
+    font-weight: 600;
+    outline: none;
+  }
+  .pal-input::placeholder { color: var(--mut); font-weight: 400; }
+  .pal-esc {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--mut);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 2px 7px;
+    border-radius: 2px;
+    cursor: pointer;
+  }
+  .pal-list {
+    max-height: 360px;
+    overflow-y: auto;
+    padding: 6px 0;
+  }
+  .pal-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 16px;
+    text-decoration: none;
+    color: var(--fg);
+    border-bottom: 1px solid var(--line);
+    cursor: pointer;
+  }
+  .pal-item:last-child { border-bottom: none; }
+  .pal-item.active, .pal-item:hover {
+    background: var(--acc-soft);
+    box-shadow: inset 2px 0 0 var(--acc);
+  }
+  .pal-item-main {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .pal-item-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--fg);
+  }
+  .pal-item.active .pal-item-title { color: var(--acc); }
+  .pal-item-sub {
+    font-size: 12px;
+    color: var(--mut);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pal-item-meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--mut);
+    flex-shrink: 0;
+  }
+  .pal-foot {
+    padding: 8px 14px;
+    background: var(--panel);
+    border-top: 1px solid var(--line);
+    font-size: 11.5px;
+    color: var(--mut);
+    display: flex;
+    gap: 14px;
+  }
+  .pal-foot kbd {
+    font-family: var(--mono);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 0 5px;
+    border-radius: 2px;
+    color: var(--fg);
+  }
+
+  @media (max-width: 960px) {
+    .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 0; }
+    .kpi-cell:nth-child(odd) { border-left: none; padding-left: 0; }
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-col-left { padding: 18px 0; }
+    .hero-col-right { padding: 18px 0; border-left: none; border-top: 1px solid var(--line); }
+    .brand-sub { display: none; }
+  }
   @media (max-width: 640px) {
-    .top-header { padding: 0.7rem 0.9rem; }
-    .day-jump-bar { top: 0; position: static; padding: 0.45rem 0.9rem; }
-    .search-input, .search-input:focus { width: 100%; }
-    .search-wrap { width: 100%; }
-    .main-content { padding: 1rem 0.9rem 2rem; }
+    header.top { height: auto; padding: 10px 0; }
+    .top-inner { flex-wrap: wrap; gap: 8px; }
+    .top-nav { order: 3; width: 100%; border-top: 1px solid var(--line); padding-top: 6px; }
     .subject-grid { grid-template-columns: 1fr; }
+    .search-wrap { flex: 1 1 100%; }
   }
 </style>
 </head>
 <body>
 
-<header class="top-header">
-  <div class="header-title">
-    <h1>📚 본과 3학년 2학기 기말고사 마스터북 포털</h1>
-    <span class="badge-scope">12/14(월) ~ 12/23(수) · 8일 17시험</span>
-    <span class="badge-scope badge-heart">기출·확인 즉시채점</span>
-    <span class="badge-scope badge-teal">iPad · iPhone Safari 지원</span>
-  </div>
-  <div class="header-controls">
-    <div class="search-wrap">
-      <span class="search-icon">🔍</span>
-      <input id="portal-search" class="search-input" type="search" placeholder="과목·교수님·질환·키워드 검색 (Ctrl+K)" aria-label="과목 검색">
+<header class="top">
+  <div class="top-inner">
+    <a class="brand-wrap" href="#top-overview">
+      <span class="brand">DHU22<span class="dot">.</span></span>
+      <span class="brand-sub">본과 3학년 2학기 기말 정리본</span>
+    </a>
+    <nav class="top-nav" aria-label="시험 범위 빠른 필터">
+      <button class="nav-link active" type="button" data-nav-filter="all">전체 18 <span class="nav-dot"></span></button>
+      <button class="nav-link" type="button" data-nav-filter="ready">제작 완료 12 <span class="nav-dot"></span></button>
+      <button class="nav-link" type="button" data-nav-filter="week1">1주차 (12/14–18) <span class="nav-dot"></span></button>
+      <button class="nav-link" type="button" data-nav-filter="week2">2주차 (12/21–23) <span class="nav-dot"></span></button>
+    </nav>
+    <div class="tools">
+      <button id="btn-pal" class="tool-btn" type="button" title="전체 검색 팔레트 (Ctrl+K)">검색 <span class="tool-kbd">⌘K</span></button>
+      <div class="tool-sep" aria-hidden="true"></div>
+      <button id="btn-font-down" class="tool-btn" type="button" title="글자 작게">가-</button>
+      <button id="btn-font-up" class="tool-btn" type="button" title="글자 크게">가+</button>
+      <button id="btn-theme" class="tool-btn" type="button" title="다크모드 전환">다크모드</button>
     </div>
-    <button id="btn-font-up" class="btn-ctrl" type="button" title="글자 크게">가+</button>
-    <button id="btn-font-down" class="btn-ctrl" type="button" title="글자 작게">가-</button>
-    <button id="btn-theme" class="btn-ctrl" type="button" title="다크모드 전환">🌙 다크모드</button>
   </div>
 </header>
 
-<nav class="day-jump-bar" aria-label="시험 날짜별 바로가기">
-  <div class="day-jump-inner">
-    <a class="day-pill has-ready" href="#day-1">12/14(월) 부인·피부 ✓</a>
-    <a class="day-pill has-ready" href="#day-2">12/15(화) 간계·추나 ✓</a>
-    <a class="day-pill has-ready" href="#day-3">12/16(수) 소아·신계 ✓</a>
-    <a class="day-pill" href="#day-4">12/17(목) 폐계·약침</a>
-    <a class="day-pill has-ready" href="#day-5">12/18(금) 침구(김)·비계 ✓</a>
-    <a class="day-pill has-ready" href="#day-6">12/21(월) 심계·방사선 ✓</a>
-    <a class="day-pill has-ready" href="#day-7">12/22(화) 안이비·재활 ✓</a>
-    <a class="day-pill has-ready" href="#day-8">12/23(수) 정신·침구(이)·사상 ✓</a>
-  </div>
-</nav>
-
-<main class="main-content">
-  <section class="portal-summary" aria-label="포털 현황 요약">
-    <div class="summary-text">
-      <h2>기말고사 시간표별 마스터북 통합 허브</h2>
-      <p>시험 장소: 본과 3학년·본4 강의실 (총 111명) · 시험 시작 30분 전 입실</p>
+<main class="main-wrap" id="top-overview">
+  <!-- KPI Ticker Strip -->
+  <section class="kpi-strip" aria-label="포털 현황 요약">
+    <div class="kpi-cell">
+      <span class="kpi-lbl">제작 완료</span>
+      <span class="kpi-val" id="stat-ready">12종 (11시험)</span>
+      <span class="kpi-sub">제외 6과목 구분 완료</span>
     </div>
-    <div class="stat-chips">
-      <div class="stat-chip done">제작 완료 <span id="stat-ready">12종 (11시험)</span></div>
-      <div class="stat-chip">전체 시험 <span id="stat-total">17시험</span></div>
-      <div class="stat-chip">기출·확인 <span id="stat-quizzes">178문항</span></div>
-      <div class="stat-chip">핵심 도판 <span id="stat-figures">422종</span></div>
+    <div class="kpi-cell">
+      <span class="kpi-lbl">전체 시간표</span>
+      <span class="kpi-val" id="stat-total">17시험</span>
+      <span class="kpi-sub acc">12/14(월) – 12/23(수)</span>
+    </div>
+    <div class="kpi-cell">
+      <span class="kpi-lbl">기출 · 확인문제</span>
+      <span class="kpi-val" id="stat-quizzes">178문항</span>
+      <span class="kpi-sub">즉시채점 · 해설 완비</span>
+    </div>
+    <div class="kpi-cell">
+      <span class="kpi-lbl">임상 · 해부 도판</span>
+      <span class="kpi-val" id="stat-figures">422종</span>
+      <span class="kpi-sub">확대 라이트박스 지원</span>
+    </div>
+    <div class="kpi-cell">
+      <span class="kpi-lbl">침구(김) 암기카드</span>
+      <span class="kpi-val">159장</span>
+      <span class="kpi-sub acc">상황 → 병증 · 혈자리</span>
     </div>
   </section>
 
-  <nav class="filter-bar" aria-label="시험 필터">
-    <button class="filter-btn active" type="button" data-filter="all">📅 전체 시간표</button>
-    <button class="filter-btn" type="button" data-filter="ready">✅ 제작 완료만 (12종)</button>
-    <button class="filter-btn" type="button" data-filter="week1">1주차 시험 (12/14~18)</button>
-    <button class="filter-btn" type="button" data-filter="week2">2주차 시험 (12/21~23)</button>
-    <button class="filter-btn" type="button" data-filter="pending">⏳ 제작 예정</button>
-  </nav>
+  <!-- Asymmetric 2-Column Editorial Hero -->
+  <section class="hero-grid" aria-label="개요 및 시험 일정">
+    <div class="hero-col-left">
+      <div class="hero-cover">
+        <div>
+          <div class="hero-kicker"><span class="kdot"></span><span>FINAL EXAM ARCHIVE · DHU22 · 12.14–12.23</span></div>
+          <h1 class="hero-title" style="margin-top:12px;">본과 3학년 2학기 기말 정리본<span class="dot">.</span></h1>
+          <p class="hero-desc" style="margin-top:10px;">기출·출제예고·빨간색 강조·비교표·임상 도판까지 12종 시험 과목을 한눈에 탐색하고 복습할 수 있도록 통합한 아카이브입니다. 시험 장소는 본과 3학년·본4 강의실(총 111명)이며 시작 30분 전 입실합니다.</p>
+        </div>
+        <div class="hero-actions">
+          <a class="hero-cta" href="./부인과_기말핵심_기출마스터북.html">첫날 과목 바로 열기 →</a>
+          <a class="hero-cta-ghost" href="./침구의학김_기말핵심_기출마스터북.html">침구(김) 159장 암기카드</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-col-right">
+      <div class="sec-head-inline">
+        <b>다가오는 시험 일정</b>
+        <span>날짜 클릭 시 해당 일차로 이동</span>
+      </div>
+      <div class="sched-list">
+        <a class="sched-row" href="#day-1">
+          <span class="sched-date">12.14 월</span>
+          <span class="sched-name">부인과 · 산과학 / 피부외과학</span>
+          <span class="sched-state">2종 완료 →</span>
+        </a>
+        <a class="sched-row" href="#day-2">
+          <span class="sched-date">12.15 화</span>
+          <span class="sched-name">간계내과학 · 추나의학</span>
+          <span class="sched-state">모두 완료 →</span>
+        </a>
+        <a class="sched-row" href="#day-3">
+          <span class="sched-date">12.16 수</span>
+          <span class="sched-name">소아과학 / 신계내과학</span>
+          <span class="sched-state">소아 완료 →</span>
+        </a>
+        <a class="sched-row" href="#day-4">
+          <span class="sched-date">12.17 목</span>
+          <span class="sched-name">폐계내과학 · 약침학</span>
+          <span class="sched-state muted">제작 제외 →</span>
+        </a>
+        <a class="sched-row" href="#day-5">
+          <span class="sched-date">12.18 금</span>
+          <span class="sched-name">침구의학(김재수) / 비계내과학</span>
+          <span class="sched-state">침구(김) 완료 →</span>
+        </a>
+        <a class="sched-row" href="#day-6">
+          <span class="sched-date">12.21 월</span>
+          <span class="sched-name">심계내과학 / 방사선학</span>
+          <span class="sched-state">심계 완료 →</span>
+        </a>
+        <a class="sched-row" href="#day-7">
+          <span class="sched-date">12.22 화</span>
+          <span class="sched-name">안이비인후과학 · 재활의학</span>
+          <span class="sched-state">모두 완료 →</span>
+        </a>
+        <a class="sched-row" href="#day-8">
+          <span class="sched-date">12.23 수</span>
+          <span class="sched-name">신경정신과학 · 침구의학(이윤규) · 사상의학</span>
+          <span class="sched-state">3종 완료 →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter Tabs + Inline Search -->
+  <section class="controls-strip" aria-label="필터 및 검색">
+    <nav class="filter-bar" aria-label="시험 필터">
+      <button class="filter-btn active" type="button" data-filter="all">전체 시간표</button>
+      <button class="filter-btn" type="button" data-filter="ready">제작 완료만 (12종)</button>
+      <button class="filter-btn" type="button" data-filter="week1">1주차 (12/14–18)</button>
+      <button class="filter-btn" type="button" data-filter="week2">2주차 (12/21–23)</button>
+      <button class="filter-btn" type="button" data-filter="pending">제작 제외 (6종)</button>
+    </nav>
+    <div class="search-wrap">
+      <input id="portal-search" class="search-input" type="search" placeholder="과목 · 교수님 · 질환 · 혈자리 필터" aria-label="과목 검색">
+      <span class="search-kbd">Ctrl+K</span>
+    </div>
+  </section>
 
   <!-- DAY 1: 12월 14일 (월) -->
   <section id="day-1" class="day-section" data-week="week1">
     <div class="day-header">
       <div class="day-title-wrap">
-        <span class="day-num">DAY 1</span>
-        <h3>12월 14일 (월) — 부인과학 · 피부외과학</h3>
+        <span class="day-num">DAY 01</span>
+        <h3>12월 14일 (월) — 부인과 · 산과학 · 피부외과학</h3>
       </div>
-      <span class="day-status ready">✅ 부인과학(부인과·산과) 완료 / 피부외과학 예정</span>
+      <span class="day-status ready">부인·산과 완료 / 피부외과학 제외</span>
     </div>
     <div class="subject-grid">
-      <a class="subject-card theme-rose" href="./부인과_기말핵심_기출마스터북.html" data-status="ready" data-week="week1" data-keywords="12월14일 부인과학 부인과 김동철 한상겸 노언지 음통 陰痛(음통) 음창 陰瘡(음창) 음양 陰痒(음양) 음냉 陰冷(음냉) STI PID 골반염증성질환 징가 癥瘕(징가) 자궁근종 자궁목암 자궁내막암 난소종양 포상기태 유방암 유벽 乳癖(유벽) 요실금 음정 陰挺(음정)">
+      <a class="subject-card" href="./부인과_기말핵심_기출마스터북.html" data-status="ready" data-week="week1" data-keywords="12월14일 부인과학 부인과 김동철 한상겸 노언지 음통 陰痛(음통) 음창 陰瘡(음창) 음양 陰痒(음양) 음냉 陰冷(음냉) STI PID 골반염증성질환 징가 癥瘕(징가) 자궁근종 자궁목암 자궁내막암 난소종양 포상기태 유방암 유벽 乳癖(유벽) 요실금 음정 陰挺(음정)">
         <div class="card-top">
-          <span class="slot-time">09:30 · 50분</span>
-          <span class="card-cat">✅ 제작 완료</span>
+          <div class="card-top-left">
+            <span class="card-idx">01</span>
+            <span class="slot-time">09:30 · 50분</span>
+          </div>
+          <span class="card-cat">완료</span>
         </div>
-        <h4 class="card-title">🩺 부인과학 — 부인과 파트 마스터북</h4>
+        <h4 class="card-title">부인과 기말 정리본</h4>
         <div class="card-prof">담당: 김동철 / 한상겸 / 노언지</div>
         <p class="card-desc">陰痛(음통)·陰瘡(음창)·STI/PID·癥瘕(징가)·자궁근종·부인암·유방질환(乳癖(유벽))·비뇨부인과학(陰挺(음정)) 10~14주차 총정리</p>
         <div class="card-badges">
           <span class="meta-badge">10~14주차</span>
-          <span class="meta-badge quiz">🔥 기출 10문항</span>
-          <span class="meta-badge fig">🖼️ 도식 51종</span>
+          <span class="meta-badge quiz">기출 10문항</span>
+          <span class="meta-badge fig">도식 51종</span>
         </div>
         <div class="card-tags">
           <span class="tag-pill">陰痛(음통)·STI/PID</span>
@@ -564,23 +1018,26 @@
           <span class="tag-pill">乳癖(유벽)·陰挺(음정)</span>
         </div>
         <div class="card-footer">
-          <span>마스터북 열기</span>
+          <span>정리본 열기</span>
           <span>→</span>
         </div>
       </a>
 
-      <a class="subject-card theme-teal" href="./산과_기말핵심_기출마스터북.html" data-status="ready" data-week="week1" data-keywords="12월14일 부인과학 산과학 산과 김동철 한상겸 노언지 난산 難産(난산) 포의불하 胞衣不下(포의불하) 골반협착 산후병 오로부절 오로불하 아침통 산욕기감염 산후발열 산후풍 産後風(산후풍) 산후혈훈 유옹">
+      <a class="subject-card" href="./산과_기말핵심_기출마스터북.html" data-status="ready" data-week="week1" data-keywords="12월14일 부인과학 산과학 산과 김동철 한상겸 노언지 난산 難産(난산) 포의불하 胞衣不下(포의불하) 골반협착 산후병 오로부절 오로불하 아침통 산욕기감염 산후발열 산후풍 産後風(산후풍) 산후혈훈 유옹">
         <div class="card-top">
-          <span class="slot-time">09:30 · 50분 (부인과학)</span>
-          <span class="card-cat">✅ 제작 완료</span>
+          <div class="card-top-left">
+            <span class="card-idx">02</span>
+            <span class="slot-time">09:30 · 50분</span>
+          </div>
+          <span class="card-cat">완료</span>
         </div>
-        <h4 class="card-title">🩺 부인과학 — 산과 파트 마스터북</h4>
+        <h4 class="card-title">산과학 기말 정리본</h4>
         <div class="card-prof">담당: 김동철 / 한상겸 / 노언지</div>
         <p class="card-desc">골반협착·難産(난산)·胞衣不下(포의불하), 오로·산욕기 감염·産後風(산후풍)·산후 비뇨/유방병증 9~13주차 총정리</p>
         <div class="card-badges">
           <span class="meta-badge">9~13주차</span>
-          <span class="meta-badge quiz">🔥 기출 10문항</span>
-          <span class="meta-badge fig">🖼️ 도식 19종</span>
+          <span class="meta-badge quiz">기출 10문항</span>
+          <span class="meta-badge fig">도식 19종</span>
         </div>
         <div class="card-tags">
           <span class="tag-pill">難産(난산)·胞衣不下(포의불하)</span>
@@ -588,21 +1045,24 @@
           <span class="tag-pill">産後風(산후풍)·유방병증</span>
         </div>
         <div class="card-footer">
-          <span>마스터북 열기</span>
+          <span>정리본 열기</span>
           <span>→</span>
         </div>
       </a>
 
       <div class="subject-card is-pending" data-status="pending" data-week="week1" data-keywords="12월14일 피부외과학 피부과 지선영">
         <div class="card-top">
-          <span class="slot-time">11:00 · 50분</span>
-          <span class="card-cat">⏳ 제작 예정</span>
+          <div class="card-top-left">
+            <span class="card-idx">—</span>
+            <span class="slot-time">11:00 · 50분</span>
+          </div>
+          <span class="card-cat">제외</span>
         </div>
-        <h4 class="card-title">🩹 피부외과학</h4>
+        <h4 class="card-title">피부외과학</h4>
         <div class="card-prof">담당: 지선영</div>
-        <p class="card-desc">강의록 PDF 업로드 또는 폴더 지정 시 기말핵심 마스터북으로 자동 연결됩니다.</p>
+        <p class="card-desc">요청에 따라 이번 정리본 제작 대상에서 제외된 과목입니다.</p>
         <div class="card-footer">
-          <span>자료 대기 중</span>
+          <span>제작 제외</span>
           <span>—</span>
         </div>
       </div>
@@ -613,48 +1073,54 @@
   <section id="day-2" class="day-section" data-week="week1">
     <div class="day-header">
       <div class="day-title-wrap">
-        <span class="day-num">DAY 2</span>
+        <span class="day-num">DAY 02</span>
         <h3>12월 15일 (화) — 간계내과학 · 추나의학</h3>
       </div>
-      <span class="day-status ready">✅ 간계내과학 · 추나의학 모두 완료</span>
+      <span class="day-status ready">2과목 모두 완료</span>
     </div>
     <div class="subject-grid">
       <a class="subject-card" href="./간계내과학_기말핵심_기출마스터북.html" data-status="ready" data-week="week1" data-keywords="12월15일 간계내과학 간계 김경순 빈혈 철결핍빈혈 TIBC UIBC 거대적혈모구빈혈 악성빈혈 재생불량빈혈 Fanconi 용혈성빈혈 PNH AIHA 적혈구증가증 PV 사혈 백혈병 AML ALL CML CLL 필라델피아 관해 악성림프종 호지킨 비호지킨 Reed-Sternberg 다발성골수종 M단백">
         <div class="card-top">
-          <span class="slot-time">09:30 · 50분</span>
-          <span class="card-cat">✅ 제작 완료</span>
+          <div class="card-top-left">
+            <span class="card-idx">03</span>
+            <span class="slot-time">09:30 · 50분</span>
+          </div>
+          <span class="card-cat">완료</span>
         </div>
-        <h4 class="card-title">🫀 간계내과학 기말핵심 &amp; 확인문제 마스터북</h4>
+        <h4 class="card-title">간계내과학 기말 정리본</h4>
         <div class="card-prof">담당: 김경순</div>
         <p class="card-desc">철결핍·거대적혈모구·재생불량·용혈(PNH/AIHA)·적혈구증가증·백혈병(AML/ALL/CML)·림프종(HD/NHL)·다발성골수종 10·11·13주차 총정리</p>
         <div class="card-badges">
           <span class="meta-badge">10·11·13주차</span>
-          <span class="meta-badge quiz">🔥 확인문제 14문항</span>
-          <span class="meta-badge fig">🖼️ 도판 27종</span>
+          <span class="meta-badge quiz">확인 14문항</span>
+          <span class="meta-badge fig">도판 27종</span>
         </div>
         <div class="card-tags">
-          <span class="tag-pill">철대사·IDA·B₁₂/엽산·AA</span>
-          <span class="tag-pill">PNH·AIHA·PV사혈·백혈병</span>
+          <span class="tag-pill">철대사·IDA·AA</span>
+          <span class="tag-pill">PNH·AIHA·PV·백혈병</span>
           <span class="tag-pill">HD vs NHL·다발성골수종</span>
         </div>
         <div class="card-footer">
-          <span>마스터북 열기</span>
+          <span>정리본 열기</span>
           <span>→</span>
         </div>
       </a>
 
-      <a class="subject-card theme-teal" href="./추나의학_기말핵심_기출마스터북.html" data-status="ready" data-week="week1" data-keywords="12월15일 추나의학 추나 우창훈 우창윤 골반대 치골결합 장골 상방전단 전방회전 후방회전 천골 염전 전방점두 후방점두 요추 굴곡신연 COX 흉추 두상골 경추 신연 JS 턱관절 TMJ MRP ICP 견완관절 요수근관절 고관절 족근중족관절 내장기 Motility 괄약근 근막 상부승모근 흉쇄유돌근 대흉근 견갑하근 장요근 이상근 슬괵근">
+      <a class="subject-card" href="./추나의학_기말핵심_기출마스터북.html" data-status="ready" data-week="week1" data-keywords="12월15일 추나의학 추나 우창훈 우창윤 골반대 치골결합 장골 상방전단 전방회전 후방회전 천골 염전 전방점두 후방점두 요추 굴곡신연 COX 흉추 두상골 경추 신연 JS 턱관절 TMJ MRP ICP 견완관절 요수근관절 고관절 족근중족관절 내장기 Motility 괄약근 근막 상부승모근 흉쇄유돌근 대흉근 견갑하근 장요근 이상근 슬괵근">
         <div class="card-top">
-          <span class="slot-time">11:00 · 50분</span>
-          <span class="card-cat">✅ 제작 완료</span>
+          <div class="card-top-left">
+            <span class="card-idx">04</span>
+            <span class="slot-time">11:00 · 50분</span>
+          </div>
+          <span class="card-cat">완료</span>
         </div>
-        <h4 class="card-title">🦴 추나의학 기말핵심 &amp; 확인문제 마스터북</h4>
+        <h4 class="card-title">추나의학 기말 정리본</h4>
         <div class="card-prof">담당: 우창훈 / 우창윤</div>
         <p class="card-desc">골반대 6단계·요추 X-ray/COX·흉추·경추(신연/JS)·TMJ·사지(견완/요수근/고·족근중족)·내장기·7대 근막기법 10~13주차·실습 총정리</p>
         <div class="card-badges">
           <span class="meta-badge">10~13주차·실습</span>
-          <span class="meta-badge quiz">🔥 확인문제 14문항</span>
-          <span class="meta-badge fig">🖼️ 도판 39종</span>
+          <span class="meta-badge quiz">확인 14문항</span>
+          <span class="meta-badge fig">도판 39종</span>
         </div>
         <div class="card-tags">
           <span class="tag-pill">골반·요추·COX·흉추</span>
@@ -662,7 +1128,7 @@
           <span class="tag-pill">내장기·7대 근막기법</span>
         </div>
         <div class="card-footer">
-          <span>마스터북 열기</span>
+          <span>정리본 열기</span>
           <span>→</span>
         </div>
       </a>
@@ -673,24 +1139,27 @@
   <section id="day-3" class="day-section" data-week="week1">
     <div class="day-header">
       <div class="day-title-wrap">
-        <span class="day-num">DAY 3</span>
+        <span class="day-num">DAY 03</span>
         <h3>12월 16일 (수) — 소아과학 · 신계내과학</h3>
       </div>
-      <span class="day-status ready">✅ 소아과학 완료 / 신계내과학 예정</span>
+      <span class="day-status ready">소아과학 완료 / 신계내과학 제외</span>
     </div>
     <div class="subject-grid">
-      <a class="subject-card theme-purple" href="./소아과_기말핵심_기출마스터북.html" data-status="ready" data-week="week1" data-keywords="12월16일 소아과학 소아과 조연수 황달 태황 胎黃(태황) 신생아황달 담도폐쇄증 간염 Wilson Reye DILI 부종 浮腫(부종) 소변백탁 小便白濁(소변백탁) 혈뇨 血尿(혈뇨) 사구체신염 신증후군 IgA 임증 淋證(임증) UTI VUR 소변빈삭 小便頻數(소변빈삭) 유뇨증 산증 疝證(산증) JRA SLE 가와사키병 HSP 근골격 소아골절 Salter-Harris LCPD DDH 위증 痿症(위증) DMD 중증근무력증 GBS">
+      <a class="subject-card" href="./소아과_기말핵심_기출마스터북.html" data-status="ready" data-week="week1" data-keywords="12월16일 소아과학 소아과 조연수 황달 태황 胎黃(태황) 신생아황달 담도폐쇄증 간염 Wilson Reye DILI 부종 浮腫(부종) 소변백탁 小便白濁(소변백탁) 혈뇨 血尿(혈뇨) 사구체신염 신증후군 IgA 임증 淋證(임증) UTI VUR 소변빈삭 小便頻數(소변빈삭) 유뇨증 산증 疝證(산증) JRA SLE 가와사키병 HSP 근골격 소아골절 Salter-Harris LCPD DDH 위증 痿症(위증) DMD 중증근무력증 GBS">
         <div class="card-top">
-          <span class="slot-time">09:30 · 60분</span>
-          <span class="card-cat">✅ 제작 완료</span>
+          <div class="card-top-left">
+            <span class="card-idx">05</span>
+            <span class="slot-time">09:30 · 60분</span>
+          </div>
+          <span class="card-cat">완료</span>
         </div>
-        <h4 class="card-title">👶 소아과학 기말핵심 &amp; 확인문제 마스터북</h4>
+        <h4 class="card-title">소아과학 기말 정리본</h4>
         <div class="card-prof">담당: 조연수</div>
         <p class="card-desc">간담계(황달·간염·Wilson)·비뇨생식계(부종·사구체·임증·유뇨·疝證(산증))·면역(JRA·SLE·가와사키·HSP)·근골격(골절·DDH·痿症(위증)) 9~12주차 총정리</p>
         <div class="card-badges">
           <span class="meta-badge">9~12주차</span>
-          <span class="meta-badge quiz">🔥 확인문제 14문항</span>
-          <span class="meta-badge fig">🖼️ 도판 76종</span>
+          <span class="meta-badge quiz">확인 14문항</span>
+          <span class="meta-badge fig">도판 76종</span>
         </div>
         <div class="card-tags">
           <span class="tag-pill">황달·간염·Wilson</span>
@@ -698,21 +1167,24 @@
           <span class="tag-pill">소아골절·DDH·痿症(위증)</span>
         </div>
         <div class="card-footer">
-          <span>마스터북 열기</span>
+          <span>정리본 열기</span>
           <span>→</span>
         </div>
       </a>
 
       <div class="subject-card is-pending" data-status="pending" data-week="week1" data-keywords="12월16일 신계내과학 신계 신현철 진동은">
         <div class="card-top">
-          <span class="slot-time">11:00 · 50분</span>
-          <span class="card-cat">⏳ 제작 예정</span>
+          <div class="card-top-left">
+            <span class="card-idx">—</span>
+            <span class="slot-time">11:00 · 50분</span>
+          </div>
+          <span class="card-cat">제외</span>
         </div>
-        <h4 class="card-title">💧 신계내과학</h4>
+        <h4 class="card-title">신계내과학</h4>
         <div class="card-prof">담당: 신현철 / 진동은</div>
-        <p class="card-desc">강의록 PDF 업로드 또는 폴더 지정 시 기말핵심 마스터북으로 자동 연결됩니다.</p>
+        <p class="card-desc">요청에 따라 이번 정리본 제작 대상에서 제외된 과목입니다.</p>
         <div class="card-footer">
-          <span>자료 대기 중</span>
+          <span>제작 제외</span>
           <span>—</span>
         </div>
       </div>
@@ -723,36 +1195,42 @@
   <section id="day-4" class="day-section" data-week="week1">
     <div class="day-header">
       <div class="day-title-wrap">
-        <span class="day-num">DAY 4</span>
+        <span class="day-num">DAY 04</span>
         <h3>12월 17일 (목) — 폐계내과학 · 약침학</h3>
       </div>
-      <span class="day-status">⏳ 2과목 제작 예정</span>
+      <span class="day-status">2과목 제외</span>
     </div>
     <div class="subject-grid">
       <div class="subject-card is-pending" data-status="pending" data-week="week1" data-keywords="12월17일 폐계내과학 폐계 최해윤 김종대">
         <div class="card-top">
-          <span class="slot-time">09:30 · 50분</span>
-          <span class="card-cat">⏳ 제작 예정</span>
+          <div class="card-top-left">
+            <span class="card-idx">—</span>
+            <span class="slot-time">09:30 · 50분</span>
+          </div>
+          <span class="card-cat">제외</span>
         </div>
-        <h4 class="card-title">🫁 폐계내과학</h4>
+        <h4 class="card-title">폐계내과학</h4>
         <div class="card-prof">담당: 최해윤 / 김종대</div>
-        <p class="card-desc">로컬 기말 자료(폐계야마 pdf) 확인됨 · 요청 시 즉시 마스터북 제작 및 연결 가능합니다.</p>
+        <p class="card-desc">요청에 따라 이번 정리본 제작 대상에서 제외된 과목입니다.</p>
         <div class="card-footer">
-          <span>제작 대기 중</span>
+          <span>제작 제외</span>
           <span>—</span>
         </div>
       </div>
 
       <div class="subject-card is-pending" data-status="pending" data-week="week1" data-keywords="12월17일 약침학 약침 우상하">
         <div class="card-top">
-          <span class="slot-time">11:00 · 50분</span>
-          <span class="card-cat">⏳ 제작 예정</span>
+          <div class="card-top-left">
+            <span class="card-idx">—</span>
+            <span class="slot-time">11:00 · 50분</span>
+          </div>
+          <span class="card-cat">제외</span>
         </div>
-        <h4 class="card-title">💉 약침학</h4>
+        <h4 class="card-title">약침학</h4>
         <div class="card-prof">담당: 우상하</div>
-        <p class="card-desc">강의록 PDF 업로드 또는 폴더 지정 시 기말핵심 마스터북으로 자동 연결됩니다.</p>
+        <p class="card-desc">요청에 따라 이번 정리본 제작 대상에서 제외된 과목입니다.</p>
         <div class="card-footer">
-          <span>자료 대기 중</span>
+          <span>제작 제외</span>
           <span>—</span>
         </div>
       </div>
@@ -763,46 +1241,52 @@
   <section id="day-5" class="day-section" data-week="week1">
     <div class="day-header">
       <div class="day-title-wrap">
-        <span class="day-num">DAY 5</span>
+        <span class="day-num">DAY 05</span>
         <h3>12월 18일 (금) — 침구의학(김재수) · 비계내과학</h3>
       </div>
-      <span class="day-status ready">✅ 침구의학(김) 완료 / 비계내과학 제외</span>
+      <span class="day-status ready">침구(김) 완료 / 비계내과학 제외</span>
     </div>
     <div class="subject-grid">
-      <a class="subject-card theme-purple" href="./침구의학김_기말핵심_기출마스터북.html" data-status="ready" data-week="week1" data-keywords="12월18일 침구의학 침구 김재수 플래시카드 상황 병증 혈자리 서포트 기출 소아 사봉 소상 감병 만비풍 야뇨 야제 해로 아토피 부인과 복부13혈 골반신경 경지 붕루 은백 지기 월경통 소장정격 대하 교신 무월경 임신오조 독음 벤조디아제핀 담탁두통 폐창 관격 곽란 신궐 급성설사 위산조절제 PPI 열비">
+      <a class="subject-card" href="./침구의학김_기말핵심_기출마스터북.html" data-status="ready" data-week="week1" data-keywords="12월18일 침구의학 침구 김재수 플래시카드 상황 병증 혈자리 서포트 기출 소아 사봉 소상 감병 만비풍 야뇨 야제 해로 아토피 부인과 복부13혈 골반신경 경지 붕루 은백 지기 월경통 소장정격 대하 교신 무월경 임신오조 독음 벤조디아제핀 담탁두통 폐창 관격 곽란 신궐 급성설사 위산조절제 PPI 열비 회음 고황수 온병 적백탁">
         <div class="card-top">
-          <span class="slot-time">09:30 · 60분</span>
-          <span class="card-cat">✅ 제작 완료</span>
+          <div class="card-top-left">
+            <span class="card-idx">06</span>
+            <span class="slot-time">09:30 · 60분</span>
+          </div>
+          <span class="card-cat">완료</span>
         </div>
-        <h4 class="card-title">📍 침구의학(김재수) 상황→병증·혈자리 &amp; 기출 마스터북</h4>
+        <h4 class="card-title">침구의학(김재수) 기말 정리본</h4>
         <div class="card-prof">담당: 김재수</div>
-        <p class="card-desc">9~13주 상황→병명·혈자리(경락·보사) 플래시카드 159장(카드/목록·답가리기) + 소아/부인 서포트 20문항·확인 6문항·출제예고/빨간색 초압축</p>
+        <p class="card-desc">9~13주 상황→병명·혈자리(경락·보사) 플래시카드 159장 + 소아/부인 서포트 기출 20문항·확인 6문항 + 빨간색·출제예고 총정리</p>
         <div class="card-badges">
-          <span class="meta-badge">9~13주차 출제예고·카드 159장</span>
-          <span class="meta-badge quiz">🔥 기출20+확인6 (26문항)</span>
-          <span class="meta-badge fig">🖼️ 도판 12종</span>
+          <span class="meta-badge">9~13주차 · 카드 159장</span>
+          <span class="meta-badge quiz">기출20 + 확인6</span>
+          <span class="meta-badge fig">도판 12종</span>
         </div>
         <div class="card-tags">
           <span class="tag-pill">상황→병증·혈자리(159장)</span>
-          <span class="tag-pill">소아·부인(서포트 20문항)</span>
+          <span class="tag-pill">소아·부인(서포트 20)</span>
           <span class="tag-pill">위산조절제·열비·보사</span>
         </div>
         <div class="card-footer">
-          <span>마스터북 열기</span>
+          <span>정리본 열기</span>
           <span>→</span>
         </div>
       </a>
 
       <div class="subject-card is-pending" data-status="pending" data-week="week1" data-keywords="12월18일 비계내과학 비계 김대준">
         <div class="card-top">
-          <span class="slot-time">11:00 · 30분</span>
-          <span class="card-cat">⏳ 제작 예정</span>
+          <div class="card-top-left">
+            <span class="card-idx">—</span>
+            <span class="slot-time">11:00 · 30분</span>
+          </div>
+          <span class="card-cat">제외</span>
         </div>
-        <h4 class="card-title">🍽️ 비계내과학</h4>
+        <h4 class="card-title">비계내과학</h4>
         <div class="card-prof">담당: 김대준</div>
-        <p class="card-desc">강의록 PDF 업로드 또는 폴더 지정 시 기말핵심 마스터북으로 자동 연결됩니다.</p>
+        <p class="card-desc">요청에 따라 이번 정리본 제작 대상에서 제외된 과목입니다.</p>
         <div class="card-footer">
-          <span>자료 대기 중</span>
+          <span>제작 제외</span>
           <span>—</span>
         </div>
       </div>
@@ -813,24 +1297,27 @@
   <section id="day-6" class="day-section" data-week="week2">
     <div class="day-header">
       <div class="day-title-wrap">
-        <span class="day-num">DAY 6</span>
+        <span class="day-num">DAY 06</span>
         <h3>12월 21일 (월) — 심계내과학 · 방사선학</h3>
       </div>
-      <span class="day-status ready">✅ 심계내과학 완료 / 방사선학 예정</span>
+      <span class="day-status ready">심계내과학 완료 / 방사선학 제외</span>
     </div>
     <div class="subject-grid">
       <a class="subject-card" href="./심계내과학_기말핵심_기출마스터북.html" data-status="ready" data-week="week2" data-keywords="12월21일 심계내과학 장우석 중풍 中風(중풍) 항응고제 혈전용해제 항혈소판제 치매 痴呆(치매) 비증 痺證(비증) 마목 痲木(마목) 위증 痿證(위증) 진전 振顫(진전) 궐증 厥證(궐증) 뇌영상 CT MRI 뇌경색 두개내출혈 뇌종양 수두증 신경감염 ALS MS 파킨슨병">
         <div class="card-top">
-          <span class="slot-time">09:30 · 50분</span>
-          <span class="card-cat">✅ 제작 완료</span>
+          <div class="card-top-left">
+            <span class="card-idx">07</span>
+            <span class="slot-time">09:30 · 50분</span>
+          </div>
+          <span class="card-cat">완료</span>
         </div>
-        <h4 class="card-title">🧠 심계내과학 기말핵심 &amp; 기출 마스터북</h4>
+        <h4 class="card-title">심계내과학 기말 정리본</h4>
         <div class="card-prof">담당: 장우석</div>
         <p class="card-desc">中風(중풍)·항응고/혈전약·痴呆(치매)·痺證(비증)/痿證(위증)·뇌영상(CT/MRI)·파킨슨병·ALS/MS 등 9~13주차 핵심 및 도판 총정리</p>
         <div class="card-badges">
           <span class="meta-badge">9~13주차</span>
-          <span class="meta-badge quiz">🔥 기출 10문항</span>
-          <span class="meta-badge fig">🖼️ 도판 64종</span>
+          <span class="meta-badge quiz">기출 10문항</span>
+          <span class="meta-badge fig">도판 64종</span>
         </div>
         <div class="card-tags">
           <span class="tag-pill">中風(중풍)·痴呆(치매)</span>
@@ -838,21 +1325,24 @@
           <span class="tag-pill">痺證(비증)·파킨슨·MS</span>
         </div>
         <div class="card-footer">
-          <span>마스터북 열기</span>
+          <span>정리본 열기</span>
           <span>→</span>
         </div>
       </a>
 
       <div class="subject-card is-pending" data-status="pending" data-week="week2" data-keywords="12월21일 방사선학 방사선 정태영">
         <div class="card-top">
-          <span class="slot-time">11:00 · 100분</span>
-          <span class="card-cat">⏳ 제작 예정</span>
+          <div class="card-top-left">
+            <span class="card-idx">—</span>
+            <span class="slot-time">11:00 · 100분</span>
+          </div>
+          <span class="card-cat">제외</span>
         </div>
-        <h4 class="card-title">🩻 방사선학</h4>
+        <h4 class="card-title">방사선학</h4>
         <div class="card-prof">담당: 정태영</div>
-        <p class="card-desc">로컬 기말 자료(방사선 야마 10~14주차) 확인됨 · 요청 시 즉시 마스터북 제작 및 연결 가능합니다.</p>
+        <p class="card-desc">요청에 따라 이번 정리본 제작 대상에서 제외된 과목입니다.</p>
         <div class="card-footer">
-          <span>제작 대기 중</span>
+          <span>제작 제외</span>
           <span>—</span>
         </div>
       </div>
@@ -863,48 +1353,54 @@
   <section id="day-7" class="day-section" data-week="week2">
     <div class="day-header">
       <div class="day-title-wrap">
-        <span class="day-num">DAY 7</span>
+        <span class="day-num">DAY 07</span>
         <h3>12월 22일 (화) — 안이비인후과학 · 재활의학</h3>
       </div>
-      <span class="day-status ready">✅ 2과목 모두 제작 완료</span>
+      <span class="day-status ready">2과목 모두 완료</span>
     </div>
     <div class="subject-grid">
-      <a class="subject-card theme-teal" href="./안이비인후과학_기말핵심_기출마스터북.html" data-status="ready" data-week="week2" data-keywords="12월22일 안이비인후과학 안이비 황보민 메니에르 전정신경염 BPPV 이석증 Epley 이경화증 Carhart 미로염 안면신경마비 벨마비 람세이헌트 House-Brackmann 구안와사 견정산 비과 비판막 비주기 부비동 상악동 사골동 전두동 접형동 Water Caldwell 비출혈 Kiesselbach 알레르기비염 ARIA 소청룡탕 급성비염 만성비염 빈코증후군 ENS 부비동염 증후성비질환 인두 편도 Waldeyer 후두 성음7기관 호흡곤란">
+      <a class="subject-card" href="./안이비인후과학_기말핵심_기출마스터북.html" data-status="ready" data-week="week2" data-keywords="12월22일 안이비인후과학 안이비 황보민 메니에르 전정신경염 BPPV 이석증 Epley 이경화증 Carhart 미로염 안면신경마비 벨마비 람세이헌트 House-Brackmann 구안와사 견정산 비과 비판막 비주기 부비동 상악동 사골동 전두동 접형동 Water Caldwell 비출혈 Kiesselbach 알레르기비염 ARIA 소청룡탕 급성비염 만성비염 빈코증후군 ENS 부비동염 증후성비질환 인두 편도 Waldeyer 후두 성음7기관 호흡곤란">
         <div class="card-top">
-          <span class="slot-time">09:30 · 60분</span>
-          <span class="card-cat">✅ 제작 완료</span>
+          <div class="card-top-left">
+            <span class="card-idx">08</span>
+            <span class="slot-time">09:30 · 60분</span>
+          </div>
+          <span class="card-cat">완료</span>
         </div>
-        <h4 class="card-title">👁️ 안이비인후과학 기말핵심 &amp; 확인문제 마스터북</h4>
+        <h4 class="card-title">안이비인후과학 기말 정리본</h4>
         <div class="card-prof">담당: 황보민</div>
         <p class="card-desc">평형장애(메니에르·BPPV)·이경화/미로염·안면신경마비·비과총론(부비동/비판막/X-ray)·비출혈·알레르기/만성비염·ENS·인후과총론(성음7기관) 9~12주차 총정리</p>
         <div class="card-badges">
           <span class="meta-badge">9~12주차</span>
-          <span class="meta-badge quiz">🔥 확인문제 16문항</span>
-          <span class="meta-badge fig">🖼️ 도판 35종</span>
+          <span class="meta-badge quiz">확인 16문항</span>
+          <span class="meta-badge fig">도판 35종</span>
         </div>
         <div class="card-tags">
           <span class="tag-pill">메니에르·BPPV·안면마비</span>
-          <span class="tag-pill">비출혈·알레르기/만성비염·ENS</span>
-          <span class="tag-pill">부비동·인후과 성음7기관</span>
+          <span class="tag-pill">비출혈·비염·ENS</span>
+          <span class="tag-pill">부비동·성음7기관</span>
         </div>
         <div class="card-footer">
-          <span>마스터북 열기</span>
+          <span>정리본 열기</span>
           <span>→</span>
         </div>
       </a>
 
-      <a class="subject-card theme-rose" href="./재활의학_기말핵심_기출마스터북.html" data-status="ready" data-week="week2" data-keywords="12월22일 재활의학 재활 우창훈 체형교정 비만 대사증후군 목표심박수 태음조위탕 산후마황금기 관문조절설 수치료온도 EST TENS ICT SSP MET FES ESWT 견인치료 초음파 극초단파 파라핀 이온삼투 TDP 좌욕 반신욕 부항 자락관 도인 기공 오금희 팔단금 동작침법 동종요법 응용근신경학 AK 절식요법 아로마테라피 기능의학">
+      <a class="subject-card" href="./재활의학_기말핵심_기출마스터북.html" data-status="ready" data-week="week2" data-keywords="12월22일 재활의학 재활 우창훈 체형교정 비만 대사증후군 목표심박수 태음조위탕 산후마황금기 관문조절설 수치료온도 EST TENS ICT SSP MET FES ESWT 견인치료 초음파 극초단파 파라핀 이온삼투 TDP 좌욕 반신욕 부항 자락관 도인 기공 오금희 팔단금 동작침법 동종요법 응용근신경학 AK 절식요법 아로마테라피 기능의학">
         <div class="card-top">
-          <span class="slot-time">11:00 · 50분</span>
-          <span class="card-cat">✅ 제작 완료</span>
+          <div class="card-top-left">
+            <span class="card-idx">09</span>
+            <span class="slot-time">11:00 · 50분</span>
+          </div>
+          <span class="card-cat">완료</span>
         </div>
-        <h4 class="card-title">🏃 재활의학 기말핵심 &amp; 확인문제 마스터북</h4>
+        <h4 class="card-title">재활의학 기말 정리본</h4>
         <div class="card-prof">담당: 우창훈</div>
-        <p class="card-desc">7장(체형·비만·대사증후군·목표심박수·6대변증)·9장(통증이론·소통8종·온냉·조정·수치료·부항)·10장(도인·기공·동작침·CAM·기능의학) 10~13주차 총정리 (11장 제외)</p>
+        <p class="card-desc">7장(체형·비만·대사증후군·목표심박수·6대변증)·9장(통증이론·소통8종·온냉·조정·수치료·부항)·10장(도인·기공·동작침·CAM·기능의학) 10~13주차 총정리</p>
         <div class="card-badges">
           <span class="meta-badge">10~13주차 (7·9·10장)</span>
-          <span class="meta-badge quiz">🔥 확인문제 16문항</span>
-          <span class="meta-badge fig">🖼️ 도판 33종</span>
+          <span class="meta-badge quiz">확인 16문항</span>
+          <span class="meta-badge fig">도판 33종</span>
         </div>
         <div class="card-tags">
           <span class="tag-pill">대사증후군·목표심박수</span>
@@ -912,7 +1408,7 @@
           <span class="tag-pill">도인·절식·AK·기능의학</span>
         </div>
         <div class="card-footer">
-          <span>마스터북 열기</span>
+          <span>정리본 열기</span>
           <span>→</span>
         </div>
       </a>
@@ -923,24 +1419,27 @@
   <section id="day-8" class="day-section" data-week="week2">
     <div class="day-header">
       <div class="day-title-wrap">
-        <span class="day-num">DAY 8</span>
+        <span class="day-num">DAY 08</span>
         <h3>12월 23일 (수) — 신경정신과학 · 침구의학(이윤규) · 사상의학</h3>
       </div>
-      <span class="day-status">✅ 3과목 모두 제작 완료</span>
+      <span class="day-status ready">3과목 모두 완료</span>
     </div>
     <div class="subject-grid">
-      <a class="subject-card theme-purple" href="./신경정신과학_기말핵심_기출마스터북.html" data-status="ready" data-week="week2" data-keywords="12월23일 신경정신과학 정신과 김상호 귀비탕 시호제 사역산 억간산 시호가용골모려탕 화병 분노 4주심신중재 ACT 오지상승 활투법 이정변기 경자평지 지지정신요법 정신분석 탈감작 자율훈련 불안 변증시치 CBT MBCT EFT 감정자유기법 뇌조율 항우울제 BZD 항정신병약물 NMS 클로자핀 ARIA 리튬 우울증 상담 행동활성화">
+      <a class="subject-card" href="./신경정신과학_기말핵심_기출마스터북.html" data-status="ready" data-week="week2" data-keywords="12월23일 신경정신과학 정신과 김상호 귀비탕 시호제 사역산 억간산 시호가용골모려탕 화병 분노 4주심신중재 ACT 오지상승 활투법 이정변기 경자평지 지지정신요법 정신분석 탈감작 자율훈련 불안 변증시치 CBT MBCT EFT 감정자유기법 뇌조율 항우울제 BZD 항정신병약물 NMS 클로자핀 ARIA 리튬 우울증 상담 행동활성화">
         <div class="card-top">
-          <span class="slot-time">09:30 · 50분</span>
-          <span class="card-cat">✅ 제작 완료</span>
+          <div class="card-top-left">
+            <span class="card-idx">10</span>
+            <span class="slot-time">09:30 · 50분</span>
+          </div>
+          <span class="card-cat">완료</span>
         </div>
-        <h4 class="card-title">🧘 신경정신과학 기말핵심 &amp; 확인문제 마스터북</h4>
+        <h4 class="card-title">신경정신과학 기말 정리본</h4>
         <div class="card-prof">담당: 김상호</div>
-        <p class="card-desc">9주(치료총론·상용처방·시호제)·10주(정신요법·화병 4주 심신중재)·11주(오지상승·활투법)·12주(정신치료·불안 6대 변증시치·CBT/MBCT/ACT)·13주(트라우마 EFT)·14주(정신과 약물·우울증 상담) 총정리</p>
+        <p class="card-desc">9주(상용처방·시호제)·10주(정신요법·화병)·11주(오지상승·활투법)·12주(불안 6대 변증시치·CBT/MBCT/ACT)·13주(EFT)·14주(정신과 약물·우울증 상담) 총정리</p>
         <div class="card-badges">
           <span class="meta-badge">9~14주차</span>
-          <span class="meta-badge quiz">🔥 확인문제 16문항</span>
-          <span class="meta-badge fig">🖼️ 도판 27종</span>
+          <span class="meta-badge quiz">확인 16문항</span>
+          <span class="meta-badge fig">도판 27종</span>
         </div>
         <div class="card-tags">
           <span class="tag-pill">상용처방·시호제·화병</span>
@@ -948,23 +1447,26 @@
           <span class="tag-pill">EFT·정신과 약물</span>
         </div>
         <div class="card-footer">
-          <span>마스터북 열기</span>
+          <span>정리본 열기</span>
           <span>→</span>
         </div>
       </a>
 
-      <a class="subject-card theme-teal" href="./침구의학이_기말핵심_기출마스터북.html" data-status="ready" data-week="week2" data-keywords="12월23일 침구의학 침구 이윤규 주관절 외상과염 내상과염 테니스엘보 골프엘보 주관증후군 요골관 후골간신경 주두점액낭염 수완관절 드퀘르뱅 교차증후군 방아쇠수지 수근관증후군 Guyon TFCC 주상골 콜레스 키엔벡 고관절 Ward Babcock Bigelow 대퇴내회선동맥 Trendelenburg 무혈성괴사 ONFH 슬관절 십자인대 불행3징후 반월판 McMurray Q각 TKR 발목 ATFL Jones 족저근막염 통풍 척추 Luschka L4 L5 S1 십종요통">
+      <a class="subject-card" href="./침구의학이_기말핵심_기출마스터북.html" data-status="ready" data-week="week2" data-keywords="12월23일 침구의학 침구 이윤규 주관절 외상과염 내상과염 테니스엘보 골프엘보 주관증후군 요골관 후골간신경 주두점액낭염 수완관절 드퀘르뱅 교차증후군 방아쇠수지 수근관증후군 Guyon TFCC 주상골 콜레스 키엔벡 고관절 Ward Babcock Bigelow 대퇴내회선동맥 Trendelenburg 무혈성괴사 ONFH 슬관절 십자인대 불행3징후 반월판 McMurray Q각 TKR 발목 ATFL Jones 족저근막염 통풍 척추 Luschka L4 L5 S1 십종요통">
         <div class="card-top">
-          <span class="slot-time">11:00 · 60분</span>
-          <span class="card-cat">✅ 제작 완료</span>
+          <div class="card-top-left">
+            <span class="card-idx">11</span>
+            <span class="slot-time">11:00 · 60분</span>
+          </div>
+          <span class="card-cat">완료</span>
         </div>
-        <h4 class="card-title">📍 침구의학 (이윤규) 기말핵심 &amp; 확인문제 마스터북</h4>
+        <h4 class="card-title">침구의학(이윤규) 기말 정리본</h4>
         <div class="card-prof">담당: 이윤규</div>
         <p class="card-desc">9주 p.28~13주·척추 녹화강의(주관·수완·고관절 ONFH·슬관절 인대/반월판·발목/족부 통풍·경흉요추/십종요통) 해부·임상·한의고찰 총정리</p>
         <div class="card-badges">
           <span class="meta-badge">9~13주·척추 녹화</span>
-          <span class="meta-badge quiz">🔥 확인문제 16문항</span>
-          <span class="meta-badge fig">🖼️ 도판 32종</span>
+          <span class="meta-badge quiz">확인 16문항</span>
+          <span class="meta-badge fig">도판 32종</span>
         </div>
         <div class="card-tags">
           <span class="tag-pill">주관·수완·고관절</span>
@@ -972,23 +1474,26 @@
           <span class="tag-pill">척추 녹화·십종요통</span>
         </div>
         <div class="card-footer">
-          <span>마스터북 열기</span>
+          <span>정리본 열기</span>
           <span>→</span>
         </div>
       </a>
 
-      <a class="subject-card theme-rose" href="./사상의학_기말핵심_기출마스터북.html" data-status="ready" data-week="week2" data-keywords="12월23일 사상의학 사상 김성태 소양인 소음인 태음인 태양인 망음증 대변불통 비수한표한병 위수열리열병 신정24방 신정17방 태음조위탕 열다한소탕 청심연자탕 독활지황탕 형방지황탕 양독 조열증 졸중풍 목등 안합 과체산 우황청심환 한지진퇴 시면사 해역증 열격 반위">
+      <a class="subject-card" href="./사상의학_기말핵심_기출마스터북.html" data-status="ready" data-week="week2" data-keywords="12월23일 사상의학 사상 김성태 소양인 소음인 태음인 태양인 망음증 대변불통 비수한표한병 위수열리열병 신정24방 신정17방 태음조위탕 열다한소탕 청심연자탕 독활지황탕 형방지황탕 양독 조열증 졸중풍 목등 안합 과체산 우황청심환 한지진퇴 시면사 해역증 열격 반위">
         <div class="card-top">
-          <span class="slot-time">13:00 · 60분</span>
-          <span class="card-cat">✅ 제작 완료</span>
+          <div class="card-top-left">
+            <span class="card-idx">12</span>
+            <span class="slot-time">13:00 · 60분</span>
+          </div>
+          <span class="card-cat">완료</span>
         </div>
-        <h4 class="card-title">⚖️ 사상의학 기말핵심 &amp; 확인문제 마스터북</h4>
+        <h4 class="card-title">사상의학 기말 정리본</h4>
         <div class="card-prof">담당: 김성태</div>
         <p class="card-desc">9~13주(소양인 신정 17방·표리변증·태음인 위완수한표한병/간수열리열병·신정 24방·졸중풍 목등/안합·태양인 해역/열격·장부지론·처방 총람) 총정리</p>
         <div class="card-badges">
           <span class="meta-badge">9~13주차</span>
-          <span class="meta-badge quiz">🔥 확인문제 16문항</span>
-          <span class="meta-badge fig">🖼️ 도판 7종</span>
+          <span class="meta-badge quiz">확인 16문항</span>
+          <span class="meta-badge fig">도판 7종</span>
         </div>
         <div class="card-tags">
           <span class="tag-pill">소양인·태음인 병증론</span>
@@ -996,7 +1501,7 @@
           <span class="tag-pill">태양인·요결 수치</span>
         </div>
         <div class="card-footer">
-          <span>마스터북 열기</span>
+          <span>정리본 열기</span>
           <span>→</span>
         </div>
       </a>
@@ -1006,18 +1511,52 @@
   <div id="empty-state" class="empty-state">검색 또는 필터 조건에 맞는 과목이 없습니다.</div>
 
   <section class="note-box" aria-label="공통 학습 기능 안내">
-    <h3>💡 마스터북 공통 탑재 기능</h3>
+    <h3>정리본 공통 탑재 기능</h3>
     <ul>
-      <li><strong>즉시 채점 &amp; 세부목차</strong>: 세부 개념 카드 직하단 기출·확인문제 풀이, 상단 <code>Ctrl+K</code> 본문 검색, 도판 클릭 확대 라이트박스 지원</li>
-      <li><strong>상단바 접기 &amp; 과목별 독립 필기툴바</strong>: 우측 상단 <code>▲ 상단바 접기</code>, 이동·도킹 가능한 형광펜·SVG 펜·텍스트 메모 툴바 (과목별 독립 <code>localStorage</code> 저장)</li>
-      <li><strong>iPhone · iPad Safari 최적화</strong>: 터치 형광펜, 홈바 안전 여백, Base64 WebP 인라인 도판 기본 적용</li>
+      <li><strong>즉시 채점 &amp; 세부목차</strong>: 세부 개념 카드 하단 기출·확인문제 풀이, 상단 <code>Ctrl+K</code> 본문 검색, 도판 클릭 확대 라이트박스 지원</li>
+      <li><strong>상단바 접기 &amp; 과목별 독립 필기툴바</strong>: 우측 상단 <code>▲ 상단바 접기</code>, 이동·도킹 가능한 형광펜·SVG 펜·텍스트 메모 툴바 (과목별 <code>localStorage</code> 독립 저장)</li>
+      <li><strong>iPhone · iPad Safari 최적화</strong>: 터치 형광펜, 하단 안전 여백, 인라인 WebP 도판 기본 적용</li>
     </ul>
   </section>
 
   <footer class="portal-footer">
-    본과 3학년 2학기 기말고사 핵심정리 &amp; 기출 마스터북 · GitHub Pages 통합 포털
+    <div class="footer-links">
+      <span class="footer-links-lbl">과목 바로가기</span>
+      <a href="./부인과_기말핵심_기출마스터북.html">부인과</a>
+      <a href="./산과_기말핵심_기출마스터북.html">산과학</a>
+      <a href="./간계내과학_기말핵심_기출마스터북.html">간계내과학</a>
+      <a href="./추나의학_기말핵심_기출마스터북.html">추나의학</a>
+      <a href="./소아과_기말핵심_기출마스터북.html">소아과학</a>
+      <a href="./침구의학김_기말핵심_기출마스터북.html">침구의학(김재수)</a>
+      <a href="./심계내과학_기말핵심_기출마스터북.html">심계내과학</a>
+      <a href="./안이비인후과학_기말핵심_기출마스터북.html">안이비인후과학</a>
+      <a href="./재활의학_기말핵심_기출마스터북.html">재활의학</a>
+      <a href="./신경정신과학_기말핵심_기출마스터북.html">신경정신과학</a>
+      <a href="./침구의학이_기말핵심_기출마스터북.html">침구의학(이윤규)</a>
+      <a href="./사상의학_기말핵심_기출마스터북.html">사상의학</a>
+    </div>
+    <div class="footer-meta">
+      <span>본과 3학년 2학기 기말고사 정리본 아카이브</span>
+      <span>DHU22 · GitHub Pages</span>
+    </div>
   </footer>
 </main>
+
+<!-- Search Command Palette -->
+<div id="pal-overlay" class="pal-overlay" role="dialog" aria-modal="true" aria-label="빠른 과목 검색">
+  <div class="pal-box">
+    <div class="pal-top">
+      <input id="pal-input" class="pal-input" type="search" placeholder="과목명·교수님·질환·혈자리 입력 후 Enter..." autocomplete="off">
+      <button id="pal-close" class="pal-esc" type="button">ESC</button>
+    </div>
+    <div id="pal-list" class="pal-list"></div>
+    <div class="pal-foot">
+      <span><kbd>↑</kbd> <kbd>↓</kbd> 이동</span>
+      <span><kbd>Enter</kbd> 열기</span>
+      <span><kbd>ESC</kbd> 닫기</span>
+    </div>
+  </div>
+</div>
 
 <script>
 (function () {
@@ -1028,19 +1567,29 @@
   const searchInput = document.getElementById('portal-search');
   const sections = Array.from(document.querySelectorAll('.day-section'));
   const cards = Array.from(document.querySelectorAll('.subject-card'));
+  const readyLinks = cards.filter((c) => c.tagName === 'A');
   const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+  const navLinks = Array.from(document.querySelectorAll('.nav-link'));
   const emptyState = document.getElementById('empty-state');
 
+  const palOverlay = document.getElementById('pal-overlay');
+  const palInput = document.getElementById('pal-input');
+  const palList = document.getElementById('pal-list');
+  const palClose = document.getElementById('pal-close');
+  const palBtn = document.getElementById('btn-pal');
+
   let currentFilter = 'all';
-  let fontSize = 14.5;
+  let fontSize = 15.0;
+  let palActiveIdx = 0;
+  let palFiltered = readyLinks;
 
   function applyTheme(dark) {
     if (dark) {
       root.setAttribute('data-theme', 'dark');
-      themeBtn.textContent = '☀️ 라이트모드';
+      themeBtn.textContent = '라이트모드';
     } else {
       root.removeAttribute('data-theme');
-      themeBtn.textContent = '🌙 다크모드';
+      themeBtn.textContent = '다크모드';
     }
     try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
   }
@@ -1049,6 +1598,13 @@
     fontSize = Math.min(18.5, Math.max(12.5, size));
     root.style.setProperty('--font-size', fontSize.toFixed(1) + 'px');
     try { localStorage.setItem(FONT_KEY, String(fontSize)); } catch (e) {}
+  }
+
+  function setFilter(nextFilter) {
+    currentFilter = nextFilter || 'all';
+    filterBtns.forEach((b) => b.classList.toggle('active', b.dataset.filter === currentFilter));
+    navLinks.forEach((n) => n.classList.toggle('active', n.dataset.navFilter === currentFilter));
+    filterCards();
   }
 
   function filterCards() {
@@ -1082,6 +1638,57 @@
     emptyState.style.display = totalVisible === 0 ? 'block' : 'none';
   }
 
+  function renderPalette() {
+    const q = (palInput.value || '').trim().toLowerCase();
+    palFiltered = readyLinks.filter((c) => {
+      if (!q) return true;
+      return (c.textContent + ' ' + (c.dataset.keywords || '')).toLowerCase().includes(q);
+    });
+    if (palActiveIdx >= palFiltered.length) palActiveIdx = Math.max(0, palFiltered.length - 1);
+    palList.innerHTML = '';
+    if (palFiltered.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'pal-item';
+      empty.innerHTML = '<div class="pal-item-main"><span class="pal-item-title">검색 결과가 없습니다</span><span class="pal-item-sub">다른 과목명·교수님·키워드를 입력해 보세요.</span></div>';
+      palList.appendChild(empty);
+      return;
+    }
+    palFiltered.forEach((card, i) => {
+      const a = document.createElement('a');
+      a.className = 'pal-item' + (i === palActiveIdx ? ' active' : '');
+      a.href = card.getAttribute('href');
+      const title = (card.querySelector('.card-title') || {}).textContent || '';
+      const prof = (card.querySelector('.card-prof') || {}).textContent || '';
+      const time = (card.querySelector('.slot-time') || {}).textContent || '';
+      a.innerHTML =
+        '<div class="pal-item-main">' +
+          '<span class="pal-item-title"></span>' +
+          '<span class="pal-item-sub"></span>' +
+        '</div>' +
+        '<span class="pal-item-meta"></span>';
+      a.querySelector('.pal-item-title').textContent = title;
+      a.querySelector('.pal-item-sub').textContent = prof;
+      a.querySelector('.pal-item-meta').textContent = time + ' →';
+      a.addEventListener('mouseenter', () => {
+        palActiveIdx = i;
+        Array.from(palList.children).forEach((el, idx) => el.classList.toggle('active', idx === palActiveIdx));
+      });
+      palList.appendChild(a);
+    });
+  }
+
+  function openPalette() {
+    palOverlay.classList.add('open');
+    palActiveIdx = 0;
+    palInput.value = searchInput.value || '';
+    renderPalette();
+    setTimeout(() => { palInput.focus(); palInput.select(); }, 10);
+  }
+
+  function closePalette() {
+    palOverlay.classList.remove('open');
+  }
+
   themeBtn.addEventListener('click', () => {
     applyTheme(root.getAttribute('data-theme') !== 'dark');
   });
@@ -1089,20 +1696,41 @@
   document.getElementById('btn-font-down').addEventListener('click', () => applyFont(fontSize - 1));
   searchInput.addEventListener('input', filterCards);
 
-  filterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      filterBtns.forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      currentFilter = btn.dataset.filter || 'all';
-      filterCards();
-    });
+  filterBtns.forEach((btn) => btn.addEventListener('click', () => setFilter(btn.dataset.filter)));
+  navLinks.forEach((btn) => btn.addEventListener('click', () => {
+    setFilter(btn.dataset.navFilter);
+    const strip = document.querySelector('.controls-strip');
+    if (strip) strip.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
+
+  palBtn.addEventListener('click', openPalette);
+  palClose.addEventListener('click', closePalette);
+  palOverlay.addEventListener('click', (e) => { if (e.target === palOverlay) closePalette(); });
+  palInput.addEventListener('input', () => { palActiveIdx = 0; renderPalette(); });
+  palInput.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (palFiltered.length) { palActiveIdx = (palActiveIdx + 1) % palFiltered.length; renderPalette(); }
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (palFiltered.length) { palActiveIdx = (palActiveIdx - 1 + palFiltered.length) % palFiltered.length; renderPalette(); }
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      const target = palFiltered[palActiveIdx];
+      if (target) window.location.href = target.getAttribute('href');
+    } else if (e.key === 'Escape') {
+      e.preventDefault();
+      closePalette();
+    }
   });
 
   document.addEventListener('keydown', (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
-      searchInput.focus();
-      searchInput.select();
+      if (palOverlay.classList.contains('open')) closePalette();
+      else openPalette();
+    } else if (e.key === 'Escape' && palOverlay.classList.contains('open')) {
+      closePalette();
     }
   });
 
