@@ -1777,10 +1777,106 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
   border: 1px solid var(--line-strong) !important;
   box-shadow: none !important;
 }
+#study-markup-bar.is-dragging {
+  border-color: var(--acc) !important;
+  box-shadow: 0 14px 32px -12px rgba(228, 85, 42, 0.28) !important;
+}
+.sm-sep { background: var(--line-strong) !important; }
+.sm-swatch { border-radius: 2px !important; }
+.sm-width-sel {
+  border-radius: 2px !important;
+  border: 1px solid var(--line-strong) !important;
+  background: var(--panel) !important;
+  color: var(--fg) !important;
+  font-family: var(--mono) !important;
+}
+.sm-note {
+  min-width: 172px !important;
+  max-width: 300px !important;
+  background: var(--surface) !important;
+  color: var(--fg) !important;
+  border: 1px solid var(--line-strong) !important;
+  border-left: 3px solid var(--acc) !important;
+  border-radius: 2px !important;
+  box-shadow: 0 10px 26px -14px rgba(20, 15, 10, 0.34) !important;
+  font-family: var(--kr) !important;
+  font-size: 0.83rem !important;
+  line-height: 1.55 !important;
+}
+[data-theme="dark"] .sm-note {
+  background: var(--surface) !important;
+  color: var(--fg) !important;
+  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.6) !important;
+}
+.sm-note:focus-within {
+  border-color: var(--fg) !important;
+  border-left-color: var(--acc) !important;
+}
+.sm-note-head {
+  background: var(--panel) !important;
+  border-bottom: 1px solid var(--line) !important;
+  padding: 4px 8px !important;
+  font-family: var(--mono) !important;
+  font-size: 0.7rem !important;
+  letter-spacing: 0.02em;
+  color: var(--mut) !important;
+  opacity: 1 !important;
+}
+.sm-note-head > span:first-child { color: var(--fg) !important; font-weight: 700 !important; }
+.sm-note-del {
+  color: var(--mut) !important;
+  border-radius: 2px !important;
+  padding: 1px 5px !important;
+  line-height: 1 !important;
+}
+.sm-note-del:hover {
+  color: var(--dnc) !important;
+  background: var(--danger-bg) !important;
+}
+.sm-note-body {
+  padding: 8px 10px !important;
+  min-height: 36px !important;
+  color: var(--text) !important;
+}
+.sm-note-body:empty::before { color: var(--mut) !important; opacity: 0.65 !important; }
+.quiz-global-bar {
+  border: 1px solid var(--line-strong) !important;
+  border-left: 3px solid var(--acc) !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+.quiz-jump-pill {
+  border-radius: 2px !important;
+  background: var(--surface) !important;
+  border: 1px solid var(--line-strong) !important;
+  color: var(--fg) !important;
+}
+.quiz-jump-pill:hover {
+  border-color: var(--acc) !important;
+  color: var(--acc) !important;
+  transform: none !important;
+}
+.chapter-quiz-card {
+  border: 1px solid var(--line-strong) !important;
+  border-top: 2px solid var(--acc) !important;
+}
+.chapter-quiz-card > .card-header {
+  background: var(--panel) !important;
+  border-bottom: 1px solid var(--line) !important;
+}
 
 /* Acupuncture Kim Flashcard Overrides (#sec-fc) */
-.fc-card, .fc-filter-chip, .fc-week-btn, .fc-btn, .fc-nav-btn, .fc-list-item, .fc-memo-box textarea {
+.fc-card, .fc-filter-chip, .fc-week-btn, .fc-btn, .fc-nav-btn, .fc-list-item, .fc-memo-box textarea, .fc-memo textarea, .fc-lt textarea {
   border-radius: 2px !important;
+}
+.fc-memo textarea, .fc-lt textarea {
+  border: 1px solid var(--line-strong) !important;
+  background: var(--surface) !important;
+  color: var(--fg) !important;
+}
+.fc-memo textarea:focus, .fc-lt textarea:focus {
+  outline: none;
+  border-color: var(--acc) !important;
 }
 .fc-card {
   border: 1px solid var(--line-strong) !important;
@@ -2168,7 +2264,13 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 </tbody>
 </table></div>
 </div>
-<p><strong>관련 질환 변증 처방:</strong> 肝經濕熱型(간경습열형) <span class="rx-pill">龍膽瀉肝湯 合 萆薢滲濕湯(용담사간탕 합 비해삼습탕)</span> / 中氣不足型(중기부족형) <span class="rx-pill">補中益氣湯 加減(보중익기탕 가감)</span> / 陰虛內熱型(음허내열형) <span class="rx-pill">生脈散 加減(생맥산 가감)</span>.</p>
+<div class="table-wrap"><table class="tbl">
+<thead><tr><th style="width:28%;">관련 질환 변증</th><th>대표 처방</th></tr></thead>
+<tbody>
+<tr><td><strong>肝經濕熱型(간경습열형)</strong></td><td><span class="rx-pill">龍膽瀉肝湯 合 萆薢滲濕湯(용담사간탕 합 비해삼습탕)</span></td></tr>
+<tr><td><strong>中氣不足型(중기부족형)</strong></td><td><span class="rx-pill">補中益氣湯 加減(보중익기탕 가감)</span></td></tr>
+<tr><td><strong>陰虛內熱型(음허내열형)</strong></td><td><span class="rx-pill">生脈散 加減(생맥산 가감)</span></td></tr>
+</tbody></table></div>
 </div>
 </div><div class="card chapter-quiz-card" data-exam="true" id="subquiz-card-w10-eumchang"><div class="card-header"><span>📝 세부 개념 바로 기출 복습 · 1-3. 陰瘡(음창) · 바르톨린샘염 · 립슈쓰궤양 · 베체트병(狐惑(호혹)) (1문항)</span><div class="tag-group"><span class="tag tag-exam">클릭 즉시 채점</span></div></div><div class="quiz-card" data-qid="q1_4" id="quiz-q1_4">
 <div class="quiz-head">
@@ -3089,7 +3191,16 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 </tbody>
 </table></div>
 <div class="note-box">
-<strong>방광염(淋證(림증) 범주) 한의 변증:</strong> 급성 膀胱濕熱型(방광습열형) <span class="rx-pill">八正散(팔정산)</span> · 肝經濕熱型(간경습열형) <span class="rx-pill">龍膽瀉肝湯(용담사간탕)</span> · 濕熱下注型(습열하주형) <span class="rx-pill">三仁湯(삼인탕)</span> / 만성 肝腎陰虛型(간신음허형) <span class="rx-pill">濟生腎氣丸(제생신기환)</span> · 氣虛不固型(기허불고형) <span class="rx-pill">補中益氣湯(보중익기탕)</span>.<br/>
+<strong>방광염(淋證(림증) 범주) 한의 변증:</strong>
+<div class="table-wrap" style="margin:6px 0;"><table class="tbl">
+<thead><tr><th style="width:16%;">시기</th><th style="width:28%;">세부 변증</th><th>대표 처방</th></tr></thead>
+<tbody>
+<tr><td class="tbl-group" rowspan="3"><strong>급성</strong></td><td><strong>膀胱濕熱型(방광습열형)</strong></td><td><span class="rx-pill">八正散(팔정산)</span></td></tr>
+<tr><td><strong>肝經濕熱型(간경습열형)</strong></td><td><span class="rx-pill">龍膽瀉肝湯(용담사간탕)</span></td></tr>
+<tr><td><strong>濕熱下注型(습열하주형)</strong></td><td><span class="rx-pill">三仁湯(삼인탕)</span></td></tr>
+<tr><td class="tbl-group" rowspan="2"><strong>만성</strong></td><td><strong>肝腎陰虛型(간신음허형)</strong></td><td><span class="rx-pill">濟生腎氣丸(제생신기환)</span></td></tr>
+<tr><td><strong>氣虛不固型(기허불고형)</strong></td><td><span class="rx-pill">補中益氣湯(보중익기탕)</span></td></tr>
+</tbody></table></div>
 <strong>요실금 고전 원칙 &amp; 상한방 팁:</strong> 《景岳全書(경악전서)》 固澁(고삽)은 治標(치표), 治水(치수)→治氣(치기), 治腎(치신)→治肺(치폐) · 상한금궤방(蒼朮(창출)=방광신경 과민 / 龍骨·牡蠣·山茱萸·山藥(용골·모려·산수유·산약)=방광근 이완 / 滑石·甘遂(활석·감수)=비뇨기 염증 / 苓桂甘棗湯(영계감조탕)=절박뇨·요실금).
         </div>
 </div>
@@ -3121,7 +3232,15 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 </tbody>
 </table></div>
 <div class="note-box">
-<strong>陰吹(음취, 국시 미출제 참고):</strong> ① <strong>氣虛下陷(기허하함)</strong>(미약한 음취·피로·하복 처짐 / 舌淡(설담)·苔白(태백)·脈緩弱(맥완약) → 補中益氣湯 加 枳殼(보중익기탕 가 지각)) ② <strong>胃燥(위조)</strong>(복통·대변 굳음·구건 / 舌紅(설홍)·苔黃燥(태황조)·脈滑數(맥활삭) → 玉女煎 合 枳實導滯丸(옥녀전 합 지실도체환)) ③ <strong>氣鬱(기울)</strong>(정신 억압·흉협 창만·탄식 / 苔薄白(태박백)·脈弦澁(맥현삽) → 逍遙散 加 枳殼(소요산 가 지각)) ④ <strong>痰濕(담습)</strong>(묽은 백대하·가래·흉격 답답 / 苔白膩(태백니)·脈滑緩(맥활완) → 橘半桂苓枳薑湯(귤반계령지강탕)).
+<strong>陰吹(음취 · 국시 미출제 참고) 4형:</strong>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl">
+<thead><tr><th style="width:20%;">변증</th><th style="width:30%;">임상증상</th><th style="width:22%;">舌脈(설맥)</th><th>처방</th></tr></thead>
+<tbody>
+<tr><td><strong>① 氣虛下陷(기허하함)</strong></td><td>미약한 음취·피로·하복 처짐</td><td>舌淡(설담)·苔白(태백)·脈緩弱(맥완약)</td><td><span class="rx-pill">補中益氣湯 加 枳殼(보중익기탕 가 지각)</span></td></tr>
+<tr><td><strong>② 胃燥(위조)</strong></td><td>복통·대변 굳음·구건</td><td>舌紅(설홍)·苔黃燥(태황조)·脈滑數(맥활삭)</td><td><span class="rx-pill">玉女煎 合 枳實導滯丸(옥녀전 합 지실도체환)</span></td></tr>
+<tr><td><strong>③ 氣鬱(기울)</strong></td><td>정신 억압·흉협 창만·탄식</td><td>苔薄白(태박백)·脈弦澁(맥현삽)</td><td><span class="rx-pill">逍遙散 加 枳殼(소요산 가 지각)</span></td></tr>
+<tr><td><strong>④ 痰濕(담습)</strong></td><td>묽은 백대하·가래·흉격 답답</td><td>苔白膩(태백니)·脈滑緩(맥활완)</td><td><span class="rx-pill">橘半桂苓枳薑湯(귤반계령지강탕)</span></td></tr>
+</tbody></table></div>
         </div>
 </div>
 </div>

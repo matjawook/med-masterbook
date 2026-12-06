@@ -1864,10 +1864,106 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
   border: 1px solid var(--line-strong) !important;
   box-shadow: none !important;
 }
+#study-markup-bar.is-dragging {
+  border-color: var(--acc) !important;
+  box-shadow: 0 14px 32px -12px rgba(228, 85, 42, 0.28) !important;
+}
+.sm-sep { background: var(--line-strong) !important; }
+.sm-swatch { border-radius: 2px !important; }
+.sm-width-sel {
+  border-radius: 2px !important;
+  border: 1px solid var(--line-strong) !important;
+  background: var(--panel) !important;
+  color: var(--fg) !important;
+  font-family: var(--mono) !important;
+}
+.sm-note {
+  min-width: 172px !important;
+  max-width: 300px !important;
+  background: var(--surface) !important;
+  color: var(--fg) !important;
+  border: 1px solid var(--line-strong) !important;
+  border-left: 3px solid var(--acc) !important;
+  border-radius: 2px !important;
+  box-shadow: 0 10px 26px -14px rgba(20, 15, 10, 0.34) !important;
+  font-family: var(--kr) !important;
+  font-size: 0.83rem !important;
+  line-height: 1.55 !important;
+}
+[data-theme="dark"] .sm-note {
+  background: var(--surface) !important;
+  color: var(--fg) !important;
+  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.6) !important;
+}
+.sm-note:focus-within {
+  border-color: var(--fg) !important;
+  border-left-color: var(--acc) !important;
+}
+.sm-note-head {
+  background: var(--panel) !important;
+  border-bottom: 1px solid var(--line) !important;
+  padding: 4px 8px !important;
+  font-family: var(--mono) !important;
+  font-size: 0.7rem !important;
+  letter-spacing: 0.02em;
+  color: var(--mut) !important;
+  opacity: 1 !important;
+}
+.sm-note-head > span:first-child { color: var(--fg) !important; font-weight: 700 !important; }
+.sm-note-del {
+  color: var(--mut) !important;
+  border-radius: 2px !important;
+  padding: 1px 5px !important;
+  line-height: 1 !important;
+}
+.sm-note-del:hover {
+  color: var(--dnc) !important;
+  background: var(--danger-bg) !important;
+}
+.sm-note-body {
+  padding: 8px 10px !important;
+  min-height: 36px !important;
+  color: var(--text) !important;
+}
+.sm-note-body:empty::before { color: var(--mut) !important; opacity: 0.65 !important; }
+.quiz-global-bar {
+  border: 1px solid var(--line-strong) !important;
+  border-left: 3px solid var(--acc) !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+.quiz-jump-pill {
+  border-radius: 2px !important;
+  background: var(--surface) !important;
+  border: 1px solid var(--line-strong) !important;
+  color: var(--fg) !important;
+}
+.quiz-jump-pill:hover {
+  border-color: var(--acc) !important;
+  color: var(--acc) !important;
+  transform: none !important;
+}
+.chapter-quiz-card {
+  border: 1px solid var(--line-strong) !important;
+  border-top: 2px solid var(--acc) !important;
+}
+.chapter-quiz-card > .card-header {
+  background: var(--panel) !important;
+  border-bottom: 1px solid var(--line) !important;
+}
 
 /* Acupuncture Kim Flashcard Overrides (#sec-fc) */
-.fc-card, .fc-filter-chip, .fc-week-btn, .fc-btn, .fc-nav-btn, .fc-list-item, .fc-memo-box textarea {
+.fc-card, .fc-filter-chip, .fc-week-btn, .fc-btn, .fc-nav-btn, .fc-list-item, .fc-memo-box textarea, .fc-memo textarea, .fc-lt textarea {
   border-radius: 2px !important;
+}
+.fc-memo textarea, .fc-lt textarea {
+  border: 1px solid var(--line-strong) !important;
+  background: var(--surface) !important;
+  color: var(--fg) !important;
+}
+.fc-memo textarea:focus, .fc-lt textarea:focus {
+  outline: none;
+  border-color: var(--acc) !important;
 }
 .fc-card {
   border: 1px solid var(--line-strong) !important;
@@ -1997,7 +2093,18 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 <tr><td><strong>· 痰濁瘀阻證(담탁어조증)</strong></td><td>갑작스런 현훈·오심구토·두통·身重(신중)·胸脘滿悶(흉완만민)·納呆(납태)</td><td>舌暗紅苔白膩(설암홍태백니), 脈弦滑(맥현활)</td><td>化痰降逆(화담강역), 活血通脈(활혈통맥)</td><td><span class="rx-pill">半夏白朮天麻湯合通竅活血湯加減(반하백출천마탕합통규활혈탕가감)</span><br/>黃膩苔(황니태) 시 黃連(황련)·黃芩(황금) 가미</td></tr>
 </tbody>
 </table></div>
-<p><strong>● BPPV·현훈(眩暈) 7대 한의학 변증 감별 요약:</strong> <strong>血瘀證(혈어증)</strong>(頭重昏蒙(두중혼몽)·흉통·지체자통·구순청자·肌膚甲錯(기부갑착)·舌靑紫瘀點(설청자어점)·脈澀(맥삽)) / <strong>風痰證(풍담증)</strong>(회전·요황감·頭重如裹(두중여과)·오심구토·흉협만민·後中痰鳴(후중담명)·苔白膩(태백니)·脈弦滑(맥현활)) / <strong>肝陽上亢證(간양상항증)</strong>(기세교극·이노·구고인건·면홍·안화·舌紅(설홍)·脈弦數(맥현수)) / <strong>水氣凌心證(수기릉심증)</strong>(이충만감·전실신·심계·부종·구토청수·소변불리·舌淡苔白滑(설담태백활)·脈沈細弱(맥침세약)) / <strong>腎陰虛證(신음허증)</strong>(구발불이·이명·요슬산연·조열도한·오심번열·舌紅少苔(설홍소태)·脈細數(맥세수)) / <strong>腎陽虛證(신양허증)</strong>(외한지냉·소변청장·오경설사·舌淡嫩苔白滑(설담눈태백활)·脈沈遲無力(맥침지무력)) / <strong>心脾兩虛證(심비량허증)</strong>(動則加劇(동칙가극)·심계정충·납소변당·조갑불영·舌淡苔薄白(설담태박백)·脈細弱(맥세약)).</p>
+<p><strong>● BPPV·眩暈(현훈) 7대 한의학 변증 감별</strong></p>
+<div class="table-wrap"><table class="tbl">
+<thead><tr><th style="width:20%;">변증</th><th>핵심 증상</th><th style="width:26%;">舌脈(설맥)</th></tr></thead>
+<tbody>
+<tr><td><strong>血瘀證(혈어증)</strong></td><td>頭重昏蒙(두중혼몽)·흉통·지체자통·구순청자·肌膚甲錯(기부갑착)</td><td>舌靑紫瘀點(설청자어점)·脈澀(맥삽)</td></tr>
+<tr><td><strong>風痰證(풍담증)</strong></td><td>회전·요황감·頭重如裹(두중여과)·오심구토·흉협만민·喉中痰鳴(후중담명)</td><td>苔白膩(태백니)·脈弦滑(맥현활)</td></tr>
+<tr><td><strong>肝陽上亢證(간양상항증)</strong></td><td>기세교극·이노·구고인건·면홍·안화</td><td>舌紅(설홍)·脈弦數(맥현수)</td></tr>
+<tr><td><strong>水氣凌心證(수기릉심증)</strong></td><td>이충만감·전실신·심계·부종·구토청수·소변불리</td><td>舌淡苔白滑(설담태백활)·脈沈細弱(맥침세약)</td></tr>
+<tr><td><strong>腎陰虛證(신음허증)</strong></td><td>구발불이·이명·요슬산연·조열도한·오심번열</td><td>舌紅少苔(설홍소태)·脈細數(맥세수)</td></tr>
+<tr><td><strong>腎陽虛證(신양허증)</strong></td><td>외한지냉·소변청장·오경설사</td><td>舌淡嫩苔白滑(설담눈태백활)·脈沈遲無力(맥침지무력)</td></tr>
+<tr><td><strong>心脾兩虛證(심비량허증)</strong></td><td>動則加劇(동칙가극)·심계정충·납소변당·조갑불영</td><td>舌淡苔薄白(설담태박백)·脈細弱(맥세약)</td></tr>
+</tbody></table></div>
 </div>
 </div>
 <div class="card" data-exam="true" data-fig-card="true" data-rx="true" id="c1-other-ear">
@@ -2243,9 +2350,16 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 <div class="card" data-exam="true" data-rx="true" id="c3-septum">
 <div class="card-header"><span>3-3. 외비질환(비전정피부염·주사비) &amp; 비중격질환(건성전비염·농양·궤양·천공·만곡)</span><div class="tag-group"><span class="tag tag-exam">건성전비염 vs 위축성 ★</span><span class="tag tag-rx">만금탕·선방활명음</span></div></div>
 <div class="card-body">
-<p><strong>● 1. 외비질환: 비전정피부염 (鼻疳(비감) / 소아 鼻䘌瘡(비익창))</strong> — 콧물·소파 자극으로 비전정~상순 피부 헐고 가피.<br/>
-· <strong>3대 변증</strong>: ① <strong>肺經溫熱·邪毒侵襲(폐경온열·사독침습)</strong>(작열·소수포·황색가피, 설홍태박(舌紅苔薄)·맥부수(脈浮數) → 淸熱瀉肺(청열사폐) <span class="rx-pill">萬金湯(만금탕)</span> 가감) ② <strong>脾胃失調·濕熱鬱蒸(비위실조·습열울증)</strong>(삼출액·潮紅微腫(조홍미종)·발열번조, 설홍태황니(舌紅苔黃膩)·맥활수(脈滑數) → 健脾化濕(건비화습) <span class="rx-pill">除濕湯(제습탕)</span> 가감) ③ <strong>邪毒久留·陰虛血燥(사독구류·음허혈조)</strong>(만성 반복·피부 비후·균열·건조, 설홍태소(舌紅苔少)·맥세수(脈細數) → 滋陰潤燥(자음윤조) <span class="rx-pill">四物消風飮(사물소풍음)</span> 가감). 외치: 고삼·창출 세척 / 황련유·청대산·오배자·자운고(옥로고/자연고). 침구: 合谷(합곡)·外關(외관)·少商(소상)·曲池(곡지).<br/>
-· <em>(참고: 주사비 1기 홍조 → 2기 구진/농포/모세혈관 확장[삼황치자탕·황련청폐음] → 3기 비후/귤피모양/鼻贅[량혈사물탕], 1기까지 가역적)</em></p>
+<p><strong>● 1. 외비질환: 비전정피부염 (鼻疳(비감) / 소아 鼻䘌瘡(비익창))</strong> — 콧물·소파 자극으로 비전정~상순 피부 헐고 가피.</p>
+<div class="table-wrap"><table class="tbl">
+<thead><tr><th style="width:24%;">변증</th><th style="width:30%;">임상증상 · 舌脈(설맥)</th><th>치법 · 대표 처방 · 외치/침구</th></tr></thead>
+<tbody>
+<tr><td><strong>① 肺經溫熱·邪毒侵襲(폐경온열·사독침습)</strong></td><td>작열·소수포·황색가피<br/>舌紅苔薄(설홍태박)·脈浮數(맥부수)</td><td>淸熱瀉肺(청열사폐) · <span class="rx-pill">萬金湯(만금탕)</span> 가감</td></tr>
+<tr><td><strong>② 脾胃失調·濕熱鬱蒸(비위실조·습열울증)</strong></td><td>삼출액·潮紅微腫(조홍미종)·발열번조<br/>舌紅苔黃膩(설홍태황니)·脈滑數(맥활수)</td><td>健脾化濕(건비화습) · <span class="rx-pill">除濕湯(제습탕)</span> 가감</td></tr>
+<tr><td><strong>③ 邪毒久留·陰虛血燥(사독구류·음허혈조)</strong></td><td>만성 반복·피부 비후·균열·건조<br/>舌紅苔少(설홍태소)·脈細數(맥세수)</td><td>滋陰潤燥(자음윤조) · <span class="rx-pill">四物消風飮(사물소풍음)</span> 가감</td></tr>
+<tr><td><strong>공통 외치 · 침구</strong></td><td>외치: 고삼·창출 세척 / 황련유·청대산·오배자·자운고(옥로고/자연고)</td><td>침구: <span class="rx-pill">合谷(합곡)·外關(외관)·少商(소상)·曲池(곡지)</span></td></tr>
+</tbody></table></div>
+<p style="margin-top:4px;"><em>(참고: 주사비 1기 홍조 → 2기 구진/농포/모세혈관 확장[<span class="rx-pill">삼황치자탕</span>·<span class="rx-pill">황련청폐음</span>] → 3기 비후/귤피모양/鼻贅(비췌)[<span class="rx-pill">량혈사물탕</span>], 1기까지 가역적)</em></p>
 <div class="table-wrap" style="margin-top:6px;"><table class="tbl">
 <thead><tr><th>비중격 질환</th><th>핵심 병인 · 감별 포인트</th><th>대표 변증 및 한방 처방 · 처치</th></tr></thead>
 <tbody>

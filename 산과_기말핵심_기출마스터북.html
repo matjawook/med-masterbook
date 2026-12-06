@@ -1777,10 +1777,106 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
   border: 1px solid var(--line-strong) !important;
   box-shadow: none !important;
 }
+#study-markup-bar.is-dragging {
+  border-color: var(--acc) !important;
+  box-shadow: 0 14px 32px -12px rgba(228, 85, 42, 0.28) !important;
+}
+.sm-sep { background: var(--line-strong) !important; }
+.sm-swatch { border-radius: 2px !important; }
+.sm-width-sel {
+  border-radius: 2px !important;
+  border: 1px solid var(--line-strong) !important;
+  background: var(--panel) !important;
+  color: var(--fg) !important;
+  font-family: var(--mono) !important;
+}
+.sm-note {
+  min-width: 172px !important;
+  max-width: 300px !important;
+  background: var(--surface) !important;
+  color: var(--fg) !important;
+  border: 1px solid var(--line-strong) !important;
+  border-left: 3px solid var(--acc) !important;
+  border-radius: 2px !important;
+  box-shadow: 0 10px 26px -14px rgba(20, 15, 10, 0.34) !important;
+  font-family: var(--kr) !important;
+  font-size: 0.83rem !important;
+  line-height: 1.55 !important;
+}
+[data-theme="dark"] .sm-note {
+  background: var(--surface) !important;
+  color: var(--fg) !important;
+  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.6) !important;
+}
+.sm-note:focus-within {
+  border-color: var(--fg) !important;
+  border-left-color: var(--acc) !important;
+}
+.sm-note-head {
+  background: var(--panel) !important;
+  border-bottom: 1px solid var(--line) !important;
+  padding: 4px 8px !important;
+  font-family: var(--mono) !important;
+  font-size: 0.7rem !important;
+  letter-spacing: 0.02em;
+  color: var(--mut) !important;
+  opacity: 1 !important;
+}
+.sm-note-head > span:first-child { color: var(--fg) !important; font-weight: 700 !important; }
+.sm-note-del {
+  color: var(--mut) !important;
+  border-radius: 2px !important;
+  padding: 1px 5px !important;
+  line-height: 1 !important;
+}
+.sm-note-del:hover {
+  color: var(--dnc) !important;
+  background: var(--danger-bg) !important;
+}
+.sm-note-body {
+  padding: 8px 10px !important;
+  min-height: 36px !important;
+  color: var(--text) !important;
+}
+.sm-note-body:empty::before { color: var(--mut) !important; opacity: 0.65 !important; }
+.quiz-global-bar {
+  border: 1px solid var(--line-strong) !important;
+  border-left: 3px solid var(--acc) !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+.quiz-jump-pill {
+  border-radius: 2px !important;
+  background: var(--surface) !important;
+  border: 1px solid var(--line-strong) !important;
+  color: var(--fg) !important;
+}
+.quiz-jump-pill:hover {
+  border-color: var(--acc) !important;
+  color: var(--acc) !important;
+  transform: none !important;
+}
+.chapter-quiz-card {
+  border: 1px solid var(--line-strong) !important;
+  border-top: 2px solid var(--acc) !important;
+}
+.chapter-quiz-card > .card-header {
+  background: var(--panel) !important;
+  border-bottom: 1px solid var(--line) !important;
+}
 
 /* Acupuncture Kim Flashcard Overrides (#sec-fc) */
-.fc-card, .fc-filter-chip, .fc-week-btn, .fc-btn, .fc-nav-btn, .fc-list-item, .fc-memo-box textarea {
+.fc-card, .fc-filter-chip, .fc-week-btn, .fc-btn, .fc-nav-btn, .fc-list-item, .fc-memo-box textarea, .fc-memo textarea, .fc-lt textarea {
   border-radius: 2px !important;
+}
+.fc-memo textarea, .fc-lt textarea {
+  border: 1px solid var(--line-strong) !important;
+  background: var(--surface) !important;
+  color: var(--fg) !important;
+}
+.fc-memo textarea:focus, .fc-lt textarea:focus {
+  outline: none;
+  border-color: var(--acc) !important;
 }
 .fc-card {
   border: 1px solid var(--line-strong) !important;
@@ -2610,7 +2706,13 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 <tr><td>경과 · 치료</td><td>결절→홍종열통→박동성 통증·화농(파동성). <strong>배농 후 대부분 치유</strong></td><td>피부색 변화 없다가 붉어짐→화농. <strong>瘡口(창구) 아물기 어려움</strong>. <strong>安胎(안태)</strong> 병행 <span class="rx-pill">逍遙散 加 蘇梗·蒲公英·全瓜蔞(소요산 가 소경·포공영·전과루)</span></td></tr>
 </tbody>
 </table></div>
-<p style="margin-top:6px;"><strong>乳癰(유옹) 변증:</strong> 肝鬱胃熱型(간울위열형) <span class="rx-pill">瓜蔞牛蒡子湯(과루우방자탕)</span> <span class="rx-pill">加味芷貝散(가미지패산)</span> / 熱毒內盛型(열독내성형: 화농) <span class="rx-pill">托裏消毒散(탁리소독산)</span> <span class="rx-pill">仙方活命飮(선방활명음)</span>. 외치: 芒硝(망초)·鮮蒲公英(선포공영)·雙柏散(쌍백산: 측백+황백).</p>
+<div class="table-wrap" style="margin-top:8px;"><table class="tbl">
+<thead><tr><th style="width:26%;">乳癰(유옹) 변증 · 구분</th><th>대표 처방 · 외치법</th></tr></thead>
+<tbody>
+<tr><td><strong>肝鬱胃熱型(간울위열형)</strong></td><td><span class="rx-pill">瓜蔞牛蒡子湯(과루우방자탕)</span> <span class="rx-pill">加味芷貝散(가미지패산)</span></td></tr>
+<tr><td><strong>熱毒內盛型(열독내성형 · 화농)</strong></td><td><span class="rx-pill">托裏消毒散(탁리소독산)</span> <span class="rx-pill">仙方活命飮(선방활명음)</span></td></tr>
+<tr><td><strong>외치법</strong></td><td>芒硝(망초) · 鮮蒲公英(선포공영) · 雙柏散(쌍백산: 측백+황백)</td></tr>
+</tbody></table></div>
 </div></div>
 </div>
 </div>

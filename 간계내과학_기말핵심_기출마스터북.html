@@ -1864,10 +1864,106 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
   border: 1px solid var(--line-strong) !important;
   box-shadow: none !important;
 }
+#study-markup-bar.is-dragging {
+  border-color: var(--acc) !important;
+  box-shadow: 0 14px 32px -12px rgba(228, 85, 42, 0.28) !important;
+}
+.sm-sep { background: var(--line-strong) !important; }
+.sm-swatch { border-radius: 2px !important; }
+.sm-width-sel {
+  border-radius: 2px !important;
+  border: 1px solid var(--line-strong) !important;
+  background: var(--panel) !important;
+  color: var(--fg) !important;
+  font-family: var(--mono) !important;
+}
+.sm-note {
+  min-width: 172px !important;
+  max-width: 300px !important;
+  background: var(--surface) !important;
+  color: var(--fg) !important;
+  border: 1px solid var(--line-strong) !important;
+  border-left: 3px solid var(--acc) !important;
+  border-radius: 2px !important;
+  box-shadow: 0 10px 26px -14px rgba(20, 15, 10, 0.34) !important;
+  font-family: var(--kr) !important;
+  font-size: 0.83rem !important;
+  line-height: 1.55 !important;
+}
+[data-theme="dark"] .sm-note {
+  background: var(--surface) !important;
+  color: var(--fg) !important;
+  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.6) !important;
+}
+.sm-note:focus-within {
+  border-color: var(--fg) !important;
+  border-left-color: var(--acc) !important;
+}
+.sm-note-head {
+  background: var(--panel) !important;
+  border-bottom: 1px solid var(--line) !important;
+  padding: 4px 8px !important;
+  font-family: var(--mono) !important;
+  font-size: 0.7rem !important;
+  letter-spacing: 0.02em;
+  color: var(--mut) !important;
+  opacity: 1 !important;
+}
+.sm-note-head > span:first-child { color: var(--fg) !important; font-weight: 700 !important; }
+.sm-note-del {
+  color: var(--mut) !important;
+  border-radius: 2px !important;
+  padding: 1px 5px !important;
+  line-height: 1 !important;
+}
+.sm-note-del:hover {
+  color: var(--dnc) !important;
+  background: var(--danger-bg) !important;
+}
+.sm-note-body {
+  padding: 8px 10px !important;
+  min-height: 36px !important;
+  color: var(--text) !important;
+}
+.sm-note-body:empty::before { color: var(--mut) !important; opacity: 0.65 !important; }
+.quiz-global-bar {
+  border: 1px solid var(--line-strong) !important;
+  border-left: 3px solid var(--acc) !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+.quiz-jump-pill {
+  border-radius: 2px !important;
+  background: var(--surface) !important;
+  border: 1px solid var(--line-strong) !important;
+  color: var(--fg) !important;
+}
+.quiz-jump-pill:hover {
+  border-color: var(--acc) !important;
+  color: var(--acc) !important;
+  transform: none !important;
+}
+.chapter-quiz-card {
+  border: 1px solid var(--line-strong) !important;
+  border-top: 2px solid var(--acc) !important;
+}
+.chapter-quiz-card > .card-header {
+  background: var(--panel) !important;
+  border-bottom: 1px solid var(--line) !important;
+}
 
 /* Acupuncture Kim Flashcard Overrides (#sec-fc) */
-.fc-card, .fc-filter-chip, .fc-week-btn, .fc-btn, .fc-nav-btn, .fc-list-item, .fc-memo-box textarea {
+.fc-card, .fc-filter-chip, .fc-week-btn, .fc-btn, .fc-nav-btn, .fc-list-item, .fc-memo-box textarea, .fc-memo textarea, .fc-lt textarea {
   border-radius: 2px !important;
+}
+.fc-memo textarea, .fc-lt textarea {
+  border: 1px solid var(--line-strong) !important;
+  background: var(--surface) !important;
+  color: var(--fg) !important;
+}
+.fc-memo textarea:focus, .fc-lt textarea:focus {
+  outline: none;
+  border-color: var(--acc) !important;
 }
 .fc-card {
   border: 1px solid var(--line-strong) !important;

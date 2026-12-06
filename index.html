@@ -1,14 +1,15 @@
 <!DOCTYPE html>
+
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>본과 3학년 2학기 기말 정리본 (12/14–12/23)</title>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link crossorigin="" href="https://cdn.jsdelivr.net" rel="preconnect"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800;900&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
 <style>
   :root {
     --bg: #ECE8DF;
@@ -286,6 +287,20 @@
     color: #FFFFFF;
   }
   .hero-title .dot { color: var(--acc); }
+  .hero-media {
+    margin-top: 12px;
+    border-radius: 2px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: #0E0F12;
+  }
+  .hero-media img {
+    display: block;
+    width: 100%;
+    height: clamp(220px, 24vw, 310px);
+    object-fit: cover;
+    object-position: center 45%;
+  }
   .hero-desc {
     font-size: 13.5px;
     color: rgba(255, 255, 255, 0.78);
@@ -852,712 +867,682 @@
 </style>
 </head>
 <body>
-
 <header class="top">
-  <div class="top-inner">
-    <a class="brand-wrap" href="#top-overview">
-      <span class="brand">DHU22<span class="dot">.</span></span>
-      <span class="brand-sub">본과 3학년 2학기 기말 정리본</span>
-    </a>
-    <nav class="top-nav" aria-label="시험 범위 빠른 필터">
-      <button class="nav-link active" type="button" data-nav-filter="all">전체 18 <span class="nav-dot"></span></button>
-      <button class="nav-link" type="button" data-nav-filter="ready">제작 완료 12 <span class="nav-dot"></span></button>
-      <button class="nav-link" type="button" data-nav-filter="week1">1주차 (12/14–18) <span class="nav-dot"></span></button>
-      <button class="nav-link" type="button" data-nav-filter="week2">2주차 (12/21–23) <span class="nav-dot"></span></button>
-    </nav>
-    <div class="tools">
-      <button id="btn-pal" class="tool-btn" type="button" title="전체 검색 팔레트 (Ctrl+K)">검색 <span class="tool-kbd">⌘K</span></button>
-      <div class="tool-sep" aria-hidden="true"></div>
-      <button id="btn-font-down" class="tool-btn" type="button" title="글자 작게">가-</button>
-      <button id="btn-font-up" class="tool-btn" type="button" title="글자 크게">가+</button>
-      <button id="btn-theme" class="tool-btn" type="button" title="다크모드 전환">다크모드</button>
-    </div>
-  </div>
-</header>
-
-<main class="main-wrap" id="top-overview">
-  <!-- KPI Ticker Strip -->
-  <section class="kpi-strip" aria-label="포털 현황 요약">
-    <div class="kpi-cell">
-      <span class="kpi-lbl">제작 완료</span>
-      <span class="kpi-val" id="stat-ready">12종 (11시험)</span>
-      <span class="kpi-sub">제외 6과목 구분 완료</span>
-    </div>
-    <div class="kpi-cell">
-      <span class="kpi-lbl">전체 시간표</span>
-      <span class="kpi-val" id="stat-total">17시험</span>
-      <span class="kpi-sub acc">12/14(월) – 12/23(수)</span>
-    </div>
-    <div class="kpi-cell">
-      <span class="kpi-lbl">기출 · 확인문제</span>
-      <span class="kpi-val" id="stat-quizzes">178문항</span>
-      <span class="kpi-sub">즉시채점 · 해설 완비</span>
-    </div>
-    <div class="kpi-cell">
-      <span class="kpi-lbl">임상 · 해부 도판</span>
-      <span class="kpi-val" id="stat-figures">422종</span>
-      <span class="kpi-sub">확대 라이트박스 지원</span>
-    </div>
-    <div class="kpi-cell">
-      <span class="kpi-lbl">침구(김) 암기카드</span>
-      <span class="kpi-val">159장</span>
-      <span class="kpi-sub acc">상황 → 병증 · 혈자리</span>
-    </div>
-  </section>
-
-  <!-- Asymmetric 2-Column Editorial Hero -->
-  <section class="hero-grid" aria-label="개요 및 시험 일정">
-    <div class="hero-col-left">
-      <div class="hero-cover">
-        <div>
-          <div class="hero-kicker"><span class="kdot"></span><span>FINAL EXAM ARCHIVE · DHU22 · 12.14–12.23</span></div>
-          <h1 class="hero-title" style="margin-top:12px;">본과 3학년 2학기 기말 정리본<span class="dot">.</span></h1>
-          <p class="hero-desc" style="margin-top:10px;">기출·출제예고·빨간색 강조·비교표·임상 도판까지 12종 시험 과목을 한눈에 탐색하고 복습할 수 있도록 통합한 아카이브입니다. 시험 장소는 본과 3학년·본4 강의실(총 111명)이며 시작 30분 전 입실합니다.</p>
-        </div>
-        <div class="hero-actions">
-          <a class="hero-cta" href="./부인과_기말핵심_기출마스터북.html">첫날 과목 바로 열기 →</a>
-          <a class="hero-cta-ghost" href="./침구의학김_기말핵심_기출마스터북.html">침구(김) 159장 암기카드</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="hero-col-right">
-      <div class="sec-head-inline">
-        <b>다가오는 시험 일정</b>
-        <span>날짜 클릭 시 해당 일차로 이동</span>
-      </div>
-      <div class="sched-list">
-        <a class="sched-row" href="#day-1">
-          <span class="sched-date">12.14 월</span>
-          <span class="sched-name">부인과 · 산과학 / 피부외과학</span>
-          <span class="sched-state">2종 완료 →</span>
-        </a>
-        <a class="sched-row" href="#day-2">
-          <span class="sched-date">12.15 화</span>
-          <span class="sched-name">간계내과학 · 추나의학</span>
-          <span class="sched-state">모두 완료 →</span>
-        </a>
-        <a class="sched-row" href="#day-3">
-          <span class="sched-date">12.16 수</span>
-          <span class="sched-name">소아과학 / 신계내과학</span>
-          <span class="sched-state">소아 완료 →</span>
-        </a>
-        <a class="sched-row" href="#day-4">
-          <span class="sched-date">12.17 목</span>
-          <span class="sched-name">폐계내과학 · 약침학</span>
-          <span class="sched-state muted">제작 제외 →</span>
-        </a>
-        <a class="sched-row" href="#day-5">
-          <span class="sched-date">12.18 금</span>
-          <span class="sched-name">침구의학(김재수) / 비계내과학</span>
-          <span class="sched-state">침구(김) 완료 →</span>
-        </a>
-        <a class="sched-row" href="#day-6">
-          <span class="sched-date">12.21 월</span>
-          <span class="sched-name">심계내과학 / 방사선학</span>
-          <span class="sched-state">심계 완료 →</span>
-        </a>
-        <a class="sched-row" href="#day-7">
-          <span class="sched-date">12.22 화</span>
-          <span class="sched-name">안이비인후과학 · 재활의학</span>
-          <span class="sched-state">모두 완료 →</span>
-        </a>
-        <a class="sched-row" href="#day-8">
-          <span class="sched-date">12.23 수</span>
-          <span class="sched-name">신경정신과학 · 침구의학(이윤규) · 사상의학</span>
-          <span class="sched-state">3종 완료 →</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Filter Tabs + Inline Search -->
-  <section class="controls-strip" aria-label="필터 및 검색">
-    <nav class="filter-bar" aria-label="시험 필터">
-      <button class="filter-btn active" type="button" data-filter="all">전체 시간표</button>
-      <button class="filter-btn" type="button" data-filter="ready">제작 완료만 (12종)</button>
-      <button class="filter-btn" type="button" data-filter="week1">1주차 (12/14–18)</button>
-      <button class="filter-btn" type="button" data-filter="week2">2주차 (12/21–23)</button>
-      <button class="filter-btn" type="button" data-filter="pending">제작 제외 (6종)</button>
-    </nav>
-    <div class="search-wrap">
-      <input id="portal-search" class="search-input" type="search" placeholder="과목 · 교수님 · 질환 · 혈자리 필터" aria-label="과목 검색">
-      <span class="search-kbd">Ctrl+K</span>
-    </div>
-  </section>
-
-  <!-- DAY 1: 12월 14일 (월) -->
-  <section id="day-1" class="day-section" data-week="week1">
-    <div class="day-header">
-      <div class="day-title-wrap">
-        <span class="day-num">DAY 01</span>
-        <h3>12월 14일 (월) — 부인과 · 산과학 · 피부외과학</h3>
-      </div>
-      <span class="day-status ready">부인·산과 완료 / 피부외과학 제외</span>
-    </div>
-    <div class="subject-grid">
-      <a class="subject-card" href="./부인과_기말핵심_기출마스터북.html" data-status="ready" data-week="week1" data-keywords="12월14일 부인과학 부인과 김동철 한상겸 노언지 음통 陰痛(음통) 음창 陰瘡(음창) 음양 陰痒(음양) 음냉 陰冷(음냉) STI PID 골반염증성질환 징가 癥瘕(징가) 자궁근종 자궁목암 자궁내막암 난소종양 포상기태 유방암 유벽 乳癖(유벽) 요실금 음정 陰挺(음정)">
-        <div class="card-top">
-          <div class="card-top-left">
-            <span class="card-idx">01</span>
-            <span class="slot-time">09:30 · 50분</span>
-          </div>
-          <span class="card-cat">완료</span>
-        </div>
-        <h4 class="card-title">부인과 기말 정리본</h4>
-        <div class="card-prof">담당: 김동철 / 한상겸 / 노언지</div>
-        <p class="card-desc">陰痛(음통)·陰瘡(음창)·STI/PID·癥瘕(징가)·자궁근종·부인암·유방질환(乳癖(유벽))·비뇨부인과학(陰挺(음정)) 10~14주차 총정리</p>
-        <div class="card-badges">
-          <span class="meta-badge">10~14주차</span>
-          <span class="meta-badge quiz">기출 10문항</span>
-          <span class="meta-badge fig">도식 51종</span>
-        </div>
-        <div class="card-tags">
-          <span class="tag-pill">陰痛(음통)·STI/PID</span>
-          <span class="tag-pill">癥瘕(징가)·부인암</span>
-          <span class="tag-pill">乳癖(유벽)·陰挺(음정)</span>
-        </div>
-        <div class="card-footer">
-          <span>정리본 열기</span>
-          <span>→</span>
-        </div>
-      </a>
-
-      <a class="subject-card" href="./산과_기말핵심_기출마스터북.html" data-status="ready" data-week="week1" data-keywords="12월14일 부인과학 산과학 산과 김동철 한상겸 노언지 난산 難産(난산) 포의불하 胞衣不下(포의불하) 골반협착 산후병 오로부절 오로불하 아침통 산욕기감염 산후발열 산후풍 産後風(산후풍) 산후혈훈 유옹">
-        <div class="card-top">
-          <div class="card-top-left">
-            <span class="card-idx">02</span>
-            <span class="slot-time">09:30 · 50분</span>
-          </div>
-          <span class="card-cat">완료</span>
-        </div>
-        <h4 class="card-title">산과학 기말 정리본</h4>
-        <div class="card-prof">담당: 김동철 / 한상겸 / 노언지</div>
-        <p class="card-desc">골반협착·難産(난산)·胞衣不下(포의불하), 오로·산욕기 감염·産後風(산후풍)·산후 비뇨/유방병증 9~13주차 총정리</p>
-        <div class="card-badges">
-          <span class="meta-badge">9~13주차</span>
-          <span class="meta-badge quiz">기출 10문항</span>
-          <span class="meta-badge fig">도식 19종</span>
-        </div>
-        <div class="card-tags">
-          <span class="tag-pill">難産(난산)·胞衣不下(포의불하)</span>
-          <span class="tag-pill">오로·산욕감염</span>
-          <span class="tag-pill">産後風(산후풍)·유방병증</span>
-        </div>
-        <div class="card-footer">
-          <span>정리본 열기</span>
-          <span>→</span>
-        </div>
-      </a>
-
-      <div class="subject-card is-pending" data-status="pending" data-week="week1" data-keywords="12월14일 피부외과학 피부과 지선영">
-        <div class="card-top">
-          <div class="card-top-left">
-            <span class="card-idx">—</span>
-            <span class="slot-time">11:00 · 50분</span>
-          </div>
-          <span class="card-cat">제외</span>
-        </div>
-        <h4 class="card-title">피부외과학</h4>
-        <div class="card-prof">담당: 지선영</div>
-        <p class="card-desc">요청에 따라 이번 정리본 제작 대상에서 제외된 과목입니다.</p>
-        <div class="card-footer">
-          <span>제작 제외</span>
-          <span>—</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- DAY 2: 12월 15일 (화) -->
-  <section id="day-2" class="day-section" data-week="week1">
-    <div class="day-header">
-      <div class="day-title-wrap">
-        <span class="day-num">DAY 02</span>
-        <h3>12월 15일 (화) — 간계내과학 · 추나의학</h3>
-      </div>
-      <span class="day-status ready">2과목 모두 완료</span>
-    </div>
-    <div class="subject-grid">
-      <a class="subject-card" href="./간계내과학_기말핵심_기출마스터북.html" data-status="ready" data-week="week1" data-keywords="12월15일 간계내과학 간계 김경순 빈혈 철결핍빈혈 TIBC UIBC 거대적혈모구빈혈 악성빈혈 재생불량빈혈 Fanconi 용혈성빈혈 PNH AIHA 적혈구증가증 PV 사혈 백혈병 AML ALL CML CLL 필라델피아 관해 악성림프종 호지킨 비호지킨 Reed-Sternberg 다발성골수종 M단백">
-        <div class="card-top">
-          <div class="card-top-left">
-            <span class="card-idx">03</span>
-            <span class="slot-time">09:30 · 50분</span>
-          </div>
-          <span class="card-cat">완료</span>
-        </div>
-        <h4 class="card-title">간계내과학 기말 정리본</h4>
-        <div class="card-prof">담당: 김경순</div>
-        <p class="card-desc">철결핍·거대적혈모구·재생불량·용혈(PNH/AIHA)·적혈구증가증·백혈병(AML/ALL/CML)·림프종(HD/NHL)·다발성골수종 10·11·13주차 총정리</p>
-        <div class="card-badges">
-          <span class="meta-badge">10·11·13주차</span>
-          <span class="meta-badge quiz">확인 14문항</span>
-          <span class="meta-badge fig">도판 27종</span>
-        </div>
-        <div class="card-tags">
-          <span class="tag-pill">철대사·IDA·AA</span>
-          <span class="tag-pill">PNH·AIHA·PV·백혈병</span>
-          <span class="tag-pill">HD vs NHL·다발성골수종</span>
-        </div>
-        <div class="card-footer">
-          <span>정리본 열기</span>
-          <span>→</span>
-        </div>
-      </a>
-
-      <a class="subject-card" href="./추나의학_기말핵심_기출마스터북.html" data-status="ready" data-week="week1" data-keywords="12월15일 추나의학 추나 우창훈 우창윤 골반대 치골결합 장골 상방전단 전방회전 후방회전 천골 염전 전방점두 후방점두 요추 굴곡신연 COX 흉추 두상골 경추 신연 JS 턱관절 TMJ MRP ICP 견완관절 요수근관절 고관절 족근중족관절 내장기 Motility 괄약근 근막 상부승모근 흉쇄유돌근 대흉근 견갑하근 장요근 이상근 슬괵근">
-        <div class="card-top">
-          <div class="card-top-left">
-            <span class="card-idx">04</span>
-            <span class="slot-time">11:00 · 50분</span>
-          </div>
-          <span class="card-cat">완료</span>
-        </div>
-        <h4 class="card-title">추나의학 기말 정리본</h4>
-        <div class="card-prof">담당: 우창훈 / 우창윤</div>
-        <p class="card-desc">골반대 6단계·요추 X-ray/COX·흉추·경추(신연/JS)·TMJ·사지(견완/요수근/고·족근중족)·내장기·7대 근막기법 10~13주차·실습 총정리</p>
-        <div class="card-badges">
-          <span class="meta-badge">10~13주차·실습</span>
-          <span class="meta-badge quiz">확인 14문항</span>
-          <span class="meta-badge fig">도판 39종</span>
-        </div>
-        <div class="card-tags">
-          <span class="tag-pill">골반·요추·COX·흉추</span>
-          <span class="tag-pill">경추 JS·TMJ·사지</span>
-          <span class="tag-pill">내장기·7대 근막기법</span>
-        </div>
-        <div class="card-footer">
-          <span>정리본 열기</span>
-          <span>→</span>
-        </div>
-      </a>
-    </div>
-  </section>
-
-  <!-- DAY 3: 12월 16일 (수) -->
-  <section id="day-3" class="day-section" data-week="week1">
-    <div class="day-header">
-      <div class="day-title-wrap">
-        <span class="day-num">DAY 03</span>
-        <h3>12월 16일 (수) — 소아과학 · 신계내과학</h3>
-      </div>
-      <span class="day-status ready">소아과학 완료 / 신계내과학 제외</span>
-    </div>
-    <div class="subject-grid">
-      <a class="subject-card" href="./소아과_기말핵심_기출마스터북.html" data-status="ready" data-week="week1" data-keywords="12월16일 소아과학 소아과 조연수 황달 태황 胎黃(태황) 신생아황달 담도폐쇄증 간염 Wilson Reye DILI 부종 浮腫(부종) 소변백탁 小便白濁(소변백탁) 혈뇨 血尿(혈뇨) 사구체신염 신증후군 IgA 임증 淋證(임증) UTI VUR 소변빈삭 小便頻數(소변빈삭) 유뇨증 산증 疝證(산증) JRA SLE 가와사키병 HSP 근골격 소아골절 Salter-Harris LCPD DDH 위증 痿症(위증) DMD 중증근무력증 GBS">
-        <div class="card-top">
-          <div class="card-top-left">
-            <span class="card-idx">05</span>
-            <span class="slot-time">09:30 · 60분</span>
-          </div>
-          <span class="card-cat">완료</span>
-        </div>
-        <h4 class="card-title">소아과학 기말 정리본</h4>
-        <div class="card-prof">담당: 조연수</div>
-        <p class="card-desc">간담계(황달·간염·Wilson)·비뇨생식계(부종·사구체·임증·유뇨·疝證(산증))·면역(JRA·SLE·가와사키·HSP)·근골격(골절·DDH·痿症(위증)) 9~12주차 총정리</p>
-        <div class="card-badges">
-          <span class="meta-badge">9~12주차</span>
-          <span class="meta-badge quiz">확인 14문항</span>
-          <span class="meta-badge fig">도판 76종</span>
-        </div>
-        <div class="card-tags">
-          <span class="tag-pill">황달·간염·Wilson</span>
-          <span class="tag-pill">사구체·疝證(산증)·가와사키</span>
-          <span class="tag-pill">소아골절·DDH·痿症(위증)</span>
-        </div>
-        <div class="card-footer">
-          <span>정리본 열기</span>
-          <span>→</span>
-        </div>
-      </a>
-
-      <div class="subject-card is-pending" data-status="pending" data-week="week1" data-keywords="12월16일 신계내과학 신계 신현철 진동은">
-        <div class="card-top">
-          <div class="card-top-left">
-            <span class="card-idx">—</span>
-            <span class="slot-time">11:00 · 50분</span>
-          </div>
-          <span class="card-cat">제외</span>
-        </div>
-        <h4 class="card-title">신계내과학</h4>
-        <div class="card-prof">담당: 신현철 / 진동은</div>
-        <p class="card-desc">요청에 따라 이번 정리본 제작 대상에서 제외된 과목입니다.</p>
-        <div class="card-footer">
-          <span>제작 제외</span>
-          <span>—</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- DAY 4: 12월 17일 (목) -->
-  <section id="day-4" class="day-section" data-week="week1">
-    <div class="day-header">
-      <div class="day-title-wrap">
-        <span class="day-num">DAY 04</span>
-        <h3>12월 17일 (목) — 폐계내과학 · 약침학</h3>
-      </div>
-      <span class="day-status">2과목 제외</span>
-    </div>
-    <div class="subject-grid">
-      <div class="subject-card is-pending" data-status="pending" data-week="week1" data-keywords="12월17일 폐계내과학 폐계 최해윤 김종대">
-        <div class="card-top">
-          <div class="card-top-left">
-            <span class="card-idx">—</span>
-            <span class="slot-time">09:30 · 50분</span>
-          </div>
-          <span class="card-cat">제외</span>
-        </div>
-        <h4 class="card-title">폐계내과학</h4>
-        <div class="card-prof">담당: 최해윤 / 김종대</div>
-        <p class="card-desc">요청에 따라 이번 정리본 제작 대상에서 제외된 과목입니다.</p>
-        <div class="card-footer">
-          <span>제작 제외</span>
-          <span>—</span>
-        </div>
-      </div>
-
-      <div class="subject-card is-pending" data-status="pending" data-week="week1" data-keywords="12월17일 약침학 약침 우상하">
-        <div class="card-top">
-          <div class="card-top-left">
-            <span class="card-idx">—</span>
-            <span class="slot-time">11:00 · 50분</span>
-          </div>
-          <span class="card-cat">제외</span>
-        </div>
-        <h4 class="card-title">약침학</h4>
-        <div class="card-prof">담당: 우상하</div>
-        <p class="card-desc">요청에 따라 이번 정리본 제작 대상에서 제외된 과목입니다.</p>
-        <div class="card-footer">
-          <span>제작 제외</span>
-          <span>—</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- DAY 5: 12월 18일 (금) -->
-  <section id="day-5" class="day-section" data-week="week1">
-    <div class="day-header">
-      <div class="day-title-wrap">
-        <span class="day-num">DAY 05</span>
-        <h3>12월 18일 (금) — 침구의학(김재수) · 비계내과학</h3>
-      </div>
-      <span class="day-status ready">침구(김) 완료 / 비계내과학 제외</span>
-    </div>
-    <div class="subject-grid">
-      <a class="subject-card" href="./침구의학김_기말핵심_기출마스터북.html" data-status="ready" data-week="week1" data-keywords="12월18일 침구의학 침구 김재수 플래시카드 상황 병증 혈자리 서포트 기출 소아 사봉 소상 감병 만비풍 야뇨 야제 해로 아토피 부인과 복부13혈 골반신경 경지 붕루 은백 지기 월경통 소장정격 대하 교신 무월경 임신오조 독음 벤조디아제핀 담탁두통 폐창 관격 곽란 신궐 급성설사 위산조절제 PPI 열비 회음 고황수 온병 적백탁">
-        <div class="card-top">
-          <div class="card-top-left">
-            <span class="card-idx">06</span>
-            <span class="slot-time">09:30 · 60분</span>
-          </div>
-          <span class="card-cat">완료</span>
-        </div>
-        <h4 class="card-title">침구의학(김재수) 기말 정리본</h4>
-        <div class="card-prof">담당: 김재수</div>
-        <p class="card-desc">9~13주 상황→병명·혈자리(경락·보사) 플래시카드 159장 + 소아/부인 서포트 기출 20문항·확인 6문항 + 빨간색·출제예고 총정리</p>
-        <div class="card-badges">
-          <span class="meta-badge">9~13주차 · 카드 159장</span>
-          <span class="meta-badge quiz">기출20 + 확인6</span>
-          <span class="meta-badge fig">도판 12종</span>
-        </div>
-        <div class="card-tags">
-          <span class="tag-pill">상황→병증·혈자리(159장)</span>
-          <span class="tag-pill">소아·부인(서포트 20)</span>
-          <span class="tag-pill">위산조절제·열비·보사</span>
-        </div>
-        <div class="card-footer">
-          <span>정리본 열기</span>
-          <span>→</span>
-        </div>
-      </a>
-
-      <div class="subject-card is-pending" data-status="pending" data-week="week1" data-keywords="12월18일 비계내과학 비계 김대준">
-        <div class="card-top">
-          <div class="card-top-left">
-            <span class="card-idx">—</span>
-            <span class="slot-time">11:00 · 30분</span>
-          </div>
-          <span class="card-cat">제외</span>
-        </div>
-        <h4 class="card-title">비계내과학</h4>
-        <div class="card-prof">담당: 김대준</div>
-        <p class="card-desc">요청에 따라 이번 정리본 제작 대상에서 제외된 과목입니다.</p>
-        <div class="card-footer">
-          <span>제작 제외</span>
-          <span>—</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- DAY 6: 12월 21일 (월) -->
-  <section id="day-6" class="day-section" data-week="week2">
-    <div class="day-header">
-      <div class="day-title-wrap">
-        <span class="day-num">DAY 06</span>
-        <h3>12월 21일 (월) — 심계내과학 · 방사선학</h3>
-      </div>
-      <span class="day-status ready">심계내과학 완료 / 방사선학 제외</span>
-    </div>
-    <div class="subject-grid">
-      <a class="subject-card" href="./심계내과학_기말핵심_기출마스터북.html" data-status="ready" data-week="week2" data-keywords="12월21일 심계내과학 장우석 중풍 中風(중풍) 항응고제 혈전용해제 항혈소판제 치매 痴呆(치매) 비증 痺證(비증) 마목 痲木(마목) 위증 痿證(위증) 진전 振顫(진전) 궐증 厥證(궐증) 뇌영상 CT MRI 뇌경색 두개내출혈 뇌종양 수두증 신경감염 ALS MS 파킨슨병">
-        <div class="card-top">
-          <div class="card-top-left">
-            <span class="card-idx">07</span>
-            <span class="slot-time">09:30 · 50분</span>
-          </div>
-          <span class="card-cat">완료</span>
-        </div>
-        <h4 class="card-title">심계내과학 기말 정리본</h4>
-        <div class="card-prof">담당: 장우석</div>
-        <p class="card-desc">中風(중풍)·항응고/혈전약·痴呆(치매)·痺證(비증)/痿證(위증)·뇌영상(CT/MRI)·파킨슨병·ALS/MS 등 9~13주차 핵심 및 도판 총정리</p>
-        <div class="card-badges">
-          <span class="meta-badge">9~13주차</span>
-          <span class="meta-badge quiz">기출 10문항</span>
-          <span class="meta-badge fig">도판 64종</span>
-        </div>
-        <div class="card-tags">
-          <span class="tag-pill">中風(중풍)·痴呆(치매)</span>
-          <span class="tag-pill">항응고·뇌영상</span>
-          <span class="tag-pill">痺證(비증)·파킨슨·MS</span>
-        </div>
-        <div class="card-footer">
-          <span>정리본 열기</span>
-          <span>→</span>
-        </div>
-      </a>
-
-      <div class="subject-card is-pending" data-status="pending" data-week="week2" data-keywords="12월21일 방사선학 방사선 정태영">
-        <div class="card-top">
-          <div class="card-top-left">
-            <span class="card-idx">—</span>
-            <span class="slot-time">11:00 · 100분</span>
-          </div>
-          <span class="card-cat">제외</span>
-        </div>
-        <h4 class="card-title">방사선학</h4>
-        <div class="card-prof">담당: 정태영</div>
-        <p class="card-desc">요청에 따라 이번 정리본 제작 대상에서 제외된 과목입니다.</p>
-        <div class="card-footer">
-          <span>제작 제외</span>
-          <span>—</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- DAY 7: 12월 22일 (화) -->
-  <section id="day-7" class="day-section" data-week="week2">
-    <div class="day-header">
-      <div class="day-title-wrap">
-        <span class="day-num">DAY 07</span>
-        <h3>12월 22일 (화) — 안이비인후과학 · 재활의학</h3>
-      </div>
-      <span class="day-status ready">2과목 모두 완료</span>
-    </div>
-    <div class="subject-grid">
-      <a class="subject-card" href="./안이비인후과학_기말핵심_기출마스터북.html" data-status="ready" data-week="week2" data-keywords="12월22일 안이비인후과학 안이비 황보민 메니에르 전정신경염 BPPV 이석증 Epley 이경화증 Carhart 미로염 안면신경마비 벨마비 람세이헌트 House-Brackmann 구안와사 견정산 비과 비판막 비주기 부비동 상악동 사골동 전두동 접형동 Water Caldwell 비출혈 Kiesselbach 알레르기비염 ARIA 소청룡탕 급성비염 만성비염 빈코증후군 ENS 부비동염 증후성비질환 인두 편도 Waldeyer 후두 성음7기관 호흡곤란">
-        <div class="card-top">
-          <div class="card-top-left">
-            <span class="card-idx">08</span>
-            <span class="slot-time">09:30 · 60분</span>
-          </div>
-          <span class="card-cat">완료</span>
-        </div>
-        <h4 class="card-title">안이비인후과학 기말 정리본</h4>
-        <div class="card-prof">담당: 황보민</div>
-        <p class="card-desc">평형장애(메니에르·BPPV)·이경화/미로염·안면신경마비·비과총론(부비동/비판막/X-ray)·비출혈·알레르기/만성비염·ENS·인후과총론(성음7기관) 9~12주차 총정리</p>
-        <div class="card-badges">
-          <span class="meta-badge">9~12주차</span>
-          <span class="meta-badge quiz">확인 16문항</span>
-          <span class="meta-badge fig">도판 35종</span>
-        </div>
-        <div class="card-tags">
-          <span class="tag-pill">메니에르·BPPV·안면마비</span>
-          <span class="tag-pill">비출혈·비염·ENS</span>
-          <span class="tag-pill">부비동·성음7기관</span>
-        </div>
-        <div class="card-footer">
-          <span>정리본 열기</span>
-          <span>→</span>
-        </div>
-      </a>
-
-      <a class="subject-card" href="./재활의학_기말핵심_기출마스터북.html" data-status="ready" data-week="week2" data-keywords="12월22일 재활의학 재활 우창훈 체형교정 비만 대사증후군 목표심박수 태음조위탕 산후마황금기 관문조절설 수치료온도 EST TENS ICT SSP MET FES ESWT 견인치료 초음파 극초단파 파라핀 이온삼투 TDP 좌욕 반신욕 부항 자락관 도인 기공 오금희 팔단금 동작침법 동종요법 응용근신경학 AK 절식요법 아로마테라피 기능의학">
-        <div class="card-top">
-          <div class="card-top-left">
-            <span class="card-idx">09</span>
-            <span class="slot-time">11:00 · 50분</span>
-          </div>
-          <span class="card-cat">완료</span>
-        </div>
-        <h4 class="card-title">재활의학 기말 정리본</h4>
-        <div class="card-prof">담당: 우창훈</div>
-        <p class="card-desc">7장(체형·비만·대사증후군·목표심박수·6대변증)·9장(통증이론·소통8종·온냉·조정·수치료·부항)·10장(도인·기공·동작침·CAM·기능의학) 10~13주차 총정리</p>
-        <div class="card-badges">
-          <span class="meta-badge">10~13주차 (7·9·10장)</span>
-          <span class="meta-badge quiz">확인 16문항</span>
-          <span class="meta-badge fig">도판 33종</span>
-        </div>
-        <div class="card-tags">
-          <span class="tag-pill">대사증후군·목표심박수</span>
-          <span class="tag-pill">EST/TENS/ICT/SSP·수치료</span>
-          <span class="tag-pill">도인·절식·AK·기능의학</span>
-        </div>
-        <div class="card-footer">
-          <span>정리본 열기</span>
-          <span>→</span>
-        </div>
-      </a>
-    </div>
-  </section>
-
-  <!-- DAY 8: 12월 23일 (수) -->
-  <section id="day-8" class="day-section" data-week="week2">
-    <div class="day-header">
-      <div class="day-title-wrap">
-        <span class="day-num">DAY 08</span>
-        <h3>12월 23일 (수) — 신경정신과학 · 침구의학(이윤규) · 사상의학</h3>
-      </div>
-      <span class="day-status ready">3과목 모두 완료</span>
-    </div>
-    <div class="subject-grid">
-      <a class="subject-card" href="./신경정신과학_기말핵심_기출마스터북.html" data-status="ready" data-week="week2" data-keywords="12월23일 신경정신과학 정신과 김상호 귀비탕 시호제 사역산 억간산 시호가용골모려탕 화병 분노 4주심신중재 ACT 오지상승 활투법 이정변기 경자평지 지지정신요법 정신분석 탈감작 자율훈련 불안 변증시치 CBT MBCT EFT 감정자유기법 뇌조율 항우울제 BZD 항정신병약물 NMS 클로자핀 ARIA 리튬 우울증 상담 행동활성화">
-        <div class="card-top">
-          <div class="card-top-left">
-            <span class="card-idx">10</span>
-            <span class="slot-time">09:30 · 50분</span>
-          </div>
-          <span class="card-cat">완료</span>
-        </div>
-        <h4 class="card-title">신경정신과학 기말 정리본</h4>
-        <div class="card-prof">담당: 김상호</div>
-        <p class="card-desc">9주(상용처방·시호제)·10주(정신요법·화병)·11주(오지상승·활투법)·12주(불안 6대 변증시치·CBT/MBCT/ACT)·13주(EFT)·14주(정신과 약물·우울증 상담) 총정리</p>
-        <div class="card-badges">
-          <span class="meta-badge">9~14주차</span>
-          <span class="meta-badge quiz">확인 16문항</span>
-          <span class="meta-badge fig">도판 27종</span>
-        </div>
-        <div class="card-tags">
-          <span class="tag-pill">상용처방·시호제·화병</span>
-          <span class="tag-pill">불안 변증시치·CBT/ACT</span>
-          <span class="tag-pill">EFT·정신과 약물</span>
-        </div>
-        <div class="card-footer">
-          <span>정리본 열기</span>
-          <span>→</span>
-        </div>
-      </a>
-
-      <a class="subject-card" href="./침구의학이_기말핵심_기출마스터북.html" data-status="ready" data-week="week2" data-keywords="12월23일 침구의학 침구 이윤규 주관절 외상과염 내상과염 테니스엘보 골프엘보 주관증후군 요골관 후골간신경 주두점액낭염 수완관절 드퀘르뱅 교차증후군 방아쇠수지 수근관증후군 Guyon TFCC 주상골 콜레스 키엔벡 고관절 Ward Babcock Bigelow 대퇴내회선동맥 Trendelenburg 무혈성괴사 ONFH 슬관절 십자인대 불행3징후 반월판 McMurray Q각 TKR 발목 ATFL Jones 족저근막염 통풍 척추 Luschka L4 L5 S1 십종요통">
-        <div class="card-top">
-          <div class="card-top-left">
-            <span class="card-idx">11</span>
-            <span class="slot-time">11:00 · 60분</span>
-          </div>
-          <span class="card-cat">완료</span>
-        </div>
-        <h4 class="card-title">침구의학(이윤규) 기말 정리본</h4>
-        <div class="card-prof">담당: 이윤규</div>
-        <p class="card-desc">9주 p.28~13주·척추 녹화강의(주관·수완·고관절 ONFH·슬관절 인대/반월판·발목/족부 통풍·경흉요추/십종요통) 해부·임상·한의고찰 총정리</p>
-        <div class="card-badges">
-          <span class="meta-badge">9~13주·척추 녹화</span>
-          <span class="meta-badge quiz">확인 16문항</span>
-          <span class="meta-badge fig">도판 32종</span>
-        </div>
-        <div class="card-tags">
-          <span class="tag-pill">주관·수완·고관절</span>
-          <span class="tag-pill">슬관절·발목·족부</span>
-          <span class="tag-pill">척추 녹화·십종요통</span>
-        </div>
-        <div class="card-footer">
-          <span>정리본 열기</span>
-          <span>→</span>
-        </div>
-      </a>
-
-      <a class="subject-card" href="./사상의학_기말핵심_기출마스터북.html" data-status="ready" data-week="week2" data-keywords="12월23일 사상의학 사상 김성태 소양인 소음인 태음인 태양인 망음증 대변불통 비수한표한병 위수열리열병 신정24방 신정17방 태음조위탕 열다한소탕 청심연자탕 독활지황탕 형방지황탕 양독 조열증 졸중풍 목등 안합 과체산 우황청심환 한지진퇴 시면사 해역증 열격 반위">
-        <div class="card-top">
-          <div class="card-top-left">
-            <span class="card-idx">12</span>
-            <span class="slot-time">13:00 · 60분</span>
-          </div>
-          <span class="card-cat">완료</span>
-        </div>
-        <h4 class="card-title">사상의학 기말 정리본</h4>
-        <div class="card-prof">담당: 김성태</div>
-        <p class="card-desc">9~13주(소양인 신정 17방·표리변증·태음인 위완수한표한병/간수열리열병·신정 24방·졸중풍 목등/안합·태양인 해역/열격·장부지론·처방 총람) 총정리</p>
-        <div class="card-badges">
-          <span class="meta-badge">9~13주차</span>
-          <span class="meta-badge quiz">확인 16문항</span>
-          <span class="meta-badge fig">도판 7종</span>
-        </div>
-        <div class="card-tags">
-          <span class="tag-pill">소양인·태음인 병증론</span>
-          <span class="tag-pill">신정 17방·24방</span>
-          <span class="tag-pill">태양인·요결 수치</span>
-        </div>
-        <div class="card-footer">
-          <span>정리본 열기</span>
-          <span>→</span>
-        </div>
-      </a>
-    </div>
-  </section>
-
-  <div id="empty-state" class="empty-state">검색 또는 필터 조건에 맞는 과목이 없습니다.</div>
-
-  <section class="note-box" aria-label="공통 학습 기능 안내">
-    <h3>정리본 공통 탑재 기능</h3>
-    <ul>
-      <li><strong>즉시 채점 &amp; 세부목차</strong>: 세부 개념 카드 하단 기출·확인문제 풀이, 상단 <code>Ctrl+K</code> 본문 검색, 도판 클릭 확대 라이트박스 지원</li>
-      <li><strong>상단바 접기 &amp; 과목별 독립 필기툴바</strong>: 우측 상단 <code>▲ 상단바 접기</code>, 이동·도킹 가능한 형광펜·SVG 펜·텍스트 메모 툴바 (과목별 <code>localStorage</code> 독립 저장)</li>
-      <li><strong>iPhone · iPad Safari 최적화</strong>: 터치 형광펜, 하단 안전 여백, 인라인 WebP 도판 기본 적용</li>
-    </ul>
-  </section>
-
-  <footer class="portal-footer">
-    <div class="footer-links">
-      <span class="footer-links-lbl">과목 바로가기</span>
-      <a href="./부인과_기말핵심_기출마스터북.html">부인과</a>
-      <a href="./산과_기말핵심_기출마스터북.html">산과학</a>
-      <a href="./간계내과학_기말핵심_기출마스터북.html">간계내과학</a>
-      <a href="./추나의학_기말핵심_기출마스터북.html">추나의학</a>
-      <a href="./소아과_기말핵심_기출마스터북.html">소아과학</a>
-      <a href="./침구의학김_기말핵심_기출마스터북.html">침구의학(김재수)</a>
-      <a href="./심계내과학_기말핵심_기출마스터북.html">심계내과학</a>
-      <a href="./안이비인후과학_기말핵심_기출마스터북.html">안이비인후과학</a>
-      <a href="./재활의학_기말핵심_기출마스터북.html">재활의학</a>
-      <a href="./신경정신과학_기말핵심_기출마스터북.html">신경정신과학</a>
-      <a href="./침구의학이_기말핵심_기출마스터북.html">침구의학(이윤규)</a>
-      <a href="./사상의학_기말핵심_기출마스터북.html">사상의학</a>
-    </div>
-    <div class="footer-meta">
-      <span>본과 3학년 2학기 기말고사 정리본 아카이브</span>
-      <span>DHU22 · GitHub Pages</span>
-    </div>
-  </footer>
-</main>
-
-<!-- Search Command Palette -->
-<div id="pal-overlay" class="pal-overlay" role="dialog" aria-modal="true" aria-label="빠른 과목 검색">
-  <div class="pal-box">
-    <div class="pal-top">
-      <input id="pal-input" class="pal-input" type="search" placeholder="과목명·교수님·질환·혈자리 입력 후 Enter..." autocomplete="off">
-      <button id="pal-close" class="pal-esc" type="button">ESC</button>
-    </div>
-    <div id="pal-list" class="pal-list"></div>
-    <div class="pal-foot">
-      <span><kbd>↑</kbd> <kbd>↓</kbd> 이동</span>
-      <span><kbd>Enter</kbd> 열기</span>
-      <span><kbd>ESC</kbd> 닫기</span>
-    </div>
-  </div>
+<div class="top-inner">
+<a class="brand-wrap" href="#top-overview">
+<span class="brand">DHU22<span class="dot">.</span></span>
+<span class="brand-sub">본과 3학년 2학기 기말 정리본</span>
+</a>
+<nav aria-label="시험 범위 빠른 필터" class="top-nav">
+<button class="nav-link active" data-nav-filter="all" type="button">전체 18 <span class="nav-dot"></span></button>
+<button class="nav-link" data-nav-filter="ready" type="button">제작 완료 12 <span class="nav-dot"></span></button>
+<button class="nav-link" data-nav-filter="week1" type="button">1주차 (12/14–18) <span class="nav-dot"></span></button>
+<button class="nav-link" data-nav-filter="week2" type="button">2주차 (12/21–23) <span class="nav-dot"></span></button>
+</nav>
+<div class="tools">
+<button class="tool-btn" id="btn-pal" title="전체 검색 팔레트 (Ctrl+K)" type="button">검색 <span class="tool-kbd">⌘K</span></button>
+<div aria-hidden="true" class="tool-sep"></div>
+<button class="tool-btn" id="btn-font-down" title="글자 작게" type="button">가-</button>
+<button class="tool-btn" id="btn-font-up" title="글자 크게" type="button">가+</button>
+<button class="tool-btn" id="btn-theme" title="다크모드 전환" type="button">다크모드</button>
 </div>
-
+</div>
+</header>
+<main class="main-wrap" id="top-overview">
+<!-- KPI Ticker Strip -->
+<section aria-label="포털 현황 요약" class="kpi-strip">
+<div class="kpi-cell">
+<span class="kpi-lbl">제작 완료</span>
+<span class="kpi-val" id="stat-ready">12종 (11시험)</span>
+<span class="kpi-sub">제외 6과목 구분 완료</span>
+</div>
+<div class="kpi-cell">
+<span class="kpi-lbl">전체 시간표</span>
+<span class="kpi-val" id="stat-total">17시험</span>
+<span class="kpi-sub acc">12/14(월) – 12/23(수)</span>
+</div>
+<div class="kpi-cell">
+<span class="kpi-lbl">기출 · 확인문제</span>
+<span class="kpi-val" id="stat-quizzes">180문항</span>
+<span class="kpi-sub">즉시채점 · 해설 완비</span>
+</div>
+<div class="kpi-cell">
+<span class="kpi-lbl">임상 · 해부 도판</span>
+<span class="kpi-val" id="stat-figures">470종</span>
+<span class="kpi-sub">확대 라이트박스 지원</span>
+</div>
+<div class="kpi-cell">
+<span class="kpi-lbl">침구(김) 암기카드</span>
+<span class="kpi-val">172장</span>
+<span class="kpi-sub acc">상황 → 병증 · 혈자리</span>
+</div>
+</section>
+<!-- Asymmetric 2-Column Editorial Hero -->
+<section aria-label="개요 및 시험 일정" class="hero-grid">
+<div class="hero-col-left">
+<div class="hero-cover">
+<div>
+<div class="hero-kicker"><span class="kdot"></span><span>FINAL EXAM ARCHIVE · DHU22 · 12.14–12.23</span></div>
+<h1 class="hero-title" style="margin-top:12px;">본과 3학년 2학기 기말 정리본<span class="dot">.</span></h1>
+</div>
+<div class="hero-media">
+<img alt="본과 3학년 2학기 기말 공부 마스코트" src="data:image/jpeg;base64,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"/>
+</div>
+</div>
+</div>
+<div class="hero-col-right">
+<div class="sec-head-inline">
+<b>다가오는 시험 일정</b>
+<span>날짜 클릭 시 해당 일차로 이동</span>
+</div>
+<div class="sched-list">
+<a class="sched-row" href="#day-1">
+<span class="sched-date">12.14 월</span>
+<span class="sched-name">부인과 · 산과학 / 피부외과학</span>
+<span class="sched-state">2종 완료 →</span>
+</a>
+<a class="sched-row" href="#day-2">
+<span class="sched-date">12.15 화</span>
+<span class="sched-name">간계내과학 · 추나의학</span>
+<span class="sched-state">모두 완료 →</span>
+</a>
+<a class="sched-row" href="#day-3">
+<span class="sched-date">12.16 수</span>
+<span class="sched-name">소아과학 / 신계내과학</span>
+<span class="sched-state">소아 완료 →</span>
+</a>
+<a class="sched-row" href="#day-4">
+<span class="sched-date">12.17 목</span>
+<span class="sched-name">폐계내과학 · 약침학</span>
+<span class="sched-state muted">제작 제외 →</span>
+</a>
+<a class="sched-row" href="#day-5">
+<span class="sched-date">12.18 금</span>
+<span class="sched-name">침구의학(김재수) / 비계내과학</span>
+<span class="sched-state">침구(김) 완료 →</span>
+</a>
+<a class="sched-row" href="#day-6">
+<span class="sched-date">12.21 월</span>
+<span class="sched-name">심계내과학 / 방사선학</span>
+<span class="sched-state">심계 완료 →</span>
+</a>
+<a class="sched-row" href="#day-7">
+<span class="sched-date">12.22 화</span>
+<span class="sched-name">안이비인후과학 · 재활의학</span>
+<span class="sched-state">모두 완료 →</span>
+</a>
+<a class="sched-row" href="#day-8">
+<span class="sched-date">12.23 수</span>
+<span class="sched-name">신경정신과학 · 침구의학(이윤규) · 사상의학</span>
+<span class="sched-state">3종 완료 →</span>
+</a>
+</div>
+</div>
+</section>
+<!-- Filter Tabs + Inline Search -->
+<section aria-label="필터 및 검색" class="controls-strip">
+<nav aria-label="시험 필터" class="filter-bar">
+<button class="filter-btn active" data-filter="all" type="button">전체 시간표</button>
+<button class="filter-btn" data-filter="ready" type="button">제작 완료만 (12종)</button>
+<button class="filter-btn" data-filter="week1" type="button">1주차 (12/14–18)</button>
+<button class="filter-btn" data-filter="week2" type="button">2주차 (12/21–23)</button>
+<button class="filter-btn" data-filter="pending" type="button">제작 제외 (6종)</button>
+</nav>
+<div class="search-wrap">
+<input aria-label="과목 검색" class="search-input" id="portal-search" placeholder="과목 · 교수님 · 질환 · 혈자리 필터" type="search"/>
+<span class="search-kbd">Ctrl+K</span>
+</div>
+</section>
+<!-- DAY 1: 12월 14일 (월) -->
+<section class="day-section" data-week="week1" id="day-1">
+<div class="day-header">
+<div class="day-title-wrap">
+<span class="day-num">DAY 01</span>
+<h3>12월 14일 (월) — 부인과 · 산과학 · 피부외과학</h3>
+</div>
+<span class="day-status ready">부인·산과 완료 / 피부외과학 제외</span>
+</div>
+<div class="subject-grid">
+<a class="subject-card" data-keywords="12월14일 부인과학 부인과 김동철 한상겸 노언지 음통 陰痛(음통) 음창 陰瘡(음창) 음양 陰痒(음양) 음냉 陰冷(음냉) STI PID 골반염증성질환 징가 癥瘕(징가) 자궁근종 자궁목암 자궁내막암 난소종양 포상기태 유방암 유벽 乳癖(유벽) 요실금 음정 陰挺(음정)" data-status="ready" data-week="week1" href="./부인과_기말핵심_기출마스터북.html">
+<div class="card-top">
+<div class="card-top-left">
+<span class="card-idx">01</span>
+<span class="slot-time">09:30 · 50분</span>
+</div>
+<span class="card-cat">완료</span>
+</div>
+<h4 class="card-title">부인과 기말 정리본</h4>
+<div class="card-prof">담당: 김동철 / 한상겸 / 노언지</div>
+<p class="card-desc">陰痛(음통)·陰瘡(음창)·STI/PID·癥瘕(징가)·자궁근종·부인암·유방질환(乳癖(유벽))·비뇨부인과학(陰挺(음정)) 10~14주차 총정리</p>
+<div class="card-badges">
+<span class="meta-badge">10~14주차</span>
+<span class="meta-badge quiz">기출 10문항</span>
+<span class="meta-badge fig">도식 51종</span>
+</div>
+<div class="card-tags">
+<span class="tag-pill">陰痛(음통)·STI/PID</span>
+<span class="tag-pill">癥瘕(징가)·부인암</span>
+<span class="tag-pill">乳癖(유벽)·陰挺(음정)</span>
+</div>
+<div class="card-footer">
+<span>정리본 열기</span>
+<span>→</span>
+</div>
+</a>
+<a class="subject-card" data-keywords="12월14일 부인과학 산과학 산과 김동철 한상겸 노언지 난산 難産(난산) 포의불하 胞衣不下(포의불하) 골반협착 산후병 오로부절 오로불하 아침통 산욕기감염 산후발열 산후풍 産後風(산후풍) 산후혈훈 유옹" data-status="ready" data-week="week1" href="./산과_기말핵심_기출마스터북.html">
+<div class="card-top">
+<div class="card-top-left">
+<span class="card-idx">02</span>
+<span class="slot-time">09:30 · 50분</span>
+</div>
+<span class="card-cat">완료</span>
+</div>
+<h4 class="card-title">산과학 기말 정리본</h4>
+<div class="card-prof">담당: 김동철 / 한상겸 / 노언지</div>
+<p class="card-desc">골반협착·難産(난산)·胞衣不下(포의불하), 오로·산욕기 감염·産後風(산후풍)·산후 비뇨/유방병증 9~13주차 총정리</p>
+<div class="card-badges">
+<span class="meta-badge">9~13주차</span>
+<span class="meta-badge quiz">기출 10문항</span>
+<span class="meta-badge fig">도식 19종</span>
+</div>
+<div class="card-tags">
+<span class="tag-pill">難産(난산)·胞衣不下(포의불하)</span>
+<span class="tag-pill">오로·산욕감염</span>
+<span class="tag-pill">産後風(산후풍)·유방병증</span>
+</div>
+<div class="card-footer">
+<span>정리본 열기</span>
+<span>→</span>
+</div>
+</a>
+<div class="subject-card is-pending" data-keywords="12월14일 피부외과학 피부과 지선영" data-status="pending" data-week="week1">
+<div class="card-top">
+<div class="card-top-left">
+<span class="card-idx">—</span>
+<span class="slot-time">11:00 · 50분</span>
+</div>
+<span class="card-cat">제외</span>
+</div>
+<h4 class="card-title">피부외과학</h4>
+<div class="card-prof">담당: 지선영</div>
+<p class="card-desc">요청에 따라 이번 정리본 제작 대상에서 제외된 과목입니다.</p>
+<div class="card-footer">
+<span>제작 제외</span>
+<span>—</span>
+</div>
+</div>
+</div>
+</section>
+<!-- DAY 2: 12월 15일 (화) -->
+<section class="day-section" data-week="week1" id="day-2">
+<div class="day-header">
+<div class="day-title-wrap">
+<span class="day-num">DAY 02</span>
+<h3>12월 15일 (화) — 간계내과학 · 추나의학</h3>
+</div>
+<span class="day-status ready">2과목 모두 완료</span>
+</div>
+<div class="subject-grid">
+<a class="subject-card" data-keywords="12월15일 간계내과학 간계 김경순 빈혈 철결핍빈혈 TIBC UIBC 거대적혈모구빈혈 악성빈혈 재생불량빈혈 Fanconi 용혈성빈혈 PNH AIHA 적혈구증가증 PV 사혈 백혈병 AML ALL CML CLL 필라델피아 관해 악성림프종 호지킨 비호지킨 Reed-Sternberg 다발성골수종 M단백" data-status="ready" data-week="week1" href="./간계내과학_기말핵심_기출마스터북.html">
+<div class="card-top">
+<div class="card-top-left">
+<span class="card-idx">03</span>
+<span class="slot-time">09:30 · 50분</span>
+</div>
+<span class="card-cat">완료</span>
+</div>
+<h4 class="card-title">간계내과학 기말 정리본</h4>
+<div class="card-prof">담당: 김경순</div>
+<p class="card-desc">철결핍·거대적혈모구·재생불량·용혈(PNH/AIHA)·적혈구증가증·백혈병(AML/ALL/CML)·림프종(HD/NHL)·다발성골수종 10·11·13주차 총정리</p>
+<div class="card-badges">
+<span class="meta-badge">10·11·13주차</span>
+<span class="meta-badge quiz">확인 14문항</span>
+<span class="meta-badge fig">도판 27종</span>
+</div>
+<div class="card-tags">
+<span class="tag-pill">철대사·IDA·AA</span>
+<span class="tag-pill">PNH·AIHA·PV·백혈병</span>
+<span class="tag-pill">HD vs NHL·다발성골수종</span>
+</div>
+<div class="card-footer">
+<span>정리본 열기</span>
+<span>→</span>
+</div>
+</a>
+<a class="subject-card" data-keywords="12월15일 추나의학 추나 우창훈 우창윤 골반대 치골결합 장골 상방전단 전방회전 후방회전 천골 염전 전방점두 후방점두 요추 굴곡신연 COX 흉추 두상골 경추 신연 JS 턱관절 TMJ MRP ICP 견완관절 요수근관절 고관절 족근중족관절 내장기 Motility 괄약근 근막 상부승모근 흉쇄유돌근 대흉근 견갑하근 장요근 이상근 슬괵근" data-status="ready" data-week="week1" href="./추나의학_기말핵심_기출마스터북.html">
+<div class="card-top">
+<div class="card-top-left">
+<span class="card-idx">04</span>
+<span class="slot-time">11:00 · 50분</span>
+</div>
+<span class="card-cat">완료</span>
+</div>
+<h4 class="card-title">추나의학 기말 정리본</h4>
+<div class="card-prof">담당: 우창훈 / 우창윤</div>
+<p class="card-desc">골반대 6단계·요추 X-ray/COX·흉추·경추(신연/JS)·TMJ·사지(견완/요수근/고·족근중족)·내장기·7대 근막기법 10~13주차·실습 총정리</p>
+<div class="card-badges">
+<span class="meta-badge">10~13주차·실습</span>
+<span class="meta-badge quiz">확인 14문항</span>
+<span class="meta-badge fig">도판 39종</span>
+</div>
+<div class="card-tags">
+<span class="tag-pill">골반·요추·COX·흉추</span>
+<span class="tag-pill">경추 JS·TMJ·사지</span>
+<span class="tag-pill">내장기·7대 근막기법</span>
+</div>
+<div class="card-footer">
+<span>정리본 열기</span>
+<span>→</span>
+</div>
+</a>
+</div>
+</section>
+<!-- DAY 3: 12월 16일 (수) -->
+<section class="day-section" data-week="week1" id="day-3">
+<div class="day-header">
+<div class="day-title-wrap">
+<span class="day-num">DAY 03</span>
+<h3>12월 16일 (수) — 소아과학 · 신계내과학</h3>
+</div>
+<span class="day-status ready">소아과학 완료 / 신계내과학 제외</span>
+</div>
+<div class="subject-grid">
+<a class="subject-card" data-keywords="12월16일 소아과학 소아과 조연수 황달 태황 胎黃(태황) 신생아황달 담도폐쇄증 간염 Wilson Reye DILI 부종 浮腫(부종) 소변백탁 小便白濁(소변백탁) 혈뇨 血尿(혈뇨) 사구체신염 신증후군 IgA 임증 淋證(임증) UTI VUR 소변빈삭 小便頻數(소변빈삭) 유뇨증 산증 疝證(산증) JRA SLE 가와사키병 HSP 근골격 소아골절 Salter-Harris LCPD DDH 위증 痿症(위증) DMD 중증근무력증 GBS 14주차 내분비 비만 성장장애 갑상선 부갑상선 부신 쿠싱 성조숙증 조발사춘기 당뇨병 DKA 소갈 消渴(소갈)" data-status="ready" data-week="week1" href="./소아과_기말핵심_기출마스터북.html">
+<div class="card-top">
+<div class="card-top-left">
+<span class="card-idx">05</span>
+<span class="slot-time">09:30 · 60분</span>
+</div>
+<span class="card-cat">완료</span>
+</div>
+<h4 class="card-title">소아과학 기말 정리본</h4>
+<div class="card-prof">담당: 조연수</div>
+<p class="card-desc">간담계(황달·간염·Wilson)·비뇨생식계(부종·사구체·임증·유뇨)·면역(JRA·가와사키)·근골격(DDH·痿症(위증))·내분비(비만·성장장애·갑상선·성조숙증·당뇨) 9~12·14주차 총정리</p>
+<div class="card-badges">
+<span class="meta-badge">9~12·14주차</span>
+<span class="meta-badge quiz">확인 14문항</span>
+<span class="meta-badge fig">도판 94종</span>
+</div>
+<div class="card-tags">
+<span class="tag-pill">황달·간염·Wilson</span>
+<span class="tag-pill">사구체·疝證(산증)·가와사키</span>
+<span class="tag-pill">성장·성조숙·당뇨(14주)</span>
+</div>
+<div class="card-footer">
+<span>정리본 열기</span>
+<span>→</span>
+</div>
+</a>
+<div class="subject-card is-pending" data-keywords="12월16일 신계내과학 신계 신현철 진동은" data-status="pending" data-week="week1">
+<div class="card-top">
+<div class="card-top-left">
+<span class="card-idx">—</span>
+<span class="slot-time">11:00 · 50분</span>
+</div>
+<span class="card-cat">제외</span>
+</div>
+<h4 class="card-title">신계내과학</h4>
+<div class="card-prof">담당: 신현철 / 진동은</div>
+<p class="card-desc">요청에 따라 이번 정리본 제작 대상에서 제외된 과목입니다.</p>
+<div class="card-footer">
+<span>제작 제외</span>
+<span>—</span>
+</div>
+</div>
+</div>
+</section>
+<!-- DAY 4: 12월 17일 (목) -->
+<section class="day-section" data-week="week1" id="day-4">
+<div class="day-header">
+<div class="day-title-wrap">
+<span class="day-num">DAY 04</span>
+<h3>12월 17일 (목) — 폐계내과학 · 약침학</h3>
+</div>
+<span class="day-status">2과목 제외</span>
+</div>
+<div class="subject-grid">
+<div class="subject-card is-pending" data-keywords="12월17일 폐계내과학 폐계 최해윤 김종대" data-status="pending" data-week="week1">
+<div class="card-top">
+<div class="card-top-left">
+<span class="card-idx">—</span>
+<span class="slot-time">09:30 · 50분</span>
+</div>
+<span class="card-cat">제외</span>
+</div>
+<h4 class="card-title">폐계내과학</h4>
+<div class="card-prof">담당: 최해윤 / 김종대</div>
+<p class="card-desc">요청에 따라 이번 정리본 제작 대상에서 제외된 과목입니다.</p>
+<div class="card-footer">
+<span>제작 제외</span>
+<span>—</span>
+</div>
+</div>
+<div class="subject-card is-pending" data-keywords="12월17일 약침학 약침 우상하" data-status="pending" data-week="week1">
+<div class="card-top">
+<div class="card-top-left">
+<span class="card-idx">—</span>
+<span class="slot-time">11:00 · 50분</span>
+</div>
+<span class="card-cat">제외</span>
+</div>
+<h4 class="card-title">약침학</h4>
+<div class="card-prof">담당: 우상하</div>
+<p class="card-desc">요청에 따라 이번 정리본 제작 대상에서 제외된 과목입니다.</p>
+<div class="card-footer">
+<span>제작 제외</span>
+<span>—</span>
+</div>
+</div>
+</div>
+</section>
+<!-- DAY 5: 12월 18일 (금) -->
+<section class="day-section" data-week="week1" id="day-5">
+<div class="day-header">
+<div class="day-title-wrap">
+<span class="day-num">DAY 05</span>
+<h3>12월 18일 (금) — 침구의학(김재수) · 비계내과학</h3>
+</div>
+<span class="day-status ready">침구(김) 완료 / 비계내과학 제외</span>
+</div>
+<div class="subject-grid">
+<a class="subject-card" data-keywords="12월18일 침구의학 침구 김재수 플래시카드 상황 병증 혈자리 서포트 기출 소아 사봉 소상 감병 만비풍 야뇨 야제 해로 아토피 부인과 복부13혈 골반신경 경지 붕루 은백 지기 월경통 소장정격 대하 교신 무월경 임신오조 독음 벤조디아제핀 담탁두통 폐창 관격 곽란 신궐 급성설사 위산조절제 PPI 열비 회음 고황수 온병 적백탁 14주차 뇌졸중 중풍칠처혈 중장부 폐증 탈증 척수병증 척수경색 척수염 척추손상 협척혈 한증 구루병 새가슴" data-status="ready" data-week="week1" href="./침구의학김_기말핵심_기출마스터북.html">
+<div class="card-top">
+<div class="card-top-left">
+<span class="card-idx">06</span>
+<span class="slot-time">09:30 · 60분</span>
+</div>
+<span class="card-cat">완료</span>
+</div>
+<h4 class="card-title">침구의학(김재수) 기말 정리본</h4>
+<div class="card-prof">담당: 김재수</div>
+<p class="card-desc">9~14주 상황→병명·혈자리(경락·보사) 플래시카드 172장 + 소아/부인 서포트 기출 20문항·확인 8문항 + 중풍칠처혈·척수병증 등 빨간색·출제예고 총정리</p>
+<div class="card-badges">
+<span class="meta-badge">9~14주차 · 카드 172장</span>
+<span class="meta-badge quiz">기출20 + 확인8</span>
+<span class="meta-badge fig">도판 13종</span>
+</div>
+<div class="card-tags">
+<span class="tag-pill">상황→병증·혈자리(172장)</span>
+<span class="tag-pill">소아·부인(서포트 20)</span>
+<span class="tag-pill">위산·열비·칠처혈(14주)</span>
+</div>
+<div class="card-footer">
+<span>정리본 열기</span>
+<span>→</span>
+</div>
+</a>
+<div class="subject-card is-pending" data-keywords="12월18일 비계내과학 비계 김대준" data-status="pending" data-week="week1">
+<div class="card-top">
+<div class="card-top-left">
+<span class="card-idx">—</span>
+<span class="slot-time">11:00 · 30분</span>
+</div>
+<span class="card-cat">제외</span>
+</div>
+<h4 class="card-title">비계내과학</h4>
+<div class="card-prof">담당: 김대준</div>
+<p class="card-desc">요청에 따라 이번 정리본 제작 대상에서 제외된 과목입니다.</p>
+<div class="card-footer">
+<span>제작 제외</span>
+<span>—</span>
+</div>
+</div>
+</div>
+</section>
+<!-- DAY 6: 12월 21일 (월) -->
+<section class="day-section" data-week="week2" id="day-6">
+<div class="day-header">
+<div class="day-title-wrap">
+<span class="day-num">DAY 06</span>
+<h3>12월 21일 (월) — 심계내과학 · 방사선학</h3>
+</div>
+<span class="day-status ready">심계내과학 완료 / 방사선학 제외</span>
+</div>
+<div class="subject-grid">
+<a class="subject-card" data-keywords="12월21일 심계내과학 장우석 중풍 中風(중풍) 항응고제 혈전용해제 항혈소판제 치매 痴呆(치매) 비증 痺證(비증) 마목 痲木(마목) 위증 痿證(위증) 진전 振顫(진전) 궐증 厥證(궐증) 뇌영상 CT MRI 뇌경색 두개내출혈 뇌종양 수두증 신경감염 ALS MS 파킨슨병 14주차 말초신경 요골신경 손목하수 정중신경 원숭이손 척골신경 갈퀴손 비골신경 족하수 경골신경 중증근무력증 MG 뇌전증 PSE 발프로산 에토석시미드 레베티라세탐 뇌전증지속상태 SE 면역억제제 보체 S1P" data-status="ready" data-week="week2" href="./심계내과학_기말핵심_기출마스터북.html">
+<div class="card-top">
+<div class="card-top-left">
+<span class="card-idx">07</span>
+<span class="slot-time">09:30 · 50분</span>
+</div>
+<span class="card-cat">완료</span>
+</div>
+<h4 class="card-title">심계내과학 기말 정리본</h4>
+<div class="card-prof">담당: 장우석</div>
+<p class="card-desc">中風(중풍)·항응고·痴呆(치매)·뇌영상(CT/MRI)·ALS/MS·파킨슨·말초신경마비·MG·뇌전증약물(SE)·면역억제제 등 9~14주차 핵심 총정리</p>
+<div class="card-badges">
+<span class="meta-badge">9~14주차</span>
+<span class="meta-badge quiz">기출 10문항</span>
+<span class="meta-badge fig">도판 78종</span>
+</div>
+<div class="card-tags">
+<span class="tag-pill">中風(중풍)·痴呆(치매)</span>
+<span class="tag-pill">항응고·뇌영상</span>
+<span class="tag-pill">뇌전증·말초신경·면역(14주)</span>
+</div>
+<div class="card-footer">
+<span>정리본 열기</span>
+<span>→</span>
+</div>
+</a>
+<div class="subject-card is-pending" data-keywords="12월21일 방사선학 방사선 정태영" data-status="pending" data-week="week2">
+<div class="card-top">
+<div class="card-top-left">
+<span class="card-idx">—</span>
+<span class="slot-time">11:00 · 100분</span>
+</div>
+<span class="card-cat">제외</span>
+</div>
+<h4 class="card-title">방사선학</h4>
+<div class="card-prof">담당: 정태영</div>
+<p class="card-desc">요청에 따라 이번 정리본 제작 대상에서 제외된 과목입니다.</p>
+<div class="card-footer">
+<span>제작 제외</span>
+<span>—</span>
+</div>
+</div>
+</div>
+</section>
+<!-- DAY 7: 12월 22일 (화) -->
+<section class="day-section" data-week="week2" id="day-7">
+<div class="day-header">
+<div class="day-title-wrap">
+<span class="day-num">DAY 07</span>
+<h3>12월 22일 (화) — 안이비인후과학 · 재활의학</h3>
+</div>
+<span class="day-status ready">2과목 모두 완료</span>
+</div>
+<div class="subject-grid">
+<a class="subject-card" data-keywords="12월22일 안이비인후과학 안이비 황보민 메니에르 전정신경염 BPPV 이석증 Epley 이경화증 Carhart 미로염 안면신경마비 벨마비 람세이헌트 House-Brackmann 구안와사 견정산 비과 비판막 비주기 부비동 상악동 사골동 전두동 접형동 Water Caldwell 비출혈 Kiesselbach 알레르기비염 ARIA 소청룡탕 급성비염 만성비염 빈코증후군 ENS 부비동염 증후성비질환 인두 편도 Waldeyer 후두 성음7기관 호흡곤란" data-status="ready" data-week="week2" href="./안이비인후과학_기말핵심_기출마스터북.html">
+<div class="card-top">
+<div class="card-top-left">
+<span class="card-idx">08</span>
+<span class="slot-time">09:30 · 60분</span>
+</div>
+<span class="card-cat">완료</span>
+</div>
+<h4 class="card-title">안이비인후과학 기말 정리본</h4>
+<div class="card-prof">담당: 황보민</div>
+<p class="card-desc">평형장애(메니에르·BPPV)·이경화/미로염·안면신경마비·비과총론(부비동/비판막/X-ray)·비출혈·알레르기/만성비염·ENS·인후과총론(성음7기관) 9~12주차 총정리</p>
+<div class="card-badges">
+<span class="meta-badge">9~12주차</span>
+<span class="meta-badge quiz">확인 16문항</span>
+<span class="meta-badge fig">도판 35종</span>
+</div>
+<div class="card-tags">
+<span class="tag-pill">메니에르·BPPV·안면마비</span>
+<span class="tag-pill">비출혈·비염·ENS</span>
+<span class="tag-pill">부비동·성음7기관</span>
+</div>
+<div class="card-footer">
+<span>정리본 열기</span>
+<span>→</span>
+</div>
+</a>
+<a class="subject-card" data-keywords="12월22일 재활의학 재활 우창훈 체형교정 비만 대사증후군 목표심박수 태음조위탕 산후마황금기 관문조절설 수치료온도 EST TENS ICT SSP MET FES ESWT 견인치료 초음파 극초단파 파라핀 이온삼투 TDP 좌욕 반신욕 부항 자락관 도인 기공 오금희 팔단금 동작침법 동종요법 응용근신경학 AK 절식요법 아로마테라피 기능의학" data-status="ready" data-week="week2" href="./재활의학_기말핵심_기출마스터북.html">
+<div class="card-top">
+<div class="card-top-left">
+<span class="card-idx">09</span>
+<span class="slot-time">11:00 · 50분</span>
+</div>
+<span class="card-cat">완료</span>
+</div>
+<h4 class="card-title">재활의학 기말 정리본</h4>
+<div class="card-prof">담당: 우창훈</div>
+<p class="card-desc">7장(체형·비만·대사증후군·목표심박수·6대변증)·9장(통증이론·소통8종·온냉·조정·수치료·부항)·10장(도인·기공·동작침·CAM·기능의학) 10~13주차 총정리</p>
+<div class="card-badges">
+<span class="meta-badge">10~13주차 (7·9·10장)</span>
+<span class="meta-badge quiz">확인 16문항</span>
+<span class="meta-badge fig">도판 33종</span>
+</div>
+<div class="card-tags">
+<span class="tag-pill">대사증후군·목표심박수</span>
+<span class="tag-pill">EST/TENS/ICT/SSP·수치료</span>
+<span class="tag-pill">도인·절식·AK·기능의학</span>
+</div>
+<div class="card-footer">
+<span>정리본 열기</span>
+<span>→</span>
+</div>
+</a>
+</div>
+</section>
+<!-- DAY 8: 12월 23일 (수) -->
+<section class="day-section" data-week="week2" id="day-8">
+<div class="day-header">
+<div class="day-title-wrap">
+<span class="day-num">DAY 08</span>
+<h3>12월 23일 (수) — 신경정신과학 · 침구의학(이윤규) · 사상의학</h3>
+</div>
+<span class="day-status ready">3과목 모두 완료</span>
+</div>
+<div class="subject-grid">
+<a class="subject-card" data-keywords="12월23일 신경정신과학 정신과 김상호 귀비탕 시호제 사역산 억간산 시호가용골모려탕 화병 분노 4주심신중재 ACT 오지상승 활투법 이정변기 경자평지 지지정신요법 정신분석 탈감작 자율훈련 불안 변증시치 CBT MBCT EFT 감정자유기법 뇌조율 항우울제 BZD 항정신병약물 NMS 클로자핀 ARIA 리튬 우울증 상담 행동활성화" data-status="ready" data-week="week2" href="./신경정신과학_기말핵심_기출마스터북.html">
+<div class="card-top">
+<div class="card-top-left">
+<span class="card-idx">10</span>
+<span class="slot-time">09:30 · 50분</span>
+</div>
+<span class="card-cat">완료</span>
+</div>
+<h4 class="card-title">신경정신과학 기말 정리본</h4>
+<div class="card-prof">담당: 김상호</div>
+<p class="card-desc">9주(상용처방·시호제)·10주(정신요법·화병)·11주(오지상승·활투법)·12주(불안 6대 변증시치·CBT/MBCT/ACT)·13주(EFT)·14주(정신과 약물·우울증 상담) 총정리</p>
+<div class="card-badges">
+<span class="meta-badge">9~14주차</span>
+<span class="meta-badge quiz">확인 16문항</span>
+<span class="meta-badge fig">도판 27종</span>
+</div>
+<div class="card-tags">
+<span class="tag-pill">상용처방·시호제·화병</span>
+<span class="tag-pill">불안 변증시치·CBT/ACT</span>
+<span class="tag-pill">EFT·정신과 약물</span>
+</div>
+<div class="card-footer">
+<span>정리본 열기</span>
+<span>→</span>
+</div>
+</a>
+<a class="subject-card" data-keywords="12월23일 침구의학 침구 이윤규 주관절 외상과염 내상과염 테니스엘보 골프엘보 주관증후군 요골관 후골간신경 주두점액낭염 수완관절 드퀘르뱅 교차증후군 방아쇠수지 수근관증후군 Guyon TFCC 주상골 콜레스 키엔벡 고관절 Ward Babcock Bigelow 대퇴내회선동맥 Trendelenburg 무혈성괴사 ONFH 슬관절 십자인대 불행3징후 반월판 McMurray Q각 TKR 발목 ATFL Jones 족저근막염 통풍 척추 Luschka L4 L5 S1 십종요통" data-status="ready" data-week="week2" href="./침구의학이_기말핵심_기출마스터북.html">
+<div class="card-top">
+<div class="card-top-left">
+<span class="card-idx">11</span>
+<span class="slot-time">11:00 · 60분</span>
+</div>
+<span class="card-cat">완료</span>
+</div>
+<h4 class="card-title">침구의학(이윤규) 기말 정리본</h4>
+<div class="card-prof">담당: 이윤규</div>
+<p class="card-desc">9주 p.28~13주·척추 녹화강의(주관·수완·고관절 ONFH·슬관절 인대/반월판·발목/족부 통풍·경흉요추/십종요통) 해부·임상·한의고찰 총정리</p>
+<div class="card-badges">
+<span class="meta-badge">9~13주·척추 녹화</span>
+<span class="meta-badge quiz">확인 16문항</span>
+<span class="meta-badge fig">도판 32종</span>
+</div>
+<div class="card-tags">
+<span class="tag-pill">주관·수완·고관절</span>
+<span class="tag-pill">슬관절·발목·족부</span>
+<span class="tag-pill">척추 녹화·십종요통</span>
+</div>
+<div class="card-footer">
+<span>정리본 열기</span>
+<span>→</span>
+</div>
+</a>
+<a class="subject-card" data-keywords="12월23일 사상의학 사상 김성태 소양인 소음인 태음인 태양인 망음증 대변불통 비수한표한병 위수열리열병 신정24방 신정17방 태음조위탕 열다한소탕 청심연자탕 독활지황탕 형방지황탕 양독 조열증 졸중풍 목등 안합 과체산 우황청심환 한지진퇴 시면사 해역증 열격 반위" data-status="ready" data-week="week2" href="./사상의학_기말핵심_기출마스터북.html">
+<div class="card-top">
+<div class="card-top-left">
+<span class="card-idx">12</span>
+<span class="slot-time">13:00 · 60분</span>
+</div>
+<span class="card-cat">완료</span>
+</div>
+<h4 class="card-title">사상의학 기말 정리본</h4>
+<div class="card-prof">담당: 김성태</div>
+<p class="card-desc">9~13주(소양인 신정 17방·표리변증·태음인 위완수한표한병/간수열리열병·신정 24방·졸중풍 목등/안합·태양인 해역/열격·장부지론·처방 총람) 총정리</p>
+<div class="card-badges">
+<span class="meta-badge">9~13주차</span>
+<span class="meta-badge quiz">확인 16문항</span>
+<span class="meta-badge fig">도판 7종</span>
+</div>
+<div class="card-tags">
+<span class="tag-pill">소양인·태음인 병증론</span>
+<span class="tag-pill">신정 17방·24방</span>
+<span class="tag-pill">태양인·요결 수치</span>
+</div>
+<div class="card-footer">
+<span>정리본 열기</span>
+<span>→</span>
+</div>
+</a>
+</div>
+</section>
+<div class="empty-state" id="empty-state">검색 또는 필터 조건에 맞는 과목이 없습니다.</div>
+<section aria-label="공통 학습 기능 안내" class="note-box">
+<h3>정리본 공통 탑재 기능</h3>
+<ul>
+<li><strong>즉시 채점 &amp; 세부목차</strong>: 세부 개념 카드 하단 기출·확인문제 풀이, 상단 <code>Ctrl+K</code> 본문 검색, 도판 클릭 확대 라이트박스 지원</li>
+<li><strong>상단바 접기 &amp; 과목별 독립 필기툴바</strong>: 우측 상단 <code>▲ 상단바 접기</code>, 이동·도킹 가능한 형광펜·SVG 펜·텍스트 메모 툴바 (과목별 <code>localStorage</code> 독립 저장)</li>
+<li><strong>iPhone · iPad Safari 최적화</strong>: 터치 형광펜, 하단 안전 여백, 인라인 WebP 도판 기본 적용</li>
+</ul>
+</section>
+<footer class="portal-footer">
+<div class="footer-links">
+<span class="footer-links-lbl">과목 바로가기</span>
+<a href="./부인과_기말핵심_기출마스터북.html">부인과</a>
+<a href="./산과_기말핵심_기출마스터북.html">산과학</a>
+<a href="./간계내과학_기말핵심_기출마스터북.html">간계내과학</a>
+<a href="./추나의학_기말핵심_기출마스터북.html">추나의학</a>
+<a href="./소아과_기말핵심_기출마스터북.html">소아과학</a>
+<a href="./침구의학김_기말핵심_기출마스터북.html">침구의학(김재수)</a>
+<a href="./심계내과학_기말핵심_기출마스터북.html">심계내과학</a>
+<a href="./안이비인후과학_기말핵심_기출마스터북.html">안이비인후과학</a>
+<a href="./재활의학_기말핵심_기출마스터북.html">재활의학</a>
+<a href="./신경정신과학_기말핵심_기출마스터북.html">신경정신과학</a>
+<a href="./침구의학이_기말핵심_기출마스터북.html">침구의학(이윤규)</a>
+<a href="./사상의학_기말핵심_기출마스터북.html">사상의학</a>
+</div>
+<div class="footer-meta">
+<span>본과 3학년 2학기 기말고사 정리본 아카이브</span>
+<span>DHU22 · GitHub Pages</span>
+</div>
+</footer>
+</main>
+<!-- Search Command Palette -->
+<div aria-label="빠른 과목 검색" aria-modal="true" class="pal-overlay" id="pal-overlay" role="dialog">
+<div class="pal-box">
+<div class="pal-top">
+<input autocomplete="off" class="pal-input" id="pal-input" placeholder="과목명·교수님·질환·혈자리 입력 후 Enter..." type="search"/>
+<button class="pal-esc" id="pal-close" type="button">ESC</button>
+</div>
+<div class="pal-list" id="pal-list"></div>
+<div class="pal-foot">
+<span><kbd>↑</kbd> <kbd>↓</kbd> 이동</span>
+<span><kbd>Enter</kbd> 열기</span>
+<span><kbd>ESC</kbd> 닫기</span>
+</div>
+</div>
+</div>
 <script>
 (function () {
   const THEME_KEY = 'kmed_portal_theme';
