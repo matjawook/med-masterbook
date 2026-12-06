@@ -6,11 +6,11 @@
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>사상의학 기말 정리본 (9~13주차)</title>
 <!-- araseo-fonts-start -->
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link id="araseo-fonts" rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.min.css"/>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap"/>
+<link crossorigin="" href="https://cdn.jsdelivr.net" rel="preconnect"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.min.css" id="araseo-fonts" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800;900&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
 <!-- araseo-fonts-end -->
 <style>
 
@@ -1327,12 +1327,18 @@ body.hdr-collapsed #hdr-collapse-fab {
   --shadow: none;
 }
 
+html {
+  font-size: 15.5px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
 body {
   font-family: var(--kr) !important;
   background: var(--bg) !important;
   color: var(--text) !important;
-  line-height: 1.78 !important;
-  letter-spacing: -0.015em !important;
+  line-height: 1.84 !important;
+  letter-spacing: 0.005em !important;
+  word-spacing: 0.02em;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1352,7 +1358,7 @@ body {
   color: var(--fg) !important;
   font-size: 1.15rem !important;
   font-weight: 800 !important;
-  letter-spacing: -0.025em !important;
+  letter-spacing: -0.01em !important;
 }
 .header-title h1::after {
   content: ".";
@@ -1468,7 +1474,7 @@ body {
   color: var(--fg) !important;
   border-radius: 2px !important;
 }
-.toc-list li a { border-radius: 2px !important; color: var(--text) !important; }
+.toc-list li a { border-radius: 2px !important; color: var(--text) !important; line-height: 1.55 !important; padding: 0.24rem 0.45rem !important; letter-spacing: 0 !important; }
 .toc-list li a:hover { background: var(--surface-hover) !important; color: var(--acc) !important; }
 
 /* Sections & Cards */
@@ -1490,7 +1496,8 @@ body {
   color: var(--fg) !important;
   font-size: 1.12rem !important;
   font-weight: 800 !important;
-  letter-spacing: -0.02em !important;
+  letter-spacing: -0.005em !important;
+  line-height: 1.48 !important;
 }
 .sec-num {
   background: transparent !important;
@@ -1513,9 +1520,21 @@ body {
   border-bottom: 1px solid var(--line) !important;
   color: var(--fg) !important;
   font-weight: 800 !important;
-  padding: 0.72rem 1.05rem !important;
+  letter-spacing: 0 !important;
+  line-height: 1.5 !important;
+  padding: 0.78rem 1.1rem !important;
 }
-.card-body { padding: 1.05rem 1.15rem !important; }
+.card-body { padding: 1.15rem 1.25rem !important; }
+.card-body p, .card-body li {
+  line-height: 1.82 !important;
+  letter-spacing: 0.005em !important;
+}
+.card-body p { margin: 0.45rem 0 0.7rem !important; }
+.card-body ul, .card-body ol {
+  margin: 0.45rem 0 0.75rem !important;
+  padding-left: 1.35rem !important;
+}
+.card-body li + li { margin-top: 0.35rem !important; }
 .text-col {
   background: var(--surface) !important;
   border: 1px solid var(--line) !important;
@@ -1536,6 +1555,16 @@ body {
 .exam-box, .warn-box, .note-box, .purple-box {
   border-radius: 2px !important;
   box-shadow: none !important;
+  padding: 0.85rem 1.05rem !important;
+  margin: 0.65rem 0 0.85rem !important;
+  line-height: 1.8 !important;
+}
+.exam-box-title, .warn-box-title, .note-box-title, .purple-box-title {
+  margin-bottom: 0.45rem !important;
+  letter-spacing: 0 !important;
+}
+.exam-box .table-wrap, .warn-box .table-wrap, .note-box .table-wrap, .purple-box .table-wrap {
+  margin: 0.5rem 0 0.2rem !important;
 }
 .exam-box {
   background: var(--acc-soft) !important;
@@ -1567,6 +1596,7 @@ body {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   max-width: 100%;
+  margin: 0.65rem 0 0.85rem !important;
   border-radius: 2px !important;
   border: 1px solid var(--line) !important;
 }
@@ -1574,6 +1604,9 @@ table.tbl {
   width: 100%;
   height: 1px;
   border-collapse: collapse;
+  font-size: 0.89rem !important;
+  line-height: 1.72 !important;
+  letter-spacing: 0.005em !important;
 }
 table.tbl > tbody > tr {
   height: 1px;
@@ -1584,11 +1617,15 @@ table.tbl th:not(.sub-k) {
   border-bottom: 1px solid var(--line-strong) !important;
   border-right: 1px solid var(--line) !important;
   font-weight: 800 !important;
+  padding: 0.62rem 0.82rem !important;
   white-space: normal !important;
   word-break: keep-all;
-  line-height: 1.42;
+  line-height: 1.48 !important;
+  letter-spacing: 0 !important;
 }
-table.tbl td:not(.sub-v) {
+table.tbl td:not(.sub-v):not(.has-sub-tbl) {
+  padding: 0.58rem 0.82rem !important;
+  line-height: 1.74 !important;
   border-bottom: 1px solid var(--line) !important;
   border-right: 1px solid var(--line) !important;
   word-break: keep-all;
@@ -1621,16 +1658,17 @@ table.sub-tbl {
   height: 100%;
   border-collapse: collapse;
   margin: 0;
-  font-size: 0.84rem;
+  font-size: 0.86rem !important;
+  line-height: 1.68 !important;
 }
 table.sub-tbl th.sub-k {
-  width: 6.2rem;
-  min-width: 64px;
-  max-width: 118px;
+  width: 7.4rem;
+  min-width: 76px;
+  max-width: 148px;
   background: color-mix(in srgb, var(--fg) 4.5%, transparent) !important;
   color: var(--fg) !important;
   font-weight: 700 !important;
-  padding: 0.36rem 0.55rem !important;
+  padding: 0.46rem 0.66rem !important;
   border-bottom: 1px solid var(--line) !important;
   border-right: 1px solid var(--line) !important;
   text-align: left;
@@ -1638,13 +1676,14 @@ table.sub-tbl th.sub-k {
   white-space: normal !important;
   word-break: keep-all;
   overflow-wrap: break-word;
-  line-height: 1.45;
+  line-height: 1.52 !important;
 }
 table.sub-tbl td.sub-v {
-  padding: 0.36rem 0.58rem !important;
+  padding: 0.46rem 0.72rem !important;
   border-bottom: 1px solid var(--line) !important;
   border-right: none !important;
   vertical-align: top;
+  line-height: 1.7 !important;
   word-break: keep-all;
   overflow-wrap: break-word;
 }
@@ -1655,15 +1694,16 @@ table.sub-tbl tr:last-child td.sub-v {
 table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 
 @media (max-width: 768px) {
-  .card-body { padding: 0.72rem 0.65rem !important; }
+  html { font-size: 14.5px; }
+  .card-body { padding: 0.82rem 0.75rem !important; }
   .section-body { padding: 0.75rem 0 !important; }
-  table.tbl { font-size: 0.8rem !important; line-height: 1.55 !important; }
+  table.tbl { font-size: 0.83rem !important; line-height: 1.64 !important; }
   table.tbl th:not(.sub-k),
-  table.tbl td:not(.sub-v):not(.has-sub-tbl) { padding: 0.42rem 0.48rem !important; }
+  table.tbl td:not(.sub-v):not(.has-sub-tbl) { padding: 0.48rem 0.56rem !important; }
   td.tbl-group { min-width: 56px; }
-  table.sub-tbl { font-size: 0.79rem; }
-  table.sub-tbl th.sub-k { width: 5.2rem; min-width: 56px; max-width: 92px; padding: 0.3rem 0.42rem !important; }
-  table.sub-tbl td.sub-v { padding: 0.3rem 0.46rem !important; }
+  table.sub-tbl { font-size: 0.81rem !important; line-height: 1.6 !important; }
+  table.sub-tbl th.sub-k { width: 5.8rem; min-width: 62px; max-width: 108px; padding: 0.34rem 0.48rem !important; }
+  table.sub-tbl td.sub-v { padding: 0.34rem 0.52rem !important; }
 }
 @media (max-width: 640px) {
   table.sub-tbl {
@@ -1739,6 +1779,9 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
   background: var(--panel) !important;
   color: var(--fg) !important;
   border: 1px solid var(--line-strong) !important;
+  padding: 0.1rem 0.42rem !important;
+  margin: 0.1rem 0.15rem !important;
+  line-height: 1.45 !important;
   white-space: normal;
   word-break: keep-all;
   max-width: 100%;
@@ -2077,7 +2120,7 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 </div>
 <div class="exam-box">
 <strong>🚨 표병 단계별 변증·치방 매칭 (7주 TBL 필수 암기!)</strong>
-<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:27%;">구분 · 항목</th><th>핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>초기 소양상풍병(少陽傷風病) · 두통</strong></td><td><span class="rx-pill">형방패독산(荊防敗毒散)</span> = 삼신산불사약(三神山不死藥).</td></tr><tr><td><strong>결흉병(結胸病)</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">표음 정체가 흉부까지 파급(담결림·명치 그득). 물·약을 토하면(수입즉토(水入卽吐)) <span class="red">선 감수(甘遂) → 후 형방도적산(荊防導赤散)</span></td></tr><tr><td class="sub-v">조갈섬어(燥渴譫語) 동반 시 <span class="red">선 감수 → 후 지황백호탕(地黃白虎湯)</span></td></tr><tr><td class="sub-v">못 토할 정도 아니면 감수 생략하고 <span class="rx-pill">형방도적산(가 복령·택사)</span>.</td></tr></tbody></table></td></tr><tr><td><strong>망음병(亡陰病) [내탄외빙(內炭外氷)]</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k"><strong>신열두통설사(身熱頭痛泄瀉)</strong>(열기 위주)</th><td class="sub-v"><span class="rx-pill">형방사백산(荊防瀉白散)</span> · <span class="rx-pill">저령차전자탕(豬苓車前子湯)</span> (+석고)</td></tr><tr><th class="sub-k"><strong>신한복통설사(身寒腹痛泄瀉)</strong>(음기 정체 위주)</th><td class="sub-v"><span class="rx-pill">활석고삼탕(滑石苦蔘湯)</span> · <span class="rx-pill">형방지황탕(荊防地黃湯)</span> (+열기 다소에 따라 석고(石膏) 1돈~1냥 가감, 황련·고삼)</td></tr></tbody></table></td></tr></tbody></table></div>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:27%;">구분 · 항목</th><th>핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>초기 소양상풍병(少陽傷風病) · 두통</strong></td><td><span class="rx-pill">형방패독산(荊防敗毒散)</span> = 삼신산불사약(三神山不死藥).</td></tr><tr><td><strong>결흉병(結胸病)</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">표음 정체가 흉부까지 파급(담결림·명치 그득). 물·약을 토하면(수입즉토(水入卽吐)) <span class="red">선 감수(甘遂) → 후 형방도적산(荊防導赤散)</span></td></tr><tr><td class="sub-v">조갈섬어(燥渴譫語) 동반 시 <span class="red">선 감수 → 후 지황백호탕(地黃白虎湯)</span></td></tr><tr><td class="sub-v">못 토할 정도 아니면 감수 생략하고 <span class="rx-pill">형방도적산(가 복령·택사)</span>.</td></tr></tbody></table></td></tr><tr><td><strong>망음병(亡陰病) [내탄외빙(內炭外氷)]</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k"><strong>신열두통설사(身熱頭痛泄瀉)</strong>(열기 위주)</th><td class="sub-v"><span class="rx-pill">형방사백산(荊防瀉白散)</span> · <span class="rx-pill">저령차전자탕(豬苓車前子湯)</span> (+석고)</td></tr><tr><th class="sub-k"><strong>신한복통설사(身寒腹痛泄瀉)</strong></th><td class="sub-v"><em>(음기 정체 위주)</em> · <span class="rx-pill">활석고삼탕(滑石苦蔘湯)</span> · <span class="rx-pill">형방지황탕(荊防地黃湯)</span> (+열기 다소에 따라 석고(石膏) 1돈~1냥 가감, 황련·고삼)</td></tr></tbody></table></td></tr></tbody></table></div>
 </div>
 </div>
 <div style="margin-top:10px;">
@@ -2199,14 +2242,9 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;">
 <div class="exam-box">
 <strong>🔥 11-1 표리경중 순서 &amp; 치법 원칙 (시험 출제 단골!)</strong>
-<ul>
-<li><strong>리병(裏病) 경중</strong> (청양상승 실조): <span class="red">중풍(中風) &gt; 토혈(吐血) &gt; 구토(嘔吐) &gt; 복통(腹痛) &gt; 식체비만(食滯痞滿)</span>
-<br/>· <em>경/중 구분</em>: 중풍(수병 태중·치법 불가 기필)·토혈·구토(역증·악증, 중풍과 불원) [중역증] / 복통·식체비만 [경순증]</li>
-<li><strong>표병(表病) 경중</strong> (표음불강): <span class="red">부종(浮腫) &gt; 천촉(喘促) &gt; 결흉(結胸) &gt; 이질(痢疾) &gt; 한열왕래흉협만(寒熱往來胸脇滿)</span>
-<br/>· <em>전조 징후</em>: 코피·담연 중 혈(토혈지속) / 구중 암유냉연 역상(구토지속). 이질은 결흉보다 순증이나 부종과 가까워 중증.</li>
-<li><strong>치료 비중</strong>: <strong>중풍·토혈 = 조양 위주(調養爲主) 복약 차(服藥次之)</strong> / 구토 이하(구토·복통·식체비만) = 복약·조양 병행.</li>
-<li><strong>치방 배속</strong>: 중풍·구토 → <span class="rx-pill">독활지황탕(獨活地黃湯)</span> / 토혈 → <span class="rx-pill">십이미지황탕(十二味地黃湯)</span>.</li>
-</ul>
+<div class="table-wrap"><table class="tbl"><thead><tr><th style="width:22%;">범론 항목</th><th>서열 · 경중 · 치료원칙</th></tr></thead><tbody><tr><td><strong>리병(裏病) 경중</strong> (청양상승 실조)</td><td><span class="red">중풍(中風) &gt; 토혈(吐血) &gt; 구토(嘔吐) &gt; 복통(腹痛) &gt; 식체비만(食滯痞滿)</span>
+<br/>· <em>경/중 구분</em>: 중풍(수병 태중·치법 불가 기필)·토혈·구토(역증·악증, 중풍과 불원) [중역증] / 복통·식체비만 [경순증]</td></tr><tr><td><strong>표병(表病) 경중</strong> (표음불강)</td><td><span class="red">부종(浮腫) &gt; 천촉(喘促) &gt; 결흉(結胸) &gt; 이질(痢疾) &gt; 한열왕래흉협만(寒熱往來胸脇滿)</span>
+<br/>· <em>전조 징후</em>: 코피·담연 중 혈(토혈지속) / 구중 암유냉연 역상(구토지속). 이질은 결흉보다 순증이나 부종과 가까워 중증.</td></tr><tr><td><strong>치료 비중</strong></td><td><strong>중풍·토혈 = 조양 위주(調養爲主) 복약 차(服藥次之)</strong> / 구토 이하(구토·복통·식체비만) = 복약·조양 병행.</td></tr><tr><td><strong>치방 배속</strong></td><td>중풍·구토 → <span class="rx-pill">독활지황탕(獨活地黃湯)</span> / 토혈 → <span class="rx-pill">십이미지황탕(十二味地黃湯)</span>.</td></tr></tbody></table></div>
 </div>
 <div class="note-box">
 <strong>💊 각론 핵심 치방 · 고창(鼓脹) vs 장결(藏結)</strong>
@@ -2481,7 +2519,7 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;">
 <div class="note-box">
 <strong>📌 잡병 6종(13-29~34) &amp; 부종(13-35~36) · 몽설(13-37)</strong>
-<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:27%;">구분 · 항목</th><th>핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>식후비만 퇴각무력</strong></td><td>표한습(<span class="rx-pill">태음조위탕</span> · <span class="rx-pill">조위승청탕</span>) vs 허로(<span class="rx-pill">공진흑원단</span> · <span class="rx-pill">녹용대보탕</span>).</td></tr><tr><td><strong>설사</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">표한증 <span class="rx-pill">태음조위탕</span></td></tr><tr><td class="sub-v">리열증(오타: 표열) <span class="rx-pill">갈근나복자탕</span>.</td></tr></tbody></table></td></tr><tr><td colspan="2"><strong>해수</strong>(태음조위 vs 녹용대보·공진흑원단) · <strong>효천</strong>(중증 <span class="rx-pill">마황정천탕</span>) · <strong>흉복통</strong>(위험증 <span class="rx-pill">마황정통탕</span>) · <strong>소아 설사 10여 차 만경풍 예방</strong>(<span class="rx-pill">보폐원탕</span>).</td></tr><tr><td><strong>복창부종(腹脹浮腫) ★</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">발하면 10병 9사</th><td class="sub-v"><strong>부종 전조증 4가지</strong>(<span class="red">① 노심초사 누모불성 ② 구설구리 ③ 임병 소변불리 ④ 식후비만 퇴각무력</span>) 단계에서 치료! 표한 다 <span class="rx-pill">건율제조탕</span></td></tr><tr><td class="sub-v" colspan="2">리열 다 <span class="rx-pill">갈근부평탕</span> + 탕척욕화·공경기심.</td></tr></tbody></table></td></tr><tr><td><strong>몽설병(1월 3~4발=허로중증) ★</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">원인 <span class="red">모려태다 사상무궁</span>. 대변비 1일</th><td class="sub-v"><span class="rx-pill">열다한소탕 가 대황1돈</span></td></tr><tr><th class="sub-k">매일 불비</th><td class="sub-v"><span class="rx-pill">열다한소탕 가 용골(감 대황)</span> 또는 <span class="rx-pill">공진흑원단·녹용대보탕</span>.</td></tr></tbody></table></td></tr></tbody></table></div>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:27%;">구분 · 항목</th><th>핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>식후비만 퇴각무력</strong></td><td>표한습(<span class="rx-pill">태음조위탕</span> · <span class="rx-pill">조위승청탕</span>) vs 허로(<span class="rx-pill">공진흑원단</span> · <span class="rx-pill">녹용대보탕</span>).</td></tr><tr><td><strong>설사</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">표한증 <span class="rx-pill">태음조위탕</span></td></tr><tr><td class="sub-v">리열증(오타: 표열) <span class="rx-pill">갈근나복자탕</span>.</td></tr></tbody></table></td></tr><tr><td colspan="2"><strong>해수</strong>(태음조위 vs 녹용대보·공진흑원단) · <strong>효천</strong>(중증 <span class="rx-pill">마황정천탕</span>) · <strong>흉복통</strong>(위험증 <span class="rx-pill">마황정통탕</span>) · <strong>소아 설사 10여 차 만경풍 예방</strong>(<span class="rx-pill">보폐원탕</span>).</td></tr><tr><td><strong>복창부종(腹脹浮腫) ★</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">발하면 10병 9사</th><td class="sub-v"><strong>부종 전조증 4가지</strong>(<span class="red">① 노심초사 누모불성 ② 구설구리 ③ 임병 소변불리 ④ 식후비만 퇴각무력</span>) 단계에서 치료! 표한 다 <span class="rx-pill">건율제조탕</span></td></tr><tr><td class="sub-v" colspan="2">리열 다 <span class="rx-pill">갈근부평탕</span> + 탕척욕화·공경기심.</td></tr></tbody></table></td></tr><tr><td><strong>몽설병(1월 3~4발=허로중증) ★</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">원인</th><td class="sub-v"><span class="red">모려태다 · 사상무궁</span></td></tr><tr><th class="sub-k">대변비 1일</th><td class="sub-v"><span class="rx-pill">열다한소탕 가 대황1돈</span></td></tr><tr><th class="sub-k">매일 불비</th><td class="sub-v"><span class="rx-pill">열다한소탕 가 용골(감 대황)</span> 또는 <span class="rx-pill">공진흑원단·녹용대보탕</span>.</td></tr></tbody></table></td></tr></tbody></table></div>
 </div>
 <div class="exam-box">
 <strong>⚡ 졸중풍(13-38~39) &amp; 신정 24방(수치 포함) 핵심</strong>

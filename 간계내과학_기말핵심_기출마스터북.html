@@ -1327,12 +1327,18 @@ body.hdr-collapsed #hdr-collapse-fab {
   --shadow: none;
 }
 
+html {
+  font-size: 15.5px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
 body {
   font-family: var(--kr) !important;
   background: var(--bg) !important;
   color: var(--text) !important;
-  line-height: 1.78 !important;
-  letter-spacing: -0.015em !important;
+  line-height: 1.84 !important;
+  letter-spacing: 0.005em !important;
+  word-spacing: 0.02em;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1352,7 +1358,7 @@ body {
   color: var(--fg) !important;
   font-size: 1.15rem !important;
   font-weight: 800 !important;
-  letter-spacing: -0.025em !important;
+  letter-spacing: -0.01em !important;
 }
 .header-title h1::after {
   content: ".";
@@ -1468,7 +1474,7 @@ body {
   color: var(--fg) !important;
   border-radius: 2px !important;
 }
-.toc-list li a { border-radius: 2px !important; color: var(--text) !important; }
+.toc-list li a { border-radius: 2px !important; color: var(--text) !important; line-height: 1.55 !important; padding: 0.24rem 0.45rem !important; letter-spacing: 0 !important; }
 .toc-list li a:hover { background: var(--surface-hover) !important; color: var(--acc) !important; }
 
 /* Sections & Cards */
@@ -1490,7 +1496,8 @@ body {
   color: var(--fg) !important;
   font-size: 1.12rem !important;
   font-weight: 800 !important;
-  letter-spacing: -0.02em !important;
+  letter-spacing: -0.005em !important;
+  line-height: 1.48 !important;
 }
 .sec-num {
   background: transparent !important;
@@ -1513,9 +1520,21 @@ body {
   border-bottom: 1px solid var(--line) !important;
   color: var(--fg) !important;
   font-weight: 800 !important;
-  padding: 0.72rem 1.05rem !important;
+  letter-spacing: 0 !important;
+  line-height: 1.5 !important;
+  padding: 0.78rem 1.1rem !important;
 }
-.card-body { padding: 1.05rem 1.15rem !important; }
+.card-body { padding: 1.15rem 1.25rem !important; }
+.card-body p, .card-body li {
+  line-height: 1.82 !important;
+  letter-spacing: 0.005em !important;
+}
+.card-body p { margin: 0.45rem 0 0.7rem !important; }
+.card-body ul, .card-body ol {
+  margin: 0.45rem 0 0.75rem !important;
+  padding-left: 1.35rem !important;
+}
+.card-body li + li { margin-top: 0.35rem !important; }
 .text-col {
   background: var(--surface) !important;
   border: 1px solid var(--line) !important;
@@ -1536,6 +1555,16 @@ body {
 .exam-box, .warn-box, .note-box, .purple-box {
   border-radius: 2px !important;
   box-shadow: none !important;
+  padding: 0.85rem 1.05rem !important;
+  margin: 0.65rem 0 0.85rem !important;
+  line-height: 1.8 !important;
+}
+.exam-box-title, .warn-box-title, .note-box-title, .purple-box-title {
+  margin-bottom: 0.45rem !important;
+  letter-spacing: 0 !important;
+}
+.exam-box .table-wrap, .warn-box .table-wrap, .note-box .table-wrap, .purple-box .table-wrap {
+  margin: 0.5rem 0 0.2rem !important;
 }
 .exam-box {
   background: var(--acc-soft) !important;
@@ -1567,6 +1596,7 @@ body {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   max-width: 100%;
+  margin: 0.65rem 0 0.85rem !important;
   border-radius: 2px !important;
   border: 1px solid var(--line) !important;
 }
@@ -1574,6 +1604,9 @@ table.tbl {
   width: 100%;
   height: 1px;
   border-collapse: collapse;
+  font-size: 0.89rem !important;
+  line-height: 1.72 !important;
+  letter-spacing: 0.005em !important;
 }
 table.tbl > tbody > tr {
   height: 1px;
@@ -1584,11 +1617,15 @@ table.tbl th:not(.sub-k) {
   border-bottom: 1px solid var(--line-strong) !important;
   border-right: 1px solid var(--line) !important;
   font-weight: 800 !important;
+  padding: 0.62rem 0.82rem !important;
   white-space: normal !important;
   word-break: keep-all;
-  line-height: 1.42;
+  line-height: 1.48 !important;
+  letter-spacing: 0 !important;
 }
-table.tbl td:not(.sub-v) {
+table.tbl td:not(.sub-v):not(.has-sub-tbl) {
+  padding: 0.58rem 0.82rem !important;
+  line-height: 1.74 !important;
   border-bottom: 1px solid var(--line) !important;
   border-right: 1px solid var(--line) !important;
   word-break: keep-all;
@@ -1621,16 +1658,17 @@ table.sub-tbl {
   height: 100%;
   border-collapse: collapse;
   margin: 0;
-  font-size: 0.84rem;
+  font-size: 0.86rem !important;
+  line-height: 1.68 !important;
 }
 table.sub-tbl th.sub-k {
-  width: 6.2rem;
-  min-width: 64px;
-  max-width: 118px;
+  width: 7.4rem;
+  min-width: 76px;
+  max-width: 148px;
   background: color-mix(in srgb, var(--fg) 4.5%, transparent) !important;
   color: var(--fg) !important;
   font-weight: 700 !important;
-  padding: 0.36rem 0.55rem !important;
+  padding: 0.46rem 0.66rem !important;
   border-bottom: 1px solid var(--line) !important;
   border-right: 1px solid var(--line) !important;
   text-align: left;
@@ -1638,13 +1676,14 @@ table.sub-tbl th.sub-k {
   white-space: normal !important;
   word-break: keep-all;
   overflow-wrap: break-word;
-  line-height: 1.45;
+  line-height: 1.52 !important;
 }
 table.sub-tbl td.sub-v {
-  padding: 0.36rem 0.58rem !important;
+  padding: 0.46rem 0.72rem !important;
   border-bottom: 1px solid var(--line) !important;
   border-right: none !important;
   vertical-align: top;
+  line-height: 1.7 !important;
   word-break: keep-all;
   overflow-wrap: break-word;
 }
@@ -1655,15 +1694,16 @@ table.sub-tbl tr:last-child td.sub-v {
 table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 
 @media (max-width: 768px) {
-  .card-body { padding: 0.72rem 0.65rem !important; }
+  html { font-size: 14.5px; }
+  .card-body { padding: 0.82rem 0.75rem !important; }
   .section-body { padding: 0.75rem 0 !important; }
-  table.tbl { font-size: 0.8rem !important; line-height: 1.55 !important; }
+  table.tbl { font-size: 0.83rem !important; line-height: 1.64 !important; }
   table.tbl th:not(.sub-k),
-  table.tbl td:not(.sub-v):not(.has-sub-tbl) { padding: 0.42rem 0.48rem !important; }
+  table.tbl td:not(.sub-v):not(.has-sub-tbl) { padding: 0.48rem 0.56rem !important; }
   td.tbl-group { min-width: 56px; }
-  table.sub-tbl { font-size: 0.79rem; }
-  table.sub-tbl th.sub-k { width: 5.2rem; min-width: 56px; max-width: 92px; padding: 0.3rem 0.42rem !important; }
-  table.sub-tbl td.sub-v { padding: 0.3rem 0.46rem !important; }
+  table.sub-tbl { font-size: 0.81rem !important; line-height: 1.6 !important; }
+  table.sub-tbl th.sub-k { width: 5.8rem; min-width: 62px; max-width: 108px; padding: 0.34rem 0.48rem !important; }
+  table.sub-tbl td.sub-v { padding: 0.34rem 0.52rem !important; }
 }
 @media (max-width: 640px) {
   table.sub-tbl {
@@ -1739,6 +1779,9 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
   background: var(--panel) !important;
   color: var(--fg) !important;
   border: 1px solid var(--line-strong) !important;
+  padding: 0.1rem 0.42rem !important;
+  margin: 0.1rem 0.15rem !important;
+  line-height: 1.45 !important;
   white-space: normal;
   word-break: keep-all;
   max-width: 100%;
@@ -2351,8 +2394,7 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 <div class="card-body">
 <div class="exam-box">
 <div class="exam-box-title">🔥 교수님 강조 핵심 (PNH 야간 발작 이유 &amp; AIHA 온·한랭 구분 &amp; 약물력 문진):</div>
-<p>· <strong>PNH(발작야간혈색뇨증) 왜 야간에 용혈되는가? ★★</strong>: 수면 중 환기 저하 → 혈중 <strong>CO₂ 상승 → pH 저하</strong> → 보체가 직접 적혈구에 결합·활성화 → 세포막의 <strong>고정단백(anchor protein) 결핍</strong>으로 보체 억제 단백이 없어 <strong>혈관내 용혈 → 아침 첫 새벽 혈색소뇨(혈전증 특이 동반)</strong>!<br/>
-· <strong>약제 유발 용혈 체크 ★★</strong>: 복용 중인 약재가 빈혈을 일으키는지 반드시 질문 (α-methyldopa 자가항체형 / penicillin 합텐형=혈관내용혈 / quinidine·sulfonamide 등 면역복합체형).</p>
+<div class="table-wrap"><table class="tbl"><thead><tr><th style="width:26%;">항목</th><th>핵심 기전 · 감별</th></tr></thead><tbody><tr><td><strong>PNH(발작야간혈색뇨증) 왜 야간에 용혈되는가? ★★</strong></td><td>수면 중 환기 저하 → 혈중 <strong>CO₂ 상승 → pH 저하</strong> → 보체가 직접 적혈구에 결합·활성화 → 세포막의 <strong>고정단백(anchor protein) 결핍</strong>으로 보체 억제 단백이 없어 <strong>혈관내 용혈 → 아침 첫 새벽 혈색소뇨(혈전증 특이 동반)</strong>!</td></tr><tr><td><strong>약제 유발 용혈 체크 ★★</strong></td><td>복용 중인 약재가 빈혈을 일으키는지 반드시 질문 (α-methyldopa 자가항체형 / penicillin 합텐형=혈관내용혈 / quinidine·sulfonamide 등 면역복합체형).</td></tr></tbody></table></div>
 </div>
 <div class="table-wrap"><table class="tbl">
 <thead><tr><th>자가면역용혈빈혈 (AIHA) 분류 ★★</th><th>자가항체 &amp; 반응 온도</th><th>용혈 장소</th><th>주요 속발 원인 &amp; 특징</th></tr></thead>
@@ -2597,7 +2639,7 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 <div class="card-body">
 <div class="exam-box">
 <div class="exam-box-title">🔥 교수님 강조 핵심 (급/만성 · MPO · 필라델피아 · 모세포 비율):</div>
-<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:27%;">구분 · 항목</th><th>핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>백혈병 vs 림프종 차이</strong></td><td>백혈병은 골수에서 유래해 <strong>혈액(혈관) 속에서도 백혈병 세포가 관찰</strong> vs 림프종은 림프절에서 시작해 원칙적으로 혈관 내에 안 보임(보이면 백혈화).</td></tr><tr><td><strong>급성 vs 만성</strong></td><td>급성 = <strong>증식 O · 분화 X</strong>(미성숙 유약세포 증가, <strong>발열</strong> 뚜렷) vs 만성 = <strong>증식 O · 분화 O</strong>(성숙 세포 증가, 피로·권태 위주).</td></tr><tr><td><strong>골수 내 모세포(blast) 비율</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">정상 &lt;5%</td></tr><tr><td class="sub-v"><strong>MDS(골수형성이상증후군) 5~20%</strong></td></tr><tr><td class="sub-v"><strong>급성백혈병 ≥20% (WHO)</strong> (구 FAB 기준 ≥30%).</td></tr></tbody></table></td></tr><tr><td><strong>MPO (Myeloperoxidase) 염색 ★★</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">골수계와 림프계 감별 핵심! <strong>모세포 3% 이상 MPO 양성</strong></th><td class="sub-v"><strong>AML</strong></td></tr><tr><th class="sub-k"><strong>3% 미만</strong></th><td class="sub-v"><strong>ALL</strong>.</td></tr></tbody></table></td></tr><tr><td><strong>필라델피아 염색체 t(9;22)</strong></td><td>22번 장완이 9번으로 전위(bcr/abl 융합유전자 → tyrosine kinase 활성). <strong>CML의 95% 양성</strong>(관해 후에도 양성 유지; <strong>음성이면 오히려 예후 불량!</strong>) vs <strong>성인 ALL 20~30% 양성</strong>(ALL에서 양성이면 예후 매우 불량!). <strong>CML 만성기 치료제: Imatinib (Gleevec)</strong>.</td></tr></tbody></table></div>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:27%;">구분 · 항목</th><th>핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>백혈병 vs 림프종 차이</strong></td><td>백혈병은 골수에서 유래해 <strong>혈액(혈관) 속에서도 백혈병 세포가 관찰</strong> vs 림프종은 림프절에서 시작해 원칙적으로 혈관 내에 안 보임(보이면 백혈화).</td></tr><tr><td><strong>급성 vs 만성</strong></td><td>급성 = <strong>증식 O · 분화 X</strong>(미성숙 유약세포 증가, <strong>발열</strong> 뚜렷) vs 만성 = <strong>증식 O · 분화 O</strong>(성숙 세포 증가, 피로·권태 위주).</td></tr><tr><td><strong>골수 내 모세포(blast) 비율</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">정상 &lt;5%</td></tr><tr><td class="sub-v"><strong>MDS(골수형성이상증후군) 5~20%</strong></td></tr><tr><td class="sub-v"><strong>급성백혈병 ≥20% (WHO)</strong> (구 FAB 기준 ≥30%).</td></tr></tbody></table></td></tr><tr><td><strong>MPO (Myeloperoxidase) 염색 ★★</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">골수계 감별 ★</th><td class="sub-v">모세포 3% 이상 MPO 양성 → <strong>AML</strong></td></tr><tr><th class="sub-k"><strong>3% 미만</strong></th><td class="sub-v"><strong>ALL</strong>.</td></tr></tbody></table></td></tr><tr><td><strong>필라델피아 염색체 t(9;22)</strong></td><td>22번 장완이 9번으로 전위(bcr/abl 융합유전자 → tyrosine kinase 활성). <strong>CML의 95% 양성</strong>(관해 후에도 양성 유지; <strong>음성이면 오히려 예후 불량!</strong>) vs <strong>성인 ALL 20~30% 양성</strong>(ALL에서 양성이면 예후 매우 불량!). <strong>CML 만성기 치료제: Imatinib (Gleevec)</strong>.</td></tr></tbody></table></div>
 </div>
 <div class="table-wrap"><table class="tbl">
 <thead><tr><th>아형 (우리나라 빈도: AML &gt; ALL &gt; CML &gt; CLL)</th><th>호발 연령 &amp; 특징</th><th>핵심 검사 소견</th><th>사인 · 예후 · 주요 치료</th></tr></thead>

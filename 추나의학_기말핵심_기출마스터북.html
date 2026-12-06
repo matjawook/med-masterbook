@@ -1327,12 +1327,18 @@ body.hdr-collapsed #hdr-collapse-fab {
   --shadow: none;
 }
 
+html {
+  font-size: 15.5px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
 body {
   font-family: var(--kr) !important;
   background: var(--bg) !important;
   color: var(--text) !important;
-  line-height: 1.78 !important;
-  letter-spacing: -0.015em !important;
+  line-height: 1.84 !important;
+  letter-spacing: 0.005em !important;
+  word-spacing: 0.02em;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1352,7 +1358,7 @@ body {
   color: var(--fg) !important;
   font-size: 1.15rem !important;
   font-weight: 800 !important;
-  letter-spacing: -0.025em !important;
+  letter-spacing: -0.01em !important;
 }
 .header-title h1::after {
   content: ".";
@@ -1468,7 +1474,7 @@ body {
   color: var(--fg) !important;
   border-radius: 2px !important;
 }
-.toc-list li a { border-radius: 2px !important; color: var(--text) !important; }
+.toc-list li a { border-radius: 2px !important; color: var(--text) !important; line-height: 1.55 !important; padding: 0.24rem 0.45rem !important; letter-spacing: 0 !important; }
 .toc-list li a:hover { background: var(--surface-hover) !important; color: var(--acc) !important; }
 
 /* Sections & Cards */
@@ -1490,7 +1496,8 @@ body {
   color: var(--fg) !important;
   font-size: 1.12rem !important;
   font-weight: 800 !important;
-  letter-spacing: -0.02em !important;
+  letter-spacing: -0.005em !important;
+  line-height: 1.48 !important;
 }
 .sec-num {
   background: transparent !important;
@@ -1513,9 +1520,21 @@ body {
   border-bottom: 1px solid var(--line) !important;
   color: var(--fg) !important;
   font-weight: 800 !important;
-  padding: 0.72rem 1.05rem !important;
+  letter-spacing: 0 !important;
+  line-height: 1.5 !important;
+  padding: 0.78rem 1.1rem !important;
 }
-.card-body { padding: 1.05rem 1.15rem !important; }
+.card-body { padding: 1.15rem 1.25rem !important; }
+.card-body p, .card-body li {
+  line-height: 1.82 !important;
+  letter-spacing: 0.005em !important;
+}
+.card-body p { margin: 0.45rem 0 0.7rem !important; }
+.card-body ul, .card-body ol {
+  margin: 0.45rem 0 0.75rem !important;
+  padding-left: 1.35rem !important;
+}
+.card-body li + li { margin-top: 0.35rem !important; }
 .text-col {
   background: var(--surface) !important;
   border: 1px solid var(--line) !important;
@@ -1536,6 +1555,16 @@ body {
 .exam-box, .warn-box, .note-box, .purple-box {
   border-radius: 2px !important;
   box-shadow: none !important;
+  padding: 0.85rem 1.05rem !important;
+  margin: 0.65rem 0 0.85rem !important;
+  line-height: 1.8 !important;
+}
+.exam-box-title, .warn-box-title, .note-box-title, .purple-box-title {
+  margin-bottom: 0.45rem !important;
+  letter-spacing: 0 !important;
+}
+.exam-box .table-wrap, .warn-box .table-wrap, .note-box .table-wrap, .purple-box .table-wrap {
+  margin: 0.5rem 0 0.2rem !important;
 }
 .exam-box {
   background: var(--acc-soft) !important;
@@ -1567,6 +1596,7 @@ body {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   max-width: 100%;
+  margin: 0.65rem 0 0.85rem !important;
   border-radius: 2px !important;
   border: 1px solid var(--line) !important;
 }
@@ -1574,6 +1604,9 @@ table.tbl {
   width: 100%;
   height: 1px;
   border-collapse: collapse;
+  font-size: 0.89rem !important;
+  line-height: 1.72 !important;
+  letter-spacing: 0.005em !important;
 }
 table.tbl > tbody > tr {
   height: 1px;
@@ -1584,11 +1617,15 @@ table.tbl th:not(.sub-k) {
   border-bottom: 1px solid var(--line-strong) !important;
   border-right: 1px solid var(--line) !important;
   font-weight: 800 !important;
+  padding: 0.62rem 0.82rem !important;
   white-space: normal !important;
   word-break: keep-all;
-  line-height: 1.42;
+  line-height: 1.48 !important;
+  letter-spacing: 0 !important;
 }
-table.tbl td:not(.sub-v) {
+table.tbl td:not(.sub-v):not(.has-sub-tbl) {
+  padding: 0.58rem 0.82rem !important;
+  line-height: 1.74 !important;
   border-bottom: 1px solid var(--line) !important;
   border-right: 1px solid var(--line) !important;
   word-break: keep-all;
@@ -1621,16 +1658,17 @@ table.sub-tbl {
   height: 100%;
   border-collapse: collapse;
   margin: 0;
-  font-size: 0.84rem;
+  font-size: 0.86rem !important;
+  line-height: 1.68 !important;
 }
 table.sub-tbl th.sub-k {
-  width: 6.2rem;
-  min-width: 64px;
-  max-width: 118px;
+  width: 7.4rem;
+  min-width: 76px;
+  max-width: 148px;
   background: color-mix(in srgb, var(--fg) 4.5%, transparent) !important;
   color: var(--fg) !important;
   font-weight: 700 !important;
-  padding: 0.36rem 0.55rem !important;
+  padding: 0.46rem 0.66rem !important;
   border-bottom: 1px solid var(--line) !important;
   border-right: 1px solid var(--line) !important;
   text-align: left;
@@ -1638,13 +1676,14 @@ table.sub-tbl th.sub-k {
   white-space: normal !important;
   word-break: keep-all;
   overflow-wrap: break-word;
-  line-height: 1.45;
+  line-height: 1.52 !important;
 }
 table.sub-tbl td.sub-v {
-  padding: 0.36rem 0.58rem !important;
+  padding: 0.46rem 0.72rem !important;
   border-bottom: 1px solid var(--line) !important;
   border-right: none !important;
   vertical-align: top;
+  line-height: 1.7 !important;
   word-break: keep-all;
   overflow-wrap: break-word;
 }
@@ -1655,15 +1694,16 @@ table.sub-tbl tr:last-child td.sub-v {
 table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 
 @media (max-width: 768px) {
-  .card-body { padding: 0.72rem 0.65rem !important; }
+  html { font-size: 14.5px; }
+  .card-body { padding: 0.82rem 0.75rem !important; }
   .section-body { padding: 0.75rem 0 !important; }
-  table.tbl { font-size: 0.8rem !important; line-height: 1.55 !important; }
+  table.tbl { font-size: 0.83rem !important; line-height: 1.64 !important; }
   table.tbl th:not(.sub-k),
-  table.tbl td:not(.sub-v):not(.has-sub-tbl) { padding: 0.42rem 0.48rem !important; }
+  table.tbl td:not(.sub-v):not(.has-sub-tbl) { padding: 0.48rem 0.56rem !important; }
   td.tbl-group { min-width: 56px; }
-  table.sub-tbl { font-size: 0.79rem; }
-  table.sub-tbl th.sub-k { width: 5.2rem; min-width: 56px; max-width: 92px; padding: 0.3rem 0.42rem !important; }
-  table.sub-tbl td.sub-v { padding: 0.3rem 0.46rem !important; }
+  table.sub-tbl { font-size: 0.81rem !important; line-height: 1.6 !important; }
+  table.sub-tbl th.sub-k { width: 5.8rem; min-width: 62px; max-width: 108px; padding: 0.34rem 0.48rem !important; }
+  table.sub-tbl td.sub-v { padding: 0.34rem 0.52rem !important; }
 }
 @media (max-width: 640px) {
   table.sub-tbl {
@@ -1739,6 +1779,9 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
   background: var(--panel) !important;
   color: var(--fg) !important;
   border: 1px solid var(--line-strong) !important;
+  padding: 0.1rem 0.42rem !important;
+  margin: 0.1rem 0.15rem !important;
+  line-height: 1.45 !important;
   white-space: normal;
   word-break: keep-all;
   max-width: 100%;
@@ -2069,10 +2112,7 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 <div class="card-body">
 <div class="exam-box">
 <div class="exam-box-title">🔥 교수님 강조 핵심 (골반대 정석 치료 순서 6단계 &amp; 천골 운동):</div>
-<p>· <strong>골반대 치료 순서 (매우 중요 — 이 순서대로 환자를 치료하는 것이 정석!)</strong>:<br/>
-<strong>1. 치골결합 → 2. 장골 상/하방전단 → 3. 천골 편측성 전/후방점두 → 4. 요추의 비중립성 기능장애 → 5. 천장관절 기능장애(양측성 전/후방점두, 전/후방염전) → 6. 장골 전/후방 내/외회전</strong>.<br/>
-· <strong>천골 관절운동 2가지</strong>: 천장관절면이 외측 15° 경사되어 측굴·회전이 따로 없고, 측굴 시 생리적으로 반대 방향 회전이 동반되는 <strong>염전(torsion)</strong>과 <strong>전방/후방점두(nutation / counternutation)</strong>가 일어남.<br/>
-· <strong>사선축 &amp; 천골 염전 명명법</strong>: 좌측 사선축(좌측 천장관절 최상단↔우측 최하단 연결). <strong>L on L</strong> = 좌측 사선축 기준 천골 좌회전(우측 천골 기저부가 전방으로 이동, <strong>전방염전</strong>) / <strong>R on R</strong>(좌측 장골은 후방회전 경향) / <strong>L on R · R on L</strong> = 후방염전.</p>
+<div class="table-wrap"><table class="tbl"><thead><tr><th style="width:25%;">골반대 핵심</th><th>치료 순서 · 운동 · 명명법</th></tr></thead><tbody><tr><td><strong>골반대 치료 순서 ★</strong></td><td><strong>1. 치골결합 → 2. 장골 상/하방전단 → 3. 천골 편측성 전/후방점두 → 4. 요추의 비중립성 기능장애 → 5. 천장관절 기능장애(양측성 전/후방점두, 전/후방염전) → 6. 장골 전/후방 내/외회전</strong>.</td></tr><tr><td><strong>천골 관절운동 2가지</strong></td><td>천장관절면이 외측 15° 경사되어 측굴·회전이 따로 없고, 측굴 시 생리적으로 반대 방향 회전이 동반되는 <strong>염전(torsion)</strong>과 <strong>전방/후방점두(nutation / counternutation)</strong>가 일어남.</td></tr><tr><td><strong>사선축 &amp; 천골 염전 명명법</strong></td><td>좌측 사선축(좌측 천장관절 최상단↔우측 최하단 연결). <strong>L on L</strong> = 좌측 사선축 기준 천골 좌회전(우측 천골 기저부가 전방으로 이동, <strong>전방염전</strong>) / <strong>R on R</strong>(좌측 장골은 후방회전 경향) / <strong>L on R · R on L</strong> = 후방염전.</td></tr></tbody></table></div>
 </div>
 <ul class="bullet">
 <li><strong>골반대 3관절 &amp; 근육 영향</strong>: 천장관절(장골-천골) · 치골결합 · 고관절. 기립위에서는 햄스트링·내전근·둔근·장요근이 천골에 대한 장골 움직임에 영향, 좌위에서는 복직근·요방형근·요장늑근이 영향.</li>
@@ -2190,13 +2230,7 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 <div class="card-body">
 <div class="exam-box">
 <div class="exam-box-title">🔥 교수님 강조 핵심 (요추·천골 짝운동 · 움직임 검사 3유형 · X-ray 정상치):</div>
-<p>· <strong>요추 만곡과 부하</strong>: 전만(lordosis)이 정상. <strong>과소전만(후방경사·일자허리) 시 추간판에 무게 지지</strong> → 디스크 탈출/협착 진행 / 천골기저부 각도↑(전방경사) 시 후관절 지지↑. (척추 굴곡 75%가 요추에서 발생, 첫 60° 요추 + 다음 30° 요천추부).<br/>
-· <strong>중위 vs 비중위 역학</strong>: <strong>Type I (중위역학)</strong> = 중립 상태에서 측굴 시 <strong>측굴과 회전이 반대 방향</strong>(셋 이상 분절, 측만/요추·천골 정상 짝운동: 천골 전방점두↔요추 신전) / <strong>Type II (비중위역학)</strong> = 굴곡·신전 상태에서 <strong>측굴과 회전이 같은 방향</strong>(단일 분절, 주로 T12-L1 또는 L4-5).<br/>
-· <strong>움직임 검사 (요추·흉추 동일 적용!) ★★</strong>:<br/>
-  - <strong>신전에서 횡돌기 돌출, 굴곡에서 소실 → Type II 굴곡변위</strong> (신전 상태에서 교정!)<br/>
-  - <strong>굴곡에서 횡돌기 돌출, 신전에서 소실 → Type II 신전변위</strong> (굴곡 상태에서 교정!)<br/>
-  - <strong>셋 이상 분절 횡돌기 돌출 → Type I 중립성 기능장애</strong>.<br/>
-· <strong>Cobb's angle (척추측만증, 수업 확인)</strong>: &lt;10° 정상 / 10~20° 추나·운동 / 20~40°(성장기) 보조기+추나 / <strong>≥40° 수술 고려</strong>.</p>
+<div class="table-wrap"><table class="tbl"><thead><tr><th style="width:25%;">요추 진단 핵심</th><th>역학 · 움직임 검사 · 측만</th></tr></thead><tbody><tr><td><strong>요추 만곡과 부하</strong></td><td>전만(lordosis)이 정상. <strong>과소전만(후방경사·일자허리) 시 추간판에 무게 지지</strong> → 디스크 탈출/협착 진행 / 천골기저부 각도↑(전방경사) 시 후관절 지지↑. (척추 굴곡 75%가 요추에서 발생, 첫 60° 요추 + 다음 30° 요천추부).</td></tr><tr><td><strong>중위 vs 비중위 역학</strong></td><td><strong>Type I (중위역학)</strong> = 중립 상태에서 측굴 시 <strong>측굴과 회전이 반대 방향</strong>(셋 이상 분절, 측만/요추·천골 정상 짝운동: 천골 전방점두↔요추 신전) / <strong>Type II (비중위역학)</strong> = 굴곡·신전 상태에서 <strong>측굴과 회전이 같은 방향</strong>(단일 분절, 주로 T12-L1 또는 L4-5).</td></tr><tr><td colspan="2" style="background:var(--panel);font-weight:700;"><strong>움직임 검사 (요추·흉추 동일 적용!) ★★</strong>:</td></tr><tr><td><strong>↳ 움직임 소견</strong></td><td><strong>신전에서 횡돌기 돌출, 굴곡에서 소실 → Type II 굴곡변위</strong> (신전 상태에서 교정!)</td></tr><tr><td><strong>↳ 움직임 소견</strong></td><td><strong>굴곡에서 횡돌기 돌출, 신전에서 소실 → Type II 신전변위</strong> (굴곡 상태에서 교정!)</td></tr><tr><td><strong>↳ 움직임 소견</strong></td><td><strong>셋 이상 분절 횡돌기 돌출 → Type I 중립성 기능장애</strong>.</td></tr><tr><td><strong>Cobb's angle (척추측만증, 수업 확인)</strong></td><td>&lt;10° 정상 / 10~20° 추나·운동 / 20~40°(성장기) 보조기+추나 / <strong>≥40° 수술 고려</strong>.</td></tr></tbody></table></div>
 </div>
 <div class="table-wrap"><table class="tbl">
 <thead><tr><th>X-ray 계측법 (요추부 8종)</th><th>계측 기준 &amp; 정상 소견</th><th>이상 소견 및 임상 의의</th></tr></thead>
@@ -2475,7 +2509,7 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 <div class="card-body">
 <div class="exam-box">
 <div class="exam-box-title">🔥 교수님 강조 핵심 (고관절 앙와위 가동기법 · 족근중족관절 제2중족골 중심):</div>
-<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:27%;">구분 · 항목</th><th>핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>고관절 각도</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k"><strong>대퇴골 경간각</strong></th><td class="sub-v">신생아 150° → <strong>성인 128°~135°</strong> (줄면 내반고 Coxa vara, 커지면 외반고 Coxa valga)</td></tr><tr><th class="sub-k"><strong>전염각</strong></th><td class="sub-v">신생아 30~40° → <strong>성인 15° 내외</strong>(여성이 더 큼). (참고 빨간색: 정상 Q-angle 10~15° · 거위발 건=봉공근+박근+반건양근 · 슬관절 <strong>나사회전운동</strong>=굴곡 시 경골 내회전, 신전 시 경골 외회전).</td></tr></tbody></table></td></tr><tr><td><strong>★앙와위 고관절 관절가동기법</strong></td><td><strong>① 관절놀이기법</strong>(1단계 슬부 의사 어깨 걸고 대퇴 전측 깍지→<strong>하방 견인</strong> / 2단계 슬부 목 위 걸고 대퇴 내측 깍지→<strong>외방 견인</strong>) → <strong>② 관절순기법</strong>(내측 상지·체간으로 굴슬·굴고관절 장악 + 외방수 장근부로 대전자 측면 지그시 축 방향 압박하며 전후·상하·내외전·내외회전 가동).</td></tr><tr><td><strong>★앙와위 족근중족관절 관절가동기법 (발목 염좌 환자 다용)</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v" colspan="2">1단계 전후 활주</td></tr><tr><th class="sub-k">2단계 내·외회전(설상·입방골 고정, 중족골 가동)</th><td class="sub-v">3단계 중족골간 전후 활주(<strong>제2중족골이 중심 고정축!</strong> 2고정-1가동, 2고정-3가동, 3고정-4가동, 4고정-5가동) → 4단계 회전(손끝~팔꿈치 전체 <strong>long lever</strong> 기법).</td></tr></tbody></table></td></tr></tbody></table></div>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:27%;">구분 · 항목</th><th>핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>고관절 각도</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k"><strong>대퇴골 경간각</strong></th><td class="sub-v">신생아 150° → <strong>성인 128°~135°</strong> (줄면 내반고 Coxa vara, 커지면 외반고 Coxa valga)</td></tr><tr><th class="sub-k"><strong>전염각</strong></th><td class="sub-v">신생아 30~40° → <strong>성인 15° 내외</strong>(여성이 더 큼). (참고 빨간색: 정상 Q-angle 10~15° · 거위발 건=봉공근+박근+반건양근 · 슬관절 <strong>나사회전운동</strong>=굴곡 시 경골 내회전, 신전 시 경골 외회전).</td></tr></tbody></table></td></tr><tr><td><strong>★앙와위 고관절 관절가동기법</strong></td><td><strong>① 관절놀이기법</strong>(1단계 슬부 의사 어깨 걸고 대퇴 전측 깍지→<strong>하방 견인</strong> / 2단계 슬부 목 위 걸고 대퇴 내측 깍지→<strong>외방 견인</strong>) → <strong>② 관절순기법</strong>(내측 상지·체간으로 굴슬·굴고관절 장악 + 외방수 장근부로 대전자 측면 지그시 축 방향 압박하며 전후·상하·내외전·내외회전 가동).</td></tr><tr><td><strong>★앙와위 족근중족관절 관절가동기법 (발목 염좌 환자 다용)</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v" colspan="2">1단계 전후 활주</td></tr><tr><th class="sub-k">2단계</th><td class="sub-v">내·외회전 (설상·입방골 고정, 중족골 가동)</td></tr><tr><th class="sub-k">3단계</th><td class="sub-v">중족골간 전후 활주 (<strong>제2중족골이 중심 고정축!</strong> 2고정-1가동, 2고정-3가동, 3고정-4가동, 4고정-5가동)</td></tr><tr><th class="sub-k">4단계</th><td class="sub-v">회전 (손끝~팔꿈치 전체 <strong>long lever</strong> 기법)</td></tr></tbody></table></td></tr></tbody></table></div>
 </div>
 <ul class="bullet">
 <li><strong>참고 빨간색(고관절·족관절 근육/운동)</strong>: 고관절 굴곡(장요근)·신전(대둔근)·외전(중·소둔근)·내전(내전근)·외회전(이상근)·내회전(대퇴근막장근), 굴곡 120°·신전 15°. 족관절: 체중분포(종골극 6/12 &gt; 1중족골 2/12 &gt; 외측 1/12), 경골(체중 전달) vs 비골(안정성), 족저굴곡(비복·가자미) vs 족배굴곡(전경골·장지신·장무지신), 외반(장·단비골근) vs 내반(후경골근), 거골하관절(종골 운동: 회외=내반·내전·족저굴곡 / 회내=외반·외전·족배굴곡).</li>

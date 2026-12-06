@@ -6,11 +6,11 @@
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>안이비인후과학 기말 정리본 (9~12주차)</title>
 <!-- araseo-fonts-start -->
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link id="araseo-fonts" rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.min.css"/>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap"/>
+<link crossorigin="" href="https://cdn.jsdelivr.net" rel="preconnect"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.min.css" id="araseo-fonts" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800;900&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
 <!-- araseo-fonts-end -->
 <style>
 
@@ -1327,12 +1327,18 @@ body.hdr-collapsed #hdr-collapse-fab {
   --shadow: none;
 }
 
+html {
+  font-size: 15.5px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
 body {
   font-family: var(--kr) !important;
   background: var(--bg) !important;
   color: var(--text) !important;
-  line-height: 1.78 !important;
-  letter-spacing: -0.015em !important;
+  line-height: 1.84 !important;
+  letter-spacing: 0.005em !important;
+  word-spacing: 0.02em;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1352,7 +1358,7 @@ body {
   color: var(--fg) !important;
   font-size: 1.15rem !important;
   font-weight: 800 !important;
-  letter-spacing: -0.025em !important;
+  letter-spacing: -0.01em !important;
 }
 .header-title h1::after {
   content: ".";
@@ -1468,7 +1474,7 @@ body {
   color: var(--fg) !important;
   border-radius: 2px !important;
 }
-.toc-list li a { border-radius: 2px !important; color: var(--text) !important; }
+.toc-list li a { border-radius: 2px !important; color: var(--text) !important; line-height: 1.55 !important; padding: 0.24rem 0.45rem !important; letter-spacing: 0 !important; }
 .toc-list li a:hover { background: var(--surface-hover) !important; color: var(--acc) !important; }
 
 /* Sections & Cards */
@@ -1490,7 +1496,8 @@ body {
   color: var(--fg) !important;
   font-size: 1.12rem !important;
   font-weight: 800 !important;
-  letter-spacing: -0.02em !important;
+  letter-spacing: -0.005em !important;
+  line-height: 1.48 !important;
 }
 .sec-num {
   background: transparent !important;
@@ -1513,9 +1520,21 @@ body {
   border-bottom: 1px solid var(--line) !important;
   color: var(--fg) !important;
   font-weight: 800 !important;
-  padding: 0.72rem 1.05rem !important;
+  letter-spacing: 0 !important;
+  line-height: 1.5 !important;
+  padding: 0.78rem 1.1rem !important;
 }
-.card-body { padding: 1.05rem 1.15rem !important; }
+.card-body { padding: 1.15rem 1.25rem !important; }
+.card-body p, .card-body li {
+  line-height: 1.82 !important;
+  letter-spacing: 0.005em !important;
+}
+.card-body p { margin: 0.45rem 0 0.7rem !important; }
+.card-body ul, .card-body ol {
+  margin: 0.45rem 0 0.75rem !important;
+  padding-left: 1.35rem !important;
+}
+.card-body li + li { margin-top: 0.35rem !important; }
 .text-col {
   background: var(--surface) !important;
   border: 1px solid var(--line) !important;
@@ -1536,6 +1555,16 @@ body {
 .exam-box, .warn-box, .note-box, .purple-box {
   border-radius: 2px !important;
   box-shadow: none !important;
+  padding: 0.85rem 1.05rem !important;
+  margin: 0.65rem 0 0.85rem !important;
+  line-height: 1.8 !important;
+}
+.exam-box-title, .warn-box-title, .note-box-title, .purple-box-title {
+  margin-bottom: 0.45rem !important;
+  letter-spacing: 0 !important;
+}
+.exam-box .table-wrap, .warn-box .table-wrap, .note-box .table-wrap, .purple-box .table-wrap {
+  margin: 0.5rem 0 0.2rem !important;
 }
 .exam-box {
   background: var(--acc-soft) !important;
@@ -1567,6 +1596,7 @@ body {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   max-width: 100%;
+  margin: 0.65rem 0 0.85rem !important;
   border-radius: 2px !important;
   border: 1px solid var(--line) !important;
 }
@@ -1574,6 +1604,9 @@ table.tbl {
   width: 100%;
   height: 1px;
   border-collapse: collapse;
+  font-size: 0.89rem !important;
+  line-height: 1.72 !important;
+  letter-spacing: 0.005em !important;
 }
 table.tbl > tbody > tr {
   height: 1px;
@@ -1584,11 +1617,15 @@ table.tbl th:not(.sub-k) {
   border-bottom: 1px solid var(--line-strong) !important;
   border-right: 1px solid var(--line) !important;
   font-weight: 800 !important;
+  padding: 0.62rem 0.82rem !important;
   white-space: normal !important;
   word-break: keep-all;
-  line-height: 1.42;
+  line-height: 1.48 !important;
+  letter-spacing: 0 !important;
 }
-table.tbl td:not(.sub-v) {
+table.tbl td:not(.sub-v):not(.has-sub-tbl) {
+  padding: 0.58rem 0.82rem !important;
+  line-height: 1.74 !important;
   border-bottom: 1px solid var(--line) !important;
   border-right: 1px solid var(--line) !important;
   word-break: keep-all;
@@ -1621,16 +1658,17 @@ table.sub-tbl {
   height: 100%;
   border-collapse: collapse;
   margin: 0;
-  font-size: 0.84rem;
+  font-size: 0.86rem !important;
+  line-height: 1.68 !important;
 }
 table.sub-tbl th.sub-k {
-  width: 6.2rem;
-  min-width: 64px;
-  max-width: 118px;
+  width: 7.4rem;
+  min-width: 76px;
+  max-width: 148px;
   background: color-mix(in srgb, var(--fg) 4.5%, transparent) !important;
   color: var(--fg) !important;
   font-weight: 700 !important;
-  padding: 0.36rem 0.55rem !important;
+  padding: 0.46rem 0.66rem !important;
   border-bottom: 1px solid var(--line) !important;
   border-right: 1px solid var(--line) !important;
   text-align: left;
@@ -1638,13 +1676,14 @@ table.sub-tbl th.sub-k {
   white-space: normal !important;
   word-break: keep-all;
   overflow-wrap: break-word;
-  line-height: 1.45;
+  line-height: 1.52 !important;
 }
 table.sub-tbl td.sub-v {
-  padding: 0.36rem 0.58rem !important;
+  padding: 0.46rem 0.72rem !important;
   border-bottom: 1px solid var(--line) !important;
   border-right: none !important;
   vertical-align: top;
+  line-height: 1.7 !important;
   word-break: keep-all;
   overflow-wrap: break-word;
 }
@@ -1655,15 +1694,16 @@ table.sub-tbl tr:last-child td.sub-v {
 table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 
 @media (max-width: 768px) {
-  .card-body { padding: 0.72rem 0.65rem !important; }
+  html { font-size: 14.5px; }
+  .card-body { padding: 0.82rem 0.75rem !important; }
   .section-body { padding: 0.75rem 0 !important; }
-  table.tbl { font-size: 0.8rem !important; line-height: 1.55 !important; }
+  table.tbl { font-size: 0.83rem !important; line-height: 1.64 !important; }
   table.tbl th:not(.sub-k),
-  table.tbl td:not(.sub-v):not(.has-sub-tbl) { padding: 0.42rem 0.48rem !important; }
+  table.tbl td:not(.sub-v):not(.has-sub-tbl) { padding: 0.48rem 0.56rem !important; }
   td.tbl-group { min-width: 56px; }
-  table.sub-tbl { font-size: 0.79rem; }
-  table.sub-tbl th.sub-k { width: 5.2rem; min-width: 56px; max-width: 92px; padding: 0.3rem 0.42rem !important; }
-  table.sub-tbl td.sub-v { padding: 0.3rem 0.46rem !important; }
+  table.sub-tbl { font-size: 0.81rem !important; line-height: 1.6 !important; }
+  table.sub-tbl th.sub-k { width: 5.8rem; min-width: 62px; max-width: 108px; padding: 0.34rem 0.48rem !important; }
+  table.sub-tbl td.sub-v { padding: 0.34rem 0.52rem !important; }
 }
 @media (max-width: 640px) {
   table.sub-tbl {
@@ -1739,6 +1779,9 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
   background: var(--panel) !important;
   color: var(--fg) !important;
   border: 1px solid var(--line-strong) !important;
+  padding: 0.1rem 0.42rem !important;
+  margin: 0.1rem 0.15rem !important;
+  line-height: 1.45 !important;
   white-space: normal;
   word-break: keep-all;
   max-width: 100%;
@@ -2316,8 +2359,7 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 <div class="card-body">
 <div class="exam-box">
 <div class="exam-box-title">🎯 부비동 위치별 두통 · 안면통 감별 (시험 다빈도!):</div>
-<p>· <strong>두통 위치(표)</strong>: <strong>접형동·후사골동</strong> → 양 측두골·두정부 누르는 둔통(눈 후방 심한 통증) / <strong>전사골동·전두동</strong> → 미간·내안각 통증 / <strong>상악동</strong> → 협부·윗어금니 치통(기침·머리 움직일 때 악화) / <strong>전두동염</strong> → 전두통(아침 기상 시 시작~정오 최대, 오후 소실).<br/>
-· <strong>연관통</strong>: 중비갑개 앞쪽 자극(삼차신경 제1지→전두부·눈 내외·코 외측) vs 뒤쪽 자극(제2지→협부·측두부).</p>
+<div class="table-wrap"><table class="tbl"><thead><tr><th style="width:24%;">부비동 위치</th><th>두통 · 연관통 양상</th></tr></thead><tbody><tr><td><strong>접형동·후사골동</strong></td><td>양 측두골·두정부 누르는 둔통(눈 후방 심한 통증)</td></tr><tr><td><strong>전사골동·전두동</strong></td><td>미간·내안각 통증</td></tr><tr><td><strong>상악동</strong></td><td>협부·윗어금니 치통(기침·머리 움직일 때 악화)</td></tr><tr><td><strong>전두동염</strong></td><td>전두통(아침 기상 시 시작~정오 최대, 오후 소실)</td></tr><tr><td><strong>연관통</strong></td><td>중비갑개 앞쪽 자극(삼차신경 제1지→전두부·눈 내외·코 외측) vs 뒤쪽 자극(제2지→협부·측두부).</td></tr></tbody></table></div>
 </div>
 <div class="table-wrap" style="margin-top:6px;"><table class="tbl">
 <thead><tr><th>증상</th><th>서양의학 병태생리 · 감별 포인트</th><th>한의학 분류 및 핵심 감별</th></tr></thead>
@@ -2426,8 +2468,8 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 <div class="table-wrap" style="margin-top:6px;"><table class="tbl">
 <thead><tr><th>비강 질환</th><th>임상 핵심 · 감별 포인트</th><th>한의학 변증 및 치료 (증상·설맥·치법·처방)</th></tr></thead>
 <tbody>
-<tr><td><strong>1. 비절(鼻癤/鼻瘡(비창))</strong></td><td>비전정 모낭의 국소 화농성 감염(코 파기·코털 뽑기). 건조·속립상 농포·동통·국소발열</td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">① <strong>肺熱(폐열)</strong>(초기건조·홍종)</th><td class="sub-v"><span class="rx-pill">黃芩湯(황금탕)·洗肺散(세폐산)·四白散(사백산)</span> 가감</td></tr><tr><th class="sub-k">② <strong>血熱/胃熱(혈열/위열)</strong>(터진 출혈성)</th><td class="sub-v"><span class="rx-pill">生地黃四物湯(생지황사물탕)</span> 가미</td></tr><tr><th class="sub-k">③ <strong>肺腎陰虛(폐신음허)</strong>(만성 후기)</th><td class="sub-v"><span class="rx-pill">六味地黃湯(육미지황탕)</span> 가 맥문동</td></tr></tbody></table></td></tr>
-<tr><td><strong>2. 鼻疔(비정)</strong></td><td>비절 악화·혈관내 파급(봉와직염 유사·<strong>전신 오한발열·두통</strong>). <strong>양 구각-미간 '안면위험삼각'</strong> 정맥(안각정맥→상안정맥→해면정맥동) 역행 감염 주의 → <strong>압출 금지!</strong> 8~9일 방치 시 疔瘡走黃(정창주황: 패혈증)</td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">① <strong>風熱外襲·火毒上攻(풍열외습·화독상공)</strong>(성농기)</th><td class="sub-v"><span class="rx-pill">仙方活命飮(선방활명음)·五味消毒飮(오미소독음)·黃連解毒湯(황련해독탕)</span></td></tr><tr><th class="sub-k">② <strong>火毒入營(화독입영)</strong></th><td class="sub-v"><span class="rx-pill">犀角地黃湯合黃連解毒湯(서각지황탕합황련해독탕)</span></td></tr><tr><td class="sub-v" colspan="2">외치 玉露膏(옥로고)·金黃散(금황산)</td></tr></tbody></table></td></tr>
+<tr><td><strong>1. 비절(鼻癤/鼻瘡(비창))</strong></td><td>비전정 모낭의 국소 화농성 감염(코 파기·코털 뽑기). 건조·속립상 농포·동통·국소발열</td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">① <strong>肺熱(폐열)</strong>(초기건조·홍종)</th><td class="sub-v"><span class="rx-pill">黃芩湯(황금탕)·洗肺散(세폐산)·四白散(사백산)</span> 가감</td></tr><tr><th class="sub-k">② <strong>血熱/胃熱(혈열/위열)</strong></th><td class="sub-v"><em>(터진 출혈성)</em> · <span class="rx-pill">生地黃四物湯(생지황사물탕)</span> 가미</td></tr><tr><th class="sub-k">③ <strong>肺腎陰虛(폐신음허)</strong>(만성 후기)</th><td class="sub-v"><span class="rx-pill">六味地黃湯(육미지황탕)</span> 가 맥문동</td></tr></tbody></table></td></tr>
+<tr><td><strong>2. 鼻疔(비정)</strong></td><td>비절 악화·혈관내 파급(봉와직염 유사·<strong>전신 오한발열·두통</strong>). <strong>양 구각-미간 '안면위험삼각'</strong> 정맥(안각정맥→상안정맥→해면정맥동) 역행 감염 주의 → <strong>압출 금지!</strong> 8~9일 방치 시 疔瘡走黃(정창주황: 패혈증)</td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">① <strong>風熱外襲·火毒上攻(풍열외습·화독상공)</strong></th><td class="sub-v"><em>(성농기)</em> · <span class="rx-pill">仙方活命飮(선방활명음)·五味消毒飮(오미소독음)·黃連解毒湯(황련해독탕)</span></td></tr><tr><th class="sub-k">② <strong>火毒入營(화독입영)</strong></th><td class="sub-v"><span class="rx-pill">犀角地黃湯合黃連解毒湯(서각지황탕합황련해독탕)</span></td></tr><tr><td class="sub-v" colspan="2">외치 玉露膏(옥로고)·金黃散(금황산)</td></tr></tbody></table></td></tr>
 <tr><td><strong>3. 비내용종(鼻息肉)</strong></td><td>만성 염증/알레르기로 <strong>중비도(사골동·상악동 개구부)</strong> 호발, 석류 모양 반투명 종물. 대개 <strong>양측성(편측 시 악성종양/반전성 유두종 감별!)</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">기본방</th><td class="sub-v"><span class="rx-pill">蒼耳子散(창이자산)</span>.</td></tr><tr><th class="sub-k">① 肺氣虛寒(폐기허한: 청체·허약)</th><td class="sub-v">창이자산(蒼耳子散)합 <span class="rx-pill">辛夷淸肺飮(신이청폐음)·溫肺止流丹(온폐지류단)</span></td></tr><tr><th class="sub-k">② 肺經熱盛(폐경열성: 건조·가피·어혈)</th><td class="sub-v">창이자산(蒼耳子散)합 <span class="rx-pill">桃紅四物湯(도홍사물탕)·荊芥連翹湯(형개연교탕)</span></td></tr><tr><th class="sub-k">③ 脾胃濕熱·食積熱痰(비위습열·식적열담)</th><td class="sub-v"><span class="rx-pill">星香湯(성향탕)·蠲金散(견금산)</span></td></tr><tr><td class="sub-v" colspan="2">외치 瓜丁散(과정산)·辛夷膏(신이고)</td></tr></tbody></table></td></tr>
 <tr><td><strong>4. 鼻腔異物(비강이물)</strong></td><td><strong>소아 편측성 악취 농성 비루 + 비폐색</strong> → 이물 강력 의심!</td><td>작은 이물 성인은 通關散(통관산) 재채기 배출(<strong>소아는 흡인 위험 금기!</strong>), 윤활유 후 건측 지압, 겸자 제거</td></tr>
 </tbody>
