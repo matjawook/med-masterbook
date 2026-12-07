@@ -6,7 +6,7 @@
 - **주관 에이전트 (Primary Lead)**: **Claude Code** (HTML 편집·기출/야마 반영·검증·자동 배포 총괄) / 보조: Gemini Web(PDF 추출), Antigravity(폴백·Drive·브라우저)
 - **레포지토리**: `c:\Users\wongu\Documents\kmed-masterbook` (`origin/main` = `https://github.com/matjawook/med-masterbook.git`)
 - **라이브 포털**: `https://matjawook.github.io/med-masterbook/`
-- **검증 상태**: `python verify.py` → `13/13 [PASS]` (`index.html` + 12과목)
+- **검증 상태**: `python verify.py` → `15/15 [PASS]` (`index.html` + 14과목)
 - **공유 Drive 루트**: `kmed-sync/` (`https://drive.google.com/drive/folders/1ufzkkeoP7GvLNd6fHP2QEi3hSfC1_Cve`)
   - `kmed-sync/editable/` (`1CnDATjsDuQeKfaNyHPpLiuam5024GCd7`): `gemini_edit/` 12과목 경량 HTML 최신본
   - `kmed-sync/inbox/` (`1zOJ3-B89WqoWX_qPpeSiOvoVC1XqxvOc`): 외부 챗(AI Studio / Gemini / Claude)이 수정한 HTML 및 작업 보고서(`.md`) 업로드 위치
@@ -14,7 +14,7 @@
   - `CLAUDE.md` Drive ID: `1ow_2zdT56ZKS3GjvbUyGePJLdq4z7en9` / `STATE.md` Drive ID: `1XS99nH_v7LoFcZrwxTpHM84tSa6Cz2bF`
 
 ## 2. 확정된 결정 사항 (Do Not Revert)
-1. **대상 12과목만 유지**: 피부외과학·약침학·비계내과학·신계내과학·폐계내과학·방사선학 6과목은 의도적 제외.
+1. **대상 14과목 유지 (제외 4과목)**: 기존 12과목 + 기출 전용 2과목(`비계내과학`, `약침학`). 피부외과학·신계내과학·폐계내과학·방사선학 4과목은 제외 유지.
 2. **스토리지 키 불변**: 모든 과목 `STORE_KEY` 고유값 및 `침구의학김` `LS_PFX = "acu_kim_fc_"` 절대 유지.
 3. **한자 한글 병기 의무**: HTML 본문 및 JS 문자열 내 모든 한자는 괄호 한글 독음 병기 필수 (`verify.py` 자동 검사).
 4. **침구의학김 표·플래시카드 보호**:
@@ -23,7 +23,8 @@
 5. **경량 편집 파이프라인**: 대용량 base64 HTML은 반드시 `gemini_sync.py pack` → 경량 HTML 편집 → `gemini_sync.py unpack` → `verify.py` → `gemini_sync.py deploy` 순으로 반영.
 
 ## 3. 최근 변경 이력
-- `(이번 커밋)` — 12과목 뒤로가기 스크롤 복원(`nav-history-fix v1`) + 문지르기 지우개(선·형광펜·텍스트메모, ↩️ 되돌리기) 추가, `침구의학김` 브라우저 저장 메모 43개를 `DEFAULT_MEMOS`에 병합(`122 → 145개`, `shared/REPORTS/TASK_20261207_NAV_ERASER_MEMOS.md`)
+- `(이번 커밋)` — 12과목 마스터북 확인문제 전면 제거 → 3-2 기말 선별 실제 기출 세부챕터별 삽입 + 누락 야마/기출 개념 보강(`♥`) + `비계내과학`(76문항)·`약침학`(89문항) 기출 전용 페이지 추가 (`15/15 [PASS]`, `DEC-008`)
+- `(이전 커밋)` — 12과목 뒤로가기 스크롤 복원(`nav-history-fix v1`) + 문지르기 지우개(선·형광펜·텍스트메모, ↩️ 되돌리기) 추가, `침구의학김` 브라우저 저장 메모 43개를 `DEFAULT_MEMOS`에 병합(`122 → 145개`, `shared/REPORTS/TASK_20261207_NAV_ERASER_MEMOS.md`)
 - `4fcbbdf` — 포털 `index.html` 히어로 마스코트 이미지 교체 (산타 페페 → 새 페페 PNG, base64 인라인 유지, `shared/REPORTS/TASK_20261207_PORTAL_HERO_IMG.md`)
 - `1fab0a9` — 프로젝트 주관(Primary Lead)을 Claude Code로 공식 이관, `CLAUDE.md` 자동 배포 기본 파이프라인 고정 (`DEC-007`)
 - `ec5848f` — `침구의학김` 플래시카드 출제예고(`hot: true`) Gemini 야마 104p 대조 기반 재선별 반영 (`145 → 65개`, `shared/REPORTS/TASK_20261207_ACU_KIM_HOT.md`)

@@ -1240,6 +1240,10 @@ body.hdr-collapsed #hdr-collapse-fab {
   [data-theme="dark"] .quiz-feedback.pass { background: #052e16; }
   [data-theme="dark"] .quiz-feedback.fail { background: #450a0a; }
 
+
+/* readability-tuning */
+.quiz-stem, .quiz-opt, .quiz-feedback { line-height: 1.72; letter-spacing: 0.004em; word-break: keep-all; }
+body { letter-spacing: 0.003em; word-break: keep-all; }
 </style>
 <style id="fc-style">
 .fc-wrap{width:100%;font-family:inherit;color:var(--text);}
@@ -2133,7 +2137,7 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 <div class="header-title">
 <h1>침구의학(김재수) 기말 정리본</h1>
 <span class="badge-scope badge-sub">9~14주차 빨간색·출제예고 초압축</span>
-<span class="badge-scope badge-exam">서포트 기출 20 + 확인 8 = 28문항 즉시채점</span>
+<span class="badge-scope badge-exam">3-2 기말 기출 1문항 즉시채점</span>
 <span class="badge-scope badge-teal">상황→병증·혈자리 172장 · 도판 12종</span>
 </div>
 <div class="header-controls">
@@ -2180,15 +2184,15 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 <div class="quiz-toolbar quiz-global-bar" id="quiz-summary-bar">
 <div class="quiz-score-box">
 <span>현재 점수</span>
-<span class="quiz-score-num" id="quizScoreBadge">0 / 28</span>
-<span id="quizSolvedBadge" style="font-size:0.86rem;opacity:0.85;">채점 완료: 0 / 28</span>
+<span class="quiz-score-num" id="quizScoreBadge">0 / 1</span>
+<span id="quizSolvedBadge" style="font-size:0.86rem;opacity:0.85;">채점 완료: 0 / 1</span>
 </div>
 <div class="quiz-toolbar-btns">
 <button class="quiz-btn primary" onclick="gradeAllQuizzes()" type="button">🎯 전체 채점하기</button>
 <button class="quiz-btn" onclick="revealAllQuizExplanations()" type="button">📖 전체 정답·해설 보기</button>
 <button class="quiz-btn" onclick="resetAllQuizzes()" type="button">🔄 전체 초기화</button>
 </div>
-<div class="quiz-jump-row"><span class="quiz-jump-label">📍 22학번 서포트 1·2차 기출 20문항 + 11~14주 출제예고 8문항 바로가기:</span><a class="quiz-jump-pill" href="#subquiz-c1-ped-neuro">9주 서포트1차 (10) ↓</a><a class="quiz-jump-pill" href="#subquiz-c2-gyn-tx">10주 서포트2차 (10) ↓</a><a class="quiz-jump-pill" href="#subquiz-c3-psy-acup">11주 출제예고 (2) ↓</a><a class="quiz-jump-pill" href="#subquiz-c4-resp">12주 출제예고 (2) ↓</a><a class="quiz-jump-pill" href="#subquiz-c5-gi-acup">13주 출제예고 (2) ↓</a><a class="quiz-jump-pill" href="#subquiz-c6-neuro-spine">14주 출제예고 (2) ↓</a></div>
+<div class="quiz-jump-row"><span class="quiz-jump-label">📍 세부챕터별 기말 기출 바로가기 (1문항):</span><a class="quiz-jump-pill" href="#subquiz-c5-gi-acup">5-2. 13주차 한방 소화기 (呑酸·口苦症) (1) ↓</a></div>
 </div>
 <section class="section-block" id="sec-fc">
   <div class="section-header" onclick="toggleSection(this)">
@@ -2452,197 +2456,7 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 </table></div>
 </div>
 </div>
-<div class="card chapter-quiz-card" data-exam="true" id="subquiz-c1-ped-neuro"><div class="card-header"><span>📝 22학번 서포트 1차 기출 · 침구의학(김) 소아 파트 (10문항)</span><div class="tag-group"><span class="tag tag-exam">기출·출제예고 · 즉시채점</span></div></div><div class="card-body"><div class="quiz-card" data-qid="ak1" data-type="saq" id="quiz-ak1">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">서포트 1차 Q1</span>
-<span class="quiz-type-badge">서술·혈자리(한자) 자가채점</span>
-<span class="quiz-status-pill" id="status-ak1">미채점</span>
-</div>
-<a class="exam-q-jump" href="#c1-ped-intro">9주차 소아 4대 증상 ↗</a>
-</div>
-<div class="quiz-stem">소아를 관찰할 때 주의를 가지고 관찰해야 하는 4대 증상을 記(기)하시오.</div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-exp-one" data-qid="ak1" type="button">📖 모범답안·한자 보기</button>
-<button class="quiz-btn btn-self-grade" data-qid="ak1" data-self="correct" type="button">✅ 맞았음</button>
-<button class="quiz-btn btn-self-grade" data-qid="ak1" data-self="wrong" type="button">❌ 틀렸음</button>
-<button class="quiz-btn btn-reset-one" data-qid="ak1" type="button">↺ 초기화</button>
-</div>
-<div class="quiz-feedback" id="fb-ak1" style="display:none;">
-<p><strong>모범답안:</strong> <strong>① 잘 먹느냐 (식욕) · ② 잘 싸느냐 (대소변) · ③ 잘 노느냐 (활동성) · ④ 잘 자느냐 (수면)</strong></p><p>9주차 총론 강조: 아기가 사고를 당하거나 내원했을 때 이 4가지 상태를 보고 통증·이상 유무를 판단합니다.</p>
-</div>
-</div><div class="quiz-card" data-qid="ak2" data-type="saq" id="quiz-ak2">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">서포트 1차 Q2</span>
-<span class="quiz-type-badge">서술·혈자리(한자) 자가채점</span>
-<span class="quiz-status-pill" id="status-ak2">미채점</span>
-</div>
-<a class="exam-q-jump" href="#c1-ped-intro">9주차 감기 두통 혈위 ↗</a>
-</div>
-<div class="quiz-stem">2세 남아, 2일 전 소풍을 갔다 온 후에 발열과 오한이 나타났다. 특별히 극심한 두통으로 울음이 멈추지 않을 때 사용할 수 있는 혈자리를 2개 이상 쓰시오. (혈자리 한자 필수)</div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-exp-one" data-qid="ak2" type="button">📖 모범답안·한자 보기</button>
-<button class="quiz-btn btn-self-grade" data-qid="ak2" data-self="correct" type="button">✅ 맞았음</button>
-<button class="quiz-btn btn-self-grade" data-qid="ak2" data-self="wrong" type="button">❌ 틀렸음</button>
-<button class="quiz-btn btn-reset-one" data-qid="ak2" type="button">↺ 초기화</button>
-</div>
-<div class="quiz-feedback" id="fb-ak2" style="display:none;">
-<p><strong>모범답안:</strong> <strong>百會(백회), 天柱(천주), 風池(풍지)</strong> 중 2개 이상</p><p>소아 감모(感冒(감모)) 기본치료혈 중 頭痛(두통) 처방 혈위는 百會(백회)·天柱(천주)·風池(풍지)입니다.</p>
-</div>
-</div><div class="quiz-card" data-qid="ak3" data-type="saq" id="quiz-ak3">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">서포트 1차 Q3</span>
-<span class="quiz-type-badge">서술·혈자리(한자) 자가채점</span>
-<span class="quiz-status-pill" id="status-ak3">미채점</span>
-</div>
-<a class="exam-q-jump" href="#c1-ped-intro">9주차 백일해(頓咳) ↗</a>
-</div>
-<div class="quiz-stem">3세 여아, 콧물, 눈물, 가벼운 기침 등의 가벼운 감기 증상이 2주간 지속되고 발작성 기침이 발생한다. 흡기 시 쌕쌕거리는 소리가 나고 점액성 가래를 동반한다. 이 병증에 사용하는 경혈 중 12경맥에 들어가지 않는 혈명과 자침 방법을 記(기)하시오.</div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-exp-one" data-qid="ak3" type="button">📖 모범답안·한자 보기</button>
-<button class="quiz-btn btn-self-grade" data-qid="ak3" data-self="correct" type="button">✅ 맞았음</button>
-<button class="quiz-btn btn-self-grade" data-qid="ak3" data-self="wrong" type="button">❌ 틀렸음</button>
-<button class="quiz-btn btn-reset-one" data-qid="ak3" type="button">↺ 초기화</button>
-</div>
-<div class="quiz-feedback" id="fb-ak3" style="display:none;">
-<p><strong>모범답안:</strong> <strong>四縫(사봉) — 點刺出血(점자출혈)</strong></p><p>백일해(頓咳(돈해)) 기본치료혈 중 경외기혈은 <strong>四縫(사봉)</strong>이며 點刺出血(점자출혈)을 시행합니다(이외 內關(내관)·合谷(합곡)·列缺(열결)).</p>
-</div>
-</div><div class="quiz-card" data-qid="ak4" data-type="saq" id="quiz-ak4">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">서포트 1차 Q4</span>
-<span class="quiz-type-badge">서술·혈자리(한자) 자가채점</span>
-<span class="quiz-status-pill" id="status-ak4">미채점</span>
-</div>
-<a class="exam-q-jump" href="#c1-ped-intro">9주차 급성 편도선염 ↗</a>
-</div>
-<div class="quiz-stem">인후부 종통, 오한 발열, 편도선 충혈 및 종대가 나타날 때, 點刺出血(점자출혈)하는 경혈을 記(기)하시오.</div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-exp-one" data-qid="ak4" type="button">📖 모범답안·한자 보기</button>
-<button class="quiz-btn btn-self-grade" data-qid="ak4" data-self="correct" type="button">✅ 맞았음</button>
-<button class="quiz-btn btn-self-grade" data-qid="ak4" data-self="wrong" type="button">❌ 틀렸음</button>
-<button class="quiz-btn btn-reset-one" data-qid="ak4" type="button">↺ 초기화</button>
-</div>
-<div class="quiz-feedback" id="fb-ak4" style="display:none;">
-<p><strong>모범답안:</strong> <strong>少商(소상)</strong></p><p>급성 편도선염(乳蛾(유아)) 기본치료혈은 <strong>少商(소상)(點刺出血(점자출혈))</strong> · 合谷(합곡)(瀉法(사법)) · 天窓(천창)(瀉法(사법))입니다.</p>
-</div>
-</div><div class="quiz-card" data-qid="ak5" data-type="saq" id="quiz-ak5">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">서포트 1차 Q5</span>
-<span class="quiz-type-badge">서술·혈자리(한자) 자가채점</span>
-<span class="quiz-status-pill" id="status-ak5">미채점</span>
-</div>
-<a class="exam-q-jump" href="#c1-ped-intro">9주차 疳病(감병) ↗</a>
-</div>
-<div class="quiz-stem">形體乾枯(형체건고), 羸瘦(리수), 氣血不榮(기혈불영), 頭髮稀疏(두발희소), 精神疲憊(정신피비), 腹部脹大(복부창대), 靑筋暴露(청근폭로) 또는 흉부가 배(舟(주))처럼 들어가거나 음식이상을 특징으로 삼는 병증에 사용하는 기본 혈자리를 쓰시오. (답 3개)</div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-exp-one" data-qid="ak5" type="button">📖 모범답안·한자 보기</button>
-<button class="quiz-btn btn-self-grade" data-qid="ak5" data-self="correct" type="button">✅ 맞았음</button>
-<button class="quiz-btn btn-self-grade" data-qid="ak5" data-self="wrong" type="button">❌ 틀렸음</button>
-<button class="quiz-btn btn-reset-one" data-qid="ak5" type="button">↺ 초기화</button>
-</div>
-<div class="quiz-feedback" id="fb-ak5" style="display:none;">
-<p><strong>모범답안:</strong> <strong>下脘(하관), 足三里(족삼리), 商丘(상구)</strong></p><p>영양실조(疳病(감병))의 3대 기본 치료혈은 下脘(하관)·足三里(족삼리)·商丘(상구)입니다.</p>
-</div>
-</div><div class="quiz-card" data-qid="ak6" data-type="saq" id="quiz-ak6">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">서포트 1차 Q6</span>
-<span class="quiz-type-badge">서술·혈자리(한자) 자가채점</span>
-<span class="quiz-status-pill" id="status-ak6">미채점</span>
-</div>
-<a class="exam-q-jump" href="#c1-ped-neuro">9주차 慢脾風(만비풍) ↗</a>
-</div>
-<div class="quiz-stem">閉目搖頭(폐목요두), 面脣發靑發暗(면순발청발암), 額上出汗(액상출한), 四肢厥冷(사지궐랭), 手足微搐(수족미축), 氣弱神微(기약신미), 昏睡不語(혼수불어), 舌短聲啞(설단성아), 嘔吐淸沫(구토청말), 脈象沈細(맥상침세), 指紋隱弱不明(지문은약불명) 등의 증상이 나타난다. 이때 사용하는 근위취혈 중 督脈(독맥)에 해당하는 혈위를 모두 記(기)하시오.</div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-exp-one" data-qid="ak6" type="button">📖 모범답안·한자 보기</button>
-<button class="quiz-btn btn-self-grade" data-qid="ak6" data-self="correct" type="button">✅ 맞았음</button>
-<button class="quiz-btn btn-self-grade" data-qid="ak6" data-self="wrong" type="button">❌ 틀렸음</button>
-<button class="quiz-btn btn-reset-one" data-qid="ak6" type="button">↺ 초기화</button>
-</div>
-<div class="quiz-feedback" id="fb-ak6" style="display:none;">
-<p><strong>모범답안:</strong> <strong>百會(백회), 上星(상성), 大椎(대추), 人中(인중)(= 水溝(수구))</strong></p><p>慢脾風(만비풍) 근위취혈은 百會(백회)·上星(상성)·大椎(대추)·人中(인중)·脾兪(비수)·耳門(이문)이며, 이 중 督脈(독맥) 혈위는 百會(백회)·上星(상성)·大椎(대추)·人中(인중)입니다.</p>
-</div>
-</div><div class="quiz-card" data-qid="ak7" data-type="saq" id="quiz-ak7">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">서포트 1차 Q7</span>
-<span class="quiz-type-badge">서술·혈자리(한자) 자가채점</span>
-<span class="quiz-status-pill" id="status-ak7">미채점</span>
-</div>
-<a class="exam-q-jump" href="#c1-ped-neuro">9주차 야뇨증 ↗</a>
-</div>
-<div class="quiz-stem">야뇨증 기본 치료혈 중 원위 취혈 혈자리를 記(기)하시오.</div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-exp-one" data-qid="ak7" type="button">📖 모범답안·한자 보기</button>
-<button class="quiz-btn btn-self-grade" data-qid="ak7" data-self="correct" type="button">✅ 맞았음</button>
-<button class="quiz-btn btn-self-grade" data-qid="ak7" data-self="wrong" type="button">❌ 틀렸음</button>
-<button class="quiz-btn btn-reset-one" data-qid="ak7" type="button">↺ 초기화</button>
-</div>
-<div class="quiz-feedback" id="fb-ak7" style="display:none;">
-<p><strong>모범답안:</strong> <strong>足三里(족삼리), 三陰交(삼음교), 太谿(태계), 太淵(태연)</strong></p><p>야뇨증 근위취혈은 關元(관원)·中極(중극)·氣海(기해)·腎兪(신수)·膀胱兪(방광수), 원위취혈은 足三里(족삼리)·三陰交(삼음교)·太谿(태계)·太淵(태연)입니다.</p>
-</div>
-</div><div class="quiz-card" data-qid="ak8" data-type="saq" id="quiz-ak8">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">서포트 1차 Q8</span>
-<span class="quiz-type-badge">서술·혈자리(한자) 자가채점</span>
-<span class="quiz-status-pill" id="status-ak8">미채점</span>
-</div>
-<a class="exam-q-jump" href="#c1-ped-neuro">9주차 夜啼(야제) 심열 ↗</a>
-</div>
-<div class="quiz-stem">5살 남아가 밤에 잠을 자지 못하는 증상으로 내원했다. 울며, 안색이 붉고 소변도 붉으며, 口中(구중)이 熱(열)하고, 복부가 溫暖(온난)하며 혹은 汗出(한출)하고, 몸을 뒤로 젖히면서 울며, 자정 이전에 우는 경우가 많다. 이 증상에 자침하는 혈자리 중 대장경에 속하는 혈자리를 記(기)하시오.</div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-exp-one" data-qid="ak8" type="button">📖 모범답안·한자 보기</button>
-<button class="quiz-btn btn-self-grade" data-qid="ak8" data-self="correct" type="button">✅ 맞았음</button>
-<button class="quiz-btn btn-self-grade" data-qid="ak8" data-self="wrong" type="button">❌ 틀렸음</button>
-<button class="quiz-btn btn-reset-one" data-qid="ak8" type="button">↺ 초기화</button>
-</div>
-<div class="quiz-feedback" id="fb-ak8" style="display:none;">
-<p><strong>모범답안:</strong> <strong>二間(이간), 合谷(합곡)</strong></p><p>夜啼(야제) 心熱(심열) 유형의 치료혈은 少商(소상)·少澤(소택)(출혈) 및 二間(이간)·合谷(합곡)·後谿(후계)이며, 이 중 手陽明大腸經(수양명대장경) 혈위는 二間(이간)과 合谷(합곡)입니다.</p>
-</div>
-</div><div class="quiz-card" data-qid="ak9" data-type="saq" id="quiz-ak9">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">서포트 1차 Q9</span>
-<span class="quiz-type-badge">서술·혈자리(한자) 자가채점</span>
-<span class="quiz-status-pill" id="status-ak9">미채점</span>
-</div>
-<a class="exam-q-jump" href="#c1-ped-neuro">9주차 解顱(해로) ↗</a>
-</div>
-<div class="quiz-stem">解顱(해로)에 사용하는 기본 혈자리를 記(기)하시오. (한자로 기하시오)</div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-exp-one" data-qid="ak9" type="button">📖 모범답안·한자 보기</button>
-<button class="quiz-btn btn-self-grade" data-qid="ak9" data-self="correct" type="button">✅ 맞았음</button>
-<button class="quiz-btn btn-self-grade" data-qid="ak9" data-self="wrong" type="button">❌ 틀렸음</button>
-<button class="quiz-btn btn-reset-one" data-qid="ak9" type="button">↺ 초기화</button>
-</div>
-<div class="quiz-feedback" id="fb-ak9" style="display:none;">
-<p><strong>모범답안:</strong> <strong>臍上下 各 五分 二穴(제상하 각 오분 이혈)</strong> <em>(各 灸 三壯(각 구 삼장))</em></p><p>대천문 폐쇄 지연(解顱(해로))은 腎氣不盛(신기불성)·腦髓不足(뇌수부족)에 기인하며, 배꼽 상하 5푼 두 혈자리에 각 뜸 3장을 뜹니다.</p>
-</div>
-</div><div class="quiz-card" data-qid="ak10" data-type="saq" id="quiz-ak10">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">서포트 1차 Q10</span>
-<span class="quiz-type-badge">서술·혈자리(한자) 자가채점</span>
-<span class="quiz-status-pill" id="status-ak10">미채점</span>
-</div>
-<a class="exam-q-jump" href="#c1-ped-neuro">9주차 아토피 금기 ↗</a>
-</div>
-<div class="quiz-stem">아토피 피부염의 금기 사항으로 절대 섭취하지 말아야 하는 성분의 이름을 記(기)하시오.</div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-exp-one" data-qid="ak10" type="button">📖 모범답안·한자 보기</button>
-<button class="quiz-btn btn-self-grade" data-qid="ak10" data-self="correct" type="button">✅ 맞았음</button>
-<button class="quiz-btn btn-self-grade" data-qid="ak10" data-self="wrong" type="button">❌ 틀렸음</button>
-<button class="quiz-btn btn-reset-one" data-qid="ak10" type="button">↺ 초기화</button>
-</div>
-<div class="quiz-feedback" id="fb-ak10" style="display:none;">
-<p><strong>모범답안:</strong> <strong>트랜스지방 (trans fat)</strong></p><p>9주차 p.17 교수님 강조: 소아 피부질환은 음식과 연관이 깊어 트랜스지방 섭취를 철저히 제한해야 합니다.</p>
-</div>
-</div></div></div>
+
 </div>
 </section><section class="section-block" id="sec-ch2">
 <div class="section-header" onclick="toggleSection(this)"><span class="sec-num">02</span><h2>10주차 · 제8장 여성질환 — 복부아시 13혈 · 3대 신경 · 월경/임신/대하 (★출제예고 + 서포트 2차 10문항)</h2></div>
@@ -2814,197 +2628,7 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 </div>
 </div>
 </div>
-<div class="card chapter-quiz-card" data-exam="true" id="subquiz-c2-gyn-tx"><div class="card-header"><span>📝 22학번 서포트 2차 기출 · 침구의학(김) 부인과 파트 (10문항)</span><div class="tag-group"><span class="tag tag-exam">기출·출제예고 · 즉시채점</span></div></div><div class="card-body"><div class="quiz-card" data-qid="ak11" data-type="saq" id="quiz-ak11">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">서포트 2차 Q1</span>
-<span class="quiz-type-badge">서술·혈자리(한자) 자가채점</span>
-<span class="quiz-status-pill" id="status-ak11">미채점</span>
-</div>
-<a class="exam-q-jump" href="#c2-gyn-key">10주차 부인과 신경 ↗</a>
-</div>
-<div class="quiz-stem">부인과 질환에서 가장 중요한 신경 3가지 중 하나로 부교감신경이며 S2-4 분절에서 나오는 신경의 이름은?</div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-exp-one" data-qid="ak11" type="button">📖 모범답안·한자 보기</button>
-<button class="quiz-btn btn-self-grade" data-qid="ak11" data-self="correct" type="button">✅ 맞았음</button>
-<button class="quiz-btn btn-self-grade" data-qid="ak11" data-self="wrong" type="button">❌ 틀렸음</button>
-<button class="quiz-btn btn-reset-one" data-qid="ak11" type="button">↺ 초기화</button>
-</div>
-<div class="quiz-feedback" id="fb-ak11" style="display:none;">
-<p><strong>모범답안:</strong> <strong>골반신경 (pelvic nerve)</strong></p><p>부인과 3대 신경: ① 하복신경(hypogastric n., 교감신경 T10-L2), ② <strong>골반신경(pelvic n., 부교감신경 S2-S4 팔료혈)</strong>, ③ 음부신경(pudendal n., 체성신경).</p>
-</div>
-</div><div class="quiz-card" data-qid="ak12" data-type="saq" id="quiz-ak12">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">서포트 2차 Q2</span>
-<span class="quiz-type-badge">서술·혈자리(한자) 자가채점</span>
-<span class="quiz-status-pill" id="status-ak12">미채점</span>
-</div>
-<a class="exam-q-jump" href="#c2-gyn-key">10주차 희발월경(經遲) ↗</a>
-</div>
-<div class="quiz-stem">33세 여자, 월경이 평소 주기보다 늦게 나오는 증상으로 내원했다. 이에 활용할 수 있는 수증가감 혈자리를 모두 쓰시오.</div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-exp-one" data-qid="ak12" type="button">📖 모범답안·한자 보기</button>
-<button class="quiz-btn btn-self-grade" data-qid="ak12" data-self="correct" type="button">✅ 맞았음</button>
-<button class="quiz-btn btn-self-grade" data-qid="ak12" data-self="wrong" type="button">❌ 틀렸음</button>
-<button class="quiz-btn btn-reset-one" data-qid="ak12" type="button">↺ 초기화</button>
-</div>
-<div class="quiz-feedback" id="fb-ak12" style="display:none;">
-<p><strong>모범답안:</strong> <strong>足三里(족삼리), 公孫(공손)</strong></p><p>월경주기이상 수증가감 중 經遲(경지, 희발월경) = <strong>足三里(족삼리)·公孫(공손)</strong> (經早(경조, 빈발월경) = 血海(혈해)·行間(행간)).</p>
-</div>
-</div><div class="quiz-card" data-qid="ak13" data-type="saq" id="quiz-ak13">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">서포트 2차 Q3</span>
-<span class="quiz-type-badge">서술·혈자리(한자) 자가채점</span>
-<span class="quiz-status-pill" id="status-ak13">미채점</span>
-</div>
-<a class="exam-q-jump" href="#c2-gyn-key">10주차 漏症(루증) 비경 ↗</a>
-</div>
-<div class="quiz-stem">25세 여성 환자가 내원했다. 자궁의 출혈이 點滴(점적)하는 증상이 지속된다. 이 때 사용할 수 있는 혈자리 중 足太陰脾經(족태음비경)에 속하는 혈자리를 모두 쓰시오.</div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-exp-one" data-qid="ak13" type="button">📖 모범답안·한자 보기</button>
-<button class="quiz-btn btn-self-grade" data-qid="ak13" data-self="correct" type="button">✅ 맞았음</button>
-<button class="quiz-btn btn-self-grade" data-qid="ak13" data-self="wrong" type="button">❌ 틀렸음</button>
-<button class="quiz-btn btn-reset-one" data-qid="ak13" type="button">↺ 초기화</button>
-</div>
-<div class="quiz-feedback" id="fb-ak13" style="display:none;">
-<p><strong>모범답안:</strong> <strong>隱白(은백), 三陰交(삼음교), 地機(지기)</strong></p><p>10주차 p.8 케이스 문제 예시 그대로 출제된 문항입니다. 漏症(루증) 원위취혈(隱白(은백)·太衝(태충)·三陰交(삼음교)·地機(지기)) 중 비경 혈위는 隱白(은백)·三陰交(삼음교)·地機(지기) 3혈입니다.</p>
-</div>
-</div><div class="quiz-card" data-qid="ak14" data-type="saq" id="quiz-ak14">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">서포트 2차 Q4</span>
-<span class="quiz-type-badge">서술·혈자리(한자) 자가채점</span>
-<span class="quiz-status-pill" id="status-ak14">미채점</span>
-</div>
-<a class="exam-q-jump" href="#c2-gyn-tx">10주차 월경통 사암침 ↗</a>
-</div>
-<div class="quiz-stem">부인과 월경통 관련 질환에서 사용하는 舍岩鍼法(사암침법)을 補瀉(보사)를 구분하여 쓰시오.</div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-exp-one" data-qid="ak14" type="button">📖 모범답안·한자 보기</button>
-<button class="quiz-btn btn-self-grade" data-qid="ak14" data-self="correct" type="button">✅ 맞았음</button>
-<button class="quiz-btn btn-self-grade" data-qid="ak14" data-self="wrong" type="button">❌ 틀렸음</button>
-<button class="quiz-btn btn-reset-one" data-qid="ak14" type="button">↺ 초기화</button>
-</div>
-<div class="quiz-feedback" id="fb-ak14" style="display:none;">
-<p><strong>모범답안:</strong> <strong>小腸正格(소장정격): 足臨泣(족림읍)·後谿(후계) 補(보), 足通谷(족통곡)·前谷(전곡) 瀉(사)</strong><br/><em>(※ 脾正格(비정격) 병기 시: 大都(대도)·少府(소부) 補(보), 大敦(대돈)·隱白(은백) 瀉(사))</em></p><p>10주차 p.11 교수님 예시 문항 ★로 小腸正格(소장정격) 보·사 혈자리 출제가 직접 예고되었습니다.</p>
-</div>
-</div><div class="quiz-card" data-qid="ak15" data-type="saq" id="quiz-ak15">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">서포트 2차 Q5</span>
-<span class="quiz-type-badge">서술·혈자리(한자) 자가채점</span>
-<span class="quiz-status-pill" id="status-ak15">미채점</span>
-</div>
-<a class="exam-q-jump" href="#c2-gyn-tx">10주차 帶下(대하) ↗</a>
-</div>
-<div class="quiz-stem">34세 여성이 성관계 후 심해진 다량의 황록색 거품 섞인 대하와 생선 비린내 같은 심한 악취를 호소하며 내원하였으며, 배뇨 시 따가움과 외음부 소양감이 동반되며, 질 점막과 자궁경부에 붉은 점상 출혈(딸기 모양 경부)이 확인된다. 이 때 사용할 수 있는 기본 치료 혈을 쓰시오.</div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-exp-one" data-qid="ak15" type="button">📖 모범답안·한자 보기</button>
-<button class="quiz-btn btn-self-grade" data-qid="ak15" data-self="correct" type="button">✅ 맞았음</button>
-<button class="quiz-btn btn-self-grade" data-qid="ak15" data-self="wrong" type="button">❌ 틀렸음</button>
-<button class="quiz-btn btn-reset-one" data-qid="ak15" type="button">↺ 초기화</button>
-</div>
-<div class="quiz-feedback" id="fb-ak15" style="display:none;">
-<p><strong>모범답안:</strong> <strong>帶脈(대맥), 氣海(기해), 白環兪(백환수), 三陰交(삼음교)</strong></p><p>트리코모나스 질염에 의한 병적 帶下(대하) 케이스로, 대하 기본치료혈 4혈(근위 帶脈(대맥)·氣海(기해)·白環兪(백환수), 원위 三陰交(삼음교))을 씁니다.</p>
-</div>
-</div><div class="quiz-card" data-qid="ak16" data-type="saq" id="quiz-ak16">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">서포트 2차 Q6</span>
-<span class="quiz-type-badge">서술·혈자리(한자) 자가채점</span>
-<span class="quiz-status-pill" id="status-ak16">미채점</span>
-</div>
-<a class="exam-q-jump" href="#c2-gyn-tx">10주차 難産(난산) ↗</a>
-</div>
-<div class="quiz-stem">難産(난산)에 활용할 수 있는 혈자리 중 足(족) 2趾(지)에 위치하고 있는 혈자리의 혈명을 쓰시오.</div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-exp-one" data-qid="ak16" type="button">📖 모범답안·한자 보기</button>
-<button class="quiz-btn btn-self-grade" data-qid="ak16" data-self="correct" type="button">✅ 맞았음</button>
-<button class="quiz-btn btn-self-grade" data-qid="ak16" data-self="wrong" type="button">❌ 틀렸음</button>
-<button class="quiz-btn btn-reset-one" data-qid="ak16" type="button">↺ 초기화</button>
-</div>
-<div class="quiz-feedback" id="fb-ak16" style="display:none;">
-<p><strong>모범답안:</strong> <strong>獨陰(독음)</strong></p><p>難産(난산) 기본혈(合谷(합곡)·三陰交(삼음교)·至陰(지음)·獨陰(독음)) 중 발 둘째발가락 원위지관절(DIP) 족저면에 위치한 경외기혈은 <strong>獨陰(독음)</strong>(동씨침 火包穴(화포혈))입니다.</p>
-</div>
-</div><div class="quiz-card" data-qid="ak17" data-type="saq" id="quiz-ak17">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">서포트 2차 Q7</span>
-<span class="quiz-type-badge">서술·혈자리(한자) 자가채점</span>
-<span class="quiz-status-pill" id="status-ak17">미채점</span>
-</div>
-<a class="exam-q-jump" href="#c2-gyn-tx">10주차 갱년기 극혈(郄穴) ↗</a>
-</div>
-<div class="quiz-stem">56세 여성이 안면 홍조, 발한, 건조, 빈뇨, 급박뇨, 퇴행성 관절통 등의 복합 증상으로 한의원에 내원했다. 이때 쓸 수 있는 기본치료 혈자리 중 郄穴(극혈)에 해당하는 혈자리를 쓰시오.</div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-exp-one" data-qid="ak17" type="button">📖 모범답안·한자 보기</button>
-<button class="quiz-btn btn-self-grade" data-qid="ak17" data-self="correct" type="button">✅ 맞았음</button>
-<button class="quiz-btn btn-self-grade" data-qid="ak17" data-self="wrong" type="button">❌ 틀렸음</button>
-<button class="quiz-btn btn-reset-one" data-qid="ak17" type="button">↺ 초기화</button>
-</div>
-<div class="quiz-feedback" id="fb-ak17" style="display:none;">
-<p><strong>모범답안:</strong> <strong>交信(교신)</strong></p><p>갱년기 장애 기본치료혈(關元(관원)·氣海(기해)·曲骨(곡골)·中脘(중완)·腎兪(신수)·風池(풍지)·印堂(인당)·足三里(족삼리)·交信(교신)·合谷(합곡)) 중 <strong>交信(교신)</strong>이 <strong>陰蹻脈(음교맥)의 郄穴(극혈)</strong>입니다.</p>
-</div>
-</div><div class="quiz-card" data-qid="ak18" data-type="saq" id="quiz-ak18">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">서포트 2차 Q8</span>
-<span class="quiz-type-badge">서술·혈자리(한자) 자가채점</span>
-<span class="quiz-status-pill" id="status-ak18">미채점</span>
-</div>
-<a class="exam-q-jump" href="#c2-gyn-key">10주차 무월경 독맥(督脈) ↗</a>
-</div>
-<div class="quiz-stem">무월경에 쓰는 기본 혈자리 중 독맥에 위치한 혈자리를 모두 쓰시오.</div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-exp-one" data-qid="ak18" type="button">📖 모범답안·한자 보기</button>
-<button class="quiz-btn btn-self-grade" data-qid="ak18" data-self="correct" type="button">✅ 맞았음</button>
-<button class="quiz-btn btn-self-grade" data-qid="ak18" data-self="wrong" type="button">❌ 틀렸음</button>
-<button class="quiz-btn btn-reset-one" data-qid="ak18" type="button">↺ 초기화</button>
-</div>
-<div class="quiz-feedback" id="fb-ak18" style="display:none;">
-<p><strong>모범답안:</strong> <strong>命門(명문), 中樞(중추)</strong></p><p>무월경(經閉(경폐)) 기본치료혈(關元(관원)·曲骨(곡골)·腎兪(신수)·次髎(차료)·中髎(중료)·命門(명문)·中樞(중추) 등) 중 督脈(독맥) 혈위는 命門(명문)과 中樞(중추)입니다.</p>
-</div>
-</div><div class="quiz-card" data-qid="ak19" data-type="saq" id="quiz-ak19">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">서포트 2차 Q9</span>
-<span class="quiz-type-badge">서술·혈자리(한자) 자가채점</span>
-<span class="quiz-status-pill" id="status-ak19">미채점</span>
-</div>
-<a class="exam-q-jump" href="#c2-gyn-tx">10주차 임신오조 ↗</a>
-</div>
-<div class="quiz-stem">31세 여자, 임신 중 오심과 구토 증상이 올라와 한의원에 내원했다. 기본 치료혈 중 원위취혈에 해당하는 혈위를 쓰시오.</div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-exp-one" data-qid="ak19" type="button">📖 모범답안·한자 보기</button>
-<button class="quiz-btn btn-self-grade" data-qid="ak19" data-self="correct" type="button">✅ 맞았음</button>
-<button class="quiz-btn btn-self-grade" data-qid="ak19" data-self="wrong" type="button">❌ 틀렸음</button>
-<button class="quiz-btn btn-reset-one" data-qid="ak19" type="button">↺ 초기화</button>
-</div>
-<div class="quiz-feedback" id="fb-ak19" style="display:none;">
-<p><strong>모범답안:</strong> <strong>內關(내관), 公孫(공손), 足三里(족삼리), 太衝(태충), 陰陵泉(음릉천)</strong></p><p>妊娠 惡阻(임신 오조)는 근위취혈(上脘(상완)·肝兪(간수)) 위험으로 원위취혈을 주로 쓰며 특히 <strong>內關(내관)</strong> 피내침·테이프를 다용합니다.</p>
-</div>
-</div><div class="quiz-card" data-qid="ak20" data-type="saq" id="quiz-ak20">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">서포트 2차 Q10</span>
-<span class="quiz-type-badge">서술·혈자리(한자) 자가채점</span>
-<span class="quiz-status-pill" id="status-ak20">미채점</span>
-</div>
-<a class="exam-q-jump" href="#c2-gyn-key">10주차 복부 아시혈 13개 ↗</a>
-</div>
-<div class="quiz-stem">부인과 질환에 많이 쓰는 복부 아시혈을 모두 쓰시오. (13개 정자 한자)</div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-exp-one" data-qid="ak20" type="button">📖 모범답안·한자 보기</button>
-<button class="quiz-btn btn-self-grade" data-qid="ak20" data-self="correct" type="button">✅ 맞았음</button>
-<button class="quiz-btn btn-self-grade" data-qid="ak20" data-self="wrong" type="button">❌ 틀렸음</button>
-<button class="quiz-btn btn-reset-one" data-qid="ak20" type="button">↺ 초기화</button>
-</div>
-<div class="quiz-feedback" id="fb-ak20" style="display:none;">
-<p><strong>모범답안 (13개):</strong> <strong>陰交(음교), 氣海(기해), 關元(관원), 曲骨(곡골), 中脘(중완), 天樞(천추), 歸來(귀래), 中注(중주), 四滿(사만), 帶脈(대맥), 橫骨(횡골), 大橫(대횡), 大巨(대거)</strong></p><p>10주차 p.3 교수님 직접 출제 예고: <strong>한 개라도 빠지면 전체 오답 처리</strong>되므로 13개 한자 정자를 경락별 짝(임맥 5·위경 3·신경 3·담경 1·비경 1)으로 묶어 정확히 암기하세요.</p>
-</div>
-</div></div></div>
+
 </div>
 </section><section class="section-block" id="sec-ch3">
 <div class="section-header" onclick="toggleSection(this)"><span class="sec-num">03</span><h2>11주차 · 신경정신계 — ★★벤조디아제핀 부작용 · 痰濁頭痛(담탁두통) · 鬱症(울증) · 화병/파킨슨 (출제예고 압축)</h2></div>
@@ -3136,45 +2760,7 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 </div>
 </div>
 </div>
-<div class="card chapter-quiz-card" data-exam="true" id="subquiz-c3-psy-acup"><div class="card-header"><span>📝 11주차 출제예고 핵심 확인 (2문항)</span><div class="tag-group"><span class="tag tag-exam">기출·출제예고 · 즉시채점</span></div></div><div class="card-body"><div class="quiz-card" data-answer="0,3" data-max="2" data-qid="ak21" data-type="mcq" id="quiz-ak21">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">출제예고 Q1</span>
-<span class="quiz-type-badge">복수 선택 (2개)</span>
-<span class="quiz-status-pill" id="status-ak21">미채점</span>
-</div>
-<a class="exam-q-jump" href="#c3-psy-meds">11주차 정신과 약물·불면 ↗</a>
-</div>
-<div class="quiz-stem">11주차 약물 및 수면 장애 침구치료에 대한 설명으로 <strong>옳은 것</strong>을 모두 고르시오. (답 2개)</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="ak21" type="button">① 벤조디아제핀계 약물의 흔한 부작용은 피로(fatigue), 졸림(drowsiness), 보행장애(ataxia)이며, 드문 부작용으로 구음장애·변비·뇨폐·저혈압 등이 있다.</button><button class="quiz-opt" data-idx="1" data-qid="ak21" type="button">② 불면증 기본치료혈에서는 申脈(신맥)을 補(보)하고 照海(조해)를 瀉(사)하여 陰蹻脈(음교맥)을 억제한다.</button><button class="quiz-opt" data-idx="2" data-qid="ak21" type="button">③ 鬱症(울증)의 기본치료혈은 百會(백회)·四神總(사신총)·水溝(수구) 3혈이다.</button><button class="quiz-opt" data-idx="3" data-qid="ak21" type="button">④ 치매에 1차적으로 가장 많이 쓰는 콜린에스터라제 억제제는 Donepezil(아리셉트)이며, NMDA 수용체 길항제로는 Memantine(에빅사)이 있다.</button><button class="quiz-opt" data-idx="4" data-qid="ak21" type="button">⑤ 불면·불안이 동반된 환자에게 가장 효과가 뛰어난 1세대 항정신병약은 Haloperidol이다.</button></div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-grade-one" data-qid="ak21" type="button">✅ 채점하기</button>
-<button class="quiz-btn btn-exp-one" data-qid="ak21" type="button">📖 정답·해설</button>
-<button class="quiz-btn btn-reset-one" data-qid="ak21" type="button">↺ 다시 풀기</button>
-</div>
-<div class="quiz-feedback" data-exp="1" id="fb-ak21" style="display:none;">
-<p><strong>정답: ①, ④</strong></p><p>② 불면증은 <strong>申脈(신맥) 瀉(사), 照海(조해) 補(보)</strong>로 정확히 구분하여 적어야 합니다! ③ 鬱症(울증) 기본치료혈은 <strong>內關(내관)·太衝(태충)·三陰交(삼음교)</strong>입니다. ⑤ 불면·불안 동반 시 최강 2세대 항정신병약은 <strong>Quetiapine(Seroquel)</strong>입니다.</p>
-</div>
-</div><div class="quiz-card" data-answer="1,3" data-max="2" data-qid="ak22" data-type="mcq" id="quiz-ak22">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">출제예고 Q2</span>
-<span class="quiz-type-badge">복수 선택 (2개)</span>
-<span class="quiz-status-pill" id="status-ak22">미채점</span>
-</div>
-<a class="exam-q-jump" href="#c3-psy-acup">11주차 담탁두통(痰濁頭痛)·화병·파킨슨 ↗</a>
-</div>
-<div class="quiz-stem">11주차 출제 예고 혈자리 조합 중 질환과 기본치료혈이 <strong>바르게</strong> 연결된 것을 모두 고르시오. (답 2개)</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="ak22" type="button">① 痰濁頭痛(담탁두통) — 風池(풍지), 頷厭(함염), 太衝(태충), 後谿(후계), 三陰交(삼음교)</button><button class="quiz-opt" data-idx="1" data-qid="ak22" type="button">② 痰濁頭痛(담탁두통) — 頭維(두유), 太陽(태양), 中脘(중완), 合谷(합곡), 豊隆(풍륭)</button><button class="quiz-opt" data-idx="2" data-qid="ak22" type="button">③ 화병(火病) — 內關(내관), 太衝(태충), 三陰交(삼음교)</button><button class="quiz-opt" data-idx="3" data-qid="ak22" type="button">④ 파킨슨병 — 風池(풍지), 腎兪(신수), 百會(백회), 太衝(태충), 懸鍾(현종), 足三里(족삼리), 合谷(합곡)</button><button class="quiz-opt" data-idx="4" data-qid="ak22" type="button">⑤ 頭風(두풍) 근위취혈 — 陽谷(양곡), 合谷(합곡), 關衝(관충), 俠谿(협계)</button></div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-grade-one" data-qid="ak22" type="button">✅ 채점하기</button>
-<button class="quiz-btn btn-exp-one" data-qid="ak22" type="button">📖 정답·해설</button>
-<button class="quiz-btn btn-reset-one" data-qid="ak22" type="button">↺ 다시 풀기</button>
-</div>
-<div class="quiz-feedback" data-exp="1" id="fb-ak22" style="display:none;">
-<p><strong>정답: ②, ④</strong></p><p>①은 肝陽上亢(간양상항) 두통, ③은 鬱症(울증) 기본치료혈(화병은 膻中(단중)·中脘(중완)·天樞(천추)·合谷(합곡)·足三里(족삼리)·百會(백회)·湧泉(용천)), ⑤는 頭風(두풍)의 <strong>원위취혈</strong>(근위는 百會(백회)(灸(구))·上星(상성)·前頂(전정)·風池(풍지))입니다.</p>
-</div>
-</div></div></div>
+
 </div>
 </section>
 <section class="section-block" id="sec-ch4">
@@ -3474,45 +3060,7 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 </table></div>
 </div>
 </div>
-<div class="card chapter-quiz-card" data-exam="true" id="subquiz-c4-resp"><div class="card-header"><span>📝 12주차 출제예고 핵심 확인 (2문항)</span><div class="tag-group"><span class="tag tag-exam">기출·출제예고 · 즉시채점</span></div></div><div class="card-body"><div class="quiz-card" data-answer="0,2" data-max="2" data-qid="ak23" data-type="mcq" id="quiz-ak23">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">출제예고 Q3</span>
-<span class="quiz-type-badge">복수 선택 (2개)</span>
-<span class="quiz-status-pill" id="status-ak23">미채점</span>
-</div>
-<a class="exam-q-jump" href="#c4-uro">12주차 유뇨 케이스·음위·소갈 ↗</a>
-</div>
-<div class="quiz-stem">12주차 비뇨·생식기 출제예고 항목에 대한 설명으로 <strong>옳은 것</strong>을 모두 고르시오. (답 2개)</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="ak23" type="button">① 소변을 자주 보나 양이 적고 똑똑 떨어지며 저절로 나오는 52세 여성이 무기력·心悸氣短(심기기단)·舌淡脈細(설담맥세)를 보이면 脾肺氣虛(비폐기허)로 보고 기본혈(中極(중극)·膀胱兪(방광수)·陰陵泉(음릉천)·三陰交(삼음교))에 肺兪(폐수)·脾兪(비수)·太淵(태연)·足三里(족삼리)를 가감한다.</button><button class="quiz-opt" data-idx="1" data-qid="ak23" type="button">② 關格(관격)에 의한 대소변 불통에서 유일하게 쓸 만한 교과서 혈위는 支溝(지구)가 아니라 曲池(곡지)이다.</button><button class="quiz-opt" data-idx="2" data-qid="ak23" type="button">③ 소갈증 기본치료혈 중 췌장을 지배하는 교감신경 분절에 해당하는 경외기혈은 胰兪(이수)이며, 陰痿(음위)에서 透針(투침)하는 혈은 關元透曲骨(관원투곡골)이다.</button><button class="quiz-opt" data-idx="3" data-qid="ak23" type="button">④ 모든 淋證(림증)의 공통 기본치료혈 3가지는 關元(관원)·氣海(기해)·太谿(태계)이다.</button><button class="quiz-opt" data-idx="4" data-qid="ak23" type="button">⑤ 소변이 탁하고 단백뇨가 나올 때는 위경의 水道(수도)를 쓰고, 소변 불통으로 통하게 할 때는 임맥의 水分(수분)을 쓴다.</button></div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-grade-one" data-qid="ak23" type="button">✅ 채점하기</button>
-<button class="quiz-btn btn-exp-one" data-qid="ak23" type="button">📖 정답·해설</button>
-<button class="quiz-btn btn-reset-one" data-qid="ak23" type="button">↺ 다시 풀기</button>
-</div>
-<div class="quiz-feedback" data-exp="1" id="fb-ak23" style="display:none;">
-<p><strong>정답: ①, ③</strong></p><p>② 關格(관격)에서 대소변을 통하게 하는 유일한 혈은 <strong>支溝(지구)</strong>입니다. ④ 淋證(림증)의 공통 뼈대 기본혈은 <strong>中極(중극)·膀胱兪(방광수)·陰陵泉(음릉천)</strong>입니다. ⑤ <strong>水道(수도)</strong>(위경)=소변 불통 시 통하게 함, <strong>水分(수분)</strong>(임맥)=단백뇨·소변 탁할 때 씁니다.</p>
-</div>
-</div><div class="quiz-card" data-answer="1,3" data-max="2" data-qid="ak24" data-type="mcq" id="quiz-ak24">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">출제예고 Q4</span>
-<span class="quiz-type-badge">복수 선택 (2개)</span>
-<span class="quiz-status-pill" id="status-ak24">미채점</span>
-</div>
-<a class="exam-q-jump" href="#c4-resp">12주차 호흡기·칠기·담음 ↗</a>
-</div>
-<div class="quiz-stem">12주차 호흡기 및 氣病(기병)·痰飮(담음) 혈자리에 대한 설명으로 <strong>옳은 것</strong>을 모두 고르시오. (답 2개)</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="ak24" type="button">① 怒則氣上(노칙기상)에는 사암침 氣海(기해) 灸(구)·間使(간사) 鍼(침)을 쓰고, 驚則氣亂(경칙기란)에는 太白(태백) 補(보)·足三里(족삼리) 瀉(사)를 쓴다.</button><button class="quiz-opt" data-idx="1" data-qid="ak24" type="button">② 肺脹(폐창)의 虛寒證(허한증)과 虛熱證(허열증) 모두에 공통으로 반드시 들어가는 기본 혈위는 肺兪(폐수)이다.</button><button class="quiz-opt" data-idx="2" data-qid="ak24" type="button">③ 燥證(조증)에는 脾正格(비정격)을, 痰飮證(담음증)의 2대 기본치료혈에는 百會(백회)와 合谷(합곡)을 사용한다.</button><button class="quiz-opt" data-idx="3" data-qid="ak24" type="button">④ 痰飮證(담음증)의 기본치료혈은 豊隆(풍륭)과 中脘(중완)이며, 嘔吐痰涎(구토담연)·眩暈不已(현훈부이)에는 先 公孫(공손) 後 膻中(단중)·中魁(중괴)·豊隆(풍륭)을 쓴다.</button><button class="quiz-opt" data-idx="4" data-qid="ak24" type="button">⑤ 瘖不得語(음부득어) 중 舌腫難語(설종난어)에는 天突(천돌)을 먼저 자침한 뒤 金津玉液(금진옥액)을 자침한다.</button></div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-grade-one" data-qid="ak24" type="button">✅ 채점하기</button>
-<button class="quiz-btn btn-exp-one" data-qid="ak24" type="button">📖 정답·해설</button>
-<button class="quiz-btn btn-reset-one" data-qid="ak24" type="button">↺ 다시 풀기</button>
-</div>
-<div class="quiz-feedback" data-exp="1" id="fb-ak24" style="display:none;">
-<p><strong>정답: ②, ④</strong></p><p>① 怒氣上(노기상) = 太衝(태충)(補(보)) 經渠(경거)(瀉(사)) / 思氣結(사기결) = 間使(간사)(鍼(침)) 氣海(기해)(灸(구)) / 驚氣亂(경기란) = 太衝(태충)(補(보)) 少府(소부)(瀉(사))입니다. ③ 조증은 <strong>肺正格(폐정격)</strong>(太白(태백)·太淵(태연) 補(보), 少府(소부)·魚際(어제) 瀉(사))입니다. ⑤ 舌腫難語(설종난어)는 <strong>金津玉液(금진옥액)을 먼저 자침한 뒤 天突(천돌)</strong>을 자침합니다(先 金津玉液 後 天突).</p>
-</div>
-</div></div></div>
+
 </div>
 </section><section class="section-block" id="sec-ch5">
 <div class="section-header" onclick="toggleSection(this)"><span class="sec-num">05</span><h2>13주차 · 소화기·내상 — 위산조절제 · 소화기 기본혈 · 애기 · 곽란(神闕(신궐)) · 급성설사 · 熱秘(열비) 보사 ★★</h2></div>
@@ -3583,10 +3131,10 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 <td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">근위</th><td class="sub-v"><span class="rx-pill">中脘(중완)·下脘(하관)·天樞(천추)</span></td></tr><tr><th class="sub-k">원위</th><td class="sub-v"><span class="rx-pill">神門(신문)·太淵(태연)·通里(통리)</span></td></tr><tr><th class="sub-k">사암</th><td class="sub-v"><span class="rx-pill">中脘(중완)·陽谷(양곡) 補(보), 臨泣(림읍)·陷谷(함곡) 瀉(사)</span></td></tr></tbody></table></td>
 </tr>
 <tr>
-<td class="tbl-group"><strong>呑酸·吐酸(탄산·토산)</strong></td>
-<td><strong>탄산 · 토산</strong></td>
-<td>횡격막 연관 <strong>期門(기문)·巨闕(거궐)·膈兪(격수)</strong></td>
-<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">근위</th><td class="sub-v"><span class="rx-pill">中脘(중완)·關元(관원)·氣海(기해)·期門(기문)·巨闕(거궐)·膈兪(격수)·肝兪(간수)</span></td></tr><tr><th class="sub-k">원위</th><td class="sub-v"><span class="rx-pill">內庭(내정)·陷谷(함곡)</span></td></tr></tbody></table></td>
+<td class="tbl-group"><strong>呑酸·吐酸(탄산·토산) ♥</strong></td>
+<td><strong>탄산 · 토산 · 口苦症(구고증) ♥</strong></td>
+<td>횡격막 연관 <strong>期門(기문)·巨闕(거궐)·膈兪(격수)</strong><br/><strong>♥ [기출 경계] 口苦(구고) 주치혈:</strong> 肝膽(간담) 濕熱(습열)/肝火(간화) → <strong>肝正格(간정격) 변형</strong> 또는 膽經(담경)·肝經(간경) 대표혈(陽陵泉(양릉천)·膽兪(담유)·肝兪(간수)·期門(기문)·太衝(태충)·行間(행간))</td>
+<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">근위</th><td class="sub-v"><span class="rx-pill">中脘(중완)·關元(관원)·氣海(기해)·期門(기문)·巨闕(거궐)·膈兪(격수)·肝兪(간수)</span></td></tr><tr><th class="sub-k">원위</th><td class="sub-v"><span class="rx-pill">內庭(내정)·陷谷(함곡)</span></td></tr><tr><th class="sub-k">사암 ♥</th><td class="sub-v"><span class="rx-pill">陰谷(음곡)·曲泉(곡천) 補(보), 中封(중봉)·靈道(령도) 瀉(사)</span> <em>(肝正格(간정격) 변형 · 呑酸(탄산)/口苦症(구고증) ♥)</em></td></tr></tbody></table></td>
 </tr>
 <tr>
 <td class="tbl-group"><strong>食後昏困(식후혼곤)</strong></td>
@@ -3649,45 +3197,29 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 </table></div>
 </div>
 </div>
-<div class="card chapter-quiz-card" data-exam="true" id="subquiz-c5-gi-acup"><div class="card-header"><span>📝 13주차 출제예고 핵심 확인 (2문항)</span><div class="tag-group"><span class="tag tag-exam">기출·출제예고 · 즉시채점</span></div></div><div class="card-body"><div class="quiz-card" data-answer="1,4" data-max="2" data-qid="ak25" data-type="mcq" id="quiz-ak25">
+<div class="card chapter-quiz-card" data-exam="true" id="subquiz-c5-gi-acup"><div class="card-header"><span>📝 기출 실전 문제 · 5-2. 13주차 한방 소화기 (呑酸·口苦症) (1문항)</span><div class="tag-group"><span class="tag tag-exam">3-2 기말 기출 · 즉시 채점</span></div></div><div class="card-body"><div class="quiz-card" data-qid="exam_1" data-type="short" id="quiz-exam_1">
 <div class="quiz-head">
 <div class="quiz-badges">
-<span class="exam-q-badge">출제예고 Q5</span>
-<span class="quiz-type-badge">복수 선택 (2개)</span>
-<span class="quiz-status-pill" id="status-ak25">미채점</span>
+<span class="exam-q-badge">침구 20학번 3-2 중간 20번 · 경계</span>
+<span class="quiz-type-badge">주관식·서술형</span>
+<span class="quiz-status-pill" id="status-exam_1">미채점</span>
 </div>
-<a class="exam-q-jump" href="#c5-gi-meds">13주차 위산조절제·소화기 ↗</a>
+<a class="exam-q-jump" href="#c5-gi-acup">5-2. 13주차 한방 소화기 (呑酸·口苦症) ↗</a>
 </div>
-<div class="quiz-stem">13주차 위산 조절제 및 소화기 총론·곽란·급성설사에 대한 설명으로 <strong>옳은 것</strong>을 모두 고르시오. (답 2개)</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="ak25" type="button">① 프로톤펌프 억제제(PPI)는 식사와 관계없이 아무 때나 복용해도 되며 약효 발현이 가장 빠르다.</button><button class="quiz-opt" data-idx="1" data-qid="ak25" type="button">② 칼륨 경쟁적 위산분비 억제제(P-CAB)는 식사와 관계없이 복용할 수 있고 빠른 약효와 긴 지속시간을 특징으로 한다.</button><button class="quiz-opt" data-idx="2" data-qid="ak25" type="button">③ 곽란(霍亂(곽란))에 사용하는 가장 대표적인 뜸 치료혈은 天樞(천추)이며, 梁丘(량구)는 구토 억제에만 쓴다.</button><button class="quiz-opt" data-idx="3" data-qid="ak25" type="button">④ 급성 설사 기본치료혈은 근위 天樞(천추)와 원위 合谷(합곡)·陰陵泉(음릉천)·上巨虛(상거허) 뿐이며 대변을 멎게 하려면 太衝(태충)만 추가한다.</button><button class="quiz-opt" data-idx="4" data-qid="ak25" type="button">⑤ 飮食傷(음식상)의 원위 기본치료혈에는 合谷(합곡)·太衝(태충)·內關(내관)·公孫(공손)·足三里(족삼리)·陷谷(함곡)·內庭(내정)·三陰交(삼음교)가 포함된다.</button></div>
+<div class="quiz-stem">口苦(구고)의 주치치료혈을 쓰시오. (2개 이상)<div style="margin-top:8px;padding:8px 10px;background:var(--surface-alt);border-radius:6px;border:1px solid var(--border);">(주관식 서술형 문항 — 별도 보기/선지 없음)</div></div>
+
 <div class="quiz-actions">
-<button class="quiz-btn primary btn-grade-one" data-qid="ak25" type="button">✅ 채점하기</button>
-<button class="quiz-btn btn-exp-one" data-qid="ak25" type="button">📖 정답·해설</button>
-<button class="quiz-btn btn-reset-one" data-qid="ak25" type="button">↺ 다시 풀기</button>
+<button class="quiz-btn primary btn-exp-one" data-qid="exam_1" type="button">📖 모범답안·해설</button>
+<button class="quiz-btn btn-self-grade" data-qid="exam_1" data-self="correct" type="button">⭕ 맞음</button>
+<button class="quiz-btn btn-self-grade" data-qid="exam_1" data-self="wrong" type="button">❌ 틀림</button>
+<button class="quiz-btn btn-reset-one" data-qid="exam_1" type="button">↺ 초기화</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-ak25" style="display:none;">
-<p><strong>정답: ②, ⑤</strong></p><p>① 아침 식전 30~60분 복용은 <strong>PPI</strong>, 식사와 관계없이 빠른 약효·긴 지속시간은 <strong>P-CAB</strong>입니다(제산제는 빠르나 지속 짧음, H₂ 차단제는 야간 위산분비 억제). ③ 곽란 대표 뜸 혈위는 <strong>神闕(신궐)</strong>입니다. ④ 급성 설사 원위치료혈은 合谷(합곡)·陰陵泉(음릉천)·上巨虛(상거허)·<strong>下巨虛(하거허)·梁丘(량구)</strong>(염증 진정)입니다.</p>
-</div>
-</div><div class="quiz-card" data-answer="2" data-max="1" data-qid="ak26" data-type="mcq" id="quiz-ak26">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">출제예고 Q6</span>
-<span class="quiz-type-badge">단일 선택</span>
-<span class="quiz-status-pill" id="status-ak26">미채점</span>
-</div>
-<a class="exam-q-jump" href="#c5-gi-acup">13주차 애기·열비 보사 ↗</a>
-</div>
-<div class="quiz-stem">대변이 단단하고 마르며 煩熱口臭(번열구취), 찬물을 자주 마시려 하고 口舌生瘡(구설생창)이 있으며 脈數有力(맥삭유력)한 변비 환자에게 자침할 때 補瀉(보사)가 <strong>옳은 것</strong>은?</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="ak26" type="button">① 關元(관원)·三陰交(삼음교) 均灸(균구)</button><button class="quiz-opt" data-idx="1" data-qid="ak26" type="button">② 膈兪(격수)·肝兪(간수) 均補(균보)</button><button class="quiz-opt" data-idx="2" data-qid="ak26" type="button">③ 照海(조해) 補(보), 支溝(지구)·曲池(곡지) 均瀉(균사)</button><button class="quiz-opt" data-idx="3" data-qid="ak26" type="button">④ 氣海(기해)·大敦(대돈) 均瀉(균사)</button><button class="quiz-opt" data-idx="4" data-qid="ak26" type="button">⑤ 中脘(중완)·陽谷(양곡) 補(보), 臨泣(림읍)·陷谷(함곡) 瀉(사)</button></div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-grade-one" data-qid="ak26" type="button">✅ 채점하기</button>
-<button class="quiz-btn btn-exp-one" data-qid="ak26" type="button">📖 정답·해설</button>
-<button class="quiz-btn btn-reset-one" data-qid="ak26" type="button">↺ 다시 풀기</button>
-</div>
-<div class="quiz-feedback" data-exp="1" id="fb-ak26" style="display:none;">
-<p><strong>정답: ③</strong></p><p>13주차 p.18 직접 출제 예고 문제입니다! 제시된 증상은 <strong>熱秘(열비)</strong>이므로 진액을 보태는 <strong>照海(조해) 補(보)</strong>, 열과 기체를 내리는 <strong>支溝(지구)·曲池(곡지) 均瀉(균사)</strong>가 정답입니다. (① 냉비, ② 음허비, ④ 기비, ⑤ 애기(噯氣(애기)) 사암침법입니다.)</p>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_1" style="display:none;">
+<p><strong>정답: <strong>陰谷(음곡), 曲泉(곡천), 中封(중봉), 靈道(령도)</strong> *(肝正格(간정격) 변형 — 陰谷(음곡)·曲泉(곡천) 補(보), 中封(중봉)·靈道(령도) 瀉(사))*, 또는 膽經(담경)·肝經(간경) 대표 혈위(<strong>陽陵泉(양릉천), 膽兪(담유), 肝兪(간수), 期門(기문), 太衝(태충), 行間(행간)</strong> 등)</strong> <span style="opacity:0.8;font-size:0.88em;">(13주차 p.11 (呑酸(탄산)·口苦症(구고증)))</span></p><p>- 본 문항은 원래 <strong>3-2 중간고사(구강·이비인후/내과 일반)</strong> 기출문제이나, <strong>3-2 기말고사 범위인 13주차 소화기 질환(<code>2-3) 탄산(呑酸(탄산))</code>, p.11)</strong>의 사암침법 항목에 <strong><code>呑酸(탄산), 口苦症(구고증)</code></strong>이 명시되어 있어 참고용 <strong>경계</strong> 문항으로 선별하였다.<br>- <strong>야마 근거 (13주차 p.11)</strong>:<br>  - <code>d. 呑酸(탄산), 口苦症(구고증): 陰谷(음곡)·谷泉(곡천/曲泉(곡천)의 오기)(補(보)), 中封(중봉)·靈道(령도)(瀉(사))(肝正格變形(간정격변형))</code><br>  - 또한 13주차 <code>濕熱脅痛(습열협통)</code>에서도 <code>口苦(구고), 心煩(심번), 惡心嘔吐(오심구토)</code>가 주요 증상으로 함께 언급된다.<br>- 肝膽(간담)의 濕熱(습열)이나 肝火(간화)가 위로 치솟아 입이 쓴 증상(<code>口苦(구고)</code>)에는 肝正格(간정격) 변형방을 쓰거나, 少陽膽經(소양담경) 및 厥陰肝經(궐음간경)의 주요 혈위를 취혈한다.</p><p>- <strong>陰谷(음곡)·曲泉(곡천) 補(보)</strong>: 陰谷(음곡)은 足少陰腎經(족소음신경)의 合水穴(합수혈), 曲泉(곡천)은 足厥陰肝經(족궐음간경)의 合水穴(합수혈)로 水生木(수생목)의 원리에 따라 肝陰(간음)을 보충한다. *(야마 원문에 <code>谷泉(곡천)</code>으로 표기되어 있으나 <code>曲泉(곡천)</code>의 오기이다.)*<br>- <strong>中封(중봉)·靈道(령도) 瀉(사)</strong>: 中封(중봉)은 足厥陰肝經(족궐음간경)의 經金穴(경금혈), 靈道(령도)는 手少陰心經(수소음심경)의 經金穴(경금혈)로, 金剋木(금극목) 및 肝膽鬱熱(간담울열)을 조절하는 肝正格(간정격) 변형 처방을 이룬다.<br>- <strong>유사 膽經(담경)·肝經(간경) 혈위 참고</strong>: 중간고사 구강·이비인후 파트 기준으로는 膽經(담경)의 合穴(합혈)인 陽陵泉(양릉천), 背兪穴(배수혈)인 膽兪(담유)·肝兪(간수), 肝經(간경)의 募穴(모혈)인 期門(기문), 滎火穴(형화혈)인 行間(행간) 등도 肝膽濕熱(간담습열)로 인한 口苦(구고)에 다용된다.</p>
 </div>
 </div></div></div>
+
+
 </div>
 </section>
 <section class="section-block" id="sec-ch6">
@@ -3784,45 +3316,7 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 </table></div>
 </div>
 </div>
-<div class="card chapter-quiz-card" data-exam="true" id="subquiz-c6-neuro-spine"><div class="card-header"><span>📝 14주차 신경계 출제예고 핵심 확인 (2문항)</span><div class="tag-group"><span class="tag tag-exam">기출·출제예고 · 즉시채점</span></div></div><div class="card-body"><div class="quiz-card" data-answer="0,3" data-max="2" data-qid="ak27" data-type="mcq" id="quiz-ak27">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">출제예고 Q7</span>
-<span class="quiz-type-badge">복수 선택 (2개)</span>
-<span class="quiz-status-pill" id="status-ak27">미채점</span>
-</div>
-<a class="exam-q-jump" href="#c6-neuro-stroke">14주차 중풍칠처혈·중장부 ↗</a>
-</div>
-<div class="quiz-stem">14주차 신경계 질환 중 중풍 침구 치료에 대한 설명으로 <strong>옳은 것</strong>을 모두 고르시오. (답 2개)</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="ak27" type="button">① 中風七處穴(중풍칠처혈)은 百會(백회)·曲鬢(곡빈)·肩井(견정)·風市(풍시)·足三里(족삼리)·絶骨(절골)·曲池(곡지)의 7혈이다.</button><button class="quiz-opt" data-idx="1" data-qid="ak27" type="button">② 중풍 예방에 가장 기본적으로 사용하는 혈위는 湧泉(용천)과 合谷(합곡)이다.</button><button class="quiz-opt" data-idx="2" data-qid="ak27" type="button">③ 中臟腑(중장부) 脫證(탈증)의 기본치료혈은 水溝(수구)·百會(백회)·手十二井穴(수십이정혈)·湧泉(용천)이다.</button><button class="quiz-opt" data-idx="3" data-qid="ak27" type="button">④ 中臟腑(중장부) 閉證(폐증)에서 舌强不言(설강불언)에는 瘂門(아문)·廉泉(렴천)·通里(통리)를, 牙關緊閉(아관긴폐)에는 頰車(협거)·合谷(합곡)을 가감한다.</button><button class="quiz-opt" data-idx="4" data-qid="ak27" type="button">⑤ 中臟腑(중장부) 閉證(폐증)에서 가래가 많을 때(痰多(담다))에는 神闕(신궐)·氣海(기해)에 뜸을 뜬다.</button></div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-grade-one" data-qid="ak27" type="button">✅ 채점하기</button>
-<button class="quiz-btn btn-exp-one" data-qid="ak27" type="button">📖 정답·해설</button>
-<button class="quiz-btn btn-reset-one" data-qid="ak27" type="button">↺ 다시 풀기</button>
-</div>
-<div class="quiz-feedback" data-exp="1" id="fb-ak27" style="display:none;">
-<p><strong>정답: ①, ④</strong></p><p>② 중풍 예방 기본혈은 <strong>足三里(족삼리)·懸鍾(현종)</strong>입니다. ③ <strong>水溝(수구)·百會(백회)·手十二井穴(수십이정혈)·湧泉(용천)</strong>은 <strong>閉證(폐증)</strong> 기본혈이며, 脫證(탈증)은 <strong>神闕(신궐)·氣海(기해)·關元(관원)·腎兪(신수)·命門(명문)·足三里(족삼리)</strong>입니다. ⑤ 痰多(담다) 수증가감은 <strong>天突(천돌)·豐隆(풍륭)</strong>입니다.</p>
-</div>
-</div><div class="quiz-card" data-answer="1,4" data-max="2" data-qid="ak28" data-type="mcq" id="quiz-ak28">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">출제예고 Q8</span>
-<span class="quiz-type-badge">복수 선택 (2개)</span>
-<span class="quiz-status-pill" id="status-ak28">미채점</span>
-</div>
-<a class="exam-q-jump" href="#c6-neuro-spine">14주차 척수병증·척추손상 ↗</a>
-</div>
-<div class="quiz-stem">14주차 척수병증 3종 및 뇌졸중·척추손상 침구 치료에 대한 설명으로 <strong>옳은 것</strong>을 모두 고르시오. (답 2개)</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="ak28" type="button">① 척수 경색(Spinal cord infarction)은 급성 통증과 함께 위치각까지 모두 완전 소실되며 백혈구가 증가하는 질환이다.</button><button class="quiz-opt" data-idx="1" data-qid="ak28" type="button">② 척수 경색은 급성 통증과 함께 운동·통각신경이 마비되지만 위치각은 보존되는 특징이 있으며, 척수염은 둔통·감각이상·백혈구 증가가 특징이다.</button><button class="quiz-opt" data-idx="2" data-qid="ak28" type="button">③ 척추 손상에서 척골신경 마비에는 曲澤(곡택)·內關(내관)을, 정중신경 마비에는 小海(소해)·神門(신문)을 쓴다.</button><button class="quiz-opt" data-idx="3" data-qid="ak28" type="button">④ 뇌졸중 출혈성 질환에는 뇌혈전증과 뇌색전증이 포함된다.</button><button class="quiz-opt" data-idx="4" data-qid="ak28" type="button">⑤ 척추 손상에서 방광기능장애는 次髎(차료)·秩邊(질변)·水道(수도)·中極(중극)을, 직장기능장애는 次髎(차료)·秩邊(질변)·天樞(천추)·氣海(기해)를 쓴다.</button></div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-grade-one" data-qid="ak28" type="button">✅ 채점하기</button>
-<button class="quiz-btn btn-exp-one" data-qid="ak28" type="button">📖 정답·해설</button>
-<button class="quiz-btn btn-reset-one" data-qid="ak28" type="button">↺ 다시 풀기</button>
-</div>
-<div class="quiz-feedback" data-exp="1" id="fb-ak28" style="display:none;">
-<p><strong>정답: ②, ⑤</strong></p><p>①·② 척수병증(기계적 압박), 척수 경색(급성 통증, <strong>운동·통각 마비 + 위치각 보존</strong>), 척수염(둔통·감각이상·백혈구 증가)을 정확히 구분하세요! ③ <strong>정중신경 = 曲澤(곡택)·內關(내관)</strong>, <strong>척골신경 = 小海(소해)·神門(신문)</strong>으로 서로 바뀌었습니다. ④ 뇌혈전증·뇌색전증은 <strong>경색</strong>이며, 출혈은 SAH·ICH·IVH·경막출혈(EDH/SDH)입니다.</p>
-</div>
-</div></div></div>
+
 </div>
 </section>
 </main>
