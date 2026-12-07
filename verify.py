@@ -6,7 +6,7 @@ Checks:
 2. Balanced <script> tags
 3. 0 broken #anchor links
 4. 0 missing local relative links (./...)
-5. 0 Hanja phrases missing Korean reading (visible HTML + JS string literals)
+5. 0 Hanja phrases missing Korean reading (visible HTML + JS string literals; exam stems/options exempt, DEC-009)
 6. 0 non-inline or broken <img> sources (allowing empty #lightbox-img placeholder)
 7. 0 unmatched CSS classes (excluding classes referenced by JS selectors/logic)
 8. Unique per-subject STORE_KEY across all masterbooks (no cross-subject note overwrite)
@@ -24,6 +24,32 @@ def strip_non_visible(html: str) -> str:
     s = re.sub(r'<script\b[^>]*>.*?</script>', ' ', s, flags=re.S | re.I)
     s = re.sub(r'<!--.*?-->', ' ', s, flags=re.S)
     return s
+
+
+def strip_exam_text(html: str) -> str:
+    """Exam stems and options keep the original exam wording (Hanja without readings, DEC-009)."""
+    out, i = [], 0
+    pat = re.compile(r'<div class="quiz-stem"|<button class="quiz-opt[^"]*"')
+    while True:
+        m = pat.search(html, i)
+        if not m:
+            out.append(html[i:])
+            return ''.join(out)
+        out.append(html[i:m.start()])
+        if m.group(0).startswith('<button'):
+            e = html.find('</button>', m.end())
+            i = len(html) if e == -1 else e + 9
+            continue
+        j, depth = m.end(), 1
+        while depth:
+            a, b = html.find('<div', j), html.find('</div>', j)
+            if b == -1:
+                j = len(html); break
+            if a != -1 and a < b:
+                depth += 1; j = a + 4
+            else:
+                depth -= 1; j = b + 6
+        i = j
 
 
 def find_missing_hanja(text: str) -> list[str]:
@@ -74,7 +100,7 @@ def check_file(path: Path) -> tuple[list[str], list[str]]:
         issues.append(f'Missing linked files: {missing_files}')
 
     # 5. Hanja without Korean reading (visible text + script text)
-    text_only = re.sub(r'<[^>]+>', ' ', visible)
+    text_only = re.sub(r'<[^>]+>', ' ', strip_exam_text(visible))
     text_only = re.sub(r'&[a-zA-Z0-9#]+;', ' ', text_only)
     miss_html = find_missing_hanja(text_only)
     if miss_html:
