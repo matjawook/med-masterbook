@@ -2046,6 +2046,10 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
   color: var(--acc) !important;
   border: 1px solid var(--sub-accent-border) !important;
 }
+
+/* ui-v3 font-unify: 표 본문과 같은 크기로 통일 */
+ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height: 1.62; }
+.exam-box .table-wrap { margin-top: 6px; }
 </style>
 </head>
 <body>
@@ -3348,10 +3352,12 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 </table></div>
 <div class="exam-box" style="margin-top:10px;">
 <strong>♥ 🧠 성정요법(性情療法) &amp; 정신과 협진 가이드라인</strong>
-<ul class="bullet">
-<li><strong>♥ 정신과 협진·조기 개입 최우선</strong>: 신경성 식욕부진증(거식증 등 섭식장애) 환자는 체질 관리보다 <strong>정신과 협진 치료, 조기 개입, 혈액검사 및 입원·영양 교정</strong>이 최우선으로 권고됨.</li>
-<li><strong>♥ 질환 가이드라인 우선</strong>: 아토피(보습제 필수·5D Itch Scale·IgE 알레르기·항원 회피)·당뇨(식사 직후 운동) 등 현대의학적 질환 가이드라인이 체질 일반 원칙보다 우선함.</li>
-</ul>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl">
+<thead><tr><th style="width:22%;">구분</th><th style="width:78%;">내용</th></tr></thead>
+<tbody>
+<tr><td><strong>♥ 정신과 협진·조기 개입 최우선</strong></td><td>신경성 식욕부진증(거식증 등 섭식장애) 환자는 체질 관리보다 <strong>정신과 협진 치료, 조기 개입, 혈액검사 및 입원·영양 교정</strong>이 최우선으로 권고됨.</td></tr>
+<tr><td><strong>♥ 질환 가이드라인 우선</strong></td><td>아토피(보습제 필수·5D Itch Scale·IgE 알레르기·항원 회피)·당뇨(식사 직후 운동) 등 현대의학적 질환 가이드라인이 체질 일반 원칙보다 우선함.</td></tr>
+</tbody></table></div>
 </div>
 </div>
 </div>
