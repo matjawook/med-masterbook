@@ -51,6 +51,18 @@
   - `python gemini_sync.py pack [과목키워드]` — 경량 HTML 생성 (`gemini_edit/`)
   - `python gemini_sync.py unpack [과목키워드]` — base64 복원 + 자동 `verify.py` 실행
   - `python gemini_sync.py deploy "Commit message"` — `verify.py` 통과 시 `git add -A && commit && push`
+- `prep_exam.py`: 야마 합본·제미나이 용량 안전 분할(기본 `<=12MB`, `<=35p`) 및 시험지 분할 도구
+  - 원본 야마 경로: `c:\Users\wongu\Downloads\dhu22_finals` (12과목 폴더)
+  - 제미나이 투입용 분할본: `c:\Users\wongu\Downloads\dhu22_finals\_gemini_ready`
+  - `python prep_exam.py merge-yama [과목키워드]` — 과목별 기말 합본 PDF 생성 + 12MB 초과 시 자동 분할
+  - `python prep_exam.py split-exam <과목키워드> <시험지.pdf>` — 대용량 시험지 PDF를 제미나이 투입 크기(`<=12MB`, `<=25p`)로 자동 분할해 해당 과목 야마·경량 HTML과 함께 작업 패키지 구성
+
+## 5-1. 기출문제·해설 반영 및 `♥` 표시 규칙
+- 시험지 텍스트 추출 → 야마 비교(시험범위·누락 파악) → 해설지 작성 후 HTML에 반영할 때:
+  1. 기출문제 및 해설을 해당 과목 HTML에 추가한다.
+  2. 기존 정리 내용 중 기출로 출제된 핵심 포인트에 **`♥`** 표시를 추가한다.
+  3. 야마/기출에는 있으나 사이트 HTML에 누락된 내용은 새로 추가하고 **`♥`** 표시를 붙인다.
+  4. **3단 릴레이 원칙**: Gemini/AI Studio(방식 B, Drive `kmed-sync`) → 토큰 소진 시 `kmed-sync/inbox/`에 중간 산출물(`.md`/HTML) 저장 → Claude Code 이어받기 → 필요 시 Antigravity 마무리·배포.
 
 ## 6. 검증 및 배포 워크플로우 (Windows PowerShell 5.1 기준)
 - 파일 수정 후 **반드시 `python verify.py` 실행해 `13/13 [PASS]` 확인** 후 커밋·푸시한다.
