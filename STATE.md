@@ -23,6 +23,7 @@
 5. **경량 편집 파이프라인**: 대용량 base64 HTML은 반드시 `gemini_sync.py pack` → 경량 HTML 편집 → `gemini_sync.py unpack` → `verify.py` → `gemini_sync.py deploy` 순으로 반영.
 
 ## 3. 최근 변경 이력
+- `(대기)` — 다음 작업: `shared/TASKS/TASK_20261208_INLINE_TO_TABLE.md` (줄글 변증 목록 표 변환, 내일 아침)
 - `(이번 커밋)` — 심계 痲木(마목) 정의·4형 변증 줄글 → 표 변환 (사용자 지적 1건)
 - `(이번 커밋)` — 산과 `sec-malyama` 추가: 탕치기 말야마 PDF(9~13주차) 기반 증형·핵심증상·처방·말야마 암기표 88행 + 처방 가리기 토글, 빠른이동·세부목차 연결 (`shared/REPORTS/TASK_20261207_OB_MALYAMA.md`)
 - `(이번 커밋)` — 14과목 UI v2: 학습 필터·기출 바로가기 상단바 드롭다운, 세부목차 "기출만 보기", 보기 칸 소형화, 글자 크기 통일, 형광펜 텍스트 노드 단위 마킹(구조 파손 방지), 기출 지문·보기 한글 독음 제거(DEC-009), 포털·과목 상단 문항/도판 수 제거 (`shared/REPORTS/TASK_20261207_UI_V2.md`)
