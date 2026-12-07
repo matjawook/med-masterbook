@@ -2050,6 +2050,33 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 /* ui-v3 font-unify: 표 본문과 같은 크기로 통일 */
 ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height: 1.62; }
 .exam-box .table-wrap { margin-top: 6px; }
+
+/* === Readability & Context-Aware Sub-Table Polish === */
+.tbl td:not(.sub-v):not(.has-sub-tbl) {
+  line-height: 1.72 !important;
+  padding: 0.5rem 0.72rem !important;
+}
+.sub-tbl th.sub-k {
+  width: 8.6rem !important;
+  min-width: 108px !important;
+  max-width: 165px !important;
+  padding: 0.42rem 0.62rem !important;
+  line-height: 1.52 !important;
+}
+table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
+  width: 4.8rem !important;
+  min-width: 56px !important;
+  max-width: 88px !important;
+  padding: 0.36rem 0.52rem !important;
+}
+.sub-tbl td.sub-v {
+  padding: 0.42rem 0.68rem !important;
+  line-height: 1.7 !important;
+}
+.rx-pill {
+  margin: 1.5px 2px !important;
+  line-height: 1.45 !important;
+}
 </style>
 </head>
 <body>
