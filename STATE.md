@@ -22,7 +22,8 @@
 5. **경량 편집 파이프라인**: 대용량 base64 HTML은 반드시 `gemini_sync.py pack` → 경량 HTML 편집 → `gemini_sync.py unpack` → `verify.py` → `gemini_sync.py deploy` 순으로 반영.
 
 ## 3. 최근 변경 이력
-- `(이번 커밋)` — 다음카페 신규/누락 야마 3건(`안이비인후과학 13주`, `소아과학 11·12주`) 반영, `prep_exam.py` 추가 및 12과목 합본 + 제미나이 안전 분할본(`_gemini_ready`, `<=10MB`) 전체 생성
+- `(이번 커밋)` — `침구의학김` 플래시카드 출제예고(`hot: true`) Gemini 야마 104p 대조 기반 재선별 반영 (`145 → 65개`, `shared/REPORTS/TASK_20261207_ACU_KIM_HOT.md`)
+- `0715ad8` — 다음카페 신규/누락 야마 3건(`안이비인후과학 13주`, `소아과학 11·12주`) 반영, `prep_exam.py` 추가 및 12과목 합본 + 제미나이 안전 분할본(`_gemini_ready`, `<=10MB`) 전체 생성
 - `96bd561` — 멀티 에이전트 공유 스페이스(`shared/TASKS`, `shared/REPORTS`, `shared/DECISIONS.md`) 및 `shared-space-sync` 공용 스킬 추가, `CLAUDE.md` 프로토콜 연동
 - `e028508` — `STATE.md` 공유 상태판 추가 및 Google Drive `kmed-sync/` 자동 동기화 워크플로우 구축
 - `fdf6808` — `CLAUDE.md` 추가 (Claude Code / 멀티 에이전트 공통 규칙 고정)
