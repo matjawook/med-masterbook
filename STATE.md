@@ -23,7 +23,8 @@
 5. **경량 편집 파이프라인**: 대용량 base64 HTML은 반드시 `gemini_sync.py pack` → 경량 HTML 편집 → `gemini_sync.py unpack` → `verify.py` → `gemini_sync.py deploy` 순으로 반영.
 
 ## 3. 최근 변경 이력
-- `(이번 커밋)` — 프로젝트 주관(Primary Lead)을 Claude Code로 공식 이관, `CLAUDE.md` 자동 배포 기본 파이프라인 고정 (`DEC-007`)
+- `(이번 커밋)` — 포털 `index.html` 히어로 마스코트 이미지 교체 (산타 페페 → 새 페페 PNG, base64 인라인 유지, `shared/REPORTS/TASK_20261207_PORTAL_HERO_IMG.md`)
+- `1fab0a9` — 프로젝트 주관(Primary Lead)을 Claude Code로 공식 이관, `CLAUDE.md` 자동 배포 기본 파이프라인 고정 (`DEC-007`)
 - `ec5848f` — `침구의학김` 플래시카드 출제예고(`hot: true`) Gemini 야마 104p 대조 기반 재선별 반영 (`145 → 65개`, `shared/REPORTS/TASK_20261207_ACU_KIM_HOT.md`)
 - `0715ad8` — 다음카페 신규/누락 야마 3건(`안이비인후과학 13주`, `소아과학 11·12주`) 반영, `prep_exam.py` 추가 및 12과목 합본 + 제미나이 안전 분할본(`_gemini_ready`, `<=10MB`) 전체 생성
 - `96bd561` — 멀티 에이전트 공유 스페이스(`shared/TASKS`, `shared/REPORTS`, `shared/DECISIONS.md`) 및 `shared-space-sync` 공용 스킬 추가, `CLAUDE.md` 프로토콜 연동
