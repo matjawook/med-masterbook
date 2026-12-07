@@ -1,5 +1,14 @@
 # CLAUDE.md — DHU22 본과 3학년 2학기 기말 정리본 포털
 
+## 0. 주관 에이전트 및 역할 분담 (Primary Lead: Claude Code)
+- **주관 에이전트 (Primary Lead): Claude Code**
+  - 본 프로젝트의 **모든 주 작업(HTML 편집, 기출·해설·야마 반영, `♥` 마킹, `prep_exam.py`/`gemini_sync.py`/`verify.py` 실행, `STATE.md`·`shared/REPORTS/` 갱신, `git push origin main` 자동 배포)**을 직접 주관한다.
+  - 사용자가 수정 작업을 요청하면 중간에 "배포할까요?" 등을 묻지 말고 **수정 → 경량화(`pack`) → 검증(`verify.py` 13/13 PASS) → 상태 기록 → 커밋·푸시(자동 배포)**까지 한 번에 끝낸다.
+- **대용량 PDF 추출 보조: Gemini Web / AI Studio**
+  - `c:\Users\wongu\Downloads\dhu22_finals\_gemini_ready\` 분할 PDF(10MB 이하) 기반 기출·야마 대조 및 구조화 추출 담당.
+- **폴백·외부 연동 보조: Antigravity**
+  - Claude Code 토큰 소진 시 이어받기, Google Drive(`kmed-sync`) 동기화, 브라우저 자동화(다음카페·제미나이 웹) 필요 시에만 호출.
+
 ## 1. 프로젝트 개요
 - **로컬 레포**: `c:\Users\wongu\Documents\kmed-masterbook`
 - **원격 저장소**: `https://github.com/matjawook/med-masterbook.git` (`origin/main`)
@@ -64,14 +73,17 @@
   3. 야마/기출에는 있으나 사이트 HTML에 누락된 내용은 새로 추가하고 **`♥`** 표시를 붙인다.
   4. **3단 릴레이 원칙**: Gemini/AI Studio(방식 B, Drive `kmed-sync`) → 토큰 소진 시 `kmed-sync/inbox/`에 중간 산출물(`.md`/HTML) 저장 → Claude Code 이어받기 → 필요 시 Antigravity 마무리·배포.
 
-## 6. 검증 및 배포 워크플로우 (Windows PowerShell 5.1 기준)
-- 파일 수정 후 **반드시 `python verify.py` 실행해 `13/13 [PASS]` 확인** 후 커밋·푸시한다.
+## 6. 검증 및 자동 배포 워크플로우 (Windows PowerShell 5.1 기준)
+- **자동 배포 기본값**: Claude Code는 HTML 수정 완료 후 사용자 재확인 없이 아래 파이프라인을 끝까지 자동 실행한다.
+- **절대 조건**: 반드시 `python verify.py`에서 **`13/13 [PASS]`**를 확인한 뒤에만 커밋·푸시한다. 하나라도 `FAIL`이면 push를 중단하고 원인을 수정해 재검증한다.
 - 레포 로컬 Git 인증(`credential.https://github.com.username = wongugemini2-alt`)이 설정되어 있어 `git push origin main`이 비대화형으로 바로 동작한다.
 - PowerShell 5.1 환경에서는 `&&` 대신 `;`를 사용하고 `$LASTEXITCODE`를 확인한다.
 
 ```powershell
 cd c:\Users\wongu\Documents\kmed-masterbook
+python gemini_sync.py pack <수정한과목키워드>
 python verify.py
+git status -s
 git add -A
 git commit -m "Describe change in English"
 git push origin main

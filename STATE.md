@@ -3,6 +3,7 @@
 > 모든 에이전트(Antigravity, Claude Code, AI Studio, Gemini/Claude 웹)는 작업 시작 전 이 파일과 `CLAUDE.md`를 먼저 읽고, 작업 완료 후 **최근 변경 이력**과 **현재 상태**를 갱신한다.
 
 ## 1. 현재 기준 스냅샷
+- **주관 에이전트 (Primary Lead)**: **Claude Code** (HTML 편집·기출/야마 반영·검증·자동 배포 총괄) / 보조: Gemini Web(PDF 추출), Antigravity(폴백·Drive·브라우저)
 - **레포지토리**: `c:\Users\wongu\Documents\kmed-masterbook` (`origin/main` = `https://github.com/matjawook/med-masterbook.git`)
 - **라이브 포털**: `https://matjawook.github.io/med-masterbook/`
 - **검증 상태**: `python verify.py` → `13/13 [PASS]` (`index.html` + 12과목)
@@ -22,7 +23,8 @@
 5. **경량 편집 파이프라인**: 대용량 base64 HTML은 반드시 `gemini_sync.py pack` → 경량 HTML 편집 → `gemini_sync.py unpack` → `verify.py` → `gemini_sync.py deploy` 순으로 반영.
 
 ## 3. 최근 변경 이력
-- `(이번 커밋)` — `침구의학김` 플래시카드 출제예고(`hot: true`) Gemini 야마 104p 대조 기반 재선별 반영 (`145 → 65개`, `shared/REPORTS/TASK_20261207_ACU_KIM_HOT.md`)
+- `(이번 커밋)` — 프로젝트 주관(Primary Lead)을 Claude Code로 공식 이관, `CLAUDE.md` 자동 배포 기본 파이프라인 고정 (`DEC-007`)
+- `ec5848f` — `침구의학김` 플래시카드 출제예고(`hot: true`) Gemini 야마 104p 대조 기반 재선별 반영 (`145 → 65개`, `shared/REPORTS/TASK_20261207_ACU_KIM_HOT.md`)
 - `0715ad8` — 다음카페 신규/누락 야마 3건(`안이비인후과학 13주`, `소아과학 11·12주`) 반영, `prep_exam.py` 추가 및 12과목 합본 + 제미나이 안전 분할본(`_gemini_ready`, `<=10MB`) 전체 생성
 - `96bd561` — 멀티 에이전트 공유 스페이스(`shared/TASKS`, `shared/REPORTS`, `shared/DECISIONS.md`) 및 `shared-space-sync` 공용 스킬 추가, `CLAUDE.md` 프로토콜 연동
 - `e028508` — `STATE.md` 공유 상태판 추가 및 Google Drive `kmed-sync/` 자동 동기화 워크플로우 구축
@@ -33,7 +35,7 @@
 - `eee9bc2` — `심계내과학`·`소아과` `#tocDrawer` 01~08 그룹 전체 복구
 - `59a13eb` — `침구의학김` 122개 말야마 기본 암기법(`DEFAULT_MEMOS`) 임베드
 
-## 4. 외부 챗 → 로컬 자동 동기화 프로토콜 (Option A: 명시적 트리거)
+## 4. 외부 챗 → 로컬 동기화 프로토콜 (수동/요청 시 Antigravity 실행 — 10분 크론 중지됨)
 - **업로드 위치**: Google Drive `kmed-sync/inbox` (`1zOJ3-B89WqoWX_qPpeSiOvoVC1XqxvOc`)
 - **트리거 조건** (둘 중 하나 충족 시 Antigravity 10분 크론이 자동 실행):
   1. `kmed-sync/inbox`에 **`SYNC_NOW.md`** 파일 업로드 (내부에 커밋 메시지/변경 요약 작성) — **즉시 사용 가능**

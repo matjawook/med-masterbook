@@ -10,3 +10,4 @@
 | 2026-12-06 | DEC-004 | 대용량 base64 HTML 외부 챗 편집 시 `gemini_sync.py` 경량화 필수 | 웹 챗/AI Studio 출력 잘림 및 토큰 낭비 방지 |
 | 2026-12-07 | DEC-005 | Google Drive `kmed-sync/` + Option A 명시적 트리거(`SYNC_NOW.md` / `[kmed-sync]`) | 의도한 시점에만 검증 후 안전 배포 |
 | 2026-12-07 | DEC-006 | 멀티 에이전트 공유 상태는 `CLAUDE.md` + `STATE.md` + `shared/{TASKS,REPORTS,DECISIONS.md}`로 단일 진실 공급원(SSOT) 관리 | 모델 전환·컨텍스트 압축 시 맥락 손실 방지 |
+| 2026-12-07 | DEC-007 | 프로젝트 주관(Primary Lead)을 Claude Code로 공식 이관, 수정→검증→상태기록→`git push` 자동 배포를 기본값으로 고정 | 주 작업 토큰 효율 확보 및 무인 배포 정착 (Antigravity는 폴백·Drive·브라우저 보조) |
