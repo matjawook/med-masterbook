@@ -2125,6 +2125,28 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 /* ui-v3 font-unify: 표 본문과 같은 크기로 통일 */
 ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height: 1.62; }
 .exam-box .table-wrap { margin-top: 6px; }
+
+/* === Inline Malyama (Warm-Paper Editorial) === */
+.inline-mly {
+  display: block;
+  margin-top: 6px;
+  padding: 4px 8px;
+  border-left: 2.5px solid var(--acc, #b45309);
+  background: color-mix(in srgb, var(--acc, #b45309) 5.5%, transparent);
+  border-radius: 0 3px 3px 0;
+  font-size: 0.77rem;
+  line-height: 1.5;
+  color: var(--muted, #57534e);
+  font-weight: 400;
+  word-break: keep-all;
+}
+.inline-mly .mly-tag {
+  display: inline-block;
+  font-weight: 700;
+  color: var(--acc, #b45309);
+  margin-right: 4px;
+  font-size: 0.75rem;
+}
 </style>
 </head>
 <body>
@@ -2261,7 +2283,7 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 <div class="card-body">
 <div class="exam-box">
 <div class="exam-box-title">🔥 9주차 전반 출제 예고 · 빨간색 핵심 (한자 혈명 정확 암기 필수!):</div>
-<div class="table-wrap"><table class="tbl"><thead><tr><th style="width:22%;">소아 총론 · 백일해</th><th style="width:78%;">원칙 · 임상 · 혈자리</th></tr></thead><tbody><tr><td><strong>소아 선혈 원칙 · 4대 관찰 증상</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">선혈 원칙</th><td class="sub-v">효과적인 혈 <strong>1~2개</strong>만 골라 피내침·자락으로 치료</td></tr><tr><th class="sub-k">4대 관찰 증상</th><td class="sub-v"><strong>① 잘 먹느냐 · ② 잘 싸느냐 · ③ 잘 노느냐 · ④ 잘 자느냐</strong></td></tr></tbody></table></td></tr><tr><td><strong>소아 다빈도 내원 1·2·3등</strong></td><td>1등 소화기/식욕부진 → 2등 호흡기(감기·비염) → 3등 피부과 (요새 다발: 성장·夜啼(야제)·夜尿(야뇨)).</td></tr><tr><td><strong>백일해 (頓咳(돈해)) ★★</strong></td><td>원인균 <strong>Bordetella pertussis(그람음성균)</strong> · <strong>카타르기</strong>(7~14일, <strong>전염성 최고</strong>) → <strong>발작기</strong>(호기당 5~10회 발작 기침 + <strong>흡기 쌕쌕거림 Whooping</strong> + 점액성 가래 + 기침 후 구토, <strong>2~8주 이상</strong> 지속). <em>(폐렴 등 세균성 질환은 항생제 최우선!)</em></td></tr><tr><td>↳ <strong>점자출혈(點刺出血(점자출혈)) 경외기혈(12경맥 외)</strong></td><td><span class="rx-pill">四縫(사봉)(點刺出血(점자출혈))</span> · 內關(내관)·合谷(합곡)·列缺(열결) (소아침). (四縫(사봉) 적응증: 小兒疳積(소아감적)·腹瀉(복사)·氣喘(기천)·咳嗽(해수)).</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="tbl"><thead><tr><th style="width:22%;">소아 총론 · 백일해</th><th style="width:78%;">원칙 · 임상 · 혈자리</th></tr></thead><tbody><tr><td><strong>소아 선혈 원칙 · 4대 관찰 증상</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">선혈 원칙</th><td class="sub-v">효과적인 혈 <strong>1~2개</strong>만 골라 피내침·자락으로 치료</td></tr><tr><th class="sub-k">4대 관찰 증상</th><td class="sub-v"><strong>① 잘 먹느냐 · ② 잘 싸느냐 · ③ 잘 노느냐 · ④ 잘 자느냐</strong></td></tr></tbody></table></td></tr><tr><td><strong>소아 다빈도 내원 1·2·3등</strong></td><td>1등 소화기/식욕부진 → 2등 호흡기(감기·비염) → 3등 피부과 (요새 다발: 성장·夜啼(야제)·夜尿(야뇨)).</td></tr><tr><td><strong>백일해 (頓咳(돈해)) ★★</strong></td><td>원인균 <strong>Bordetella pertussis(그람음성균)</strong> · <strong>카타르기</strong>(7~14일, <strong>전염성 최고</strong>) → <strong>발작기</strong>(호기당 5~10회 발작 기침 + <strong>흡기 쌕쌕거림 Whooping</strong> + 점액성 가래 + 기침 후 구토, <strong>2~8주 이상</strong> 지속). <em>(폐렴 등 세균성 질환은 항생제 최우선!)</em></td></tr><tr><td>↳ <strong>점자출혈(點刺出血(점자출혈)) 경외기혈(12경맥 외)</strong></td><td><span class="rx-pill">四縫(사봉)(點刺出血(점자출혈))</span> · 內關(내관)·合谷(합곡)·列缺(열결) (소아침). (四縫(사봉) 적응증: 小兒疳積(소아감적)·腹瀉(복사)·氣喘(기천)·咳嗽(해수)).<div class="inline-mly"><span class="mly-tag">🐴</span>백의의 천사봉<br/>컹컹이가 드디어 100일 된 기념으로 해 열애결혼녀 내부관찰했는데 뽕을 4장썼네? 아 이건 좀 출혈인데 게다가 합몰곡지임</div></td></tr></tbody></table></div>
 </div>
 <div class="table-wrap"><table class="tbl">
 <thead><tr><th style="width:12%;">대분류</th><th style="width:14%;">세부 유형 · 상황</th><th style="width:26%;">감별 핵심 증상 · 병기</th><th style="width:48%;">필수 치료혈 (한자 필수!) &amp; 시술법</th></tr></thead>
@@ -2270,17 +2292,17 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 <td class="tbl-group" rowspan="5"><strong>소아 자락(사혈)</strong></td>
 <td><strong>체했을 때 (위승한격)</strong></td>
 <td>급체·식체 (필기 표기 '위승한격')</td>
-<td><span class="rx-pill">陷谷(함곡·위경) · 足臨泣(족림읍·담경)</span> 사혈</td>
+<td><span class="rx-pill">陷谷(함곡·위경) · 足臨泣(족림읍·담경)</span> 사혈<div class="inline-mly"><span class="mly-tag">🐴</span>소아가 체했을 때 한껏 입을 다물고 대돈까스 먹은거 은폐해</div></td>
 </tr>
 <tr>
 <td><strong>체했을 때 (비정격)</strong></td>
 <td>급체·식체 · 소화불량 (비정격)</td>
-<td><span class="rx-pill">大敦(대돈·간경) + 隱白(은백·비경)</span> 사혈</td>
+<td><span class="rx-pill">大敦(대돈·간경) + 隱白(은백·비경)</span> 사혈<div class="inline-mly"><span class="mly-tag">🐴</span>대돈까스 은폐했는데 장염까지 걸려서 속상해</div></td>
 </tr>
 <tr>
 <td><strong>장염 설사 · 생리통 · 경련</strong></td>
 <td>소아 장염 설사, 경련성 복통</td>
-<td><span class="rx-pill">門金(문금·동씨기혈)</span> 사혈</td>
+<td><span class="rx-pill">門金(문금·동씨기혈)</span> 사혈<div class="inline-mly"><span class="mly-tag">🐴</span>장염 문잠금</div></td>
 </tr>
 <tr>
 <td><strong>식욕부진 · 감적</strong></td>
@@ -2306,7 +2328,7 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 <tr>
 <td><strong>인후통 (井穴(정혈) 치료)</strong></td>
 <td>목 통증·인후 발적 동반</td>
-<td><span class="rx-pill">少商(소상)·少澤(소택)·商陽(상양)·關衝(관충)</span> 출혈 후 <span class="rx-pill">合谷(합곡)·尺澤(척택)</span> 자침</td>
+<td><span class="rx-pill">少商(소상)·少澤(소택)·商陽(상양)·關衝(관충)</span> 출혈 후 <span class="rx-pill">合谷(합곡)·尺澤(척택)</span> 자침<div class="inline-mly"><span class="mly-tag">🐴</span>수상하게 상냥한 관종이 피나니 저택에서 합격함</div></td>
 </tr>
 <tr>
 <td><strong>두통 ★</strong></td>
@@ -2332,19 +2354,19 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 <td class="tbl-group"><strong>급성 편도선염</strong></td>
 <td><strong>乳蛾(유아)</strong></td>
 <td>인후부 종통, 오한·발열, 편도선 충혈·종대</td>
-<td><span class="rx-pill">少商(소상)(肺經(폐경), 點刺出血(점자출혈))</span><br/><span class="rx-pill">合谷(합곡)(大腸經(대장경), 瀉法(사법)) · 天窓(천창)(小腸經(소장경), 瀉法(사법))</span></td>
+<td><span class="rx-pill">少商(소상)(肺經(폐경), 點刺出血(점자출혈))</span><br/><span class="rx-pill">合谷(합곡)(大腸經(대장경), 瀉法(사법)) · 天窓(천창)(小腸經(소장경), 瀉法(사법))</span><div class="inline-mly"><span class="mly-tag">🐴</span>편도 먹으니 수상한 천장이다.. 합격</div></td>
 </tr>
 <tr>
 <td class="tbl-group"><strong>영양실조 ★★</strong></td>
 <td><strong>疳病(감병)</strong></td>
 <td><strong>形體乾枯(형체건고)·羸瘦(이수)·氣血不榮(기혈불영)·頭髮稀疏(두발희소)·精神疲憊(정신피비)·腹部脹大(복부창대)·靑筋暴露(청근폭로)</strong>, 흉부 배(舟(주)) 함몰, 음식이상 (Marasmus vs Kwashiorkor)</td>
-<td>기본 3혈: <span class="rx-pill">下脘(하관·임맥) · 足三里(족삼리·위경) · 商丘(상구·비경)</span> <em>(증상 제시 후 기본 치료혈 적기 예고!)</em></td>
+<td>기본 3혈: <span class="rx-pill">下脘(하관·임맥) · 足三里(족삼리·위경) · 商丘(상구·비경)</span> <em>(증상 제시 후 기본 치료혈 적기 예고!)</em><div class="inline-mly"><span class="mly-tag">🐴</span>흉부가 들어가면 하극상하고 족발먹여</div></td>
 </tr>
 <tr>
 <td class="tbl-group"><strong>기능성 소화불량</strong></td>
 <td><strong>積癖(적벽)</strong></td>
 <td>乳食(유식) 정체 식적 + 상복부 벽괴. <strong>胃兪(위수)·脾兪(비수)와 동일 분절 → 체성-내장 반사</strong></td>
-<td><span class="rx-pill">脊中(척중·독맥) 뜸 二十七壯(이십칠장)(T11~12 극돌기 사이)</span><br/><span class="rx-pill">章門(장문) · 中脘(중완)</span> (灸各七壯(구각칠장))</td>
+<td><span class="rx-pill">脊中(척중·독맥) 뜸 二十七壯(이십칠장)(T11~12 극돌기 사이)</span><br/><span class="rx-pill">章門(장문) · 中脘(중완)</span> (灸各七壯(구각칠장))<div class="inline-mly"><span class="mly-tag">🐴</span>수유 많이한 김준경이 적벽대전에서 장문의 중완이 됨</div></td>
 </tr>
 </tbody>
 </table></div>
@@ -2358,7 +2380,7 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 <div class="card-body">
 <div class="exam-box">
 <div class="exam-box-title">🔥 교수님 무조건 출제 예고 4대 파트 (증상 보고 유형 + 한자 혈위 감별):</div>
-<div class="table-wrap"><table class="tbl"><thead><tr><th style="width:22%;">소아 신경 · 기타</th><th style="width:78%;">처치 · 혈자리 · 금기</th></tr></thead><tbody><tr><td><strong>1) 驚風(경풍) ★</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">최우선 처치</th><td class="sub-v"><strong>기도 확보 + 옆으로 눕히기</strong> (매년 1문제 출제!)</td></tr><tr><th class="sub-k">공통 사암침</th><td class="sub-v"><strong>太衝(태충·간경)(+) 少府(소부·심경)(−)</strong></td></tr></tbody></table></td></tr><tr><td><strong>2) 夜尿症(야뇨증) ★</strong> (여 3.5세·남 4.5세 이후, 밤 8시 이후 음수·2시간 전 금식)</td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">근위</th><td class="sub-v"><span class="rx-pill">關元(관원)·中極(중극)·氣海(기해)·腎兪(신수)·膀胱兪(방광수)</span></td></tr><tr><th class="sub-k">원위</th><td class="sub-v"><span class="rx-pill">足三里(족삼리)·三陰交(삼음교)·太谿(태계)·太淵(태연)</span></td></tr><tr><th class="sub-k">처방</th><td class="sub-v">歸芪補腎湯(귀기보신탕) + <strong>마황(각성작용으로 소변 마려울 때 깨게 함)</strong></td></tr></tbody></table></td></tr><tr><td><strong>3) 解顱(해로, 대천문 이상 미폐쇄) ★자주 출제★</strong></td><td><strong>臍上下 各 五分 二穴(제상하 각 오분 이혈, 任脈(임맥) 선상), 各 灸 三壯(각 구 삼장)</strong>!</td></tr><tr><td><strong>4) 語遲(어지) · 뇌성마비(五遲(오지)·五軟(오연)·五硬(오경)) · 아토피(奶癬(내선))</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">뇌성마비 근위</th><td class="sub-v"><strong>筋縮(근축·독맥)</strong>(근육 경련 해소)</td></tr><tr><th class="sub-k">語遲(어지)</th><td class="sub-v"><strong>心兪(심수·방광경)·足內踝尖(족내과첨·경외기혈) 위 각 뜸 3장</strong></td></tr><tr><th class="sub-k">아토피 금기</th><td class="sub-v"><strong>트랜스지방 (trans fat)</strong> (회복기 건조 시 四物湯(사물탕) 合(합) 消風散(소풍산) X)</td></tr></tbody></table></td></tr></tbody></table></div>
+<div class="table-wrap"><table class="tbl"><thead><tr><th style="width:22%;">소아 신경 · 기타</th><th style="width:78%;">처치 · 혈자리 · 금기</th></tr></thead><tbody><tr><td><strong>1) 驚風(경풍) ★</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">최우선 처치</th><td class="sub-v"><strong>기도 확보 + 옆으로 눕히기</strong> (매년 1문제 출제!)</td></tr><tr><th class="sub-k">공통 사암침</th><td class="sub-v"><strong>太衝(태충·간경)(+) 少府(소부·심경)(−)</strong><div class="inline-mly"><span class="mly-tag">🐴</span>경련 대충 보하고 심쇼부사</div></td></tr></tbody></table></td></tr><tr><td><strong>2) 夜尿症(야뇨증) ★</strong> (여 3.5세·남 4.5세 이후, 밤 8시 이후 음수·2시간 전 금식)</td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">근위</th><td class="sub-v"><span class="rx-pill">關元(관원)·中極(중극)·氣海(기해)·腎兪(신수)·膀胱兪(방광수)</span><div class="inline-mly"><span class="mly-tag">🐴</span>야노충 근처에서 방광수 실수로 중계해버린 관원이</div></td></tr><tr><th class="sub-k">원위</th><td class="sub-v"><span class="rx-pill">足三里(족삼리)·三陰交(삼음교)·太谿(태계)·太淵(태연)</span><div class="inline-mly"><span class="mly-tag">🐴</span>야뇨 원이 태연하계 족삼리하고 3p</div></td></tr><tr><th class="sub-k">처방</th><td class="sub-v">歸芪補腎湯(귀기보신탕) + <strong>마황(각성작용으로 소변 마려울 때 깨게 함)</strong></td></tr></tbody></table></td></tr><tr><td><strong>3) 解顱(해로, 대천문 이상 미폐쇄) ★자주 출제★</strong></td><td><strong>臍上下 各 五分 二穴(제상하 각 오분 이혈, 任脈(임맥) 선상), 各 灸 三壯(각 구 삼장)</strong>!<div class="inline-mly"><span class="mly-tag">🐴</span>해로운 제상하김치5분2혈3장</div></td></tr><tr><td><strong>4) 語遲(어지) · 뇌성마비(五遲(오지)·五軟(오연)·五硬(오경)) · 아토피(奶癬(내선))</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">뇌성마비 근위</th><td class="sub-v"><strong>筋縮(근축·독맥)</strong>(근육 경련 해소)</td></tr><tr><th class="sub-k">語遲(어지)</th><td class="sub-v"><strong>心兪(심수·방광경)·足內踝尖(족내과첨·경외기혈) 위 각 뜸 3장</strong><div class="inline-mly"><span class="mly-tag">🐴</span>언어지연 온 심슨 좆같아서내가청상아리구3장</div></td></tr><tr><th class="sub-k">아토피 금기</th><td class="sub-v"><strong>트랜스지방 (trans fat)</strong> (회복기 건조 시 四物湯(사물탕) 合(합) 消風散(소풍산) X)</td></tr></tbody></table></td></tr></tbody></table></div>
 </div>
 <div class="table-wrap"><table class="tbl">
 <thead><tr><th style="width:12%;">질환 (대분류)</th><th style="width:14%;">변증 · 세부 유형</th><th style="width:26%;">핵심 감별 임상증상 &amp; 舌脈(설맥)</th><th style="width:48%;">기본 치료혈 (近位(근위) · 遠位(원위)) &amp; 시술</th></tr></thead>
@@ -2367,7 +2389,7 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 <td class="tbl-group" rowspan="4"><strong>急驚風<br/>(급경풍)</strong><br/><em>熱證(열증)·實證(실증)</em></td>
 <td><strong>기본 전조 · 발작</strong></td>
 <td>전조: 壯熱面赤(장열면적)·煩燥不寧(번조불녕)·搖頭弄舌(요두롱설) → 발작: 神志昏迷(신지혼미)·兩目上視(양목상시)·牙關緊急(아관긴급)·頸項强直(경항강직)·角弓反張(각궁반장)·四肢抽搐(사지추축)·脈弦數(맥현삭) 또는 滑數(활삭)</td>
-<td class="has-sub-tbl" rowspan="4"><table class="sub-tbl"><tbody><tr><th class="sub-k"><strong>近位(근위)</strong></th><td class="sub-v"><span class="rx-pill">百會(백회·독맥)·印堂(인당·독맥/경외기혈)·水溝(수구·독맥)·大椎(대추·독맥)</span></td></tr><tr><th class="sub-k"><strong>遠位(원위)</strong></th><td class="sub-v"><span class="rx-pill">合谷(합곡)·太衝(태충)·十宣(십선·경외기혈, 점자출혈)·陽陵泉(양릉천)</span></td></tr><tr><th class="sub-k"><strong>공통 사암침</strong></th><td class="sub-v"><span class="rx-pill">太衝(태충·간경)(+) 少府(소부·심경)(−)</span></td></tr></tbody></table></td>
+<td class="has-sub-tbl" rowspan="4"><table class="sub-tbl"><tbody><tr><th class="sub-k"><strong>近位(근위)</strong></th><td class="sub-v"><span class="rx-pill">百會(백회·독맥)·印堂(인당·독맥/경외기혈)·水溝(수구·독맥)·大椎(대추·독맥)</span><div class="inline-mly"><span class="mly-tag">🐴</span>급똥일땐 근 100인 대추가 수고해줘야</div></td></tr><tr><th class="sub-k"><strong>遠位(원위)</strong></th><td class="sub-v"><span class="rx-pill">合谷(합곡)·太衝(태충)·十宣(십선·경외기혈, 점자출혈)·陽陵泉(양릉천)</span><div class="inline-mly"><span class="mly-tag">🐴</span>급한련 원이는 십선비한테 대충했는데 합격함 야르렁<br/>급경련 해버리는 점잖은 십선비</div></td></tr><tr><th class="sub-k"><strong>공통 사암침</strong></th><td class="sub-v"><span class="rx-pill">太衝(태충·간경)(+) 少府(소부·심경)(−)</span></td></tr></tbody></table></td>
 </tr>
 <tr>
 <td><strong>外感驚風(외감경풍)</strong></td>
@@ -2385,13 +2407,13 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 <td class="tbl-group"><strong>慢驚風<br/>(만경풍)</strong></td>
 <td><strong>큰 병·뇌염 후유증</strong><br/><em>(유전 多(다))</em></td>
 <td>抽搐緩而無力(추축완이무력)·時作時止(시작시지)·<strong>消瘦(소수)</strong>·面色蒼白發靑(면색창백발청) 또는 淡黃不華(담황불화)·嗜眠無神(기면무신)·<strong>兩手轉動(양수전동)</strong>·眼睛半開半合(안정반개반합)/不能緊閉(불능긴폐)·<strong>目睛外露(목정외로)</strong>·大便發靑(대편발청)·脈遲緩(맥지완)</td>
-<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k"><strong>近位(근위)</strong></th><td class="sub-v"><span class="rx-pill">百會(백회)·中脘(중완)·氣海(기해)·關元(관원)·脾兪(비수)·胃兪(위수)·章門(장문)·顱息(로식·삼초경, 경련 진정)</span></td></tr><tr><th class="sub-k"><strong>遠位(원위)</strong></th><td class="sub-v"><span class="rx-pill">足三里(족삼리)·太衝(태충)·曲泉(곡천)·三陰交(삼음교)·湧泉(용천)·尺澤(척택·폐경, 灸(구) 7壯(장))</span></td></tr></tbody></table></td>
+<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k"><strong>近位(근위)</strong></th><td class="sub-v"><span class="rx-pill">百會(백회)·中脘(중완)·氣海(기해)·關元(관원)·脾兪(비수)·胃兪(위수)·章門(장문)·顱息(로식·삼초경, 경련 진정)</span><div class="inline-mly"><span class="mly-tag">🐴</span>만붕이 근고르기할 때는 중요한 중계관이 장문의 비위 초식을 백회 씀 · 중완 관원 장문 비수 위수 노식 백회<br/>삼초만에 싸면 no sick</div></td></tr><tr><th class="sub-k"><strong>遠位(원위)</strong></th><td class="sub-v"><span class="rx-pill">足三里(족삼리)·太衝(태충)·曲泉(곡천)·三陰交(삼음교)·湧泉(용천)·尺澤(척택·폐경, 灸(구) 7壯(장))</span><div class="inline-mly"><span class="mly-tag">🐴</span>만붕이 원래 족발 대충먹다가 이젠 고쳤는교 용산 7층저택감 · 만붕이 원이는 대충 33세되서 영천에 고친 7층 저택감 · 만경풍 원위취혈 : 태충 족삼리 삼음교 용천 곡천 척택(7장)</div></td></tr></tbody></table></td>
 </tr>
 <tr>
 <td class="tbl-group"><strong>慢脾風<br/>(만비풍)</strong></td>
 <td><strong>중증 허쇠 · 탈수</strong></td>
 <td><strong>閉目搖頭(폐목요두)·面唇發靑發暗(면순발청발암)·額上出汗(액상출한)·四肢厥冷(사지궐랭)·手足微縮(수족미축)·氣弱神微(기약신미)·昏睡不語(혼수불어)·舌短聲啞(설단성아)·嘔吐淸沫(구토청말)·脈沈細(맥침세)·指紋隱弱不明(지문은약불명)</strong></td>
-<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k"><strong>近位(근위)(督脈(독맥) 중심)</strong></th><td class="sub-v"><span class="rx-pill">百會(백회)·上星(상성)·大椎(대추)·人中(인중)</span>, 脾兪(비수)·耳門(이문·삼초경, 灸(구))</td></tr><tr><th class="sub-k"><strong>遠位(원위)</strong></th><td class="sub-v"><span class="rx-pill">手十指頭(수십지두·경외기혈)·列缺(열결)·大敦(대돈)</span></td></tr></tbody></table></td>
+<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k"><strong>近位(근위)(督脈(독맥) 중심)</strong></th><td class="sub-v"><span class="rx-pill">百會(백회)·上星(상성)·大椎(대추)·人中(인중)</span>, 脾兪(비수)·耳門(이문·삼초경, 灸(구))<div class="inline-mly"><span class="mly-tag">🐴</span>만삭비제이풍자 근데 이분 비대하다 인중을 백회 처맞는 상성일듯</div></td></tr><tr><th class="sub-k"><strong>遠位(원위)</strong></th><td class="sub-v"><span class="rx-pill">手十指頭(수십지두·경외기혈)·列缺(열결)·大敦(대돈)</span><div class="inline-mly"><span class="mly-tag">🐴</span>만삭비제이풍자 원래 대거돈이랑 열결 수십편 찍었음</div></td></tr></tbody></table></td>
 </tr>
 <tr>
 <td class="tbl-group" rowspan="2"><strong>夜尿症(야뇨증) ★</strong></td>
@@ -2407,22 +2429,22 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 <td class="tbl-group" rowspan="4"><strong>夜啼(야제) ★</strong></td>
 <td><strong>脾寒(비한) ★</strong><br/><em>(대부분 · 자정 후↑)</em></td>
 <td>복통 울음, 顔色蒼白(안색창백)·<strong>口中·手足·腹中冷氣(구중·수족·복중랭기)</strong>, <strong>허리 구부리고 夜半(야반)(자정 후)</strong> 울음</td>
-<td>· <span class="rx-pill">隱白(은백)·合谷(합곡)·中脘(중완)</span><br/>· <span class="rx-pill">身柱(신주)·百會(백회)(灸(구))</span><br/>· <span class="rx-pill">風府(풍부)·風池(풍지)·曲澤(곡택)</span><br/>· <span class="rx-pill">水溝(수구)·大椎(대추)·湧泉(용천)</span></td>
+<td>· <span class="rx-pill">隱白(은백)·合谷(합곡)·中脘(중완)</span><br/>· <span class="rx-pill">身柱(신주)·百會(백회)(灸(구))</span><br/>· <span class="rx-pill">風府(풍부)·風池(풍지)·曲澤(곡택)</span><br/>· <span class="rx-pill">水溝(수구)·大椎(대추)·湧泉(용천)</span><div class="inline-mly"><span class="mly-tag">🐴</span>배아파서 운다 미안하다 신용대출 받고 중완자실 꼭대기에서 은합용철 풍지 풍부한 대추 백개 구수하게 드시는중</div></td>
 </tr>
 <tr>
 <td><strong>心熱(심열) ★</strong><br/><em>(자정 전↑)</em></td>
 <td>안색 붉고 소변 붉음, <strong>口中熱(구중열)·腹部溫暖(복부온난)·汗出(한출)</strong>, <strong>몸을 뒤로 젖히며 자정 이전</strong> 울음</td>
-<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">출혈</th><td class="sub-v"><span class="rx-pill">少商(소상)·少澤(소택)</span></td></tr><tr><th class="sub-k">자침(대장경 중심)</th><td class="sub-v"><span class="rx-pill">二間(이간)·合谷(합곡)·後谿(후계)</span></td></tr></tbody></table></td>
+<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">출혈</th><td class="sub-v"><span class="rx-pill">少商(소상)·少澤(소택)</span></td></tr><tr><th class="sub-k">자침(대장경 중심)</th><td class="sub-v"><span class="rx-pill">二間(이간)·合谷(합곡)·後谿(후계)</span><div class="inline-mly"><span class="mly-tag">🐴</span>열심히 했으니까 이건 합격이다 수상한데? 후장개통 선택해</div></td></tr></tbody></table></td>
 </tr>
 <tr>
 <td><strong>口瘡重舌(구창중설)</strong></td>
 <td>젖 대면 울고 미열 동반</td>
-<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">출혈</th><td class="sub-v"><span class="rx-pill">金津玉液(금진옥액)</span></td></tr><tr><th class="sub-k">자침</th><td class="sub-v"><span class="rx-pill">合谷(합곡)·內關(내관)·人中(인중)</span>, <span class="rx-pill">三陰交(삼음교)·少商(소상)·委中(위중)</span>, <span class="rx-pill">天突(천돌)·勞宮(노궁)·行間(행간)</span></td></tr></tbody></table></td>
+<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">출혈</th><td class="sub-v"><span class="rx-pill">金津玉液(금진옥액)</span><div class="inline-mly"><span class="mly-tag">🐴</span>구장지웅혀 빨지를 못하게함 · 내가 합몰곡지 솟앙 해줄게 천년돌:안돼 너 인중 닿으면 위중해져 알고보니 김진옥씨에게는 쌋는교ok 행간ok였음</div></td></tr><tr><th class="sub-k">자침</th><td class="sub-v"><span class="rx-pill">合谷(합곡)·內關(내관)·人中(인중)</span>, <span class="rx-pill">三陰交(삼음교)·少商(소상)·委中(위중)</span>, <span class="rx-pill">天突(천돌)·勞宮(노궁)·行間(행간)</span></td></tr></tbody></table></td>
 </tr>
 <tr>
 <td><strong>客忤(객오·놀람)</strong></td>
 <td>놀란 뒤 야간 울음 발작</td>
-<td><span class="rx-pill">神門(신문)·間使(간사)·後谿(후계)</span></td>
+<td><span class="rx-pill">神門(신문)·間使(간사)·後谿(후계)</span><div class="inline-mly"><span class="mly-tag">🐴</span>계곡에서 신문하고 간사 후계 / 야하제~ 계곡이 깊으신 후계자님 신문물급임 감사합니다</div></td>
 </tr>
 </tbody>
 </table></div>
@@ -2659,7 +2681,7 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 <div class="card-body">
 <div class="exam-box">
 <div class="exam-box-title">🔥 교수님 직접 출제 예고 (하나라도 빠지면 오답 처리 — 정자 한자 필수!):</div>
-<div class="table-wrap"><table class="tbl"><thead><tr><th style="width:22%;">부인과 출제 핵심</th><th style="width:78%;">신경 · 혈위 · 변증 가감</th></tr></thead><tbody><tr><td><strong>★★부인과 다용 복부 아시혈 13개 ★★</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k"><strong>任脈(임맥) 5혈</strong></th><td class="sub-v"><span class="rx-pill">陰交(음교)·氣海(기해)·關元(관원)·曲骨(곡골)·中脘(중완)</span></td></tr><tr><th class="sub-k"><strong>胃經(위경) 3혈</strong></th><td class="sub-v"><span class="rx-pill">天樞(천추)·歸來(귀래)·大巨(대거)</span></td></tr><tr><th class="sub-k"><strong>腎經(신경) 3혈</strong></th><td class="sub-v"><span class="rx-pill">中注(중주)·四滿(사만)·橫骨(횡골)</span></td></tr><tr><th class="sub-k"><strong>膽經(담경) 1혈</strong></th><td class="sub-v"><span class="rx-pill">帶脈(대맥)</span></td></tr><tr><th class="sub-k"><strong>脾經(비경) 1혈</strong></th><td class="sub-v"><span class="rx-pill">大橫(대횡)</span></td></tr><tr><th class="sub-k">주의</th><td class="sub-v"><em>(복부 천자·냉자침 시 복부대동맥·방광 손상 주의!)</em></td></tr></tbody></table></td></tr><tr><td><strong>★★부인과 질환 중요 신경 3가지 ★★</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">① <strong>하복신경(Hypogastric n.)</strong></th><td class="sub-v">교감신경(T10~L2 → 자궁·방광)</td></tr><tr><th class="sub-k">② <strong>골반신경(Pelvic n.)</strong></th><td class="sub-v"><strong>부교감신경(S2~S4 팔료혈)</strong></td></tr><tr><th class="sub-k">③ <strong>음부신경(Pudendal n.)</strong></th><td class="sub-v">체성신경(entrapment 시 변실금·요실금·빈뇨·발기부전 등)</td></tr></tbody></table></td></tr><tr><td><strong>무월경 (經閉(경폐)) 예시 문항</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">예시 ① 팔료혈 중 무월경 기본 2혈</th><td class="sub-v">次髎(차료)·中髎(중료)</td></tr><tr><th class="sub-k">예시 ① 독맥 혈위</th><td class="sub-v">命門(명문)·中樞(중추)</td></tr><tr><th class="sub-k">예시 ② 血枯經閉(혈고경폐) 복부혈</th><td class="sub-v">수증가감 기준 關元(관원)·氣海(기해)·陰交(음교)·中脘(중완)·歸來(귀래) <em>(기본치료혈 근위 복부혈은 關元(관원)·曲骨(곡골))</em></td></tr></tbody></table></td></tr><tr><td><strong>월경주기이상 수증가감(출제 예고)</strong></td><td><strong>★ 蠡溝(여구·간경 絡穴(락혈), 內踝尖(내과첨) 上(상) 7촌)</strong> — 여성 생식기·비뇨기·간기울결·종아리 통증(기본혈 출제 X, 蠡溝(여구)는 출제 가능!) / <strong>經早(경조, 빈발) = <span class="rx-pill">血海(혈해)·行間(행간)</span></strong> / <strong>經遲(경지, 희발) = <span class="rx-pill">足三里(족삼리)·公孫(공손)</span></strong>.</td></tr><tr><td><strong>부정자궁출혈 (崩漏(붕루)) ★★</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k"><strong>血崩(혈붕, 계속 나옴)</strong> 원위</th><td class="sub-v"><span class="rx-pill">隱白(은백★·비경)·大敦(대돈·간경)·太衝(태충·간경)</span>·三陰交(삼음교)·血海(혈해)·然谷(연곡)·陰谷(음곡) (최중요 <strong>隱白(은백)</strong>)</td></tr><tr><th class="sub-k"><strong>漏症(루증, 찔끔찔끔)</strong> 원위</th><td class="sub-v"><span class="rx-pill">隱白(은백)·太衝(태충)·三陰交(삼음교)·地機(지기)</span> (케이스 25세 點滴(점적) 비경 3혈 = <strong>隱白(은백)·三陰交(삼음교)·地機(지기)</strong>)</td></tr><tr><th class="sub-k">핵심 · 해부</th><td class="sub-v"><strong>隱白(은백)·大敦(대돈)</strong>(비정격·脾統血(비통혈), 여성 출혈 최다용=<strong>隱白(은백)</strong>) / <strong>地機(지기·비경)</strong>(內踝尖(내과첨) 上(상) 10촌; 內踝尖(내과첨)~슬관절=15촌, 外踝尖(외과첨)~슬관절=16촌). <strong>참고 ★ 蠡溝(여구)·地機(지기)</strong> = 후경골근·내전근 관련(족궁 붕괴→내전근 약화→오다리·무지외반·골반 틀어짐→음부신경 entrapment→변실금·요실금)</td></tr></tbody></table></td></tr></tbody></table></div>
+<div class="table-wrap"><table class="tbl"><thead><tr><th style="width:22%;">부인과 출제 핵심</th><th style="width:78%;">신경 · 혈위 · 변증 가감</th></tr></thead><tbody><tr><td><strong>★★부인과 다용 복부 아시혈 13개 ★★</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k"><strong>任脈(임맥) 5혈</strong></th><td class="sub-v"><span class="rx-pill">陰交(음교)·氣海(기해)·關元(관원)·曲骨(곡골)·中脘(중완)</span></td></tr><tr><th class="sub-k"><strong>胃經(위경) 3혈</strong></th><td class="sub-v"><span class="rx-pill">天樞(천추)·歸來(귀래)·大巨(대거)</span></td></tr><tr><th class="sub-k"><strong>腎經(신경) 3혈</strong></th><td class="sub-v"><span class="rx-pill">中注(중주)·四滿(사만)·橫骨(횡골)</span></td></tr><tr><th class="sub-k"><strong>膽經(담경) 1혈</strong></th><td class="sub-v"><span class="rx-pill">帶脈(대맥)</span></td></tr><tr><th class="sub-k"><strong>脾經(비경) 1혈</strong></th><td class="sub-v"><span class="rx-pill">大橫(대횡)</span></td></tr><tr><th class="sub-k">주의</th><td class="sub-v"><em>(복부 천자·냉자침 시 복부대동맥·방광 손상 주의!)</em></td></tr></tbody></table></td></tr><tr><td><strong>★★부인과 질환 중요 신경 3가지 ★★</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">① <strong>하복신경(Hypogastric n.)</strong></th><td class="sub-v">교감신경(T10~L2 → 자궁·방광)</td></tr><tr><th class="sub-k">② <strong>골반신경(Pelvic n.)</strong></th><td class="sub-v"><strong>부교감신경(S2~S4 팔료혈)</strong></td></tr><tr><th class="sub-k">③ <strong>음부신경(Pudendal n.)</strong></th><td class="sub-v">체성신경(entrapment 시 변실금·요실금·빈뇨·발기부전 등)</td></tr></tbody></table></td></tr><tr><td><strong>무월경 (經閉(경폐)) 예시 문항</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">예시 ① 팔료혈 중 무월경 기본 2혈</th><td class="sub-v">次髎(차료)·中髎(중료)</td></tr><tr><th class="sub-k">예시 ① 독맥 혈위</th><td class="sub-v">命門(명문)·中樞(중추)</td></tr><tr><th class="sub-k">예시 ② 血枯經閉(혈고경폐) 복부혈</th><td class="sub-v">수증가감 기준 關元(관원)·氣海(기해)·陰交(음교)·中脘(중완)·歸來(귀래) <em>(기본치료혈 근위 복부혈은 關元(관원)·曲骨(곡골))</em></td></tr></tbody></table></td></tr><tr><td><strong>월경주기이상 수증가감(출제 예고)</strong></td><td><strong>★ 蠡溝(여구·간경 絡穴(락혈), 內踝尖(내과첨) 上(상) 7촌)</strong> — 여성 생식기·비뇨기·간기울결·종아리 통증(기본혈 출제 X, 蠡溝(여구)는 출제 가능!) / <strong>經早(경조, 빈발) = <span class="rx-pill">血海(혈해)·行間(행간)</span></strong> / <strong>經遲(경지, 희발) = <span class="rx-pill">足三里(족삼리)·公孫(공손)</span></strong>.<div class="inline-mly"><span class="mly-tag">🐴</span>주기 이상할땐 조건해서 야구공으로 막아</div></td></tr><tr><td><strong>부정자궁출혈 (崩漏(붕루)) ★★</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k"><strong>血崩(혈붕, 계속 나옴)</strong> 원위</th><td class="sub-v"><span class="rx-pill">隱白(은백★·비경)·大敦(대돈·간경)·太衝(태충·간경)</span>·三陰交(삼음교)·血海(혈해)·然谷(연곡)·陰谷(음곡) (최중요 <strong>隱白(은백)</strong>)</td></tr><tr><th class="sub-k"><strong>漏症(루증, 찔끔찔끔)</strong> 원위</th><td class="sub-v"><span class="rx-pill">隱白(은백)·太衝(태충)·三陰交(삼음교)·地機(지기)</span> (케이스 25세 點滴(점적) 비경 3혈 = <strong>隱白(은백)·三陰交(삼음교)·地機(지기)</strong>)</td></tr><tr><th class="sub-k">핵심 · 해부</th><td class="sub-v"><strong>隱白(은백)·大敦(대돈)</strong>(비정격·脾統血(비통혈), 여성 출혈 최다용=<strong>隱白(은백)</strong>) / <strong>地機(지기·비경)</strong>(內踝尖(내과첨) 上(상) 10촌; 內踝尖(내과첨)~슬관절=15촌, 外踝尖(외과첨)~슬관절=16촌). <strong>참고 ★ 蠡溝(여구)·地機(지기)</strong> = 후경골근·내전근 관련(족궁 붕괴→내전근 약화→오다리·무지외반·골반 틀어짐→음부신경 entrapment→변실금·요실금)</td></tr></tbody></table></td></tr></tbody></table></div>
 </div>
 <div class="table-wrap"><table class="tbl">
 <thead><tr><th style="width:22%;">부인과 복부 아시혈 13개 경락별 암기표 (5 · 3 · 3 · 1 · 1)</th><th style="width:78%;">소속 혈위 (정자 한자 필수)</th></tr></thead>
@@ -2668,7 +2690,7 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 <tr><td><strong>足陽明胃經(족양명위경) 3혈</strong></td><td><span class="rx-pill">天樞(천추) · 歸來(귀래) · 大巨(대거)</span></td></tr>
 <tr><td><strong>足少陰腎經(족소음신경) 3혈</strong></td><td><span class="rx-pill">中注(중주) · 四滿(사만) · 橫骨(횡골)</span></td></tr>
 <tr><td><strong>足少陽膽經(족소양담경) 1혈</strong></td><td><span class="rx-pill">帶脈(대맥)</span></td></tr>
-<tr><td><strong>足太陰脾經(족태음비경) 1혈</strong></td><td><span class="rx-pill">大橫(대횡)</span></td></tr>
+<tr><td><strong>足太陰脾經(족태음비경) 1혈</strong></td><td><span class="rx-pill">大橫(대횡)</span><div class="inline-mly"><span class="mly-tag">🐴</span>부인과 잘린 찬원이 응꼬 따먹기 대회 나가서 귀중한 기회로 충주맨 추천받아 거대 꼬꼬로 사망시킴 앵콜</div></td></tr>
 </tbody>
 </table></div>
 <div class="table-wrap"><table class="tbl">
@@ -2685,12 +2707,12 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 </tr>
 <tr>
 <td><strong>음부신경 (Pudendal n.)</strong></td>
-<td>체성신경 (entrapment 시 변실금·요실금·빈뇨·발기부전 등)</td>
+<td>체성신경 (entrapment 시 변실금·요실금·빈뇨·발기부전 등)<div class="inline-mly"><span class="mly-tag">🐴</span>골반과 음부가 잘보이는 하복</div></td>
 </tr>
 <tr>
 <td class="tbl-group" rowspan="4"><strong>무월경<br/>(經閉(경폐))</strong></td>
 <td><strong>기본 근위 · 원위</strong></td>
-<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">근위</th><td class="sub-v"><span class="rx-pill">關元(관원)·曲骨(곡골)·腎兪(신수)·次髎(차료)·中髎(중료)·命門(명문)·中樞(중추)</span></td></tr><tr><th class="sub-k">원위</th><td class="sub-v"><span class="rx-pill">三陰交(삼음교)·血海(혈해)·足三里(족삼리)·崑崙(곤륜)·合谷(합곡)·百會(백회·독맥)</span></td></tr></tbody></table></td>
+<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">근위</th><td class="sub-v"><span class="rx-pill">關元(관원)·曲骨(곡골)·腎兪(신수)·次髎(차료)·中髎(중료)·命門(명문)·中樞(중추)</span><div class="inline-mly"><span class="mly-tag">🐴</span>중요한 자료 빨려</div></td></tr><tr><th class="sub-k">원위</th><td class="sub-v"><span class="rx-pill">三陰交(삼음교)·血海(혈해)·足三里(족삼리)·崑崙(곤륜)·合谷(합곡)·百會(백회·독맥)</span></td></tr></tbody></table></td>
 </tr>
 <tr>
 <td><strong>예시 ① 팔료혈 · 독맥</strong></td>
@@ -2698,11 +2720,11 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 </tr>
 <tr>
 <td><strong>예시 ② 血枯經閉(혈고경폐) 복부혈</strong></td>
-<td>수증가감 기준: <span class="rx-pill">關元(관원)·氣海(기해)·陰交(음교)·中脘(중완)·歸來(귀래)</span> <em>(기본치료혈 근위 복부혈은 關元(관원)·曲骨(곡골))</em></td>
+<td>수증가감 기준: <span class="rx-pill">關元(관원)·氣海(기해)·陰交(음교)·中脘(중완)·歸來(귀래)</span> <em>(기본치료혈 근위 복부혈은 關元(관원)·曲骨(곡골))</em><div class="inline-mly"><span class="mly-tag">🐴</span>고경표 대신 관음할 수 있는 귀중한 기회</div></td>
 </tr>
 <tr>
 <td><strong>血滯經閉(혈체경폐) 수증가감</strong></td>
-<td><span class="rx-pill">間使(간사·심포경)</span></td>
+<td><span class="rx-pill">間使(간사·심포경)</span><div class="inline-mly"><span class="mly-tag">🐴</span>찬원이 중국 간사이 체포하겠어</div></td>
 </tr>
 <tr>
 <td class="tbl-group" rowspan="3"><strong>월경주기이상</strong></td>
@@ -2711,11 +2733,11 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 </tr>
 <tr>
 <td><strong>經早(경조 · 빈발)</strong></td>
-<td><span class="rx-pill">血海(혈해·비경) · 行間(행간·간경)</span></td>
+<td><span class="rx-pill">血海(혈해·비경) · 行間(행간·간경)</span><div class="inline-mly"><span class="mly-tag">🐴</span>피바다 헹가래</div></td>
 </tr>
 <tr>
 <td><strong>經遲(경지 · 희발)</strong></td>
-<td><span class="rx-pill">足三里(족삼리·위경) · 公孫(공손·비경)</span></td>
+<td><span class="rx-pill">足三里(족삼리·위경) · 公孫(공손·비경)</span><div class="inline-mly"><span class="mly-tag">🐴</span>공손하게 족삼리</div></td>
 </tr>
 <tr>
 <td class="tbl-group" rowspan="4"><strong>부정자궁출혈<br/>(崩漏(붕루)) ★★</strong></td>
@@ -2724,11 +2746,11 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 </tr>
 <tr>
 <td><strong>漏症(루증 · 點滴(점적) 지속)</strong></td>
-<td>원위 4혈: <span class="rx-pill">隱白(은백) · 太衝(태충) · 三陰交(삼음교) · 地機(지기)</span> (케이스 25세 <strong>비경 3혈 = 隱白(은백)·三陰交(삼음교)·地機(지기)</strong>)</td>
+<td>원위 4혈: <span class="rx-pill">隱白(은백) · 太衝(태충) · 三陰交(삼음교) · 地機(지기)</span> (케이스 25세 <strong>비경 3혈 = 隱白(은백)·三陰交(삼음교)·地機(지기)</strong>)<div class="inline-mly"><span class="mly-tag">🐴</span>갑자기 잠적한 지은 3p중이었음</div></td>
 </tr>
 <tr>
 <td><strong>隱白(은백)·大敦(대돈) &amp; 地機(지기)</strong></td>
-<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">隱白(은백)·大敦(대돈)</th><td class="sub-v">비정격·脾統血(비통혈)(여성 출혈 최다용 <strong>隱白(은백)</strong>)</td></tr><tr><th class="sub-k"><strong>地機(지기)</strong></th><td class="sub-v">內踝尖(내과첨) 上(상) 10촌(내과첨~슬=15촌, 외과첨~슬=16촌)</td></tr></tbody></table></td>
+<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">隱白(은백)·大敦(대돈)</th><td class="sub-v">비정격·脾統血(비통혈)(여성 출혈 최다용 <strong>隱白(은백)</strong>)<div class="inline-mly"><span class="mly-tag">🐴</span>여성 출혈 은폐</div></td></tr><tr><th class="sub-k"><strong>地機(지기)</strong></th><td class="sub-v">內踝尖(내과첨) 上(상) 10촌(내과첨~슬=15촌, 외과첨~슬=16촌)</td></tr></tbody></table></td>
 </tr>
 <tr>
 <td><strong>蠡溝(여구)·地機(지기) 기전 ★</strong></td>
@@ -2754,52 +2776,52 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 <td class="tbl-group" rowspan="2"><strong>월경통 ★★<br/>(痛經(통경))</strong></td>
 <td><strong>기본 · 약침</strong></td>
 <td>근위: 아시혈 + <strong>身柱(신주)·腎兪(신수)</strong>(L2 교감신경) · 약침: 자하거(次髎(차료)·腰陽關(요양관)·三陰交(삼음교))</td>
-<td>원위: <span class="rx-pill">三陰交(삼음교)·足三里(족삼리)·陽陵泉(양릉천)·懸鍾(현종)(담화)·行間(행간)</span></td>
+<td>원위: <span class="rx-pill">三陰交(삼음교)·足三里(족삼리)·陽陵泉(양릉천)·懸鍾(현종)(담화)·行間(행간)</span><div class="inline-mly"><span class="mly-tag">🐴</span>월경통 근위대 찬원이 신스랑 응꼬를 거래해서 거대신주를 받음 행복하게 대회나감 · 월경통 원희를 현종이가 33번 행간 야르렁</div></td>
 </tr>
 <tr>
 <td><strong>사암침 ★★</strong></td>
 <td><strong>★小腸正格(소장정격)</strong> (활혈거어·보혈 · 예시문항 예고!)</td>
-<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k"><span class="rx-pill">補(보)</span></th><td class="sub-v"><span class="rx-pill">足臨泣(족림읍)·後谿(후계)</span></td></tr><tr><th class="sub-k"><span class="rx-pill">瀉(사)</span></th><td class="sub-v"><span class="rx-pill">足通谷(족통곡)·前谷(전곡)</span></td></tr><tr><td class="sub-v" colspan="2"><em>(脾正格(비정격): 大都(대도)·少府(소부) 補(보) · 大敦(대돈)·隱白(은백) 瀉(사))</em></td></tr></tbody></table></td>
+<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k"><span class="rx-pill">補(보)</span></th><td class="sub-v"><span class="rx-pill">足臨泣(족림읍)·後谿(후계)</span></td></tr><tr><th class="sub-k"><span class="rx-pill">瀉(사)</span></th><td class="sub-v"><span class="rx-pill">足通谷(족통곡)·前谷(전곡)</span><div class="inline-mly"><span class="mly-tag">🐴</span>월급줘요 정소장님 족임읍후계보 족통곡전곡사<br/>월급들어오기전엔 소장님한테 간신짓</div></td></tr><tr><td class="sub-v" colspan="2"><em>(脾正格(비정격): 大都(대도)·少府(소부) 補(보) · 大敦(대돈)·隱白(은백) 瀉(사))</em></td></tr></tbody></table></td>
 </tr>
 <tr>
 <td class="tbl-group" rowspan="2"><strong>월경전증후군<br/>(PMS)</strong></td>
 <td><strong>臟躁症(장조증)</strong></td>
 <td>心脾俱虛(심비구허) 히스테릭 발작(悲傷欲哭(비상욕곡)·晝則慘憾(주칙참감)·夜則不眠(야칙불면))</td>
-<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">均瀉(균사)</th><td class="sub-v"><span class="rx-pill">大陵(대릉·심포경)·神門(신문·심경)·百會(백회)</span></td></tr><tr><th class="sub-k">均補(균보)</th><td class="sub-v"><span class="rx-pill">湧泉(용천)·心兪(심수)</span></td></tr></tbody></table></td>
+<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">均瀉(균사)</th><td class="sub-v"><span class="rx-pill">大陵(대릉·심포경)·神門(신문·심경)·百會(백회)</span></td></tr><tr><th class="sub-k">均補(균보)</th><td class="sub-v"><span class="rx-pill">湧泉(용천)·心兪(심수)</span><div class="inline-mly"><span class="mly-tag">🐴</span>히스테리 용찬우 대신맨 100회 기념으로 데려왔더니 심술부림</div></td></tr></tbody></table></td>
 </tr>
 <tr>
 <td><strong>昏仆不醒(혼부불성)</strong></td>
 <td>실신·혼도 발작 동반 시</td>
-<td><span class="rx-pill">水溝(수구·독맥) 瀉(사)</span></td>
+<td><span class="rx-pill">水溝(수구·독맥) 瀉(사)</span><div class="inline-mly"><span class="mly-tag">🐴</span>못일어나면 하수구에 버려</div></td>
 </tr>
 <tr>
 <td class="tbl-group"><strong>갱년기 장애 ★★</strong></td>
 <td><strong>陰虛(음허) · 주기 조절</strong></td>
 <td><strong>'생리불순에 쓴다'는 교과서에 없는 표현 → 답은 교과서 기준!</strong> · <strong>★交信(교신)</strong>=陰蹻脈(음교맥) 郄穴(극혈)(復溜(복류) 앞)</td>
-<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">근위</th><td class="sub-v"><span class="rx-pill">關元(관원)·氣海(기해)·曲骨(곡골)·中脘(중완)·腎兪(신수)·風池(풍지)·印堂(인당)</span></td></tr><tr><th class="sub-k">원위</th><td class="sub-v"><span class="rx-pill">交信(교신·신경) · 足三里(족삼리) · 合谷(합곡)</span></td></tr></tbody></table></td>
+<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">근위</th><td class="sub-v"><span class="rx-pill">關元(관원)·氣海(기해)·曲骨(곡골)·中脘(중완)·腎兪(신수)·風池(풍지)·印堂(인당)</span></td></tr><tr><th class="sub-k">원위</th><td class="sub-v"><span class="rx-pill">交信(교신·신경) · 足三里(족삼리) · 合谷(합곡)</span><div class="inline-mly"><span class="mly-tag">🐴</span>갱년기 신현철.. 근첩 찬원이 중간 신계 풍지해서 탈기해 꼭꼭 죽인당 · 갱년기 원이는 신교한테 족삽입으로 합격</div></td></tr></tbody></table></td>
 </tr>
 <tr>
 <td class="tbl-group" rowspan="2"><strong>帶下(대하) ★ ·<br/>자궁탈출증</strong></td>
 <td><strong>帶下(대하) ★</strong></td>
 <td><strong>帶脈(대맥·담경)</strong>=章門(장문) 직하·장골능 위·배꼽 수평선 · 트리코모나스(황록색 거품·악취·딸기경부)</td>
-<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">근위</th><td class="sub-v"><span class="rx-pill">帶脈(대맥)·氣海(기해)·白環兪(백환수)</span></td></tr><tr><th class="sub-k">원위</th><td class="sub-v"><span class="rx-pill">三陰交(삼음교)</span></td></tr></tbody></table></td>
+<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">근위</th><td class="sub-v"><span class="rx-pill">帶脈(대맥)·氣海(기해)·白環兪(백환수)</span><div class="inline-mly"><span class="mly-tag">🐴</span>베컴보고 질분비물 이상해짐 따먹을 기회다 원이도 쌌는교</div></td></tr><tr><th class="sub-k">원위</th><td class="sub-v"><span class="rx-pill">三陰交(삼음교)</span></td></tr></tbody></table></td>
 </tr>
 <tr>
 <td><strong>자궁탈출증</strong></td>
 <td>골반을 잡아주는 혈위</td>
-<td>근위: <span class="rx-pill">帶脈(대맥·담경)·維道(유도·담경)·氣衝(기충·위경)</span></td>
+<td>근위: <span class="rx-pill">帶脈(대맥·담경)·維道(유도·담경)·氣衝(기충·위경)</span><div class="inline-mly"><span class="mly-tag">🐴</span>위기탈출넘버원 중계관 죽을위기 처하니까 잠깐 살려줘 중요한 기출은 대유한테</div></td>
 </tr>
 <tr>
 <td class="tbl-group"><strong>임신오조</strong></td>
 <td><strong>妊娠 惡阻(임신 오조)</strong></td>
 <td>근위(上脘(상완)·肝兪(간수)) 위험 → <strong>원위취혈 위주</strong>(內關(내관) 피내침)</td>
-<td>원위: <span class="rx-pill">內關(내관)·公孫(공손)·足三里(족삼리)·太衝(태충)·陰陵泉(음릉천)</span> · 처방: 保生湯(보생탕)·安胎飮(안태음)</td>
+<td>원위: <span class="rx-pill">內關(내관)·公孫(공손)·足三里(족삼리)·太衝(태충)·陰陵泉(음릉천)</span> · 처방: 保生湯(보생탕)·安胎飮(안태음)<div class="inline-mly"><span class="mly-tag">🐴</span>오조오억 근달들한테 상환 간수못함  · 원래 내관은 공손한데 울릉도에서 멀리 퇴출 족됨</div></td>
 </tr>
 <tr>
 <td class="tbl-group" rowspan="2"><strong>難産(난산) ★★</strong></td>
 <td><strong>至陰(지음·방광경) ★</strong></td>
 <td>난산에 도움 논문 다수 (뜸, 긴박하면 사혈)</td>
-<td rowspan="2">기본 4혈: <span class="rx-pill">合谷(합곡)·三陰交(삼음교)·至陰(지음)★·獨陰(독음)★</span></td>
+<td rowspan="2">기본 4혈: <span class="rx-pill">合谷(합곡)·三陰交(삼음교)·至陰(지음)★·獨陰(독음)★</span><div class="inline-mly"><span class="mly-tag">🐴</span>지웅이 독학으로 3개학교 합격 난살았다</div></td>
 </tr>
 <tr>
 <td><strong>獨陰(독음·경외기혈) ★</strong></td>
@@ -2809,7 +2831,7 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 <td class="tbl-group"><strong>불임증 · 음부소양증</strong></td>
 <td><strong>陰廉(음렴) · 奇癢難忍(기양난인)</strong></td>
 <td>· <strong>陰廉(음렴·간경)</strong>=내전근 위치 (불임 기본 근위혈)<br/>· <strong>陰部瘙痒症(음부소양증)</strong> 奇癢難忍(기양난인) 수증가감 언급</td>
-<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">근위</th><td class="sub-v"><span class="rx-pill">關元(관원)·中極(중극)·石門(석문)·陰交(음교)·陰廉(음렴)</span></td></tr><tr><th class="sub-k">음부소양 奇癢難忍(기양난인)</th><td class="sub-v"><span class="rx-pill">曲骨(곡골)·大敦(대돈)</span> <em>(습열: 血海(혈해)·陰陵泉(음릉천)·蠡溝(여구))</em></td></tr><tr><th class="sub-k">원위</th><td class="sub-v"><span class="rx-pill">湧泉(용천)·築賓(축빈)·商丘(상구)</span></td></tr></tbody></table></td>
+<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">근위</th><td class="sub-v"><span class="rx-pill">關元(관원)·中極(중극)·石門(석문)·陰交(음교)·陰廉(음렴)</span></td></tr><tr><th class="sub-k">음부소양 奇癢難忍(기양난인)</th><td class="sub-v"><span class="rx-pill">曲骨(곡골)·大敦(대돈)</span> <em>(습열: 血海(혈해)·陰陵泉(음릉천)·蠡溝(여구))</em><div class="inline-mly"><span class="mly-tag">🐴</span>음부소양 있는 현준이 근처 중국에 하러갔다가 병원체 사마귀 옮겨옴<br/>못참아서 꼬꼬 대뚱 사</div></td></tr><tr><th class="sub-k">원위</th><td class="sub-v"><span class="rx-pill">湧泉(용천)·築賓(축빈)·商丘(상구)</span></td></tr></tbody></table></td>
 </tr>
 </tbody>
 </table></div>
@@ -3027,7 +3049,7 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 <div class="table-wrap" style="margin-top:8px;"><table class="tbl">
 <thead><tr><th style="width:20%;">약물 계열</th><th style="width:36%;">대표 약물</th><th>특징 · 임상 상식</th></tr></thead>
 <tbody>
-<tr><td><strong>SSRI · SNRI</strong></td><td><strong>Fluoxetine(프로작, 대표!)</strong>, Paroxetine, Fluvoxamine, Escitalopram + <strong>SNRI</strong></td><td>선택적 세로토닌 재흡수 억제제</td></tr>
+<tr><td><strong>SSRI · SNRI</strong></td><td><strong>Fluoxetine(프로작, 대표!)</strong>, Paroxetine, Fluvoxamine, Escitalopram + <strong>SNRI</strong></td><td>선택적 세로토닌 재흡수 억제제<div class="inline-mly"><span class="mly-tag">🐴</span>SSRI급 프로작<br/>듀로셉톨</div></td></tr>
 <tr><td><strong>항정신병약</strong></td><td>1세대: <strong>Haloperidol(Haldol)</strong><br/>2세대: <strong>Risperidone</strong>, <strong>Quetiapine(Seroquel)</strong></td><td>1세대(EPS 부작용↑) / 2세대 Quetiapine(불면·불안 동반 시 최강)</td></tr>
 <tr><td><strong>TCA</strong></td><td><strong>Amitriptyline(에나폰)</strong></td><td>삼환계 항우울제</td></tr>
 <tr><td><strong>치매 약물</strong></td><td>콜린에스터라제 억제제(<strong>Donepezil 아리셉트</strong> 1차, Galantamine) · NMDA 수용체 길항제(<strong>Memantine 에빅사</strong>)</td><td>알츠하이머병 1차·중등도~중증 치료제</td></tr>
@@ -3039,7 +3061,7 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 <div class="card-body">
 <div class="exam-box">
 <div class="exam-box-title">🔥 11주차 교수님 직접 출제 예고 6대 핵심 (하나 틀리면 오답 예고 포함!):</div>
-<div class="table-wrap"><table class="tbl"><thead><tr><th style="width:22%;">신경정신 출제 질환</th><th style="width:78%;">증상 · 치료혈 · 보사</th></tr></thead><tbody><tr><td><strong>1) 痰濁頭痛(담탁두통) ★반드시 출제 (하나라도 틀리면 오답!)★</strong></td><td>두통에 <strong>昏蒙(혼몽)</strong>하며 <strong>胸脘滿悶(흉완만민)·惡心(오심, 중요!)·流涎(유연)</strong> 동반 → <span class="rx-pill">頭維(두유·위경) · 太陽(태양·경외기혈) · 中脘(중완·임맥) · 合谷(합곡·대장경) · 豐隆(풍륭·위경)</span>.</td></tr><tr><td><strong>2) 鬱症(울증) ★시험출제★</strong></td><td>기본치료혈 3혈 = <span class="rx-pill">內關(내관·심포경) · 太衝(태충·간경) · 三陰交(삼음교·비경)</span>.</td></tr><tr><td><strong>3) 不眠(불면) (보사 필수! 수증·기타 미출제)</strong></td><td><span class="rx-pill">四神總(사신총) · 神門(신문) · 三陰交(삼음교) · 申脈(신맥·방광경)(瀉(사)) · 照海(조해·신경)(補(보))</span> (경증 시 湧泉(용천) 溫灸(온구)).</td></tr><tr><td><strong>4) 頭風(두풍) 자주 출제 (수증가감 미출제)</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">근위</th><td class="sub-v"><span class="rx-pill">百會(백회)(灸(구))·上星(상성)·前頂(전정)·風池(풍지)</span></td></tr><tr><th class="sub-k">원위</th><td class="sub-v"><span class="rx-pill">陽谷(양곡)·合谷(합곡)·關衝(관충)·俠谿(협계)·足三里(족삼리)·豐隆(풍륭)·解谿(해계)</span></td></tr></tbody></table></td></tr><tr><td><strong>5) 驚悸(경계)·怔忡(정충) ★출제예고 ('기본치료혈' 또는 '心血不足(심혈부족) 치료혈' 중 1문제)</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">기본치료혈</th><td class="sub-v"><span class="rx-pill">神門(신문·심경)·內關(내관·심포경)·心兪(심수·방광경)&lt;</span></td></tr><tr><th class="sub-k">心血不足(심혈부족)</th><td class="sub-v">span&gt; / <strong>心血不足(심혈부족)</strong>(활동 후↑·頭暈(두훈)·倦怠(권태)·舌質淡(설질담)·脈細弱(맥세약)): <span class="rx-pill">足三里(족삼리)·三陰交(삼음교)·通里(통리·언어장애/정신안정)·神門(신문)·脾兪(비수)·膈兪(격수)</span></td></tr></tbody></table></td></tr><tr><td><strong>6) 화병 &amp; 파킨슨병 외워두기!</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">화병</th><td class="sub-v"><span class="rx-pill">膻中(단중)·中脘(중완)·天樞(천추)·合谷(합곡)·足三里(족삼리)·百會(백회)·湧泉(용천)</span></td></tr><tr><th class="sub-k">파킨슨 근위</th><td class="sub-v"><span class="rx-pill">風池(풍지)·腎兪(신수)·百會(백회)</span></td></tr><tr><th class="sub-k">파킨슨 원위</th><td class="sub-v"><span class="rx-pill">太衝(태충)·懸鍾(현종)·足三里(족삼리)·合谷(합곡)</span></td></tr></tbody></table></td></tr></tbody></table></div>
+<div class="table-wrap"><table class="tbl"><thead><tr><th style="width:22%;">신경정신 출제 질환</th><th style="width:78%;">증상 · 치료혈 · 보사</th></tr></thead><tbody><tr><td><strong>1) 痰濁頭痛(담탁두통) ★반드시 출제 (하나라도 틀리면 오답!)★</strong></td><td>두통에 <strong>昏蒙(혼몽)</strong>하며 <strong>胸脘滿悶(흉완만민)·惡心(오심, 중요!)·流涎(유연)</strong> 동반 → <span class="rx-pill">頭維(두유·위경) · 太陽(태양·경외기혈) · 中脘(중완·임맥) · 合谷(합곡·대장경) · 豐隆(풍륭·위경)</span>.<div class="inline-mly"><span class="mly-tag">🐴</span>혼자가된 엠씨몽 만민에게 유언장 남기고 돌아오심 머리아프지만  · 태양과 중요한 합동공연 잡혀서 두유가 불룩해짐</div></td></tr><tr><td><strong>2) 鬱症(울증) ★시험출제★</strong></td><td>기본치료혈 3혈 = <span class="rx-pill">內關(내관·심포경) · 太衝(태충·간경) · 三陰交(삼음교·비경)</span>.<div class="inline-mly"><span class="mly-tag">🐴</span>우울증피해자.. 내가 싸먹고 퇴출당할게 / 우울증 서윤이 대충핫걸 내부관음하고 쌋는교 그대로 퇴출당함</div></td></tr><tr><td><strong>3) 不眠(불면) (보사 필수! 수증·기타 미출제)</strong></td><td><span class="rx-pill">四神總(사신총) · 神門(신문) · 三陰交(삼음교) · 申脈(신맥·방광경)(瀉(사)) · 照海(조해·신경)(補(보))</span> (경증 시 湧泉(용천) 溫灸(온구)).<div class="inline-mly"><span class="mly-tag">🐴</span>잠 안오면 문신녀 사진 섬겨 신 맥북을 사 조해(련의 태)보 가벼워용</div></td></tr><tr><td><strong>4) 頭風(두풍) 자주 출제 (수증가감 미출제)</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">근위</th><td class="sub-v"><span class="rx-pill">百會(백회)(灸(구))·上星(상성)·前頂(전정)·風池(풍지)</span></td></tr><tr><th class="sub-k">원위</th><td class="sub-v"><span class="rx-pill">陽谷(양곡)·合谷(합곡)·關衝(관충)·俠谿(협계)·足三里(족삼리)·豐隆(풍륭)·解谿(해계)</span><div class="inline-mly"><span class="mly-tag">🐴</span>맛알못 냄새 극혐인 지웅이의 듀퐁라이터  · 근위대 전정씨에게 백회 처맞는 상성이라 풍지 · 원정은씨가 양 꼭지를 확꼬집으면서 에라이 관음충 근데 바지사이가 뿌륭하고 튀어나온거 내렸더니 좆이 애걔 혀께물어라</div></td></tr></tbody></table></td></tr><tr><td><strong>5) 驚悸(경계)·怔忡(정충) ★출제예고 ('기본치료혈' 또는 '心血不足(심혈부족) 치료혈' 중 1문제)</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">기본치료혈</th><td class="sub-v"><span class="rx-pill">神門(신문·심경)·內關(내관·심포경)·心兪(심수·방광경)&lt;</span></td></tr><tr><th class="sub-k">心血不足(심혈부족)</th><td class="sub-v">span&gt; / <strong>心血不足(심혈부족)</strong>(활동 후↑·頭暈(두훈)·倦怠(권태)·舌質淡(설질담)·脈細弱(맥세약)): <span class="rx-pill">足三里(족삼리)·三陰交(삼음교)·通里(통리·언어장애/정신안정)·神門(신문)·脾兪(비수)·膈兪(격수)</span><div class="inline-mly"><span class="mly-tag">🐴</span>동아리 활동후 심하게 경계당한 지운이 이번엔 심혈을 기울여 ㅈ통 비어있는 33세 문신녀 격하게 쑤심 / 경계당한 지운이 그 심연 속에 벌인 행동: 대충동문 통통한 E컵 문신녀가 족삼리 격하게 비워줫수 쌋는교</div></td></tr></tbody></table></td></tr><tr><td><strong>6) 화병 &amp; 파킨슨병 외워두기!</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">화병</th><td class="sub-v"><span class="rx-pill">膻中(단중)·中脘(중완)·天樞(천추)·合谷(합곡)·足三里(족삼리)·百會(백회)·湧泉(용천)</span><div class="inline-mly"><span class="mly-tag">🐴</span>초기에 억울함분노화는 무조건 화병 규원이 · 중간단추 보고 학교에서 좆이 용천수 된거 천주교 가서 백번 회개</div></td></tr><tr><th class="sub-k">파킨슨 근위</th><td class="sub-v"><span class="rx-pill">風池(풍지)·腎兪(신수)·百會(백회)</span></td></tr><tr><th class="sub-k">파킨슨 원위</th><td class="sub-v"><span class="rx-pill">太衝(태충)·懸鍾(현종)·足三里(족삼리)·合谷(합곡)</span><div class="inline-mly"><span class="mly-tag">🐴</span>근킁이 카톡 백업한거 실수로 풀렸지 · 원순이 협곡에서 즉사한 현장 퇴출</div></td></tr></tbody></table></td></tr></tbody></table></div>
 </div>
 <div class="table-wrap"><table class="tbl">
 <thead><tr><th style="width:12%;">질환 (대분류)</th><th style="width:14%;">변증 · 세부 구분</th><th style="width:26%;">감별 핵심 증상 · 舌脈(설맥)</th><th style="width:48%;">기본 · 수증 치료혈 (경락 · 한자 필수)</th></tr></thead>
@@ -3048,51 +3070,51 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 <td class="tbl-group"><strong>多眠(다면)</strong></td>
 <td><strong>기본치료혈</strong></td>
 <td>수면 과다·주간 기면</td>
-<td><span class="rx-pill">心兪(심수)·脾兪(비수)·神門(신문)·內關(내관)·三陰交(삼음교)·足三里(족삼리)</span></td>
+<td><span class="rx-pill">心兪(심수)·脾兪(비수)·神門(신문)·內關(내관)·三陰交(삼음교)·足三里(족삼리)</span><div class="inline-mly"><span class="mly-tag">🐴</span>백하제가온 왜 많이자다가 자리비우심? 심문했더니 내가 족삼리 삼음교하다가</div></td>
 </tr>
 <tr>
 <td class="tbl-group"><strong>健忘(건망)</strong></td>
 <td><strong>기본치료혈</strong></td>
 <td>列缺(열결) 淸頭明目(청두명목) 효과</td>
-<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">灸(구)</th><td class="sub-v"><span class="rx-pill">百會(백회)</span></td></tr><tr><th class="sub-k">鍼(침)</th><td class="sub-v"><span class="rx-pill">中脘(중완)·足三里(족삼리)</span></td></tr><tr><th class="sub-k">기본</th><td class="sub-v"><span class="rx-pill">列缺(열결)·心兪(심수)·神門(신문)·少海(소해)</span></td></tr></tbody></table></td>
+<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">灸(구)</th><td class="sub-v"><span class="rx-pill">百會(백회)</span></td></tr><tr><th class="sub-k">鍼(침)</th><td class="sub-v"><span class="rx-pill">中脘(중완)·足三里(족삼리)</span></td></tr><tr><th class="sub-k">기본</th><td class="sub-v"><span class="rx-pill">列缺(열결)·心兪(심수)·神門(신문)·少海(소해)</span><div class="inline-mly"><span class="mly-tag">🐴</span>건망 있는 심소해씨 열심히 했는데 새로운문제 예과로 빽해서 뜸  · 침 중요한 과목 족댐  · 뭣이 중헌디? 좆이 중요해</div></td></tr></tbody></table></td>
 </tr>
 <tr>
 <td class="tbl-group"><strong>癡呆(치매)</strong></td>
 <td><strong>기본 4혈</strong></td>
 <td>인지 저하·기억력 감퇴</td>
-<td><span class="rx-pill">百會(백회·독맥)·四神總(사신총·경외기혈)·風池(풍지·담경)·神庭(신정·독맥)</span></td>
+<td><span class="rx-pill">百會(백회·독맥)·四神總(사신총·경외기혈)·風池(풍지·담경)·神庭(신정·독맥)</span><div class="inline-mly"><span class="mly-tag">🐴</span>인권침해하던 민규 새로운 정치하러 신촌으로 빽해서 풍수지리사 됨 / 매치매치 세현이 풍속지대 back해라고 말려준 정신우랑 사귀종</div></td>
 </tr>
 <tr>
 <td class="tbl-group" rowspan="5"><strong>眩暈<br/>(현훈)</strong></td>
 <td><strong>기본치료혈</strong></td>
 <td>어지럼증 기본 5혈</td>
-<td><span class="rx-pill">百會(백회)·風池(풍지)·太衝(태충)·合谷(합곡)·足三里(족삼리)</span></td>
+<td><span class="rx-pill">百會(백회)·風池(풍지)·太衝(태충)·合谷(합곡)·足三里(족삼리)</span><div class="inline-mly"><span class="mly-tag">🐴</span>현준이 풍속지대 100회는 갔는데 이젠걍 대충 합격시키고 족삽입</div></td>
 </tr>
 <tr>
 <td><strong>肝陽上亢(간양상항)</strong></td>
 <td>현훈·이명에 두통·두창, 번뇌 후 심해짐</td>
-<td><span class="rx-pill">風池(풍지)·太衝(태충)·後谿(후계)·太谿(태계)·三陰交(삼음교)</span></td>
+<td><span class="rx-pill">風池(풍지)·太衝(태충)·後谿(후계)·太谿(태계)·三陰交(삼음교)</span><div class="inline-mly"><span class="mly-tag">🐴</span>상향혼하게 된 현준이 번뇌 못버리고 풍속지대 가서 대충후계자 태어나계 하고 3p / 현준이 바지깟냥? 상향되어있음 풍속지대여자랑 대충후계자 태양계녀랑 3p</div></td>
 </tr>
 <tr>
 <td><strong>痰濕中阻(담습중조)</strong></td>
 <td>현훈·두중(머리에 뭘 쓴 듯)·흉민·오심</td>
-<td><span class="rx-pill">頭維(두유)·中脘(중완)·合谷(합곡)·豐隆(풍륭)·解谿(해계)</span></td>
+<td><span class="rx-pill">頭維(두유)·中脘(중완)·合谷(합곡)·豐隆(풍륭)·解谿(해계)</span><div class="inline-mly"><span class="mly-tag">🐴</span>중졸현준이 ‘두유노 헤겔?’ 풀고 중앙대 합격 풍류 즐기러감</div></td>
 </tr>
 <tr>
 <td><strong>氣血兩虛(기혈양허)</strong></td>
 <td>활동·과로 후↑·面色晄白(면색황백)·爪甲不華(조갑불화)·短氣懶言(단기라언)·심계실면</td>
-<td><span class="rx-pill">百會(백회)·足三里(족삼리)·三陰交(삼음교)·心兪(심수)·脾兪(비수)·胃兪(위수)</span></td>
+<td><span class="rx-pill">百會(백회)·足三里(족삼리)·三陰交(삼음교)·心兪(심수)·脾兪(비수)·胃兪(위수)</span><div class="inline-mly"><span class="mly-tag">🐴</span>귀여운 현준이한테 비위상한다 했더니 심술나서 상으로 족삽입 100회 / 현준이가 족같은 불화자입고 기협나혀? 비위상한다 했더니 심술나서 백회부위에 족삼리쌋는교하고 튀더라</div></td>
 </tr>
 <tr>
 <td><strong>腎精不足(신정부족)</strong></td>
 <td>정신위약·다몽·건망·요슬산연·유정·이명</td>
-<td><span class="rx-pill">百會(백회)·風府(풍부)·腎兪(신수)·懸鍾(현종)·太谿(태계)</span></td>
+<td><span class="rx-pill">百會(백회)·風府(풍부)·腎兪(신수)·懸鍾(현종)·太谿(태계)</span><div class="inline-mly"><span class="mly-tag">🐴</span>신장 부족한 현준이 현종이한테 침 100회 맞고 되계 풍부해져서 신수가 훤해짐 / 신장부족한 현준이 현종이 찾아갔는데</div></td>
 </tr>
 <tr>
 <td class="tbl-group" rowspan="2"><strong>驚悸·怔忡(경계·정충) ★</strong></td>
 <td><strong>기본치료혈</strong></td>
 <td>심장 관련=심포경 대표 <strong>內關(내관)</strong> <em>(기본 vs 심혈부족 중 1 출제!)</em></td>
-<td><span class="rx-pill">神門(신문·심경)·內關(내관·심포경)·心兪(심수·방광경)</span></td>
+<td><span class="rx-pill">神門(신문·심경)·內關(내관·심포경)·心兪(심수·방광경)</span><div class="inline-mly"><span class="mly-tag">🐴</span>경계당하던 지운이 내관 심사하려고 신문함</div></td>
 </tr>
 <tr>
 <td><strong>心血不足(심혈부족)</strong></td>
@@ -3103,41 +3125,41 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 <td class="tbl-group" rowspan="2"><strong>癲狂<br/>(전광)</strong></td>
 <td><strong>癲症(전증 · 陰證(음증))</strong></td>
 <td>억울·표정 변화 적음·혼자 중얼·울다 웃다·옷 더러움 모름</td>
-<td><span class="rx-pill">神門(신문)·大陵(대릉)·太衝(태충)·豐隆(풍륭)·三陰交(삼음교)·百會(백회)</span></td>
+<td><span class="rx-pill">神門(신문)·大陵(대릉)·太衝(태충)·豐隆(풍륭)·三陰交(삼음교)·百會(백회)</span><div class="inline-mly"><span class="mly-tag">🐴</span>전 증인이에요 씹문에 백회 싸고 퇴출당한거 폭로당하고 대롱대롱</div></td>
 </tr>
 <tr>
 <td><strong>狂症(광증)</strong></td>
 <td>급한 성격·두통·불면 → 망언·친소 구분 못함·물건 파손·사람 해침</td>
-<td><span class="rx-pill">水溝(수구)·勞宮(노궁)·少府(소부)·行間(행간)·豐隆(풍륭)</span></td>
+<td><span class="rx-pill">水溝(수구)·勞宮(노궁)·少府(소부)·行間(행간)·豐隆(풍륭)</span><div class="inline-mly"><span class="mly-tag">🐴</span>광주에서 지웅이 노가다 수고비로 풍류 즐기러 소푸란도 가서 행간</div></td>
 </tr>
 <tr>
 <td class="tbl-group"><strong>振顫(진전)</strong></td>
 <td><strong>기본치료혈</strong></td>
 <td>손떨림·진전 기본</td>
-<td><span class="rx-pill">百會(백회)·風池(풍지)·合谷(합곡)·太衝(태충)·足三里(족삼리)·懸鍾(현종)</span></td>
+<td><span class="rx-pill">百會(백회)·風池(풍지)·合谷(합곡)·太衝(태충)·足三里(족삼리)·懸鍾(현종)</span><div class="inline-mly"><span class="mly-tag">🐴</span>탈모 진전된 준호 현종이한테 가서 “대충 족털이라도 100개..” 불모지 합격</div></td>
 </tr>
 <tr>
 <td class="tbl-group"><strong>譫妄(섬망)</strong></td>
 <td><strong>기본치료혈</strong></td>
 <td>급성 의식 혼란·섬망</td>
-<td><span class="rx-pill">人中(인중)·合谷(합곡)·太衝(태충)·內關(내관)·神門(신문)·百會(백회)</span></td>
+<td><span class="rx-pill">人中(인중)·合谷(합곡)·太衝(태충)·內關(내관)·神門(신문)·百會(백회)</span><div class="inline-mly"><span class="mly-tag">🐴</span>갑작스럽고 일시적인 계엄령 때린 윤석열이 선망의 대상임 · 내란 인정하고 퇴출당했어도 ‘빽해(윤어게인)’ 문신</div></td>
 </tr>
 <tr>
 <td class="tbl-group"><strong>中毒(중독)</strong></td>
 <td><strong>기본치료혈</strong></td>
 <td><strong>神門(신문)</strong>이 중독 치료 효과 최우수(필기 '가장 중요한 혈위')</td>
-<td><span class="rx-pill">內關(내관)·神門(신문★)·合谷(합곡)·太衝(태충)·足三里(족삼리)·豐隆(풍륭)·照海(조해)</span></td>
+<td><span class="rx-pill">內關(내관)·神門(신문★)·合谷(합곡)·太衝(태충)·足三里(족삼리)·豐隆(풍륭)·照海(조해)</span><div class="inline-mly"><span class="mly-tag">🐴</span>내가 포르노 좋아해.. 학교에서 족잡고 보다가 퇴출당하고 신문에 나옴</div></td>
 </tr>
 <tr>
 <td class="tbl-group" rowspan="2"><strong>뇌전증<br/>(癲癇(전간))</strong></td>
 <td><strong>實證(실증)</strong></td>
 <td>突然昏倒(돌연혼도)·神志不清(신지불청)·手足抽搐(수족추축)·兩目上視(양목상시)·牙關緊急(아관긴급)·口角流涎(구각류연)·전조 眩暈胸悶神疲(현훈흉민신피)·舌苔白膩(설태백니)·脈弦滑(맥현활)</td>
-<td><span class="rx-pill">風府(풍부)·鳩尾(구미)·內關(내관)·太衝(태충)·三陰交(삼음교)·豐隆(풍륭)</span></td>
+<td><span class="rx-pill">風府(풍부)·鳩尾(구미)·內關(내관)·太衝(태충)·三陰交(삼음교)·豐隆(풍륭)</span><div class="inline-mly"><span class="mly-tag">🐴</span>핸들 내회전하다가 싫증나서 박아버림 · 구민지 : 내가 쳤는교? 태충 넘어가라 부륭부륭~</div></td>
 </tr>
 <tr>
 <td><strong>虛證(허증)</strong></td>
 <td>오래되어 抽搐(추축) 약함·精神萎靡(정신위미)·神疲乏力(신피핍력)·頭暈失眠(두훈실면)·面色不華(면색불화)·食少痰多(식소담다)·腰膝痠軟(요슬산연)·舌淡少苔(설담소태)·脈細無力(맥세무력)</td>
-<td><span class="rx-pill">神門(신문)·三陰交(삼음교)·太衝(태충)·豐隆(풍륭)·四神總(사신총)·筋縮(근축)·陽陵泉(양릉천)</span></td>
+<td><span class="rx-pill">神門(신문)·三陰交(삼음교)·太衝(태충)·豐隆(풍륭)·四神總(사신총)·筋縮(근축)·陽陵泉(양릉천)</span><div class="inline-mly"><span class="mly-tag">🐴</span>핸들내회전 허언증 · 양아치네 대충 3백 근처 나올듯 신문에 폭로하기 전에 사진찍죵</div></td>
 </tr>
 </tbody>
 </table></div>
@@ -3157,7 +3179,7 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 <div class="card-body">
 <div class="exam-box">
 <div class="exam-box-title">🔥 12주차 비뇨기 출제 예고 &amp; 교수님 강조 혈위 (기본치료혈 중심!):</div>
-<div class="table-wrap"><table class="tbl"><thead><tr><th style="width:22%;">비뇨·생식 출제</th><th style="width:78%;">증례 · 혈위 · 감별 포인트</th></tr></thead><tbody><tr><td><strong>★유뇨(遺尿) 케이스 시험문제 예고 (52세 여성)</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">증례 · 변증</th><td class="sub-v">"소변을 자주 보고 싶으나 양이 적고 똑똑 떨어지며 참지 못하고 저절로 나온다 + 몸이 야위고 무기력하며 <strong>心悸氣短(심기기단)·舌淡脈細(설담맥세)</strong>" → <strong>脾肺氣虛(비폐기허)</strong>!</td></tr><tr><th class="sub-k">기본치료혈</th><td class="sub-v"><span class="rx-pill">中極(중극·임맥)·膀胱兪(방광수·방광경)·陰陵泉(음릉천·비경)·三陰交(삼음교·비경)</span></td></tr><tr><th class="sub-k">수증가감(脾肺氣虛(비폐기허))</th><td class="sub-v"><span class="rx-pill">肺兪(폐수)·脾兪(비수)·太淵(태연)·足三里(족삼리)</span></td></tr></tbody></table></td></tr><tr><td><strong>尿失禁(뇨불금) · 會陽(회양) · 水道(수도) vs 水分(수분)</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">양방 약물</th><td class="sub-v">Duloxetine(필기 SSRI 표기, 일반 SNRI 분류)</td></tr><tr><th class="sub-k"><span class="rx-pill">會陽(회양)</span></th><td class="sub-v">대둔근·항문거근 → 대변실금 겸용</td></tr><tr><th class="sub-k"><span class="rx-pill">水道(수도·위경)</span></th><td class="sub-v">소변 불통 시 통하게 함</td></tr><tr><th class="sub-k"><span class="rx-pill">水分(수분·임맥)</span></th><td class="sub-v">단백뇨·소변 탁할 때</td></tr></tbody></table></td></tr><tr><td><strong>關格(관격) / 轉脬(전포) / 癃閉(융폐)</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">關格(관격)</th><td class="sub-v">濁邪犯胃(탁사범위)(熱化(열화) 시 변비)에 쓸 만한 유일한 교과서 혈 → <span class="rx-pill">支溝(지구·삼초경)</span>(대소변 소통)</td></tr><tr><th class="sub-k">轉脬(전포) 원위</th><td class="sub-v">陽陵泉(양릉천)(鍼(침))·足三里(족삼리)·三陰交(삼음교)(艾灸(애구))</td></tr><tr><th class="sub-k">癃閉 · 膀胱濕熱</th><td class="sub-v"><span class="rx-pill">委中(위중)·至陰(지음)</span></td></tr><tr><th class="sub-k">癃閉 · 肺熱壅盛</th><td class="sub-v"><span class="rx-pill">肺兪(폐수)·尺澤(척택)·少商(소상)·至陰(지음)</span></td></tr></tbody></table></td></tr><tr><td><strong>陰痿(음위) 4대 출제 포인트</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">근위</th><td class="sub-v"><span class="rx-pill">關元透曲骨(관원투곡골·임맥)·中極(중극)·次髎(차료)·會陰(회음·임맥)·命門(명문)·心兪(심수)·脾兪(비수)·腎兪(신수)·肝兪(간수)·關元(관원)</span></td></tr><tr><th class="sub-k">원위</th><td class="sub-v"><span class="rx-pill">百會(백회·독맥)·三陰交(삼음교)·神門(신문)·足三里(족삼리)·復溜(복류)</span></td></tr><tr><th class="sub-k">출제 포인트</th><td class="sub-v">투침하는 혈 = <strong>關元透曲骨(관원투곡골)</strong> / 배수혈 = <strong>心兪(심수)·脾兪(비수)·腎兪(신수)·肝兪(간수)</strong> / pineal body(전립선·회음부 perineal body 필기 표기) = <strong>會陰(회음)</strong> / 원위취혈 = <strong>百會(백회)·三陰交(삼음교)·神門(신문)·足三里(족삼리)·復溜(복류)</strong>!</td></tr></tbody></table></td></tr></tbody></table></div>
+<div class="table-wrap"><table class="tbl"><thead><tr><th style="width:22%;">비뇨·생식 출제</th><th style="width:78%;">증례 · 혈위 · 감별 포인트</th></tr></thead><tbody><tr><td><strong>★유뇨(遺尿) 케이스 시험문제 예고 (52세 여성)</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">증례 · 변증</th><td class="sub-v">"소변을 자주 보고 싶으나 양이 적고 똑똑 떨어지며 참지 못하고 저절로 나온다 + 몸이 야위고 무기력하며 <strong>心悸氣短(심기기단)·舌淡脈細(설담맥세)</strong>" → <strong>脾肺氣虛(비폐기허)</strong>!</td></tr><tr><th class="sub-k">기본치료혈</th><td class="sub-v"><span class="rx-pill">中極(중극·임맥)·膀胱兪(방광수·방광경)·陰陵泉(음릉천·비경)·三陰交(삼음교·비경)</span></td></tr><tr><th class="sub-k">수증가감(脾肺氣虛(비폐기허))</th><td class="sub-v"><span class="rx-pill">肺兪(폐수)·脾兪(비수)·太淵(태연)·足三里(족삼리)</span><div class="inline-mly"><span class="mly-tag">🐴</span>중국산 방광이라 음청 쌋는교 · 태연이 비수기라 족삼리 패스</div></td></tr></tbody></table></td></tr><tr><td><strong>尿失禁(뇨불금) · 會陽(회양) · 水道(수도) vs 水分(수분)</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">양방 약물</th><td class="sub-v">Duloxetine(필기 SSRI 표기, 일반 SNRI 분류)<div class="inline-mly"><span class="mly-tag">🐴</span>요새 실망스러워진 녹듀로 기무세딘</div></td></tr><tr><th class="sub-k"><span class="rx-pill">會陽(회양)</span></th><td class="sub-v">대둔근·항문거근 → 대변실금 겸용</td></tr><tr><th class="sub-k"><span class="rx-pill">水道(수도·위경)</span></th><td class="sub-v">소변 불통 시 통하게 함</td></tr><tr><th class="sub-k"><span class="rx-pill">水分(수분·임맥)</span></th><td class="sub-v">단백뇨·소변 탁할 때</td></tr></tbody></table></td></tr><tr><td><strong>關格(관격) / 轉脬(전포) / 癃閉(융폐)</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">關格(관격)</th><td class="sub-v">濁邪犯胃(탁사범위)(熱化(열화) 시 변비)에 쓸 만한 유일한 교과서 혈 → <span class="rx-pill">支溝(지구·삼초경)</span>(대소변 소통)<div class="inline-mly"><span class="mly-tag">🐴</span>구토가 나와서 관객들이 보는 앞에서 쥐구멍으로 도망가고 싶음</div></td></tr><tr><th class="sub-k">轉脬(전포) 원위</th><td class="sub-v">陽陵泉(양릉천)(鍼(침))·足三里(족삼리)·三陰交(삼음교)(艾灸(애구))</td></tr><tr><th class="sub-k">癃閉 · 膀胱濕熱</th><td class="sub-v"><span class="rx-pill">委中(위중)·至陰(지음)</span></td></tr><tr><th class="sub-k">癃閉 · 肺熱壅盛</th><td class="sub-v"><span class="rx-pill">肺兪(폐수)·尺澤(척택)·少商(소상)·至陰(지음)</span></td></tr></tbody></table></td></tr><tr><td><strong>陰痿(음위) 4대 출제 포인트</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">근위</th><td class="sub-v"><span class="rx-pill">關元透曲骨(관원투곡골·임맥)·中極(중극)·次髎(차료)·會陰(회음·임맥)·命門(명문)·心兪(심수)·脾兪(비수)·腎兪(신수)·肝兪(간수)·關元(관원)</span></td></tr><tr><th class="sub-k">원위</th><td class="sub-v"><span class="rx-pill">百會(백회·독맥)·三陰交(삼음교)·神門(신문)·足三里(족삼리)·復溜(복류)</span></td></tr><tr><th class="sub-k">출제 포인트</th><td class="sub-v">투침하는 혈 = <strong>關元透曲骨(관원투곡골)</strong> / 배수혈 = <strong>心兪(심수)·脾兪(비수)·腎兪(신수)·肝兪(간수)</strong> / pineal body(전립선·회음부 perineal body 필기 표기) = <strong>會陰(회음)</strong> / 원위취혈 = <strong>百會(백회)·三陰交(삼음교)·神門(신문)·足三里(족삼리)·復溜(복류)</strong>!</td></tr></tbody></table></td></tr></tbody></table></div>
 </div>
 <div class="table-wrap"><table class="tbl">
 <thead><tr><th style="width:12%;">분류 (대분류)</th><th style="width:14%;">세부 질환 · 유형</th><th style="width:26%;">핵심 감별 포인트</th><th style="width:48%;">치료혈 · 추가혈 (공통 3혈 + 개별 추가)</th></tr></thead>
@@ -3171,43 +3193,43 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 <tr>
 <td><strong>勞淋(노림)</strong></td>
 <td>추가혈 없음</td>
-<td><em>공통 3혈만!</em></td>
+<td><em>공통 3혈만!</em><div class="inline-mly"><span class="mly-tag">🐴</span>쏙쏙쏙 방울 · 중국인은 음청 방관하면서 노려봄 (이거 공통혈자리니까 기본으로 암기 ~림)</div></td>
 </tr>
 <tr>
 <td><strong>血淋(혈림)</strong></td>
 <td>혈뇨 동반 → 혈 관련 배합</td>
-<td>공통 3혈 + <span class="rx-pill">膈兪(격수·방광경) · 血海(혈해·비경)</span></td>
+<td>공통 3혈 + <span class="rx-pill">膈兪(격수·방광경) · 血海(혈해·비경)</span><div class="inline-mly"><span class="mly-tag">🐴</span>저격수가 피바다를 노림</div></td>
 </tr>
 <tr>
 <td><strong>熱淋(열림)</strong></td>
 <td>열감·작열감</td>
-<td>공통 3혈 + <span class="rx-pill">關元(관원·임맥) · 三陰交(삼음교·비경)</span></td>
+<td>공통 3혈 + <span class="rx-pill">關元(관원·임맥) · 三陰交(삼음교·비경)</span><div class="inline-mly"><span class="mly-tag">🐴</span>열린마인드라 찬원이가 삼음교를 노림</div></td>
 </tr>
 <tr>
 <td><strong>氣淋(기림)</strong></td>
 <td>기체 → 간경 배합</td>
-<td>공통 3혈 + <span class="rx-pill">脾兪(비수·방광경) · 太衝(태충·간경) · 行間(행간·간경)</span></td>
+<td>공통 3혈 + <span class="rx-pill">脾兪(비수·방광경) · 太衝(태충·간경) · 行間(행간·간경)</span><div class="inline-mly"><span class="mly-tag">🐴</span>미스터 비스태 노리 헹가래로 기림 · 미스터비스트랑 협력</div></td>
 </tr>
 <tr>
 <td><strong>石淋(석림)</strong></td>
 <td>요로결석</td>
-<td>공통 3혈 + <span class="rx-pill">三陰交(삼음교·비경)</span></td>
+<td>공통 3혈 + <span class="rx-pill">三陰交(삼음교·비경)</span><div class="inline-mly"><span class="mly-tag">🐴</span>성민씨 사석에서 백인철씨가 사귀는걸 노림</div></td>
 </tr>
 <tr>
 <td><strong>膏淋(고림)</strong></td>
 <td>혼탁뇨 → 水分(수분) 배합</td>
-<td>공통 3혈 + <span class="rx-pill">水分(수분·임맥) · 三焦兪(삼초수·방광경)</span></td>
+<td>공통 3혈 + <span class="rx-pill">水分(수분·임맥) · 三焦兪(삼초수·방광경)</span><div class="inline-mly"><span class="mly-tag">🐴</span>수분감 삼초만에 푸는걸 노리는게 구림 · 꼴림 보고 백탁액 삼초만에 분수쇼 노림</div></td>
 </tr>
 <tr>
 <td><strong>冷淋(냉림)</strong></td>
 <td>냉증 → 신장 배합</td>
-<td>공통 3혈 + <span class="rx-pill">腎兪(신수·방광경) · 照海(조해·신경)</span></td>
+<td>공통 3혈 + <span class="rx-pill">腎兪(신수·방광경) · 照海(조해·신경)</span><div class="inline-mly"><span class="mly-tag">🐴</span>아베신조를 노려서 차가워짐</div></td>
 </tr>
 <tr>
 <td class="tbl-group"><strong>함정 감별</strong></td>
 <td><strong>赤白濁(적백탁)</strong></td>
 <td>소변탁, <strong>림증이 아님!</strong></td>
-<td><span class="rx-pill">中極(중극·임맥) · 膀胱兪(방광수·방광경) · 水分(수분·임맥)</span> <strong>(陰陵泉(음릉천) 없음 주의!)</strong></td>
+<td><span class="rx-pill">中極(중극·임맥) · 膀胱兪(방광수·방광경) · 水分(수분·임맥)</span> <strong>(陰陵泉(음릉천) 없음 주의!)</strong><div class="inline-mly"><span class="mly-tag">🐴</span>중국산 방광에서 분수처럼 백탕홍탕</div></td>
 </tr>
 </tbody>
 </table></div>
@@ -3218,24 +3240,24 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 <td class="tbl-group"><strong>尿失禁(뇨불금)</strong></td>
 <td><strong>下焦虛寒(하초허한)</strong></td>
 <td>'知而不能固(지이불능고)' — 소변 맑고 양 많음, 피곤·추위 탐·등이 참·腰膝痠軟(요슬산연)·兩足無力(양족무력)·舌淡(설담)·脈細無力(맥세무력)</td>
-<td>9혈: <span class="rx-pill">三焦兪(삼초수)·命門(명문)·京門(경문)·氣海(기해)·關元(관원)·水道(수도)·腎兪(신수)·中膂兪(중려수)·會陽(회양)</span></td>
+<td>9혈: <span class="rx-pill">三焦兪(삼초수)·命門(명문)·京門(경문)·氣海(기해)·關元(관원)·水道(수도)·腎兪(신수)·中膂兪(중려수)·會陽(회양)</span><div class="inline-mly"><span class="mly-tag">🐴</span>하또 허언하는 준호 · 명문 경북고동문 회장 관계를 수분동안 수도없이했대 신기해. 허언하다 말실수해서 삼초만에 들킬까 쫄렷수</div></td>
 </tr>
 <tr>
 <td class="tbl-group" rowspan="2"><strong>癃閉(융폐)</strong><br/><em>수증가감</em></td>
 <td><strong>膀胱濕熱(방광습열)</strong></td>
 <td>소변 극히 적거나 붉고 작열감, 아랫배 그득, 口渴不欲飮(구갈불욕음)·苔根黃膩(태근황니)·脈數(맥삭)</td>
-<td><span class="rx-pill">委中(위중·방광경) · 至陰(지음·방광경)</span></td>
+<td><span class="rx-pill">委中(위중·방광경) · 至陰(지음·방광경)</span><div class="inline-mly"><span class="mly-tag">🐴</span>지웅이 방가서 습 열어보니 작고 붉은 고추 , 아랫배 그득그득 · 지웅이 위증</div></td>
 </tr>
 <tr>
 <td><strong>肺熱壅盛(폐열옹성)</strong></td>
 <td>목마름·갈증·호흡급촉·해수·苔薄黃(태박황)·脈數(맥삭)</td>
-<td><span class="rx-pill">肺兪(폐수)·尺澤(척택)·少商(소상)·至陰(지음)</span></td>
+<td><span class="rx-pill">肺兪(폐수)·尺澤(척택)·少商(소상)·至陰(지음)</span><div class="inline-mly"><span class="mly-tag">🐴</span>철옹성같은 아파트에서 목마를 정도로 울고 호흡급촉 · 지웅이 패스당해서 저택에서 속상해</div></td>
 </tr>
 <tr>
 <td class="tbl-group"><strong>轉脬(전포)</strong></td>
 <td><strong>원위취혈</strong></td>
 <td>포뇨·소변불통</td>
-<td>鍼(침): <span class="rx-pill">陽陵泉(양릉천)</span> · 艾灸(애구): <span class="rx-pill">足三里(족삼리)·三陰交(삼음교)</span></td>
+<td>鍼(침): <span class="rx-pill">陽陵泉(양릉천)</span> · 艾灸(애구): <span class="rx-pill">足三里(족삼리)·三陰交(삼음교)</span><div class="inline-mly"><span class="mly-tag">🐴</span>전포기하겠습니다 지웅이 33세 양아치한테 배빵맞아 오줌쌈</div></td>
 </tr>
 <tr>
 <td class="tbl-group"><strong>關格(관격)</strong></td>
@@ -3247,55 +3269,55 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 <td class="tbl-group" rowspan="2"><strong>遺精(유정)</strong></td>
 <td><strong>기본치료혈</strong></td>
 <td>유정·몽설·활정·백음 공통</td>
-<td><span class="rx-pill">中極(중극·임맥) · 三陰交(삼음교·비경) · 曲骨(곡골·임맥)</span></td>
+<td><span class="rx-pill">中極(중극·임맥) · 三陰交(삼음교·비경) · 曲骨(곡골·임맥)</span><div class="inline-mly"><span class="mly-tag">🐴</span>정액나오는 중국산 꼬꼬 샀는교</div></td>
 </tr>
 <tr>
 <td><strong>相火妄動(상화망동)</strong></td>
 <td>夢遺(몽유)↑·面赤怔忡(면적정충)·현훈·번조·수면불안·脈弦小(맥현소)</td>
-<td><span class="rx-pill">志室(지실)·心兪(심수)·腎兪(신수)·神門(신문)·內關(내관)</span></td>
+<td><span class="rx-pill">志室(지실)·心兪(심수)·腎兪(신수)·神門(신문)·內關(내관)</span><div class="inline-mly"><span class="mly-tag">🐴</span>망둥어가 현준이 내면 심사하려고 심문해봤더니 실수했던 진실 · 정액나온 망둥어가 신문에 나와서 실수로 자살함</div></td>
 </tr>
 <tr>
 <td class="tbl-group"><strong>木腎(목신) ★</strong></td>
 <td><strong>지속발기증 (빈출)</strong></td>
 <td><strong>卵門(난문·경외기혈)</strong> = 서혜인대에 위치 (출제 고민 중)</td>
-<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">근위</th><td class="sub-v"><span class="rx-pill">卵門(난문·경외기혈, 紅腫痛(홍종통)) · 歸來(귀래·위경)</span></td></tr><tr><th class="sub-k">원위</th><td class="sub-v"><span class="rx-pill">大敦(대돈) · 三陰交(삼음교, 不痛(불통)) · 然谷(연곡)</span></td></tr></tbody></table></td>
+<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">근위</th><td class="sub-v"><span class="rx-pill">卵門(난문·경외기혈, 紅腫痛(홍종통)) · 歸來(귀래·위경)</span></td></tr><tr><th class="sub-k">원위</th><td class="sub-v"><span class="rx-pill">大敦(대돈) · 三陰交(삼음교, 不痛(불통)) · 然谷(연곡)</span><div class="inline-mly"><span class="mly-tag">🐴</span>남근: 그래 난문란해  · 원희 쌌는데도 연속으로 대단해</div></td></tr></tbody></table></td>
 </tr>
 <tr>
 <td class="tbl-group" rowspan="2"><strong>疝證(산증)</strong><br/><em>寒疝(한산)</em></td>
 <td><strong>實證(실증)</strong></td>
 <td rowspan="2">음낭 冷(냉)·돌처럼 뭉쳐 引痛(인통)·음경 不擧(불거)·喜煖畏寒(희난외한)·수족 한냉</td>
-<td>기본혈 瀉法(사법): <span class="rx-pill">關元(관원)·三陰交(삼음교)·太衝(태충)·大敦(대돈)</span></td>
+<td>기본혈 瀉法(사법): <span class="rx-pill">關元(관원)·三陰交(삼음교)·太衝(태충)·大敦(대돈)</span><div class="inline-mly"><span class="mly-tag">🐴</span>산증인 찬원이 삼시보고 퇴출당할뻔한거 대단해</div></td>
 </tr>
 <tr>
 <td><strong>虛寒證(허한증)</strong></td>
-<td>補法(보법): <span class="rx-pill">肝兪(간수)·腎兪(신수)·復溜(복류)·太谿(태계)·命門(명문)</span></td>
+<td>補法(보법): <span class="rx-pill">肝兪(간수)·腎兪(신수)·復溜(복류)·太谿(태계)·命門(명문)</span><div class="inline-mly"><span class="mly-tag">🐴</span>한심한 돌대가리  · 공부실증나서 찬원이 삼시보고 퇴출당할뻔한거 대단해 · 허언증 명문대라고하면서 기출태울게 해야 간신히 유급보류 · 허언증 간신히 명문대</div></td>
 </tr>
 <tr>
 <td class="tbl-group" rowspan="4"><strong>陰痿(음위) ★<br/>출제 4유형</strong></td>
 <td><strong>투침하는 혈</strong></td>
 <td>透針(투침) 출제 포인트</td>
-<td><span class="rx-pill">關元透曲骨(관원투곡골·임맥)</span></td>
+<td><span class="rx-pill">關元透曲骨(관원투곡골·임맥)</span><div class="inline-mly"><span class="mly-tag">🐴</span>찬원이 꼬꼬에 투자</div></td>
 </tr>
 <tr>
 <td><strong>배수혈 4혈</strong></td>
 <td>근위 배수혈 나열</td>
-<td><span class="rx-pill">心兪(심수) · 脾兪(비수) · 腎兪(신수) · 肝兪(간수)</span></td>
+<td><span class="rx-pill">心兪(심수) · 脾兪(비수) · 腎兪(신수) · 肝兪(간수)</span><div class="inline-mly"><span class="mly-tag">🐴</span>폐 빼고 다 배수</div></td>
 </tr>
 <tr>
 <td><strong>pineal body(perineal)</strong></td>
 <td>전립선·회음부 필기 표기</td>
-<td><span class="rx-pill">會陰(회음·임맥)</span></td>
+<td><span class="rx-pill">會陰(회음·임맥)</span><div class="inline-mly"><span class="mly-tag">🐴</span>보디 · 비닐장갑 보디 · 비닐 보디 헤응</div></td>
 </tr>
 <tr>
 <td><strong>원위취혈 5혈</strong></td>
 <td>하체·두부 원위혈</td>
-<td><span class="rx-pill">百會(백회·독맥) · 三陰交(삼음교) · 神門(신문) · 足三里(족삼리) · 復溜(복류)</span></td>
+<td><span class="rx-pill">百會(백회·독맥) · 三陰交(삼음교) · 神門(신문) · 足三里(족삼리) · 復溜(복류)</span><div class="inline-mly"><span class="mly-tag">🐴</span>33세 문신녀 백회제가온이랑 불륜 음위치료제 원합니다 · 원이는 33세 문신녀랑 백회하는 부류</div></td>
 </tr>
 <tr>
 <td class="tbl-group" rowspan="4"><strong>消渴證(소갈증) ★★</strong></td>
 <td><strong>기본치료혈 (胰兪(이수)!)</strong></td>
 <td><strong>胰兪(이수·경외기혈)</strong> = 췌장 지배 교감신경!</td>
-<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">근위</th><td class="sub-v"><span class="rx-pill">胰兪(이수)·肺兪(폐수)·脾兪(비수)·腎兪(신수)</span></td></tr><tr><th class="sub-k">원위</th><td class="sub-v"><span class="rx-pill">足三里(족삼리)·太谿(태계)</span></td></tr></tbody></table></td>
+<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">근위</th><td class="sub-v"><span class="rx-pill">胰兪(이수)·肺兪(폐수)·脾兪(비수)·腎兪(신수)</span></td></tr><tr><th class="sub-k">원위</th><td class="sub-v"><span class="rx-pill">足三里(족삼리)·太谿(태계)</span><div class="inline-mly"><span class="mly-tag">🐴</span>샤갈 근데 이번 폐계야마 퀄리티 빙신이네 · 원본을 좆되게 만들었어</div></td></tr></tbody></table></td>
 </tr>
 <tr>
 <td><strong>上消(상소 · 사암)</strong></td>
@@ -3316,18 +3338,18 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 <td class="tbl-group" rowspan="2"><strong>虛勞(허로)</strong></td>
 <td><strong>기본치료혈 (膏肓兪(고황수))</strong></td>
 <td><strong>膏肓兪(고황수)</strong>('뜸 뜨면 못 고칠 병이 없다', 보양·원기·면역)</td>
-<td><span class="rx-pill">膏肓兪(고황수)·肺兪(폐수)·中脘(중완)·關元(관원)·膈兪(격수)·膽兪(담수)</span></td>
+<td><span class="rx-pill">膏肓兪(고황수)·肺兪(폐수)·中脘(중완)·關元(관원)·膈兪(격수)·膽兪(담수)</span><div class="inline-mly"><span class="mly-tag">🐴</span>혀로 찬원이 폐계 중간침. 겨땀나와서 고황타베타이</div></td>
 </tr>
 <tr>
 <td><strong>사암 노극 (六慾勞心焦思(육욕로심초사))</strong></td>
 <td>노극 7상 중 육욕노심초사</td>
-<td>補(보): <span class="rx-pill">少府(소부)·太白(태백)·經渠(경거)</span> · 瀉(사): <span class="rx-pill">氣海(기해)·心兪(심수)</span></td>
+<td>補(보): <span class="rx-pill">少府(소부)·太白(태백)·經渠(경거)</span> · 瀉(사): <span class="rx-pill">氣海(기해)·心兪(심수)</span><div class="inline-mly"><span class="mly-tag">🐴</span>노심초사하면서 솥에서 경건하게 밥 준비 · 심계교수도 기회를 노려</div></td>
 </tr>
 <tr>
 <td class="tbl-group"><strong>浮腫(부종)</strong></td>
 <td><strong>근위 · 원위 · 사암</strong></td>
 <td>삼초정격 병용</td>
-<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">근위</th><td class="sub-v"><span class="rx-pill">水分(수분)·氣海(기해·灸(구))·水道(수도)·中極(중극)·三焦兪(삼초수)·膀胱兪(방광수)</span></td></tr><tr><th class="sub-k">원위</th><td class="sub-v"><span class="rx-pill">陰陵泉(음릉천)</span> (+ 三焦正格(삼초정격))</td></tr></tbody></table></td>
+<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">근위</th><td class="sub-v"><span class="rx-pill">水分(수분)·氣海(기해·灸(구))·水道(수도)·中極(중극)·三焦兪(삼초수)·膀胱兪(방광수)</span></td></tr><tr><th class="sub-k">원위</th><td class="sub-v"><span class="rx-pill">陰陵泉(음릉천)</span> (+ 三焦正格(삼초정격))<div class="inline-mly"><span class="mly-tag">🐴</span>보정안준대 근데 삼주만에 분수를 알고 포기해서 이대로 방관하면 죽을수도  · 멀리서 음침하게 · (갱년기 부종은 신현철이 보정안줘서 찬원이가 좆빠지게 수분감 풀기)</div></td></tr></tbody></table></td>
 </tr>
 </tbody>
 </table></div>
@@ -3346,33 +3368,33 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 <td class="tbl-group" rowspan="4"><strong>七氣·九氣<br/>上氣(상기)</strong></td>
 <td><strong>怒氣上方(노기상방)</strong></td>
 <td>분노로 氣(기)가 치밀어 오름</td>
-<td><span class="rx-pill">太衝(태충·간경) 補(보) · 經渠(경거·폐경) 瀉(사)</span></td>
+<td><span class="rx-pill">太衝(태충·간경) 補(보) · 經渠(경거·폐경) 瀉(사)</span><div class="inline-mly"><span class="mly-tag">🐴</span>화나면 대충 보만지고 경건하게 거사치르기 · 화나면 대충 경고하고 보삼</div></td>
 </tr>
 <tr>
 <td><strong>思氣結(사기결)</strong></td>
 <td>칠기 불리 → 매실씨 같은 가래침 엉김(<strong>매핵기</strong>)</td>
-<td><span class="rx-pill">間使(간사·심포경) 鍼(침) · 氣海(기해·임맥) 灸(구)</span></td>
+<td><span class="rx-pill">間使(간사·심포경) 鍼(침) · 氣海(기해·임맥) 灸(구)</span><div class="inline-mly"><span class="mly-tag">🐴</span>사기결혼 간사하게사기침 뜸들이다가이혼할기회 · 사기결혼 감사한 기회</div></td>
 </tr>
 <tr>
 <td><strong>驚氣亂方(경기란방)</strong></td>
 <td>놀람으로 기가 어지러워짐</td>
-<td><span class="rx-pill">太衝(태충·간경) 補(보) · 少府(소부·심경) 瀉(사)</span></td>
+<td><span class="rx-pill">太衝(태충·간경) 補(보) · 少府(소부·심경) 瀉(사)</span><div class="inline-mly"><span class="mly-tag">🐴</span>난방도 대충 쇼부봐</div></td>
 </tr>
 <tr>
 <td><strong>上氣(상기)</strong></td>
 <td>呼多吸少(호다흡소)·氣息促急(기식촉급)</td>
-<td><span class="rx-pill">太衝(태충·간경) 灸(구)</span></td>
+<td><span class="rx-pill">太衝(태충·간경) 灸(구)</span><div class="inline-mly"><span class="mly-tag">🐴</span>다호성기컨트롤 못해 구회장 퇴출당함</div></td>
 </tr>
 <tr>
 <td class="tbl-group" rowspan="2"><strong>外感咳嗽<br/>(외감해수)</strong><br/><em>수증가감</em></td>
 <td><strong>風寒(풍한)</strong></td>
 <td>聲重有力(성중유력)·痰稀色白(담희색백)·鼻塞流涕(비색류체)·發熱惡寒頭痛(발열오한두통)·苔薄白(태박백)·脈浮(맥부) 또는 浮數(부수)</td>
-<td><span class="rx-pill">風門(풍문)·風池(풍지)·肺兪(폐수)·尺澤(척택)·列缺(열결)·合谷(합곡)·外關(외관)</span></td>
+<td><span class="rx-pill">風門(풍문)·風池(풍지)·肺兪(폐수)·尺澤(척택)·列缺(열결)·合谷(합곡)·外關(외관)</span><div class="inline-mly"><span class="mly-tag">🐴</span>풍속한번가기 · 풍속지대갔는데 외관은 폐급인데 적택이가 풍만해 열심히결합</div></td>
 </tr>
 <tr>
 <td><strong>風燥(풍조)</strong></td>
 <td>乾咳無痰(건해무담)·口鼻發燥(구비발조)·咽乾澁痛(인건삽통)·舌尖紅(설첨홍)</td>
-<td><span class="rx-pill">風門(풍문)·風府(풍부)·肺兪(폐수)·太淵(태연)·復溜(복류)</span></td>
+<td><span class="rx-pill">風門(풍문)·風府(풍부)·肺兪(폐수)·太淵(태연)·復溜(복류)</span><div class="inline-mly"><span class="mly-tag">🐴</span>폐경온 태연이가 풍만한 흉부를 부러워함</div></td>
 </tr>
 <tr>
 <td class="tbl-group" rowspan="2"><strong>肺脹(폐창) ★★</strong><br/><em>※ 肺兪(폐수) 공통!</em></td>
@@ -3400,13 +3422,13 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 <tr>
 <td><strong>舌强難語(설강난어)</strong></td>
 <td>혀가 굳어 말하기 어려움</td>
-<td><span class="rx-pill">金津玉液(금진옥액·경외기혈)·廉泉(렴천·임맥)·風府(풍부·독맥)</span></td>
+<td><span class="rx-pill">金津玉液(금진옥액·경외기혈)·廉泉(렴천·임맥)·風府(풍부·독맥)</span><div class="inline-mly"><span class="mly-tag">🐴</span>김치찜 염전소금 풍부해서 혀 굳어버림</div></td>
 </tr>
 <tr>
 <td class="tbl-group"><strong>太息(태식)</strong></td>
 <td><strong>한숨 · 기본혈</strong></td>
 <td>답답하여 깊은 한숨을 자주 쉼</td>
-<td><span class="rx-pill">少衝(소충)·陽陵泉(양릉천)·中封(중봉)·公孫(공손)·商丘(상구)·足三里(족삼리)</span></td>
+<td><span class="rx-pill">少衝(소충)·陽陵泉(양릉천)·中封(중봉)·公孫(공손)·商丘(상구)·足三里(족삼리)</span><div class="inline-mly"><span class="mly-tag">🐴</span>중봉이 좆3cm 소충이라 한숨나왔는데 양놈의 상급</div></td>
 </tr>
 <tr>
 <td class="tbl-group"><strong>燥證(조증)</strong></td>
@@ -3418,17 +3440,17 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 <td class="tbl-group" rowspan="3"><strong>痰飮證<br/>(담음증)</strong></td>
 <td><strong>기본치료혈 2혈</strong></td>
 <td>거담·화담 기본</td>
-<td><span class="rx-pill">豐隆(풍륭·위경) · 中脘(중완·임맥)</span></td>
+<td><span class="rx-pill">豐隆(풍륭·위경) · 中脘(중완·임맥)</span><div class="inline-mly"><span class="mly-tag">🐴</span>담음있으면 중풍와</div></td>
 </tr>
 <tr>
 <td><strong>寒痰咳嗽更兼風(한담해수경겸풍)</strong></td>
 <td>한담에 기침과 풍사 겸증</td>
-<td><span class="rx-pill">列缺(열결·폐경)</span></td>
+<td><span class="rx-pill">列缺(열결·폐경)</span><div class="inline-mly"><span class="mly-tag">🐴</span>한남이수경 열심히 결</div></td>
 </tr>
 <tr>
 <td><strong>痰膈涎悶(담격연민) 胸中隱痛(흉중은통)</strong></td>
 <td>담이 흉격에 막혀 은은한 흉통</td>
-<td>先(선): <span class="rx-pill">公孫(공손·비경)</span> → 後(후): <span class="rx-pill">勞宮(노궁)·膻中(단중)·間使(간사)</span></td>
+<td>先(선): <span class="rx-pill">公孫(공손·비경)</span> → 後(후): <span class="rx-pill">勞宮(노궁)·膻中(단중)·間使(간사)</span><div class="inline-mly"><span class="mly-tag">🐴</span>연민으로 가슴아픈척해서 당선돼놓고 처음에는 공손 · 나중에 노궁 중단해줘서 감사합니다 · 처음에는 공손했다가 나중엔 간사하게 노궁 중단함</div></td>
 </tr>
 <tr>
 <td class="tbl-group"><strong>汗證(한증) ★</strong><br/><em>(따로 적어오심)</em></td>
@@ -3440,7 +3462,7 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 <td class="tbl-group"><strong>溫病(온병) ★</strong><br/><em>(출제 방식 고민 중)</em></td>
 <td><strong>기본 12혈</strong><br/><em>(출제 방식 고민 중)</em></td>
 <td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">'3개 이상</td></tr><tr><td class="sub-v">5개 이상' 또는 <strong>'사지 말단에 있는 혈(少商(소상)·商陽(상양) 등)'</strong> 출제 거론</td></tr></tbody></table></td>
-<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">사지 말단(井穴(정혈))</th><td class="sub-v"><span class="rx-pill">少商(소상·폐경) · 商陽(상양·대장경)</span></td></tr><tr><th class="sub-k">기타 기본혈</th><td class="sub-v"><span class="rx-pill">合谷(합곡)·後谿(후계)·足三里(족삼리)·復溜(부류)·曲池(곡지)·風府(풍부)·風池(풍지)·百會(백회)·太谿(태계)·大椎(대추)</span></td></tr></tbody></table></td>
+<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">사지 말단(井穴(정혈))</th><td class="sub-v"><span class="rx-pill">少商(소상·폐경) · 商陽(상양·대장경)</span></td></tr><tr><th class="sub-k">기타 기본혈</th><td class="sub-v"><span class="rx-pill">合谷(합곡)·後谿(후계)·足三里(족삼리)·復溜(부류)·曲池(곡지)·風府(풍부)·風池(풍지)·百會(백회)·太谿(태계)·大椎(대추)</span><div class="inline-mly"><span class="mly-tag">🐴</span>온갖병신짓하는 태유게이 학교에서 후배한텐 상양한데 수상한짓함</div></td></tr></tbody></table></td>
 </tr>
 </tbody>
 </table></div>
@@ -3490,7 +3512,7 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 </tr>
 <tr>
 <td><strong>遠位(원위) 8혈</strong></td>
-<td><span class="rx-pill">合谷(합곡·대장경)·太衝(태충·간경)·內關(내관·심포경)·公孫(공손·비경)·足三里(족삼리·위경)·陷谷(함곡·위경)·內庭(내정·위경)·三陰交(삼음교·비경)</span></td>
+<td><span class="rx-pill">合谷(합곡·대장경)·太衝(태충·간경)·內關(내관·심포경)·公孫(공손·비경)·足三里(족삼리·위경)·陷谷(함곡·위경)·內庭(내정·위경)·三陰交(삼음교·비경)</span><div class="inline-mly"><span class="mly-tag">🐴</span>근위 (닭똥집)는 음식이 중하 ㅌㅊ 라서 비위가 안좋아 추천안할기예 · 원이는 33세에 공손해서 대충 합격함. 한곡 내가 내정할게.</div></td>
 </tr>
 <tr>
 <td class="tbl-group"><strong>酒傷(주상)</strong></td>
@@ -3502,19 +3524,19 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 <td class="tbl-group"><strong>勞倦傷(노권상) ★</strong></td>
 <td><strong>특정 혈위 출제</strong></td>
 <td>전체 혈 X, <strong>특정 혈위</strong> 출제('저번에 얘기해줬어요')</td>
-<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k"><strong>유력 답</strong></th><td class="sub-v"><span class="rx-pill">膏肓兪(고황수·방광경)</span> <em>(12주 虛勞(허로) '뜸 뜨면 못 고칠 병 없다')</em></td></tr><tr><th class="sub-k">참고 후보</th><td class="sub-v"><span class="rx-pill">足三里(족삼리)·中脘(중완)</span> <em>(12주 유정 勞倦傷脾(노권상비))</em></td></tr></tbody></table></td>
+<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k"><strong>유력 답</strong></th><td class="sub-v"><span class="rx-pill">膏肓兪(고황수·방광경)</span> <em>(12주 虛勞(허로) '뜸 뜨면 못 고칠 병 없다')</em><div class="inline-mly"><span class="mly-tag">🐴</span>노곤노곤한 고항</div></td></tr><tr><th class="sub-k">참고 후보</th><td class="sub-v"><span class="rx-pill">足三里(족삼리)·中脘(중완)</span> <em>(12주 유정 勞倦傷脾(노권상비))</em></td></tr></tbody></table></td>
 </tr>
 <tr>
 <td class="tbl-group"><strong>食慾不振<br/>(식욕부진)</strong></td>
 <td><strong>노인 사망 최종 원인</strong></td>
 <td><strong>章門(장문)</strong>=11늑골 끝(간담조절), <strong>腎兪(신수)·然谷(연곡)</strong>=진액 보충 목적!</td>
-<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">근위</th><td class="sub-v"><span class="rx-pill">中脘(중완)·章門(장문)·肝兪(간수)·脾兪(비수)·胃兪(위수)·腎兪(신수)</span></td></tr><tr><th class="sub-k">원위</th><td class="sub-v"><span class="rx-pill">然谷(연곡)·解谿(해계)·足三里(족삼리)</span></td></tr></tbody></table></td>
+<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">근위</th><td class="sub-v"><span class="rx-pill">中脘(중완)·章門(장문)·肝兪(간수)·脾兪(비수)·胃兪(위수)·腎兪(신수)</span></td></tr><tr><th class="sub-k">원위</th><td class="sub-v"><span class="rx-pill">然谷(연곡)·解谿(해계)·足三里(족삼리)</span><div class="inline-mly"><span class="mly-tag">🐴</span>식욕부진인 신스가 연속으로 장문의 곡냄</div></td></tr></tbody></table></td>
 </tr>
 <tr>
 <td class="tbl-group"><strong>噯氣(애기) ★</strong><br/><em>(트림)</em></td>
 <td><strong>기본 · 사암침</strong></td>
 <td>실증(썩은 냄새 트림) vs 허증(빈속 잦은 트림) <em>(비만 X, 애기 출제!)</em></td>
-<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">근위</th><td class="sub-v"><span class="rx-pill">中脘(중완)·下脘(하관)·天樞(천추)</span></td></tr><tr><th class="sub-k">원위</th><td class="sub-v"><span class="rx-pill">神門(신문)·太淵(태연)·通里(통리)</span></td></tr><tr><th class="sub-k">사암</th><td class="sub-v"><span class="rx-pill">中脘(중완)·陽谷(양곡) 補(보), 臨泣(림읍)·陷谷(함곡) 瀉(사)</span></td></tr></tbody></table></td>
+<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">근위</th><td class="sub-v"><span class="rx-pill">中脘(중완)·下脘(하관)·天樞(천추)</span></td></tr><tr><th class="sub-k">원위</th><td class="sub-v"><span class="rx-pill">神門(신문)·太淵(태연)·通里(통리)</span><div class="inline-mly"><span class="mly-tag">🐴</span>애기는 추천함 중하층한테. 원이는 신문사 통이라 태연함</div></td></tr><tr><th class="sub-k">사암</th><td class="sub-v"><span class="rx-pill">中脘(중완)·陽谷(양곡) 補(보), 臨泣(림읍)·陷谷(함곡) 瀉(사)</span></td></tr></tbody></table></td>
 </tr>
 <tr>
 <td class="tbl-group"><strong>♥ 呑酸·吐酸(탄산·토산)</strong></td>
@@ -3561,13 +3583,13 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 <td class="tbl-group"><strong>急性 泄瀉(급성 설사) ★</strong></td>
 <td><strong>2개월 이내 · 물변</strong></td>
 <td><strong>上巨虛(상거허)</strong>=변비·설사 대표혈 · <strong>梁丘(량구)</strong>=염증 진정!</td>
-<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">근위</th><td class="sub-v"><span class="rx-pill">天樞(천추·위경)</span></td></tr><tr><th class="sub-k">원위</th><td class="sub-v"><span class="rx-pill">合谷(합곡)·陰陵泉(음릉천)·上巨虛(상거허)·下巨虛(하거허)·梁丘(량구)</span></td></tr></tbody></table></td>
+<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">근위</th><td class="sub-v"><span class="rx-pill">天樞(천추·위경)</span></td></tr><tr><th class="sub-k">원위</th><td class="sub-v"><span class="rx-pill">合谷(합곡)·陰陵泉(음릉천)·上巨虛(상거허)·下巨虛(하거허)·梁丘(량구)</span><div class="inline-mly"><span class="mly-tag">🐴</span>급성설사에 추천함. 양구에 있는 상하목장이 엄청 합격임</div></td></tr></tbody></table></td>
 </tr>
 <tr>
 <td class="tbl-group" rowspan="3"><strong>便秘(변비)</strong></td>
 <td><strong>熱秘(열비) ★</strong><br/><em>(증상→변증+보사!)</em></td>
 <td>便行堅實(변행견실)·煩熱口臭(번열구취)·時欲飲冷(시욕음랭)·口舌生瘡(구설생창)·脈數有力(맥삭유력)</td>
-<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k"><strong>補(보)</strong></th><td class="sub-v"><span class="rx-pill">照海(조해·신경) 補(보)</span></td></tr><tr><th class="sub-k"><strong>均瀉(균사)</strong></th><td class="sub-v"><span class="rx-pill">支溝(지구·삼초경) · 曲池(곡지·대장경) 均瀉(균사)</span></td></tr></tbody></table></td>
+<td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k"><strong>補(보)</strong></th><td class="sub-v"><span class="rx-pill">照海(조해·신경) 補(보)</span></td></tr><tr><th class="sub-k"><strong>均瀉(균사)</strong></th><td class="sub-v"><span class="rx-pill">支溝(지구·삼초경) · 曲池(곡지·대장경) 均瀉(균사)</span><div class="inline-mly"><span class="mly-tag">🐴</span>변비 조아 지구 꼭지에 싸</div></td></tr></tbody></table></td>
 </tr>
 <tr>
 <td><strong>實證(실증) 기본</strong></td>
@@ -3577,7 +3599,7 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 <tr>
 <td><strong>虛證(허증) 기본</strong></td>
 <td>노인·허약 변비</td>
-<td>· 근위: <span class="rx-pill">大腸兪(대장수)</span> · 원위: <span class="rx-pill">支溝(지구)·足三里(족삼리)·復溜(부류)·太谿(태계)·照海(조해)·三陰交(삼음교)·太衝(태충)</span></td>
+<td>· 근위: <span class="rx-pill">大腸兪(대장수)</span> · 원위: <span class="rx-pill">支溝(지구)·足三里(족삼리)·復溜(부류)·太谿(태계)·照海(조해)·三陰交(삼음교)·太衝(태충)</span><div class="inline-mly"><span class="mly-tag">🐴</span>꽉찬 변비걸린 중국왕이 추천하는 풍자 · 허한 대장은 대충 33세 되게 좋아해</div></td>
 </tr>
 </tbody>
 </table></div>
@@ -3632,19 +3654,19 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 <tr>
 <td><strong>출혈 (출혈성)</strong></td>
 <td>4종 모두 숙지</td>
-<td><span class="rx-pill">지주막하출혈(SAH)</span> · <span class="rx-pill">뇌실질내출혈(ICH)</span> · <span class="rx-pill">뇌실내출혈(IVH)</span> · <span class="rx-pill">경막출혈(경막외 EDH · 경막하/내 SDH)</span></td>
+<td><span class="rx-pill">지주막하출혈(SAH)</span> · <span class="rx-pill">뇌실질내출혈(ICH)</span> · <span class="rx-pill">뇌실내출혈(IVH)</span> · <span class="rx-pill">경막출혈(경막외 EDH · 경막하/내 SDH)</span><div class="inline-mly"><span class="mly-tag">🐴</span>뇌전증 (혈색) + 지주막하 뇌실질내 뇌실내 경막</div></td>
 </tr>
 <tr>
 <td class="tbl-group"><strong>중풍 예방 ★</strong></td>
 <td><strong>중풍예방 기본혈</strong></td>
 <td>예방 · 중장부 중 1문제 출제</td>
-<td><span class="rx-pill">足三里(족삼리·위경) · 懸鍾(현종·담경)</span></td>
+<td><span class="rx-pill">足三里(족삼리·위경) · 懸鍾(현종·담경)</span><div class="inline-mly"><span class="mly-tag">🐴</span>중풍걸린 현정이 좃3cm</div></td>
 </tr>
 <tr>
 <td class="tbl-group" rowspan="5"><strong>中臟腑(중장부) ★</strong></td>
 <td><strong>閉證(폐증) 기본혈</strong></td>
 <td>실증 · 牙關緊閉(아관긴폐) · 혼수</td>
-<td><span class="rx-pill">水溝(수구·독맥) · 百會(백회·독맥) · 手十二井穴(수십이정혈·경외기혈) · 湧泉(용천·신경)</span></td>
+<td><span class="rx-pill">水溝(수구·독맥) · 百會(백회·독맥) · 手十二井穴(수십이정혈·경외기혈) · 湧泉(용천·신경)</span><div class="inline-mly"><span class="mly-tag">🐴</span>폐증이라 영천에 백회감 수고</div></td>
 </tr>
 <tr>
 <td><strong>閉證(폐증) — 아관긴급</strong></td>
@@ -3664,13 +3686,13 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 <tr>
 <td><strong>脫證(탈증) 기본혈</strong></td>
 <td>허탈 · 땀 줄줄 · 입 벌림 · 遺尿(유뇨)</td>
-<td><span class="rx-pill">神闕(신궐·임맥) · 氣海(기해·임맥) · 關元(관원·임맥) · 腎兪(신수·방광경) · 命門(명문·독맥) · 足三里(족삼리·위경)</span></td>
+<td><span class="rx-pill">神闕(신궐·임맥) · 氣海(기해·임맥) · 關元(관원·임맥) · 腎兪(신수·방광경) · 命門(명문·독맥) · 足三里(족삼리·위경)</span><div class="inline-mly"><span class="mly-tag">🐴</span>탈증 찬원이랑 명문대 나온 신스의 3cm 배꼽(신궐) 신기해</div></td>
 </tr>
 <tr>
 <td class="tbl-group"><strong>中風七處穴(중풍칠처혈) ★★★</strong></td>
 <td><strong>반드시 출제 7혈!</strong></td>
 <td>두부 → 경견부 → 하지 → 상지 순으로 암기</td>
-<td><span class="rx-pill">百會(백회·독맥) · 曲鬢(곡빈·담경) · 肩井(견정·담경) · 風市(풍시·담경) · 足三里(족삼리·위경) · 絶骨(절골·담경) · 曲池(곡지·대장경)</span></td>
+<td><span class="rx-pill">百會(백회·독맥) · 曲鬢(곡빈·담경) · 肩井(견정·담경) · 風市(풍시·담경) · 足三里(족삼리·위경) · 絶骨(절골·담경) · 曲池(곡지·대장경)</span><div class="inline-mly"><span class="mly-tag">🐴</span>곡빈 간장으로 풍자랑 현정이가 꼭지를 3백회 만짐</div></td>
 </tr>
 </tbody>
 </table></div>
@@ -3684,7 +3706,7 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 <tbody>
 <tr><td><strong>1. 척수병증 (Myelopathy)</strong></td><td>기계적 압박 — 디스크(추간판 탈출증)나 척추관 협착증의 다음 단계</td></tr>
 <tr><td><strong>2. 척수 경색 (Spinal cord infarction)</strong></td><td>급성 통증 — <strong>운동 · 통각신경이 마비되나 위치각(고유수용감각)은 보존!</strong></td></tr>
-<tr><td><strong>3. 척수염 (Myelitis)</strong></td><td>둔통 · 감각이상 · <strong>백혈구 증가</strong></td></tr>
+<tr><td><strong>3. 척수염 (Myelitis)</strong></td><td>둔통 · 감각이상 · <strong>백혈구 증가</strong><div class="inline-mly"><span class="mly-tag">🐴</span>기계적 압박 &gt; 병증 · 위치각 보존 &gt; 경색 · 둔통 &gt; 척추염</div></td></tr>
 </tbody>
 </table></div>
 <div class="table-wrap" style="margin-top:8px;"><table class="tbl">
