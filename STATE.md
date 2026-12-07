@@ -22,6 +22,8 @@
 5. **경량 편집 파이프라인**: 대용량 base64 HTML은 반드시 `gemini_sync.py pack` → 경량 HTML 편집 → `gemini_sync.py unpack` → `verify.py` → `gemini_sync.py deploy` 순으로 반영.
 
 ## 3. 최근 변경 이력
+- `(이번 커밋)` — 멀티 에이전트 공유 스페이스(`shared/TASKS`, `shared/REPORTS`, `shared/DECISIONS.md`) 및 `shared-space-sync` 공용 스킬 추가, `CLAUDE.md` 프로토콜 연동
+- `e028508` — `STATE.md` 공유 상태판 추가 및 Google Drive `kmed-sync/` 자동 동기화 워크플로우 구축
 - `fdf6808` — `CLAUDE.md` 추가 (Claude Code / 멀티 에이전트 공통 규칙 고정)
 - `f36d58f` — `gemini_sync.py` 및 `.gitignore` 추가 (무손실 base64 분리/복원/배포 검증 완료)
 - `ca6c511` — `침구의학김` W9~W13 빨간색 정리 출제예고 태깅 + `#fc-sw` 주차 서브필터 추가
@@ -38,5 +40,5 @@
 
 ## 5. 대기 중인 작업 (Backlog)
 - [x] `kmed-sync` Google Drive 공유 스페이스 동기화 및 자동 감지 크론 활성화
-- [ ] 멀티 에이전트 공유 스페이스 읽기/쓰기 전용 스킬 구축 (오케스트레이터 ↔ 워커 공통 프로토콜)
+- [x] 멀티 에이전트 공유 스페이스 읽기/쓰기 전용 스킬 구축 (오케스트레이터 ↔ 워커 공통 프로토콜)
 - [ ] *(선택)* Windows TLS 인증서(`SEC_E_UNTRUSTED_ROOT`) 해결 후 `gmail` CLI 메일 트리거 활성화

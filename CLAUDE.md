@@ -64,3 +64,12 @@ git add -A
 git commit -m "Describe change in English"
 git push origin main
 ```
+
+## 7. 멀티 에이전트 공유 스페이스 프로토콜 (필수)
+이 레포는 Antigravity, Claude Code, Codex, AI Studio가 번갈아 작업하는 **공유 스페이스**다. 컨텍스트가 압축되거나 새 워커가 투입되어도 맥락 손실이 없도록 `.claude/skills/shared-space-sync/SKILL.md`를 따른다:
+1. **작업 시작 전 필수 읽기**: `STATE.md` → `shared/DECISIONS.md` → (지정된 작업이 있으면) `shared/TASKS/<TASK_ID>.md`
+2. **작업 완료 후 필수 기록**:
+   - `shared/TASKS/<TASK_ID>.md` 기반 작업이었다면 `Status`를 `DONE`으로 바꾸고 `shared/REPORTS/<TASK_ID>.md` 작성
+   - `STATE.md`의 `## 3. 최근 변경 이력` 최상단에 1줄 추가
+   - 새로 확정된 규칙·결정이 있으면 `shared/DECISIONS.md`에 1행 추가
+3. **금지**: 채팅 요약에만 결과를 남기고 `STATE.md` / `shared/REPORTS/`를 갱신하지 않은 채 종료하지 않는다.
