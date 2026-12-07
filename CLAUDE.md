@@ -1,0 +1,66 @@
+# CLAUDE.md — DHU22 본과 3학년 2학기 기말 정리본 포털
+
+## 1. 프로젝트 개요
+- **로컬 레포**: `c:\Users\wongu\Documents\kmed-masterbook`
+- **원격 저장소**: `https://github.com/matjawook/med-masterbook.git` (`origin/main`)
+- **라이브 사이트**: `https://matjawook.github.io/med-masterbook/` (GitHub Pages, `main` 브랜치 자동 배포)
+- **구조**: 포털 `index.html` + 단일 HTML 파일 기반 12과목 마스터북 (이미지 전부 `data:image/...;base64,...` 인라인 임베드)
+
+## 2. 과목 범위
+- **대상 12과목 (현재 완성·유지 대상)**:
+  1. `간계내과학_기말핵심_기출마스터북.html`
+  2. `부인과_기말핵심_기출마스터북.html`
+  3. `사상의학_기말핵심_기출마스터북.html`
+  4. `산과_기말핵심_기출마스터북.html`
+  5. `소아과_기말핵심_기출마스터북.html`
+  6. `신경정신과학_기말핵심_기출마스터북.html`
+  7. `심계내과학_기말핵심_기출마스터북.html`
+  8. `안이비인후과학_기말핵심_기출마스터북.html`
+  9. `재활의학_기말핵심_기출마스터북.html`
+  10. `추나의학_기말핵심_기출마스터북.html`
+  11. `침구의학김_기말핵심_기출마스터북.html`
+  12. `침구의학이_기말핵심_기출마스터북.html`
+- **의도적 제외 6과목 (사용자가 명시적으로 요청하기 전까지 추가 금지)**:
+  - 피부외과학, 약침학, 비계내과학, 신계내과학, 폐계내과학, 방사선학
+
+## 3. 절대 보존 규칙 (건드리면 안 되는 것)
+1. **로컬스토리지 키 변경 금지**:
+   - 모든 과목의 `STORE_KEY` 값(과목별 고유값 유지 — 중복 시 노트 덮어쓰기 발생)
+   - `침구의학김` 플래시카드 접두사 `LS_PFX = "acu_kim_fc_"`
+2. **기존 기능·데이터 보존**:
+   - `침구의학김`의 `DEFAULT_MEMOS` (122개 말야마 암기법), `getMemo(k)` 폴백, `fitMemo(ta)` 자동 높이, `.fc-fz:not(:focus)` 블러 모드 CSS
+   - `침구의학김` 플래시카드 `hot: true` (`★ 출제예고`, W9~W13 빨간색 정리 반영) 및 `#fc-sw` (`🔥 출제예고 주차` 서브필터)
+   - `침구의학김` 플래시카드 수정 시 본문 표(`9a90c8a` 리팩터링 완료)를 덮어쓰지 말 것
+   - 모든 과목 `#tocDrawer` 전체 목차 그룹 누락 금지 (특히 `심계내과학`, `소아과` 01~08 그룹 유지)
+3. **금지 패턴**:
+   - `.k-blank` 클래스 재도입 금지
+   - 한자 단독 표기 금지 — **HTML 본문과 JS 문자열 모두** 한자 뒤 괄호로 한글 독음 필수 병기 (예: `經早(경조)`, `血海(혈해)`). `verify.py`가 자동 검사함.
+   - 외부 이미지 링크 금지 — 모든 `<img>`는 `data:image/...;base64,...` 인라인 유지 (`#lightbox-img` 제외).
+
+## 4. 편집·가독성 원칙
+- **표 중심·컴팩트 레이아웃**: 긴 줄글보다 비교표/요약표 우선.
+- **컬럼 폭 균형**: 핵심 정보(예: `침구의학김` 4열 표는 `12% | 14% | 26% | 48%`로 `치료혈` 비중을 가장 넓게)에 맞춰 가독성 최적화.
+- **응답 언어 & 커밋 규칙**:
+  - 모든 설명·계획·요약은 **한국어**로 작성 (코드·명령어·파일 경로·에러 원문은 원문 유지).
+  - Git 커밋 메시지는 **영어**로 작성.
+
+## 5. 주요 유틸리티
+- `verify.py`: 13개 HTML(`index.html` + 12과목) 무결성 자동 검증
+  - 필수 닫힘 태그(`</main>`, `</body>`, `</html>`), `<script>` 짝, `#anchor` 깨짐, 로컬 상대경로, 한자 한글 병기(HTML+JS), 인라인 `<img>`, 미매칭 CSS 클래스, `STORE_KEY` 고유성 검사
+- `gemini_sync.py`: 대용량 base64 이미지를 플레이스홀더(`__GEMINI_IMG_NNN__`)로 분리/복원하는 경량 편집 도구 (`gemini_edit/`는 `.gitignore` 처리됨)
+  - `python gemini_sync.py pack [과목키워드]` — 경량 HTML 생성 (`gemini_edit/`)
+  - `python gemini_sync.py unpack [과목키워드]` — base64 복원 + 자동 `verify.py` 실행
+  - `python gemini_sync.py deploy "Commit message"` — `verify.py` 통과 시 `git add -A && commit && push`
+
+## 6. 검증 및 배포 워크플로우 (Windows PowerShell 5.1 기준)
+- 파일 수정 후 **반드시 `python verify.py` 실행해 `13/13 [PASS]` 확인** 후 커밋·푸시한다.
+- 레포 로컬 Git 인증(`credential.https://github.com.username = wongugemini2-alt`)이 설정되어 있어 `git push origin main`이 비대화형으로 바로 동작한다.
+- PowerShell 5.1 환경에서는 `&&` 대신 `;`를 사용하고 `$LASTEXITCODE`를 확인한다.
+
+```powershell
+cd c:\Users\wongu\Documents\kmed-masterbook
+python verify.py
+git add -A
+git commit -m "Describe change in English"
+git push origin main
+```
