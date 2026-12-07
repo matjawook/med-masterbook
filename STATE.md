@@ -1,0 +1,42 @@
+# STATE.md — 공유 작업 상태판 (Shared State Ledger)
+
+> 모든 에이전트(Antigravity, Claude Code, AI Studio, Gemini/Claude 웹)는 작업 시작 전 이 파일과 `CLAUDE.md`를 먼저 읽고, 작업 완료 후 **최근 변경 이력**과 **현재 상태**를 갱신한다.
+
+## 1. 현재 기준 스냅샷
+- **레포지토리**: `c:\Users\wongu\Documents\kmed-masterbook` (`origin/main` = `https://github.com/matjawook/med-masterbook.git`)
+- **라이브 포털**: `https://matjawook.github.io/med-masterbook/`
+- **검증 상태**: `python verify.py` → `13/13 [PASS]` (`index.html` + 12과목)
+- **공유 Drive 루트**: `kmed-sync/` (`https://drive.google.com/drive/folders/1ufzkkeoP7GvLNd6fHP2QEi3hSfC1_Cve`)
+  - `kmed-sync/editable/` (`1CnDATjsDuQeKfaNyHPpLiuam5024GCd7`): `gemini_edit/` 12과목 경량 HTML 최신본
+  - `kmed-sync/inbox/` (`1zOJ3-B89WqoWX_qPpeSiOvoVC1XqxvOc`): 외부 챗(AI Studio / Gemini / Claude)이 수정한 HTML 및 작업 보고서(`.md`) 업로드 위치
+  - `kmed-sync/archive/` (`1wDfF4b9y32tS7GMLJVzlt1CYTgIFjFMD`): 로컬 반영·배포 완료된 `inbox` 파일 보관 위치
+  - `CLAUDE.md` Drive ID: `1ow_2zdT56ZKS3GjvbUyGePJLdq4z7en9` / `STATE.md` Drive ID: `1XS99nH_v7LoFcZrwxTpHM84tSa6Cz2bF`
+
+## 2. 확정된 결정 사항 (Do Not Revert)
+1. **대상 12과목만 유지**: 피부외과학·약침학·비계내과학·신계내과학·폐계내과학·방사선학 6과목은 의도적 제외.
+2. **스토리지 키 불변**: 모든 과목 `STORE_KEY` 고유값 및 `침구의학김` `LS_PFX = "acu_kim_fc_"` 절대 유지.
+3. **한자 한글 병기 의무**: HTML 본문 및 JS 문자열 내 모든 한자는 괄호 한글 독음 병기 필수 (`verify.py` 자동 검사).
+4. **침구의학김 표·플래시카드 보호**:
+   - 4열 표 폭 `12% | 14% | 26% | 48%` (`치료혈` 강조) 유지.
+   - `DEFAULT_MEMOS` 122개 말야마 암기법, `.fc-fz:not(:focus)` 블러 모드, W9~W13 출제예고(`hot: true`) 및 `#fc-sw` 주차 서브필터 유지.
+5. **경량 편집 파이프라인**: 대용량 base64 HTML은 반드시 `gemini_sync.py pack` → 경량 HTML 편집 → `gemini_sync.py unpack` → `verify.py` → `gemini_sync.py deploy` 순으로 반영.
+
+## 3. 최근 변경 이력
+- `fdf6808` — `CLAUDE.md` 추가 (Claude Code / 멀티 에이전트 공통 규칙 고정)
+- `f36d58f` — `gemini_sync.py` 및 `.gitignore` 추가 (무손실 base64 분리/복원/배포 검증 완료)
+- `ca6c511` — `침구의학김` W9~W13 빨간색 정리 출제예고 태깅 + `#fc-sw` 주차 서브필터 추가
+- `9a90c8a` / `4eaa013` — 12과목 전체 표 리팩터링·컬럼 폭 균형·가독성 개선
+- `eee9bc2` — `심계내과학`·`소아과` `#tocDrawer` 01~08 그룹 전체 복구
+- `59a13eb` — `침구의학김` 122개 말야마 기본 암기법(`DEFAULT_MEMOS`) 임베드
+
+## 4. 외부 챗 → 로컬 자동 동기화 프로토콜 (Option A: 명시적 트리거)
+- **업로드 위치**: Google Drive `kmed-sync/inbox` (`1zOJ3-B89WqoWX_qPpeSiOvoVC1XqxvOc`)
+- **트리거 조건** (둘 중 하나 충족 시 Antigravity 10분 크론이 자동 실행):
+  1. `kmed-sync/inbox`에 **`SYNC_NOW.md`** 파일 업로드 (내부에 커밋 메시지/변경 요약 작성) — **즉시 사용 가능**
+  2. 본인(`wongugemini2@gmail.com`)에게 제목 **`[kmed-sync] ...`** 메일 발송 — `gmail` CLI TLS 해결 시 자동 활성화
+- **처리 순서**: `inbox` HTML 다운로드 → `gemini_sync.py unpack` + `verify.py` 검증 → 통과 시 `STATE.md` 갱신 + `gemini_sync.py deploy` (`git push`) → 처리 완료 파일을 `kmed-sync/archive` (`1wDfF4b9y32tS7GMLJVzlt1CYTgIFjFMD`)로 이동.
+
+## 5. 대기 중인 작업 (Backlog)
+- [x] `kmed-sync` Google Drive 공유 스페이스 동기화 및 자동 감지 크론 활성화
+- [ ] 멀티 에이전트 공유 스페이스 읽기/쓰기 전용 스킬 구축 (오케스트레이터 ↔ 워커 공통 프로토콜)
+- [ ] *(선택)* Windows TLS 인증서(`SEC_E_UNTRUSTED_ROOT`) 해결 후 `gmail` CLI 메일 트리거 활성화
