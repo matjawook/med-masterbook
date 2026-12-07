@@ -19,11 +19,12 @@
 3. **한자 한글 병기 의무**: HTML 본문 및 JS 문자열 내 모든 한자는 괄호 한글 독음 병기 필수 (`verify.py` 자동 검사).
 4. **침구의학김 표·플래시카드 보호**:
    - 4열 표 폭 `12% | 14% | 26% | 48%` (`치료혈` 강조) 유지.
-   - `DEFAULT_MEMOS` 122개 말야마 암기법, `.fc-fz:not(:focus)` 블러 모드, W9~W13 출제예고(`hot: true`) 및 `#fc-sw` 주차 서브필터 유지.
+   - `DEFAULT_MEMOS` 145개 말야마 암기법, `.fc-fz:not(:focus)` 블러 모드, W9~W13 출제예고(`hot: true`) 및 `#fc-sw` 주차 서브필터 유지.
 5. **경량 편집 파이프라인**: 대용량 base64 HTML은 반드시 `gemini_sync.py pack` → 경량 HTML 편집 → `gemini_sync.py unpack` → `verify.py` → `gemini_sync.py deploy` 순으로 반영.
 
 ## 3. 최근 변경 이력
-- `(이번 커밋)` — 포털 `index.html` 히어로 마스코트 이미지 교체 (산타 페페 → 새 페페 PNG, base64 인라인 유지, `shared/REPORTS/TASK_20261207_PORTAL_HERO_IMG.md`)
+- `(이번 커밋)` — 12과목 뒤로가기 스크롤 복원(`nav-history-fix v1`) + 문지르기 지우개(선·형광펜·텍스트메모, ↩️ 되돌리기) 추가, `침구의학김` 브라우저 저장 메모 43개를 `DEFAULT_MEMOS`에 병합(`122 → 145개`, `shared/REPORTS/TASK_20261207_NAV_ERASER_MEMOS.md`)
+- `4fcbbdf` — 포털 `index.html` 히어로 마스코트 이미지 교체 (산타 페페 → 새 페페 PNG, base64 인라인 유지, `shared/REPORTS/TASK_20261207_PORTAL_HERO_IMG.md`)
 - `1fab0a9` — 프로젝트 주관(Primary Lead)을 Claude Code로 공식 이관, `CLAUDE.md` 자동 배포 기본 파이프라인 고정 (`DEC-007`)
 - `ec5848f` — `침구의학김` 플래시카드 출제예고(`hot: true`) Gemini 야마 104p 대조 기반 재선별 반영 (`145 → 65개`, `shared/REPORTS/TASK_20261207_ACU_KIM_HOT.md`)
 - `0715ad8` — 다음카페 신규/누락 야마 3건(`안이비인후과학 13주`, `소아과학 11·12주`) 반영, `prep_exam.py` 추가 및 12과목 합본 + 제미나이 안전 분할본(`_gemini_ready`, `<=10MB`) 전체 생성

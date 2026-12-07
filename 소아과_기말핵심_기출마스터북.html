@@ -1028,6 +1028,14 @@ body.sm-mode-erase #sm-draw-svg path {
   pointer-events: stroke;
   cursor: pointer;
 }
+body.sm-mode-erase .main-content { touch-action: none; user-select: none; -webkit-user-select: none; }
+body.sm-mode-erase .sm-note { outline: 1.5px dashed #ef4444; }
+#sm-eraser-cursor {
+  position: fixed; z-index: 9999; width: 28px; height: 28px; margin: -14px 0 0 -14px;
+  border: 2px solid #ef4444; border-radius: 50%; background: rgba(239, 68, 68, 0.12);
+  pointer-events: none; display: none;
+}
+body.sm-mode-erase #sm-eraser-cursor.on { display: block; }
 body.sm-mode-erase #sm-draw-svg path:hover {
   opacity: 0.45;
 }
@@ -3469,8 +3477,8 @@ const FIG_DATA = {};
 </select>
 <span class="sm-sep"></span>
 <button class="sm-btn" data-sm-mode="text" title="원하는 곳 클릭해 텍스트 메모 추가" type="button">🔤 텍스트</button>
-<button class="sm-btn" data-sm-mode="erase" title="형광펜·선 클릭 삭제" type="button">🧹 지우개</button>
-<button class="sm-btn" id="sm-undo" title="마지막 선 실행취소" type="button">↩️</button>
+<button class="sm-btn" data-sm-mode="erase" title="문지르거나 클릭해서 형광펜·선·메모 지우기 (↩️로 되돌리기)" type="button">🧹 지우개</button>
+<button class="sm-btn" id="sm-undo" title="마지막 선 또는 지우개 실행취소" type="button">↩️</button>
 <button class="sm-btn" id="sm-clear-all" title="이 과목 필기 전체 지우기" type="button">🗑️</button>
 <button class="sm-btn" id="sm-export" title="필기 JSON 백업" type="button">💾</button>
 <button class="sm-btn" id="sm-import" title="필기 JSON 불러오기" type="button">📂</button>
@@ -3872,6 +3880,134 @@ const FIG_DATA = {};
     saveState();
   });
 
+  // 3-b. Rub eraser: drag over pen strokes, highlights and text notes to erase; undo restores
+  const ERASE_R = 14;
+  const eraseStack = [];
+  let lastPenAt = 0;
+  let erasing = false;
+  let eraseBatch = null;
+  const eraserCursor = document.createElement("div");
+  eraserCursor.id = "sm-eraser-cursor";
+  document.body.appendChild(eraserCursor);
+
+  svg.addEventListener("pointerup", () => { if (mode === "pen") lastPenAt = Date.now(); });
+
+  function segDist(px, py, ax, ay, bx, by) {
+    const dx = bx - ax, dy = by - ay;
+    const L = dx * dx + dy * dy;
+    let t = L ? ((px - ax) * dx + (py - ay) * dy) / L : 0;
+    t = Math.max(0, Math.min(1, t));
+    return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
+  }
+
+  function eraseAt(e) {
+    const [px, py] = relCoords(e);
+    state.strokes.slice().forEach((st) => {
+      const pts = st.pts || [];
+      const lim = ERASE_R + (st.width || 3) / 2;
+      let hit = false;
+      if (pts.length === 1) hit = Math.hypot(px - pts[0][0], py - pts[0][1]) <= lim;
+      for (let i = 1; i < pts.length && !hit; i++) {
+        if (segDist(px, py, pts[i - 1][0], pts[i - 1][1], pts[i][0], pts[i][1]) <= lim) hit = true;
+      }
+      if (!hit) return;
+      const el = svg.querySelector('path[data-sid="' + st.id + '"]');
+      if (el) el.remove();
+      state.strokes = state.strokes.filter((s) => s.id !== st.id);
+      eraseBatch.strokes.push(st);
+    });
+    const seen = new Set();
+    [[0, 0], [ERASE_R, 0], [-ERASE_R, 0], [0, ERASE_R], [0, -ERASE_R]].forEach(([ox, oy]) => {
+      (document.elementsFromPoint(e.clientX + ox, e.clientY + oy) || []).forEach((el) => {
+        if (seen.has(el)) return;
+        seen.add(el);
+        const note = el.closest && el.closest(".sm-note");
+        if (note && note.parentNode) {
+          const nid = note.getAttribute("data-nid");
+          const nt = state.notes.find((n) => n.id === nid);
+          note.remove();
+          if (nt) {
+            state.notes = state.notes.filter((n) => n.id !== nid);
+            eraseBatch.notes.push(nt);
+          }
+          return;
+        }
+        const mk = el.closest && el.closest("mark.sm-hl");
+        if (mk && mk.parentNode && main.contains(mk)) {
+          const hid = mk.getAttribute("data-hid");
+          const h = state.highlights.find((x) => x.id === hid);
+          const parent = mk.parentNode;
+          while (mk.firstChild) parent.insertBefore(mk.firstChild, mk);
+          parent.removeChild(mk);
+          parent.normalize();
+          if (h) {
+            state.highlights = state.highlights.filter((x) => x.id !== hid);
+            eraseBatch.highlights.push(h);
+          }
+        }
+      });
+    });
+  }
+
+  function moveEraserCursor(e) {
+    eraserCursor.style.left = e.clientX + "px";
+    eraserCursor.style.top = e.clientY + "px";
+  }
+
+  main.addEventListener("pointerdown", (e) => {
+    if (mode !== "erase") return;
+    if (e.target.closest && e.target.closest("#study-markup-bar, .sm-note-del")) return;
+    e.preventDefault();
+    erasing = true;
+    eraseBatch = { t: 0, strokes: [], notes: [], highlights: [] };
+    try { main.setPointerCapture(e.pointerId); } catch (err) {}
+    moveEraserCursor(e);
+    eraserCursor.classList.add("on");
+    eraseAt(e);
+  });
+  main.addEventListener("pointermove", (e) => {
+    if (mode !== "erase") { eraserCursor.classList.remove("on"); return; }
+    moveEraserCursor(e);
+    if (e.pointerType === "mouse") eraserCursor.classList.add("on");
+    if (erasing) eraseAt(e);
+  });
+  main.addEventListener("pointerleave", () => { if (!erasing) eraserCursor.classList.remove("on"); });
+  function endErase(e) {
+    if (!erasing) return;
+    erasing = false;
+    if (!e || e.pointerType !== "mouse") eraserCursor.classList.remove("on");
+    const b = eraseBatch;
+    eraseBatch = null;
+    if (b && (b.strokes.length || b.notes.length || b.highlights.length)) {
+      b.t = Date.now();
+      eraseStack.push(b);
+      if (eraseStack.length > 30) eraseStack.shift();
+      saveState();
+    }
+  }
+  main.addEventListener("pointerup", endErase);
+  main.addEventListener("pointercancel", endErase);
+
+  function restoreEraseBatch(b) {
+    b.strokes.forEach((st) => { state.strokes.push(st); renderStroke(st); });
+    b.notes.forEach((nt) => { state.notes.push(nt); renderNote(nt, false); });
+    if (b.highlights.length) {
+      const keep = state.highlights;
+      state.highlights = b.highlights.slice();
+      restoreHighlights();
+      state.highlights = keep.concat(b.highlights);
+    }
+    saveState();
+  }
+
+  document.getElementById("sm-undo").addEventListener("click", (e) => {
+    const last = eraseStack[eraseStack.length - 1];
+    if (!last || last.t < lastPenAt) return;
+    e.stopImmediatePropagation();
+    eraseStack.pop();
+    restoreEraseBatch(last);
+  }, true);
+
   // 4. Undo, Clear, Export, Import
   document.getElementById("sm-undo").addEventListener("click", () => {
     if (!state.strokes.length) return;
@@ -3986,5 +4122,47 @@ const FIG_DATA = {};
 })();
 </script>
 <!-- COLLAPSIBLE_HEADER_BLOCK_END -->
+<script>
+/* nav-history-fix v1 */
+(function () {
+  if (!window.history || !history.pushState) return;
+  try { history.scrollRestoration = "manual"; } catch (e) {}
+  function saveY() {
+    try {
+      var st = Object.assign({}, history.state || {}, { __y: window.scrollY });
+      history.replaceState(st, "", location.href);
+    } catch (e) {}
+  }
+  var t = null;
+  window.addEventListener("scroll", function () { clearTimeout(t); t = setTimeout(saveY, 150); }, { passive: true });
+  document.addEventListener("click", function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var raw = a.getAttribute("href").slice(1);
+    if (!raw) return;
+    var id; try { id = decodeURIComponent(raw); } catch (err) { id = raw; }
+    var el = document.getElementById(id);
+    if (!el) return;
+    e.preventDefault();
+    saveY();
+    history.pushState({ __y: null }, "", "#" + raw);
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  window.addEventListener("popstate", function (e) {
+    var y = e.state && typeof e.state.__y === "number" ? e.state.__y : null;
+    if (y !== null) { window.scrollTo({ top: y, behavior: "instant" }); return; }
+    var raw = location.hash.slice(1);
+    if (!raw) { window.scrollTo({ top: 0, behavior: "instant" }); return; }
+    var id; try { id = decodeURIComponent(raw); } catch (err) { id = raw; }
+    var el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: "instant", block: "start" });
+  });
+  window.addEventListener("load", function () {
+    var y = history.state && typeof history.state.__y === "number" ? history.state.__y : null;
+    if (y !== null) window.scrollTo({ top: y, behavior: "instant" });
+  });
+})();
+</script>
 </body>
 </html>
