@@ -3388,18 +3388,20 @@ const FIG_DATA = {};
   svg.addEventListener("pointerup", endDraw);
   svg.addEventListener("pointercancel", endDraw);
 
-  // 3. Text Note Inserter
+  // 3. Text Note Inserter (Global click + Resize + Enter-preserving)
   function renderNote(nt, focusBody) {
     const box = document.createElement("div");
-    box.className = "sm-note";
+    box.className = "sm-note" + (nt.w ? " sm-resized" : "");
     box.style.left = nt.x + "px";
     box.style.top = nt.y + "px";
+    if (nt.w) box.style.width = nt.w + "px";
+    if (nt.h) box.style.height = nt.h + "px";
     box.style.borderColor = nt.color || "#dc2626";
     box.setAttribute("data-nid", nt.id);
 
     const head = document.createElement("div");
     head.className = "sm-note-head";
-    head.innerHTML = '<span style="color:' + (nt.color || "#dc2626") + ';font-weight:700;">● 메모 (드래그 이동)</span>';
+    head.innerHTML = '<span style="color:' + (nt.color || "#dc2626") + ';font-weight:700;">● 메모 (드래그·크기조절)</span>';
 
     const delBtn = document.createElement("button");
     delBtn.type = "button";
@@ -3420,11 +3422,53 @@ const FIG_DATA = {};
     body.spellcheck = false;
     body.setAttribute("spellcheck", "false");
     body.style.color = nt.color || "#dc2626";
-    body.textContent = nt.text || "";
+    body.innerText = nt.text || "";
+    body.addEventListener("keydown", (e) => {
+      e.stopPropagation();
+    });
     body.addEventListener("input", () => {
-      nt.text = body.textContent;
+      nt.text = body.innerText.replace(/\r\n/g, "\n");
       saveState();
     });
+
+    // Save custom width/height when user drags the resize handle
+    let resizeInit = true;
+    let lastW = nt.w || 0, lastH = nt.h || 0;
+    box.addEventListener("pointerup", () => {
+      if (box.style.width || box.style.height) {
+        const curW = Math.round(box.offsetWidth);
+        const curH = Math.round(box.offsetHeight);
+        if (curW !== lastW || curH !== lastH) {
+          nt.w = curW;
+          nt.h = curH;
+          lastW = curW;
+          lastH = curH;
+          box.classList.add("sm-resized");
+          saveState();
+        }
+      }
+    });
+    if (typeof ResizeObserver !== "undefined") {
+      let rTimer = null;
+      const ro = new ResizeObserver(() => {
+        if (resizeInit) { resizeInit = false; return; }
+        if (!box.style.width && !box.style.height) return;
+        clearTimeout(rTimer);
+        rTimer = setTimeout(() => {
+          const curW = Math.round(box.offsetWidth);
+          const curH = Math.round(box.offsetHeight);
+          if (curW !== lastW || curH !== lastH) {
+            nt.w = curW;
+            nt.h = curH;
+            lastW = curW;
+            lastH = curH;
+            box.classList.add("sm-resized");
+            saveState();
+          }
+        }, 120);
+      });
+      ro.observe(box);
+    }
 
     let dragging = false, sx = 0, sy = 0, ox = nt.x, oy = nt.y;
     head.addEventListener("pointerdown", (e) => {
@@ -3436,7 +3480,8 @@ const FIG_DATA = {};
     });
     head.addEventListener("pointermove", (e) => {
       if (!dragging) return;
-      nt.x = Math.max(0, Math.round(ox + (e.clientX - sx)));
+      const minX = -Math.round(main.getBoundingClientRect().left) + 4;
+      nt.x = Math.max(minX, Math.round(ox + (e.clientX - sx)));
       nt.y = Math.max(0, Math.round(oy + (e.clientY - sy)));
       box.style.left = nt.x + "px";
       box.style.top = nt.y + "px";
@@ -3451,11 +3496,12 @@ const FIG_DATA = {};
     if (focusBody) setTimeout(() => body.focus(), 10);
   }
 
-  main.addEventListener("click", (e) => {
+  document.addEventListener("click", (e) => {
     if (mode !== "text") return;
-    if (e.target.closest && e.target.closest(".sm-note, #study-markup-bar")) return;
+    if (e.target.closest && e.target.closest(".sm-note, #study-markup-bar, #hdr-collapse-fab, #tocDrawer, .toc-drawer-backdrop, .quick-nav, button, a, input, select, textarea")) return;
     const [x, y] = relCoords(e);
-    const nt = { id: "n" + Date.now() + Math.floor(Math.random() * 999), x: Math.max(8, x - 40), y: Math.max(8, y - 12), color: penColor, text: "" };
+    const minX = -Math.round(main.getBoundingClientRect().left) + 8;
+    const nt = { id: "n" + Date.now() + Math.floor(Math.random() * 999), x: Math.max(minX, Math.round(x - 40)), y: Math.max(8, Math.round(y - 12)), color: penColor, text: "" };
     state.notes.push(nt);
     renderNote(nt, true);
     saveState();
@@ -3762,6 +3808,41 @@ const FIG_DATA = {};
 .main-content h3, .main-content h4, .card-body h3, .card-body h4 { font-size: 1rem !important; line-height: 1.4; margin: 0.7rem 0 0.35rem; }
 .card-body h5, .card-body h6 { font-size: 0.92rem !important; }
 .card-body big { font-size: inherit; }
+
+/* === MEMO_GLOBAL_RESIZE_ENTER_POLISH_START === */
+body.sm-mode-text {
+  cursor: text;
+}
+.main-content,
+#sm-notes-layer {
+  overflow: visible !important;
+}
+.sm-note {
+  display: flex !important;
+  flex-direction: column !important;
+  width: max-content;
+  min-width: 172px !important;
+  max-width: 92vw !important;
+  min-height: 68px !important;
+  resize: both !important;
+  overflow: auto !important;
+  box-sizing: border-box !important;
+}
+.sm-note-head {
+  flex: 0 0 auto !important;
+}
+.sm-note-body {
+  flex: 1 1 auto !important;
+  white-space: pre !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+  outline: none !important;
+}
+.sm-note.sm-resized .sm-note-body {
+  white-space: pre-wrap !important;
+  overflow-wrap: break-word !important;
+}
+/* === MEMO_GLOBAL_RESIZE_ENTER_POLISH_END === */
 </style>
 <script>
 /* ui-v2 */
