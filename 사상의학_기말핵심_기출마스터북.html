@@ -2064,9 +2064,9 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
   line-height: 1.52 !important;
 }
 table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
-  width: 4.8rem !important;
-  min-width: 56px !important;
-  max-width: 88px !important;
+  width: 11.5rem !important;
+  min-width: 132px !important;
+  max-width: 220px !important;
   padding: 0.36rem 0.52rem !important;
 }
 .sub-tbl td.sub-v {
@@ -2079,7 +2079,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 }
 </style>
 </head>
-<body>
+<body spellcheck="false">
 <!-- Lightbox Modal for Click-to-Zoom Figures -->
 <div id="fig-lightbox" onclick="closeLightbox()">
 <div class="lightbox-inner" onclick="event.stopPropagation()">
@@ -2098,7 +2098,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <a class="btn-ctrl" href="./index.html" style="text-decoration:none;" title="전체 과목 시간표 포털로 이동">🏠 홈</a>
 <div class="search-wrap">
 <span class="search-icon">🔍</span>
-<input class="search-input" id="searchInput" oninput="handleSearch(this.value)" placeholder="소양인 대변·음허오열·형방지황탕·한궐·쾌한·청폐사간탕·녹용대보탕·TBL 증례 검색 (Ctrl+K)" type="text"/>
+<input spellcheck="false" class="search-input" id="searchInput" oninput="handleSearch(this.value)" placeholder="소양인 대변·음허오열·형방지황탕·한궐·쾌한·청폐사간탕·녹용대보탕·TBL 증례 검색 (Ctrl+K)" type="text"/>
 </div>
 <button class="btn-ctrl" onclick="toggleTocDrawer()" type="button">📑 세부목차</button>
 <button class="btn-ctrl" onclick="toggleAllSections(true)" type="button">📂 전체 펼치기</button>
@@ -4391,7 +4391,7 @@ const FIG_DATA = {};
 <button class="sm-btn" id="sm-clear-all" title="이 과목 필기 전체 지우기" type="button">🗑️</button>
 <button class="sm-btn" id="sm-export" title="필기 JSON 백업" type="button">💾</button>
 <button class="sm-btn" id="sm-import" title="필기 JSON 불러오기" type="button">📂</button>
-<input accept=".json" id="sm-import-file" style="display:none;" type="file"/>
+<input spellcheck="false" accept=".json" id="sm-import-file" style="display:none;" type="file"/>
 </div>
 </div>
 <!-- STUDY_MARKUP_BAR_END -->
@@ -4783,6 +4783,8 @@ const FIG_DATA = {};
     const body = document.createElement("div");
     body.className = "sm-note-body";
     body.contentEditable = "true";
+    body.spellcheck = false;
+    body.setAttribute("spellcheck", "false");
     body.style.color = nt.color || "#dc2626";
     body.textContent = nt.text || "";
     body.addEventListener("input", () => {
