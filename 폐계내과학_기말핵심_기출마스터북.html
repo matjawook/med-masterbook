@@ -2035,6 +2035,116 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
   margin: 1.5px 2px !important;
   line-height: 1.45 !important;
 }
+
+/* === MOBILE TOC + CLEAN QUIZ-JUMP + CONTAINER POLISH === */
+.toc-drawer {
+  max-height: 72vh !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+.quiz-jump-row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 6px !important;
+  width: 100% !important;
+  margin-top: 10px !important;
+  padding-top: 10px !important;
+  border-top: 1px dashed var(--line-strong, #d6d3cb) !important;
+}
+.quiz-jump-label {
+  flex: 1 0 100% !important;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  color: var(--muted, #64748b) !important;
+  margin-bottom: 2px !important;
+}
+.quiz-jump-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  padding: 5px 11px !important;
+  border-radius: 6px !important;
+  background: var(--panel, #f5f2eb) !important;
+  border: 1px solid var(--line-strong, #d6d3cb) !important;
+  color: var(--fg, #1e293b) !important;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease !important;
+}
+.quiz-jump-pill:hover {
+  background: var(--surface-hover, #ece7dc) !important;
+  border-color: var(--acc, #b45309) !important;
+  color: var(--acc, #b45309) !important;
+}
+@media (max-width: 768px) {
+  .container {
+    padding: 0.75rem 0.85rem 2rem !important;
+  }
+  .quick-nav-inner {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 6px !important;
+    padding-bottom: 2px !important;
+  }
+  .quick-nav-inner::-webkit-scrollbar { display: none; }
+  .qnav-link {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+  .toc-drawer {
+    grid-template-columns: 1fr !important;
+    max-height: 66vh !important;
+    overflow-y: auto !important;
+    padding: 0.65rem 0.75rem !important;
+    gap: 0.55rem !important;
+  }
+  .toc-group-label {
+    font-size: 0.8rem !important;
+    padding: 0.3rem 0.5rem !important;
+  }
+  .toc-list li a {
+    padding: 0.42rem 0.55rem !important;
+    font-size: 0.85rem !important;
+    line-height: 1.45 !important;
+    word-break: keep-all !important;
+    overflow-wrap: break-word !important;
+  }
+}
+@media (max-width: 640px) {
+  .quiz-jump-row {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+  .quiz-jump-label {
+    grid-column: 1 / -1 !important;
+  }
+  .quiz-jump-pill {
+    width: 100% !important;
+    padding: 6px 8px !important;
+    font-size: 0.78rem !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  table.sub-tbl th.sub-k,
+  .sub-tbl th.sub-k,
+  table.sub-tbl td.sub-v,
+  .sub-tbl td.sub-v {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+  }
+}
+/* === END MOBILE TOC + CLEAN QUIZ-JUMP POLISH === */
 </style>
 </head>
 <body spellcheck="false">
@@ -2092,6 +2202,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 </ul></div>
 </div>
 </nav>
+<div class="container">
 <main class="main-content">
 <div class="quiz-toolbar quiz-global-bar" id="quiz-summary-bar">
 <div class="quiz-score-box">
@@ -3329,6 +3440,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 </div>
 </section>
 </main>
+</div>
 
 <script>
 const FIG_DATA = {};

@@ -6,11 +6,11 @@
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>재활의학 기말 정리본 (10~13주차)</title>
 <!-- araseo-fonts-start -->
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link id="araseo-fonts" rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.min.css"/>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap"/>
+<link crossorigin="" href="https://cdn.jsdelivr.net" rel="preconnect"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.min.css" id="araseo-fonts" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800;900&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
 <!-- araseo-fonts-end -->
 <style>
 
@@ -2077,6 +2077,116 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
   margin: 1.5px 2px !important;
   line-height: 1.45 !important;
 }
+
+/* === MOBILE TOC + CLEAN QUIZ-JUMP + CONTAINER POLISH === */
+.toc-drawer {
+  max-height: 72vh !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+.quiz-jump-row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 6px !important;
+  width: 100% !important;
+  margin-top: 10px !important;
+  padding-top: 10px !important;
+  border-top: 1px dashed var(--line-strong, #d6d3cb) !important;
+}
+.quiz-jump-label {
+  flex: 1 0 100% !important;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  color: var(--muted, #64748b) !important;
+  margin-bottom: 2px !important;
+}
+.quiz-jump-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  padding: 5px 11px !important;
+  border-radius: 6px !important;
+  background: var(--panel, #f5f2eb) !important;
+  border: 1px solid var(--line-strong, #d6d3cb) !important;
+  color: var(--fg, #1e293b) !important;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease !important;
+}
+.quiz-jump-pill:hover {
+  background: var(--surface-hover, #ece7dc) !important;
+  border-color: var(--acc, #b45309) !important;
+  color: var(--acc, #b45309) !important;
+}
+@media (max-width: 768px) {
+  .container {
+    padding: 0.75rem 0.85rem 2rem !important;
+  }
+  .quick-nav-inner {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 6px !important;
+    padding-bottom: 2px !important;
+  }
+  .quick-nav-inner::-webkit-scrollbar { display: none; }
+  .qnav-link {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+  .toc-drawer {
+    grid-template-columns: 1fr !important;
+    max-height: 66vh !important;
+    overflow-y: auto !important;
+    padding: 0.65rem 0.75rem !important;
+    gap: 0.55rem !important;
+  }
+  .toc-group-label {
+    font-size: 0.8rem !important;
+    padding: 0.3rem 0.5rem !important;
+  }
+  .toc-list li a {
+    padding: 0.42rem 0.55rem !important;
+    font-size: 0.85rem !important;
+    line-height: 1.45 !important;
+    word-break: keep-all !important;
+    overflow-wrap: break-word !important;
+  }
+}
+@media (max-width: 640px) {
+  .quiz-jump-row {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+  .quiz-jump-label {
+    grid-column: 1 / -1 !important;
+  }
+  .quiz-jump-pill {
+    width: 100% !important;
+    padding: 6px 8px !important;
+    font-size: 0.78rem !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  table.sub-tbl th.sub-k,
+  .sub-tbl th.sub-k,
+  table.sub-tbl td.sub-v,
+  .sub-tbl td.sub-v {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+  }
+}
+/* === END MOBILE TOC + CLEAN QUIZ-JUMP POLISH === */
 </style>
 </head>
 <body spellcheck="false">
@@ -2098,7 +2208,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <a class="btn-ctrl" href="./index.html" style="text-decoration:none;" title="전체 과목 시간표 포털로 이동">🏠 홈</a>
 <div class="search-wrap">
 <span class="search-icon">🔍</span>
-<input spellcheck="false" class="search-input" id="searchInput" oninput="handleSearch(this.value)" placeholder="대사증후군·목표심박수·TENS·ICT·SSP·초음파·절식·AK·기능의학 검색 (Ctrl+K)" type="text"/>
+<input class="search-input" id="searchInput" oninput="handleSearch(this.value)" placeholder="대사증후군·목표심박수·TENS·ICT·SSP·초음파·절식·AK·기능의학 검색 (Ctrl+K)" spellcheck="false" type="text"/>
 </div>
 <button class="btn-ctrl" onclick="toggleTocDrawer()" type="button">📑 세부목차</button>
 <button class="btn-ctrl" onclick="toggleAllSections(true)" type="button">📂 전체 펼치기</button>
@@ -2153,7 +2263,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <div class="card" data-exam="true" data-fig-card="true" id="c1-fat">
 <div class="card-header"><span>1-1. 비만의 사회적 비용 · 지방조직 3종 · 근육 주변 지방(PMAT) &amp; 국소치료 6종</span><div class="tag-group"><span class="tag tag-exam">IMAT 역상관 ★</span><span class="tag tag-prof">10주차</span></div></div>
 <div class="card-body">
-<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:21%;">구분 · 항목</th><th style="width:79%;">핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>비만 사회적 비용(2021)</strong></td><td>총 15조 6,382억 원(1위: 음주·흡연보다 높음). 성인 남성 유병률 49.2%, <strong>의료비 53.4%</strong> 최다, 50대 최다.</td></tr><tr><td><strong>대사적 지방 3종</strong></td><td><strong>백색지방(WAT)</strong>(에너지 저장; 내장지방=비대 vs 피하지방=과형성) · <strong>갈색지방(BAT)</strong>(UCP1 열생성·미토콘드리아 풍부·목/쇄골/겨드랑이) · <strong>베이지 지방</strong>(추위 시 UCP1 열생성 전환, 온난 시 백색지방으로 <strong>가역적 회귀</strong>).</td></tr><tr><td><strong>♥ 결합조직 &amp; 체형교정 원리</strong></td><td>중배엽 유래(골격 정렬상태 + 점탄성/성형성이 체형 결정). <strong>근외 지방 · 근내 지방 · 근세포내 지방(IMCL)</strong>. <strong>★근육 내 지방 비율(IMAT)은 인슐린 감수성과 역상관</strong>(노화 관련 근감소증 비만 · IRS-1/Akt 억제).<br/>· <strong>♥ 체형교정과 비만치료 4원칙</strong>: ① <strong>척추 정렬 상태와 코어 근육 강화</strong>가 중요 ② <strong>골격구조-근막구조 간 정렬 상태 이상 및 공간 형성</strong>이 지방 분포에 영향 ③ 전신 골격의 이상적 생체역학 구조 → <strong>효율적 에너지 소비</strong> ④ 각 <strong>근육·근막 단위</strong>(단순 지방 단위 X)의 국소적 접근 + 비정상 근육 긴장·관절 고정 교정(추나요법).</td></tr><tr><td><strong>♥ 국소지방 축적·감량 순서</strong></td><td>남자(<strong>복부</strong>→대퇴→둔부→흉→상완→안면) vs 여자(<strong>둔부</strong>→대퇴→복부→흉→상완→♥ 안면), 감량은 역순. 셀룰라이트(림프/미세혈관 순환장애·오렌지껍질, 사춘기 후 여성 85~98%).</td></tr></tbody></table></div>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:21%;">구분 · 항목</th><th style="width:79%;">핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>비만 사회적 비용(2021)</strong></td><td>총 15조 6,382억 원(1위: 음주·흡연보다 높음). 성인 남성 유병률 49.2%, <strong>의료비 53.4%</strong> 최다, 50대 최다.</td></tr><tr><td><strong>대사적 지방 3종</strong></td><td><strong>백색지방(WAT)</strong>(에너지 저장; 내장지방=비대 vs 피하지방=과형성) · <strong>갈색지방(BAT)</strong>(UCP1 열생성·미토콘드리아 풍부·목/쇄골/겨드랑이) · <strong>베이지 지방</strong>(추위 시 UCP1 열생성 전환, 온난 시 백색지방으로 <strong>가역적 회귀</strong>).</td></tr><tr><td><strong>♥ 결합조직 &amp; 체형교정 원리</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v" colspan="2">중배엽 유래(골격 정렬상태 + 점탄성/성형성이 체형 결정). <strong>근외 지방 · 근내 지방 · 근세포내 지방(IMCL)</strong>. <strong>★근육 내 지방 비율(IMAT)은 인슐린 감수성과 역상관</strong>(노화 관련 근감소증 비만 · IRS-1/Akt 억제).</td></tr><tr><th class="sub-k">♥ 체형교정과 비만치료 4원칙</th><td class="sub-v">① <strong>척추 정렬 상태와 코어 근육 강화</strong>가 중요 ② <strong>골격구조-근막구조 간 정렬 상태 이상 및 공간 형성</strong>이 지방 분포에 영향 ③ 전신 골격의 이상적 생체역학 구조 → <strong>효율적 에너지 소비</strong> ④ 각 <strong>근육·근막 단위</strong>(단순 지방 단위 X)의 국소적 접근 + 비정상 근육 긴장·관절 고정 교정(추나요법).</td></tr></tbody></table></td></tr><tr><td><strong>♥ 국소지방 축적·감량 순서</strong></td><td>남자(<strong>복부</strong>→대퇴→둔부→흉→상완→안면) vs 여자(<strong>둔부</strong>→대퇴→복부→흉→상완→♥ 안면), 감량은 역순. 셀룰라이트(림프/미세혈관 순환장애·오렌지껍질, 사춘기 후 여성 85~98%).</td></tr></tbody></table></div>
 <div class="table-wrap" style="margin-top:6px;"><table class="tbl">
 <thead><tr><th style="width:21%;">국소 체형치료 (6법)</th><th style="width:79%;">핵심 기전 · 시술 요약</th></tr></thead>
 <tbody>
@@ -2177,7 +2287,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 </div>
 <a class="exam-q-jump" href="#c1-fat">1-1. 지방조직 3종 · 결합조직/근막 · 국소치료 6종 ↗</a>
 </div>
-<div class="quiz-stem">체형 교정과 비만치료에 대한 설명으로 옳은 것은?<br>가. 체형교정에서 중요한 것은 척추 정렬 상태와 코어 근육 강화이다.<br>나. 근막의 연속성과 관련된 골격구조와 근막구소 간의 정별 상태 이상, 공간의 형성이 지방의 분포에 영향을 미친다<br>다. 전신 골격이 이상적인 생체 역학적 구조를 가지면 효율적인 에너지 소비가 이루어진다.<br>라. 각 근육 근막 단위의 국소적인 접근이 필요하다.</div>
+<div class="quiz-stem">체형 교정과 비만치료에 대한 설명으로 옳은 것은?<br/>가. 체형교정에서 중요한 것은 척추 정렬 상태와 코어 근육 강화이다.<br/>나. 근막의 연속성과 관련된 골격구조와 근막구소 간의 정별 상태 이상, 공간의 형성이 지방의 분포에 영향을 미친다<br/>다. 전신 골격이 이상적인 생체 역학적 구조를 가지면 효율적인 에너지 소비가 이루어진다.<br/>라. 각 근육 근막 단위의 국소적인 접근이 필요하다.</div>
 <div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_1" type="button">① 가나다</button><button class="quiz-opt" data-idx="1" data-qid="exam_1" type="button">② 가다</button><button class="quiz-opt" data-idx="2" data-qid="exam_1" type="button">③ 나라</button><button class="quiz-opt" data-idx="3" data-qid="exam_1" type="button">④ 라</button><button class="quiz-opt" data-idx="4" data-qid="exam_1" type="button">⑤ 가나다라</button></div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-grade-one" data-qid="exam_1" type="button">✅ 채점하기</button>
@@ -2215,7 +2325,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 </div>
 <a class="exam-q-jump" href="#c1-fat">1-1. 지방조직 3종 · 결합조직/근막 · 국소치료 6종 ↗</a>
 </div>
-<div class="quiz-stem">체형교정과 비만치료에 대해 옳은 것은?<br>가. 체형교정에서 중요한 것은 척추정렬 상태와 코어강화이다.<br>나. 근막의 연속성과 관련된 골격구조와 근막구조 간의 정렬상태 이상, 공간의 형성이 지방의 분포에 영향을 미친다.<br>다. 전신 골격이 이상적인 생체 역학적 구조를 가지면 효율적인 에너지 소비가 이루어진다.<br>라. 각 지방 단위의 국소적인 접근이 중요하다.</div>
+<div class="quiz-stem">체형교정과 비만치료에 대해 옳은 것은?<br/>가. 체형교정에서 중요한 것은 척추정렬 상태와 코어강화이다.<br/>나. 근막의 연속성과 관련된 골격구조와 근막구조 간의 정렬상태 이상, 공간의 형성이 지방의 분포에 영향을 미친다.<br/>다. 전신 골격이 이상적인 생체 역학적 구조를 가지면 효율적인 에너지 소비가 이루어진다.<br/>라. 각 지방 단위의 국소적인 접근이 중요하다.</div>
 <div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_3" type="button">① 가나다</button><button class="quiz-opt" data-idx="1" data-qid="exam_3" type="button">② 가나</button><button class="quiz-opt" data-idx="2" data-qid="exam_3" type="button">③ 나라</button><button class="quiz-opt" data-idx="3" data-qid="exam_3" type="button">④ 라</button><button class="quiz-opt" data-idx="4" data-qid="exam_3" type="button">⑤ 가나다라</button></div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-grade-one" data-qid="exam_3" type="button">✅ 채점하기</button>
@@ -2223,7 +2333,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <button class="quiz-btn btn-reset-one" data-qid="exam_3" type="button">↺ 다시 풀기</button>
 </div>
 <div class="quiz-feedback" data-exp="1" id="fb-exam_3" style="display:none;">
-<p><strong>정답: ① (가, 나, 다)</strong> <span style="opacity:0.8;font-size:0.88em;">(7장 제1절 체형)</span></p><p>• <strong>해설</strong>: 19학번 24번과 달리 라 선지가 &#x27;각 <strong>근육·근막</strong> 단위&#x27;가 아니라 &#x27;각 <strong>지방</strong> 단위의 국소적인 접근&#x27;으로 출제되어 틀렸다. 체형교정에서는 척추정렬·코어강화(가), 골격-근막 정렬 이상과 공간 형성에 따른 지방 분포 영향(나), 이상적 생체역학 구조의 효율적 에너지 소비(다)가 핵심이다.</p>
+<p><strong>정답: ① (가, 나, 다)</strong> <span style="opacity:0.8;font-size:0.88em;">(7장 제1절 체형)</span></p><p>• <strong>해설</strong>: 19학번 24번과 달리 라 선지가 '각 <strong>근육·근막</strong> 단위'가 아니라 '각 <strong>지방</strong> 단위의 국소적인 접근'으로 출제되어 틀렸다. 체형교정에서는 척추정렬·코어강화(가), 골격-근막 정렬 이상과 공간 형성에 따른 지방 분포 영향(나), 이상적 생체역학 구조의 효율적 에너지 소비(다)가 핵심이다.</p>
 </div>
 </div><div class="quiz-card" data-answer="1" data-max="1" data-qid="exam_4" data-type="mcq" id="quiz-exam_4">
 <div class="quiz-head">
@@ -2280,7 +2390,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <button class="quiz-btn btn-reset-one" data-qid="exam_6" type="button">↺ 다시 풀기</button>
 </div>
 <div class="quiz-feedback" data-exp="1" id="fb-exam_6" style="display:none;">
-<p><strong>정답: ② (문맥상 복기에서 ⑤ 또는 ② 중 &#x27;국소적 접근&#x27; vs &#x27;전신적/생체역학적 접근&#x27; 대조 여부 확인 필요 — 19학번 24번·20학번 27번에서는 &#x27;각 근육 근막 단위의 국소적인 접근이 필요하다&#x27;가 옳은 선지로 출제되었으나, 21학번 5번에서는 &#x27;전체적인 접근이 중요하다&#x27;의 반대로 출제되었을 가능성 높음)</strong> <span style="opacity:0.8;font-size:0.88em;">(7장 제1절 체형)</span></p><p>• <strong>해설</strong>: 강의록(10주차 p.6~7, p.15)에 따르면 척추정렬과 코어강화(①), 이상적 생체역학적 구조의 효율적 에너지 소비(③), 골격-근막 정렬 이상에 따른 지방 분포 영향(④), 비정상적 근육 긴장·관절 고정을 교정하기 위한 추나요법 활용(⑤)은 모두 옳다. 21학번 복기에서는 ②가 오답 선지로 출제되었다.</p>
+<p><strong>정답: ② (문맥상 복기에서 ⑤ 또는 ② 중 '국소적 접근' vs '전신적/생체역학적 접근' 대조 여부 확인 필요 — 19학번 24번·20학번 27번에서는 '각 근육 근막 단위의 국소적인 접근이 필요하다'가 옳은 선지로 출제되었으나, 21학번 5번에서는 '전체적인 접근이 중요하다'의 반대로 출제되었을 가능성 높음)</strong> <span style="opacity:0.8;font-size:0.88em;">(7장 제1절 체형)</span></p><p>• <strong>해설</strong>: 강의록(10주차 p.6~7, p.15)에 따르면 척추정렬과 코어강화(①), 이상적 생체역학적 구조의 효율적 에너지 소비(③), 골격-근막 정렬 이상에 따른 지방 분포 영향(④), 비정상적 근육 긴장·관절 고정을 교정하기 위한 추나요법 활용(⑤)은 모두 옳다. 21학번 복기에서는 ②가 오답 선지로 출제되었다.</p>
 </div>
 </div><div class="quiz-card" data-answer="1" data-max="1" data-qid="exam_7" data-type="mcq" id="quiz-exam_7">
 <div class="quiz-head">
@@ -2302,9 +2412,6 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <p><strong>정답: ②</strong> <span style="opacity:0.8;font-size:0.88em;">(7장 제1절 체형(국소치료))</span></p><p>• <strong>해설</strong>: 장침 전기자극술의 최적 저주파 주파수는 <strong>20~30 Hz</strong>이다.</p>
 </div>
 </div></div></div>
-
-
-
 <div class="card" data-exam="true" data-fig-card="true" id="c1-posture">
 <div class="card-header"><span>1-2. 체형(Sheldon) · 자세 유형 · 복부/내장비만 진단 지표 ★</span><div class="tag-group"><span class="tag tag-exam">WC 90/85 · WHR 0.95/0.85 ★</span></div></div>
 <div class="card-body">
@@ -2333,7 +2440,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <button class="quiz-btn btn-reset-one" data-qid="exam_8" type="button">↺ 다시 풀기</button>
 </div>
 <div class="quiz-feedback" data-exp="1" id="fb-exam_8" style="display:none;">
-<p><strong>정답: ④ (교과서·강의록 기준: 고관절 굴곡, 슬관절 약간 과신전 — 복기 선지 ④ &#x27;고관절 굴곡과 [슬관절] 신전&#x27; 취지)</strong> <span style="opacity:0.8;font-size:0.88em;">(7장 제1절 체형)</span></p><p>• <strong>해설</strong>: 척추 후만증-전만증 자세(Kyphosis-lordosis posture)는 머리 전방 경사, 경추 과신전(과전만), 견갑골 외전, 흉추 과후만, 요추 과전만, 골반 전방경사, <strong>고관절 굴곡</strong>, 슬관절 약간 과신전, 발목 약간 족저굴곡을 보인다. ① 경추는 과소전만이 아니라 과전만, ②는 굽은등/라운드숄더 표현, ③은 편평등 자세, ⑤ 단축 근육은 경추 신근·고관절 굴근(장요근)이다.</p>
+<p><strong>정답: ④ (교과서·강의록 기준: 고관절 굴곡, 슬관절 약간 과신전 — 복기 선지 ④ '고관절 굴곡과 [슬관절] 신전' 취지)</strong> <span style="opacity:0.8;font-size:0.88em;">(7장 제1절 체형)</span></p><p>• <strong>해설</strong>: 척추 후만증-전만증 자세(Kyphosis-lordosis posture)는 머리 전방 경사, 경추 과신전(과전만), 견갑골 외전, 흉추 과후만, 요추 과전만, 골반 전방경사, <strong>고관절 굴곡</strong>, 슬관절 약간 과신전, 발목 약간 족저굴곡을 보인다. ① 경추는 과소전만이 아니라 과전만, ②는 굽은등/라운드숄더 표현, ③은 편평등 자세, ⑤ 단축 근육은 경추 신근·고관절 굴근(장요근)이다.</p>
 </div>
 </div><div class="quiz-card" data-answer="3" data-max="1" data-qid="exam_9" data-type="mcq" id="quiz-exam_9">
 <div class="quiz-head">
@@ -2363,7 +2470,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 </div>
 <a class="exam-q-jump" href="#c1-posture">1-2. Sheldon 체형 · 자세/교차증후군 · 허리/둔부둘레 측정 ↗</a>
 </div>
-<div class="quiz-stem">다음 중 허리둘레 잴 때 옳은 것은?<br>가 허리둘레 잴 때는 발간격을 15~20cm로 한다<br>나 전상장골극 위 3cm에서 잰다<br>다 0.1cm 단위로 잰다<br>라 둔부둘레는 가장 큰 것과 가장 작은 것의 중간값이다</div>
+<div class="quiz-stem">다음 중 허리둘레 잴 때 옳은 것은?<br/>가 허리둘레 잴 때는 발간격을 15~20cm로 한다<br/>나 전상장골극 위 3cm에서 잰다<br/>다 0.1cm 단위로 잰다<br/>라 둔부둘레는 가장 큰 것과 가장 작은 것의 중간값이다</div>
 <div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_10" type="button">① 가나</button><button class="quiz-opt" data-idx="1" data-qid="exam_10" type="button">② 가다</button><button class="quiz-opt" data-idx="2" data-qid="exam_10" type="button">③ 나라</button><button class="quiz-opt" data-idx="3" data-qid="exam_10" type="button">④ 다라</button><button class="quiz-opt" data-idx="4" data-qid="exam_10" type="button">⑤ 가나다라</button></div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-grade-one" data-qid="exam_10" type="button">✅ 채점하기</button>
@@ -2371,7 +2478,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <button class="quiz-btn btn-reset-one" data-qid="exam_10" type="button">↺ 다시 풀기</button>
 </div>
 <div class="quiz-feedback" data-exp="1" id="fb-exam_10" style="display:none;">
-<p><strong>정답: ③ (가: 25~30cm가 정확하나, 19학번 복기 선지상 &#x27;나, 다&#x27; 조합이 없을 경우 주의)</strong> <span style="opacity:0.8;font-size:0.88em;">(7장 제1절 체형(복부비만 측정))</span></p><p>• <strong>해설</strong>: 강의록 기준 허리둘레 측정법은 ① 양발 간격을 <strong>25~30cm</strong> 벌리고 직립하여 ② 최하위 늑골 하부와 장골릉 중간부위(<strong>전상장골극 상 3cm</strong>)에서 ③ <strong>0.1cm 단위</strong>로 측정한다. 둔부둘레는 엉덩이에서 <strong>가장 큰 부분</strong>의 골반에서 측정한다. (복기 선지 ①~⑤에 &#x27;나, 다&#x27;가 빠져 있어 19학번 복기 오류 가능성이 있는 문항이다. 20학번 26번과 대조하면 &#x27;다&#x27;가 핵심 정선지이다.)</p>
+<p><strong>정답: ③ (가: 25~30cm가 정확하나, 19학번 복기 선지상 '나, 다' 조합이 없을 경우 주의)</strong> <span style="opacity:0.8;font-size:0.88em;">(7장 제1절 체형(복부비만 측정))</span></p><p>• <strong>해설</strong>: 강의록 기준 허리둘레 측정법은 ① 양발 간격을 <strong>25~30cm</strong> 벌리고 직립하여 ② 최하위 늑골 하부와 장골릉 중간부위(<strong>전상장골극 상 3cm</strong>)에서 ③ <strong>0.1cm 단위</strong>로 측정한다. 둔부둘레는 엉덩이에서 <strong>가장 큰 부분</strong>의 골반에서 측정한다. (복기 선지 ①~⑤에 '나, 다'가 빠져 있어 19학번 복기 오류 가능성이 있는 문항이다. 20학번 26번과 대조하면 '다'가 핵심 정선지이다.)</p>
 </div>
 </div><div class="quiz-card" data-answer="3" data-max="1" data-qid="exam_11" data-type="mcq" id="quiz-exam_11">
 <div class="quiz-head">
@@ -2439,7 +2546,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 </div>
 <a class="exam-q-jump" href="#c1-posture">1-2. Sheldon 체형 · 자세/교차증후군 · 허리/둔부둘레 측정 ↗</a>
 </div>
-<div class="quiz-stem">허리와 둔부 둘레 측정에 대해 옳은 것은?<br>가. 허리둘레 잴 때는 발 간격을 15-20cm 로 한다.<br>나. 전상장골극 위 3cm 에서 잰다<br>다. 0.1cm 단위로 잰다<br>라. 둔부둘레는 가장 큰 것과 가장 작은 것의 중간값이다.</div>
+<div class="quiz-stem">허리와 둔부 둘레 측정에 대해 옳은 것은?<br/>가. 허리둘레 잴 때는 발 간격을 15-20cm 로 한다.<br/>나. 전상장골극 위 3cm 에서 잰다<br/>다. 0.1cm 단위로 잰다<br/>라. 둔부둘레는 가장 큰 것과 가장 작은 것의 중간값이다.</div>
 <div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_14" type="button">① 가, 나, 다</button><button class="quiz-opt" data-idx="1" data-qid="exam_14" type="button">② 가, 나</button><button class="quiz-opt" data-idx="2" data-qid="exam_14" type="button">③ 가, 다</button><button class="quiz-opt" data-idx="3" data-qid="exam_14" type="button">④ 나, 다</button><button class="quiz-opt" data-idx="4" data-qid="exam_14" type="button">⑤ 가, 나, 다, 라</button></div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-grade-one" data-qid="exam_14" type="button">✅ 채점하기</button>
@@ -2515,8 +2622,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 </div>
 <a class="exam-q-jump" href="#c1-posture">1-2. Sheldon 체형 · 자세/교차증후군 · 허리/둔부둘레 측정 ↗</a>
 </div>
-<div class="quiz-stem">다음 설명의 자세 이름과 특징을 쓰시오<br>L4-5, L5-S1, SI joint, 고관절등 관절기능부전<br>장요근, 대퇴직근, 대퇴장막근, 내전근, 척추기립근의 단축과 긴장, 복근, 대둔근의 약화</div>
-
+<div class="quiz-stem">다음 설명의 자세 이름과 특징을 쓰시오<br/>L4-5, L5-S1, SI joint, 고관절등 관절기능부전<br/>장요근, 대퇴직근, 대퇴장막근, 내전근, 척추기립근의 단축과 긴장, 복근, 대둔근의 약화</div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_18" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_18" data-self="correct" type="button">⭕ 맞음</button>
@@ -2524,13 +2630,9 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <button class="quiz-btn btn-reset-one" data-qid="exam_18" type="button">↺ 초기화</button>
 </div>
 <div class="quiz-feedback" data-exp="1" id="fb-exam_18" style="display:none;">
-<p><strong>정답: 자세 이름<strong>: </strong>하부교차증후군(Lower crossed syndrome)</strong> <span style="opacity:0.8;font-size:0.88em;">(7장 제1절 체형(교차증후군))</span></p><p>• <strong>자세의 특징</strong>: <strong>짧아진 허리(요추 과전만), 기울어진 골반(골반 전방경사)</strong><br>• <strong>해설</strong>: 10주차 강의록 p.10의 하부교차증후군 관절기능부전·근육 불균형·자세 특징을 그대로 묻는 서술형 문항이다.</p>
+<p><strong>정답: 자세 이름<strong>: </strong>하부교차증후군(Lower crossed syndrome)</strong> <span style="opacity:0.8;font-size:0.88em;">(7장 제1절 체형(교차증후군))</span></p><p>• <strong>자세의 특징</strong>: <strong>짧아진 허리(요추 과전만), 기울어진 골반(골반 전방경사)</strong><br/>• <strong>해설</strong>: 10주차 강의록 p.10의 하부교차증후군 관절기능부전·근육 불균형·자세 특징을 그대로 묻는 서술형 문항이다.</p>
 </div>
 </div></div></div>
-
-
-
-
 </div></section>
 <section class="section-block" id="sec-ch2">
 <div class="section-header" onclick="toggleSection(this)"><span class="sec-num">02</span><h2>10주차 후반~11주차 전반 · 제7장 비만 — 대사증후군 ★★ · 6대 변증 · 목표심박수 ★★ · 식이/약물</h2></div>
@@ -2615,7 +2717,6 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <a class="exam-q-jump" href="#c2-metabolic">2-1. 비만 평가 · TEE · 신경내분비 · 이차성 비만 · 대사증후군 ↗</a>
 </div>
 <div class="quiz-stem">허리둘레90, bmi27,여성 동반질환 위험도는?</div>
-
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_22" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_22" data-self="correct" type="button">⭕ 맞음</button>
@@ -2623,7 +2724,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <button class="quiz-btn btn-reset-one" data-qid="exam_22" type="button">↺ 초기화</button>
 </div>
 <div class="quiz-feedback" data-exp="1" id="fb-exam_22" style="display:none;">
-<p><strong>정답: 매우 높음 (또는 1단계 비만 + 복부비만 기준 &#x27;높음/매우 높음&#x27; — 아시아 성인 기준표 확인 필수)</strong> <span style="opacity:0.8;font-size:0.88em;">(7장 제1절 체형·제2절 비만(BMI·허리둘레))</span></p><p>• <strong>해설</strong>: 아시아 성인 비만 분류표(10주차 p.17) 기준, 여성은 허리둘레 <strong>85cm 이상</strong>이면 복부비만이다. BMI <strong>25.0~29.9 kg/m²</strong>는 1단계 비만(경도 비만) 구간이며, 이 구간에서 허리둘레가 정상(여성 &lt;85cm)이면 동반질환 위험도가 &#x27;보통(증가)&#x27;, <strong>복부비만(여성 ≥85cm)이 동반되면 &#x27;높음&#x27; 또는 &#x27;매우 높음&#x27;</strong>으로 한 단계 상승한다. (제시된 수치: 여성, 허리둘레 90cm ≥ 85cm, BMI 27kg/m²)</p>
+<p><strong>정답: 매우 높음 (또는 1단계 비만 + 복부비만 기준 '높음/매우 높음' — 아시아 성인 기준표 확인 필수)</strong> <span style="opacity:0.8;font-size:0.88em;">(7장 제1절 체형·제2절 비만(BMI·허리둘레))</span></p><p>• <strong>해설</strong>: 아시아 성인 비만 분류표(10주차 p.17) 기준, 여성은 허리둘레 <strong>85cm 이상</strong>이면 복부비만이다. BMI <strong>25.0~29.9 kg/m²</strong>는 1단계 비만(경도 비만) 구간이며, 이 구간에서 허리둘레가 정상(여성 &lt;85cm)이면 동반질환 위험도가 '보통(증가)', <strong>복부비만(여성 ≥85cm)이 동반되면 '높음' 또는 '매우 높음'</strong>으로 한 단계 상승한다. (제시된 수치: 여성, 허리둘레 90cm ≥ 85cm, BMI 27kg/m²)</p>
 </div>
 </div><div class="quiz-card" data-qid="exam_23" data-type="short" id="quiz-exam_23">
 <div class="quiz-head">
@@ -2635,7 +2736,6 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <a class="exam-q-jump" href="#c2-metabolic">2-1. 비만 평가 · TEE · 신경내분비 · 이차성 비만 · 대사증후군 ↗</a>
 </div>
 <div class="quiz-stem">대사증후군의 진단기준에 대해 적으시오.</div>
-
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_23" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_23" data-self="correct" type="button">⭕ 맞음</button>
@@ -2643,7 +2743,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <button class="quiz-btn btn-reset-one" data-qid="exam_23" type="button">↺ 초기화</button>
 </div>
 <div class="quiz-feedback" data-exp="1" id="fb-exam_23" style="display:none;">
-<p><strong>정답: 아래 5가지 항목 중 <strong>3가지 이상</strong> 해당 시 진단</strong> <span style="opacity:0.8;font-size:0.88em;">(7장 제2절 비만(대사증후군))</span></p><p>1. <strong>복부둘레</strong>: 남자 ≥ 90cm, 여자 ≥ 85cm<br>2. <strong>중성지방(TG)</strong>: ≥ 150mg/dL 또는 고중성지방혈증 약물 치료 중<br>3. <strong>HDL-콜레스테롤</strong>: 남자 &lt; 40mg/dL, 여자 &lt; 50mg/dL 또는 저 HDL 약물 치료 중<br>4. <strong>혈압</strong>: ≥ 135/85mmHg (교과서 기준 130/85mmHg) 또는 고혈압 약물 치료 중<br>5. <strong>공복혈당</strong>: ≥ 100mg/dL 또는 고혈당 약물 치료 중<br>• <strong>해설</strong>: 강의록에서 교수님이 가장 중요하다고 강조한 항목으로, 5개 지표 및 기준 수치(남녀 구분 포함)를 정확히 기술해야 한다.</p>
+<p><strong>정답: 아래 5가지 항목 중 <strong>3가지 이상</strong> 해당 시 진단</strong> <span style="opacity:0.8;font-size:0.88em;">(7장 제2절 비만(대사증후군))</span></p><p>1. <strong>복부둘레</strong>: 남자 ≥ 90cm, 여자 ≥ 85cm<br/>2. <strong>중성지방(TG)</strong>: ≥ 150mg/dL 또는 고중성지방혈증 약물 치료 중<br/>3. <strong>HDL-콜레스테롤</strong>: 남자 &lt; 40mg/dL, 여자 &lt; 50mg/dL 또는 저 HDL 약물 치료 중<br/>4. <strong>혈압</strong>: ≥ 135/85mmHg (교과서 기준 130/85mmHg) 또는 고혈압 약물 치료 중<br/>5. <strong>공복혈당</strong>: ≥ 100mg/dL 또는 고혈당 약물 치료 중<br/>• <strong>해설</strong>: 강의록에서 교수님이 가장 중요하다고 강조한 항목으로, 5개 지표 및 기준 수치(남녀 구분 포함)를 정확히 기술해야 한다.</p>
 </div>
 </div><div class="quiz-card" data-answer="0" data-max="1" data-qid="exam_24" data-type="mcq" id="quiz-exam_24">
 <div class="quiz-head">
@@ -2700,7 +2800,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <button class="quiz-btn btn-reset-one" data-qid="exam_26" type="button">↺ 다시 풀기</button>
 </div>
 <div class="quiz-feedback" data-exp="1" id="fb-exam_26" style="display:none;">
-<p><strong>정답: ④</strong> <span style="opacity:0.8;font-size:0.88em;">(7장 제2절 비만(신경내분비))</span></p><p>• <strong>해설</strong>: <strong>HPA축</strong>은 시상하부(Hypothalamus)-뇌하수체(Pituitary)-부신(Adrenal)을 연결하는 축으로 스트레스와 호르몬 이상 및 비만과 관련된다. (⑤ 렙틴 오타 &#x27;렌틴&#x27;이 있으나 ④가 명확한 정답)</p>
+<p><strong>정답: ④</strong> <span style="opacity:0.8;font-size:0.88em;">(7장 제2절 비만(신경내분비))</span></p><p>• <strong>해설</strong>: <strong>HPA축</strong>은 시상하부(Hypothalamus)-뇌하수체(Pituitary)-부신(Adrenal)을 연결하는 축으로 스트레스와 호르몬 이상 및 비만과 관련된다. (⑤ 렙틴 오타 '렌틴'이 있으나 ④가 명확한 정답)</p>
 </div>
 </div><div class="quiz-card" data-answer="3" data-max="1" data-qid="exam_27" data-type="mcq" id="quiz-exam_27">
 <div class="quiz-head">
@@ -2807,7 +2907,6 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <a class="exam-q-jump" href="#c2-metabolic">2-1. 비만 평가 · TEE · 신경내분비 · 이차성 비만 · 대사증후군 ↗</a>
 </div>
 <div class="quiz-stem">대사 증후군의 진단 기준을 서술하시오.</div>
-
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_32" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_32" data-self="correct" type="button">⭕ 맞음</button>
@@ -2818,9 +2917,6 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <p><strong>정답: 다음 5가지 중 <strong>3가지 이상</strong> 해당 시 진단: ① 복부둘레(남 ≥90cm, 여 ≥85cm) ② 혈청 TG ≥150mg/dL(또는 약물치료 중) ③ HDL-콜레스테롤(남 &lt;40mg/dL, 여 &lt;50mg/dL 또는 약물치료 중) ④ 혈압 ≥135/85mmHg(교과서 130/85mmHg, 또는 약물치료 중) ⑤ 공복혈당 ≥100mg/dL(또는 약물치료 중)</strong> <span style="opacity:0.8;font-size:0.88em;">(7장 제2절 비만(대사증후군))</span></p><p>• <strong>해설</strong>: 19학번 65번과 동일 문항이다.</p>
 </div>
 </div></div></div>
-
-
-
 <div class="card" data-exam="true" data-rx="true" id="c2-kmed">
 <div class="card-header"><span>2-2. 한의학 비만 병리 · 6대 변증시치 ★ · 사상체질 · 소아/산후/노년 비만</span><div class="tag-group"><span class="tag tag-exam">산후 마황금기 · 태음조위탕 ★</span><span class="tag tag-rx">6대 변증 완비</span></div></div>
 <div class="card-body">
@@ -2848,7 +2944,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 </div>
 <a class="exam-q-jump" href="#c2-kmed">2-2. 6대 변증시치 · 사상체질 · 산후/노년 비만 ↗</a>
 </div>
-<div class="quiz-stem">다음 증상에 맞는 처방은?<br>비만하면서도 부종이 있고 피로무력하고 몸이 무겁고, 온몸이 찌뿌둥하다. 복창하여 잘 먹지 못하고, 가스가 차고 더부룩하고 아픈 배를 눌러주면 편하다. 식욕이 저하되었고 식사량은 적은 편이다. 설사를 잘 하며 苔白膩, 舌質淡, 脈細 혹 脈細滑하다.</div>
+<div class="quiz-stem">다음 증상에 맞는 처방은?<br/>비만하면서도 부종이 있고 피로무력하고 몸이 무겁고, 온몸이 찌뿌둥하다. 복창하여 잘 먹지 못하고, 가스가 차고 더부룩하고 아픈 배를 눌러주면 편하다. 식욕이 저하되었고 식사량은 적은 편이다. 설사를 잘 하며 苔白膩, 舌質淡, 脈細 혹 脈細滑하다.</div>
 <div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_33" type="button">① 防風通聖散</button><button class="quiz-opt" data-idx="1" data-qid="exam_33" type="button">② 溫膽湯食</button><button class="quiz-opt" data-idx="2" data-qid="exam_33" type="button">③ 防己黃芪湯</button><button class="quiz-opt" data-idx="3" data-qid="exam_33" type="button">④ 大柴胡湯</button><button class="quiz-opt" data-idx="4" data-qid="exam_33" type="button">⑤ 桃紅四物湯</button></div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-grade-one" data-qid="exam_33" type="button">✅ 채점하기</button>
@@ -2894,7 +2990,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <button class="quiz-btn btn-reset-one" data-qid="exam_35" type="button">↺ 다시 풀기</button>
 </div>
 <div class="quiz-feedback" data-exp="1" id="fb-exam_35" style="display:none;">
-<p><strong>정답: ② (또는 ⑤ — 복기상 두 선지 모두 강의록과 상충하므로 주의)</strong> <span style="opacity:0.8;font-size:0.88em;">(7장 제2절 비만(산후비만))</span></p><p>• <strong>해설</strong>: 강의록상 산후비만 위험요인은 산전 과체중, 임신 중 과도한 체중증가, 첫 분만, 고령임신, <strong>낮은 사회경제적 수준</strong>, 인종(흑인)이다. 따라서 &#x27;사회경제적으로 수준이 높으면 비만 가능성이 증가한다(②)&#x27;는 명확히 틀렸다. (또한 산후 조리 기간을 거쳐 적절한 시기에 체중 감량을 시행한다.)</p>
+<p><strong>정답: ② (또는 ⑤ — 복기상 두 선지 모두 강의록과 상충하므로 주의)</strong> <span style="opacity:0.8;font-size:0.88em;">(7장 제2절 비만(산후비만))</span></p><p>• <strong>해설</strong>: 강의록상 산후비만 위험요인은 산전 과체중, 임신 중 과도한 체중증가, 첫 분만, 고령임신, <strong>낮은 사회경제적 수준</strong>, 인종(흑인)이다. 따라서 '사회경제적으로 수준이 높으면 비만 가능성이 증가한다(②)'는 명확히 틀렸다. (또한 산후 조리 기간을 거쳐 적절한 시기에 체중 감량을 시행한다.)</p>
 </div>
 </div><div class="quiz-card" data-answer="2" data-max="1" data-qid="exam_36" data-type="mcq" id="quiz-exam_36">
 <div class="quiz-head">
@@ -2905,7 +3001,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 </div>
 <a class="exam-q-jump" href="#c2-kmed">2-2. 6대 변증시치 · 사상체질 · 산후/노년 비만 ↗</a>
 </div>
-<div class="quiz-stem">다음 환자에 알맞은 처방은?<br>浮腫, 疲勞無力, 身重, 腹脹, 食慾不振, 泄瀉, 舌淡, 苔白膩, 脈細 或 脈細滑</div>
+<div class="quiz-stem">다음 환자에 알맞은 처방은?<br/>浮腫, 疲勞無力, 身重, 腹脹, 食慾不振, 泄瀉, 舌淡, 苔白膩, 脈細 或 脈細滑</div>
 <div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_36" type="button">① 防風通聖散</button><button class="quiz-opt" data-idx="1" data-qid="exam_36" type="button">② 溫膽湯</button><button class="quiz-opt" data-idx="2" data-qid="exam_36" type="button">③ 防己黃芪湯 合 苓桂朮甘湯</button><button class="quiz-opt" data-idx="3" data-qid="exam_36" type="button">④ 大柴胡湯</button><button class="quiz-opt" data-idx="4" data-qid="exam_36" type="button">⑤ 桃紅四物湯</button></div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-grade-one" data-qid="exam_36" type="button">✅ 채점하기</button>
@@ -2944,7 +3040,6 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <a class="exam-q-jump" href="#c2-kmed">2-2. 6대 변증시치 · 사상체질 · 산후/노년 비만 ↗</a>
 </div>
 <div class="quiz-stem">산후비만 한약처방에 마황을 금지하는 이유를 서술하시오.</div>
-
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_38" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_38" data-self="correct" type="button">⭕ 맞음</button>
@@ -2963,7 +3058,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 </div>
 <a class="exam-q-jump" href="#c2-kmed">2-2. 6대 변증시치 · 사상체질 · 산후/노년 비만 ↗</a>
 </div>
-<div class="quiz-stem">비만인에게 다음 증상이 나타났을 때 가장 적합한 처방은?<br>皮膚色白無潤, 好肥甘, 頭暈, 頭脹, 頭痛甚, 神志昏迷, 疲勞, 身重, 手足痲木, 咳吐痰, 苔白膩, 脈滑</div>
+<div class="quiz-stem">비만인에게 다음 증상이 나타났을 때 가장 적합한 처방은?<br/>皮膚色白無潤, 好肥甘, 頭暈, 頭脹, 頭痛甚, 神志昏迷, 疲勞, 身重, 手足痲木, 咳吐痰, 苔白膩, 脈滑</div>
 <div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_39" type="button">① 防風通聖散 加減</button><button class="quiz-opt" data-idx="1" data-qid="exam_39" type="button">② 溫膽湯 加減</button><button class="quiz-opt" data-idx="2" data-qid="exam_39" type="button">③ 防己黃芪湯 合 苓桂朮甘湯</button><button class="quiz-opt" data-idx="3" data-qid="exam_39" type="button">④ 大柴胡湯 加減</button><button class="quiz-opt" data-idx="4" data-qid="exam_39" type="button">⑤ 桃紅四物湯 加減</button></div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-grade-one" data-qid="exam_39" type="button">✅ 채점하기</button>
@@ -3040,7 +3135,6 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <a class="exam-q-jump" href="#c2-kmed">2-2. 6대 변증시치 · 사상체질 · 산후/노년 비만 ↗</a>
 </div>
 <div class="quiz-stem">산후비만 한약처방에 마황을 금지하는 이유를 서술하시오.</div>
-
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_43" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_43" data-self="correct" type="button">⭕ 맞음</button>
@@ -3051,9 +3145,6 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <p><strong>정답: 교감신경을 흥분시켜 <strong>모유 분비를 감소</strong>시키고, <strong>신생아의 뇌 발달 저하</strong>를 유발할 수 있기 때문이다.</strong> <span style="opacity:0.8;font-size:0.88em;">(7장 제2절 비만(산후비만))</span></p><p>• <strong>해설</strong>: 20학번 65번과 동일 문항이다.</p>
 </div>
 </div></div></div>
-
-
-
 <div class="card" data-exam="true" data-rx="true" id="c2-tx">
 <div class="card-header"><span>2-3. 식이 · 운동(목표심박수 ★★) · 이침/체침 · 서양의학 비만 약물/수술</span><div class="tag-group"><span class="tag tag-exam">목표 심박수 출제예고 ★★</span><span class="tag tag-rx">이침·위고비·마운자로</span></div></div>
 <div class="card-body">
@@ -3073,7 +3164,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 </div>
 <a class="exam-q-jump" href="#c2-tx">2-3. 비만 영양 · 식이요법 · 운동요법 · 목표심박수 ↗</a>
 </div>
-<div class="quiz-stem">비만 치료의 영양학적 고려사항으로 옳은 것은?<br>가) 전국 표준체중 기준 단백질 섭취 체중 1kg당 1.13g이 권장된다.<br>나) 지방은 전체 열량 섭취의 50% 맞춰야한다.<br>다) 단백질 제한, 케톤증, 수분대량손실 예방을 위해 하루 당질 100g이상 섭취해야 한다.<br>라) 당질은 단순당질이 좋다.</div>
+<div class="quiz-stem">비만 치료의 영양학적 고려사항으로 옳은 것은?<br/>가) 전국 표준체중 기준 단백질 섭취 체중 1kg당 1.13g이 권장된다.<br/>나) 지방은 전체 열량 섭취의 50% 맞춰야한다.<br/>다) 단백질 제한, 케톤증, 수분대량손실 예방을 위해 하루 당질 100g이상 섭취해야 한다.<br/>라) 당질은 단순당질이 좋다.</div>
 <div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_44" type="button">① 가,나</button><button class="quiz-opt" data-idx="1" data-qid="exam_44" type="button">② 가,다</button><button class="quiz-opt" data-idx="2" data-qid="exam_44" type="button">③ 나,라</button><button class="quiz-opt" data-idx="3" data-qid="exam_44" type="button">④ 다,라</button><button class="quiz-opt" data-idx="4" data-qid="exam_44" type="button">⑤ 가,나,다</button></div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-grade-one" data-qid="exam_44" type="button">✅ 채점하기</button>
@@ -3092,7 +3183,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 </div>
 <a class="exam-q-jump" href="#c2-tx">2-3. 비만 영양 · 식이요법 · 운동요법 · 목표심박수 ↗</a>
 </div>
-<div class="quiz-stem">다음 중 임상에서 체중조절을 위한 식이요법에 대한 설명으로 맞는 것은?<br>가. 초저탄수화물식이는 하루 총 열량의 45%이하로 탄수화물을 섭취한다.<br>나. 고탄수화물식이는 탄수화물 80% 지방 10% 미만으로 섭취한다.<br>다. 저탄수화물식이는 지방 50-60% 단백질 30-35% 탄수화물 10%이하 섭취한다.<br>라. 전통적으로 고탄수화물식이는 체중감량보다는 심장병 예방을 위해 보다 더 권장되었다.</div>
+<div class="quiz-stem">다음 중 임상에서 체중조절을 위한 식이요법에 대한 설명으로 맞는 것은?<br/>가. 초저탄수화물식이는 하루 총 열량의 45%이하로 탄수화물을 섭취한다.<br/>나. 고탄수화물식이는 탄수화물 80% 지방 10% 미만으로 섭취한다.<br/>다. 저탄수화물식이는 지방 50-60% 단백질 30-35% 탄수화물 10%이하 섭취한다.<br/>라. 전통적으로 고탄수화물식이는 체중감량보다는 심장병 예방을 위해 보다 더 권장되었다.</div>
 <div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_45" type="button">① 가나다</button><button class="quiz-opt" data-idx="1" data-qid="exam_45" type="button">② 나라</button><button class="quiz-opt" data-idx="2" data-qid="exam_45" type="button">③ 가다</button><button class="quiz-opt" data-idx="3" data-qid="exam_45" type="button">④ 라</button><button class="quiz-opt" data-idx="4" data-qid="exam_45" type="button">⑤ 가나라</button></div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-grade-one" data-qid="exam_45" type="button">✅ 채점하기</button>
@@ -3100,7 +3191,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <button class="quiz-btn btn-reset-one" data-qid="exam_45" type="button">↺ 다시 풀기</button>
 </div>
 <div class="quiz-feedback" data-exp="1" id="fb-exam_45" style="display:none;">
-<p><strong>정답: ② (나, 라)</strong> <span style="opacity:0.8;font-size:0.88em;">(7장 제2절 비만(식이요법))</span></p><p>• <strong>해설</strong>: <strong>초저탄수화물식이</strong>(황제 다이어트)가 지방 50~60%, 단백질 30~35%, 탄수화물 10% 미만이다(다 선지는 &#x27;저탄수화물식이&#x27;가 아니라 &#x27;초저탄수화물식이&#x27; 설명, 저탄수화물식이는 총 열량의 45% 이하). <strong>고탄수화물식이</strong>는 탄수화물 80%, 지방 10% 미만으로 구성되며 전통적으로 체중감량보다 심장병 예방을 위해 권장되었다.</p>
+<p><strong>정답: ② (나, 라)</strong> <span style="opacity:0.8;font-size:0.88em;">(7장 제2절 비만(식이요법))</span></p><p>• <strong>해설</strong>: <strong>초저탄수화물식이</strong>(황제 다이어트)가 지방 50~60%, 단백질 30~35%, 탄수화물 10% 미만이다(다 선지는 '저탄수화물식이'가 아니라 '초저탄수화물식이' 설명, 저탄수화물식이는 총 열량의 45% 이하). <strong>고탄수화물식이</strong>는 탄수화물 80%, 지방 10% 미만으로 구성되며 전통적으로 체중감량보다 심장병 예방을 위해 권장되었다.</p>
 </div>
 </div><div class="quiz-card" data-answer="0" data-max="1" data-qid="exam_46" data-type="mcq" id="quiz-exam_46">
 <div class="quiz-head">
@@ -3150,7 +3241,6 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <a class="exam-q-jump" href="#c2-tx">2-3. 비만 영양 · 식이요법 · 운동요법 · 목표심박수 ↗</a>
 </div>
 <div class="quiz-stem">평소 운동으로 단련된 50세 남성이 80%의 운동강도로 한다면 목표심박수는 얼마인가?(단, 안정시 심박수는 70회/분이다.)(계산식을 반드시 적어야함.</div>
-
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_48" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_48" data-self="correct" type="button">⭕ 맞음</button>
@@ -3158,7 +3248,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <button class="quiz-btn btn-reset-one" data-qid="exam_48" type="button">↺ 초기화</button>
 </div>
 <div class="quiz-feedback" data-exp="1" id="fb-exam_48" style="display:none;">
-<p><strong>정답: 158회/분</strong> <span style="opacity:0.8;font-size:0.88em;">(7장 제2절 비만(목표심박수))</span></p><p>• <strong>해설</strong>:<br>1. 운동으로 단련된 사람의 최대심박수 = $205 - \frac{\text{나이}}{2} = 205 - \frac{50}{2} = 180\text{회/분}$<br>2. 목표심박수 = $\text{운동강도(\%)} \times (\text{최대심박수} - \text{안정시 심박수}) + \text{안정시 심박수}$<br>3. 계산: $0.8 \times (180 - 70) + 70 = 0.8 \times 110 + 70 = 88 + 70 = 158\text{회/분}$</p>
+<p><strong>정답: 158회/분</strong> <span style="opacity:0.8;font-size:0.88em;">(7장 제2절 비만(목표심박수))</span></p><p>• <strong>해설</strong>:<br/>1. 운동으로 단련된 사람의 최대심박수 = $205 - \frac{\text{나이}}{2} = 205 - \frac{50}{2} = 180\text{회/분}$<br/>2. 목표심박수 = $\text{운동강도(\%)} \times (\text{최대심박수} - \text{안정시 심박수}) + \text{안정시 심박수}$<br/>3. 계산: $0.8 \times (180 - 70) + 70 = 0.8 \times 110 + 70 = 88 + 70 = 158\text{회/분}$</p>
 </div>
 </div><div class="quiz-card" data-answer="1" data-max="1" data-qid="exam_49" data-type="mcq" id="quiz-exam_49">
 <div class="quiz-head">
@@ -3188,7 +3278,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 </div>
 <a class="exam-q-jump" href="#c2-tx">2-3. 비만 영양 · 식이요법 · 운동요법 · 목표심박수 ↗</a>
 </div>
-<div class="quiz-stem">비만 치료의 영양학적 고려사항으로 옳은 것은?<br>가) 전국 표준체중 기준 단백질 섭취 체중 1kg 당 1.13g 이 권장된다.<br>나) 지방은 전체 열량 섭취의 50% 맞춰야한다.<br>다) 단백질 제한, 케톤증, 수분대량손실 예방을 위해 하루 당질 100g 이상 섭취해야 한다.<br>라) 당질은 단순당질이 좋다.</div>
+<div class="quiz-stem">비만 치료의 영양학적 고려사항으로 옳은 것은?<br/>가) 전국 표준체중 기준 단백질 섭취 체중 1kg 당 1.13g 이 권장된다.<br/>나) 지방은 전체 열량 섭취의 50% 맞춰야한다.<br/>다) 단백질 제한, 케톤증, 수분대량손실 예방을 위해 하루 당질 100g 이상 섭취해야 한다.<br/>라) 당질은 단순당질이 좋다.</div>
 <div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_50" type="button">① 가, 나</button><button class="quiz-opt" data-idx="1" data-qid="exam_50" type="button">② 가, 다</button><button class="quiz-opt" data-idx="2" data-qid="exam_50" type="button">③ 나, 라</button><button class="quiz-opt" data-idx="3" data-qid="exam_50" type="button">④ 다, 라</button><button class="quiz-opt" data-idx="4" data-qid="exam_50" type="button">⑤ 가, 나, 다</button></div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-grade-one" data-qid="exam_50" type="button">✅ 채점하기</button>
@@ -3246,7 +3336,6 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <a class="exam-q-jump" href="#c2-tx">2-3. 비만 영양 · 식이요법 · 운동요법 · 목표심박수 ↗</a>
 </div>
 <div class="quiz-stem">평소 운동으로 단련된 50세 남성이 80%의 운동강도로 한다면 목표 심박수는 얼마인가? (안정시 심박수는 70회/분, 계산식까지 적으시오.)</div>
-
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_53" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_53" data-self="correct" type="button">⭕ 맞음</button>
@@ -3254,7 +3343,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <button class="quiz-btn btn-reset-one" data-qid="exam_53" type="button">↺ 초기화</button>
 </div>
 <div class="quiz-feedback" data-exp="1" id="fb-exam_53" style="display:none;">
-<p><strong>정답: 158회/분</strong> <span style="opacity:0.8;font-size:0.88em;">(7장 제2절 비만(목표심박수))</span></p><p>• <strong>해설</strong>:<br>• 단련된 사람의 최대심박수 = $205 - \frac{50}{2} = 180\text{회/분}$<br>• 목표심박수 = $0.8 \times (180 - 70) + 70 = 88 + 70 = 158\text{회/분}$</p>
+<p><strong>정답: 158회/분</strong> <span style="opacity:0.8;font-size:0.88em;">(7장 제2절 비만(목표심박수))</span></p><p>• <strong>해설</strong>:<br/>• 단련된 사람의 최대심박수 = $205 - \frac{50}{2} = 180\text{회/분}$<br/>• 목표심박수 = $0.8 \times (180 - 70) + 70 = 88 + 70 = 158\text{회/분}$</p>
 </div>
 </div><div class="quiz-card" data-answer="2" data-max="1" data-qid="exam_54" data-type="mcq" id="quiz-exam_54">
 <div class="quiz-head">
@@ -3323,7 +3412,6 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <a class="exam-q-jump" href="#c2-tx">2-3. 비만 영양 · 식이요법 · 운동요법 · 목표심박수 ↗</a>
 </div>
 <div class="quiz-stem">평소 운동으로 단련된 30대 남성이 70%의 운동강도로 한다면 목표심박수는 얼마인가? (단, 안정시 심박수는 70회/분이다.)(계산식을 반드시 적으시오.)</div>
-
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_57" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_57" data-self="correct" type="button">⭕ 맞음</button>
@@ -3331,13 +3419,9 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <button class="quiz-btn btn-reset-one" data-qid="exam_57" type="button">↺ 초기화</button>
 </div>
 <div class="quiz-feedback" data-exp="1" id="fb-exam_57" style="display:none;">
-<p><strong>정답: 154회/분 (만 30세 기준; 연령에 따라 150.85~154회/분)</strong> <span style="opacity:0.8;font-size:0.88em;">(7장 제2절 비만(목표심박수))</span></p><p>• <strong>해설</strong>:<br>1. 운동으로 단련된 사람의 최대심박수 = $205 - \frac{\text{나이}}{2}$ (30세 기준 $205 - \frac{30}{2} = 190\text{회/분}$)<br>2. 목표심박수 = $0.7 \times (190 - 70) + 70 = 0.7 \times 120 + 70 = 84 + 70 = 154\text{회/분}$</p>
+<p><strong>정답: 154회/분 (만 30세 기준; 연령에 따라 150.85~154회/분)</strong> <span style="opacity:0.8;font-size:0.88em;">(7장 제2절 비만(목표심박수))</span></p><p>• <strong>해설</strong>:<br/>1. 운동으로 단련된 사람의 최대심박수 = $205 - \frac{\text{나이}}{2}$ (30세 기준 $205 - \frac{30}{2} = 190\text{회/분}$)<br/>2. 목표심박수 = $0.7 \times (190 - 70) + 70 = 0.7 \times 120 + 70 = 84 + 70 = 154\text{회/분}$</p>
 </div>
 </div></div></div>
-
-
-
-
 </div></section>
 <section class="section-block" id="sec-ch3">
 <div class="section-header" onclick="toggleSection(this)"><span class="sec-num">03</span><h2>11주차 후반 · 제9장 한방물리요법 총론 · 5대 통증이론 · 피부생리 · 수치료 온도분류 ★</h2></div>
@@ -3379,7 +3463,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 </div>
 <a class="exam-q-jump" href="#c3-pain">3-1. 한방물리요법 3대 분류 · 통증이론 · 치료전류 ↗</a>
 </div>
-<div class="quiz-stem">“통즉불통 불통즉통”의 원리에 입각하여 기체, 기울, 기역, 기기불리등과 같은 기의 소통과 관련하여 나타나는 증상에 사용되는 치료법으로 옳은 것은?<br>가) 혈위도전요법  나) 경피전기자극요법  다) 경피경혈자극요법  라) 경근극초단파요법</div>
+<div class="quiz-stem">“통즉불통 불통즉통”의 원리에 입각하여 기체, 기울, 기역, 기기불리등과 같은 기의 소통과 관련하여 나타나는 증상에 사용되는 치료법으로 옳은 것은?<br/>가) 혈위도전요법  나) 경피전기자극요법  다) 경피경혈자극요법  라) 경근극초단파요법</div>
 <div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_59" type="button">① 가나다</button><button class="quiz-opt" data-idx="1" data-qid="exam_59" type="button">② 가다</button><button class="quiz-opt" data-idx="2" data-qid="exam_59" type="button">③ 나라</button><button class="quiz-opt" data-idx="3" data-qid="exam_59" type="button">④ 라</button><button class="quiz-opt" data-idx="4" data-qid="exam_59" type="button">⑤ 가나다</button></div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-grade-one" data-qid="exam_59" type="button">✅ 채점하기</button>
@@ -3417,7 +3501,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 </div>
 <a class="exam-q-jump" href="#c3-pain">3-1. 한방물리요법 3대 분류 · 통증이론 · 치료전류 ↗</a>
 </div>
-<div class="quiz-stem">通卽不痛 不通卽痛 원리에 입각하여 기의 소통과 관련하여 나타나는 증상에 사용되는 치료법은?<br>ㄱ. 혈위도전요법  ㄴ. 경피전기자극요법  ㄷ. 경피경혈자극요법  ㄹ. 경피극초단파요법</div>
+<div class="quiz-stem">通卽不痛 不通卽痛 원리에 입각하여 기의 소통과 관련하여 나타나는 증상에 사용되는 치료법은?<br/>ㄱ. 혈위도전요법  ㄴ. 경피전기자극요법  ㄷ. 경피경혈자극요법  ㄹ. 경피극초단파요법</div>
 <div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_61" type="button">① ㄱㄴㄷ</button><button class="quiz-opt" data-idx="1" data-qid="exam_61" type="button">② ㄱㄷ</button><button class="quiz-opt" data-idx="2" data-qid="exam_61" type="button">③ ㄴㄹ</button><button class="quiz-opt" data-idx="3" data-qid="exam_61" type="button">④ ㄹ</button><button class="quiz-opt" data-idx="4" data-qid="exam_61" type="button">⑤ ㄱㄴㄷㄹ</button></div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-grade-one" data-qid="exam_61" type="button">✅ 채점하기</button>
@@ -3447,9 +3531,6 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <p><strong>정답: ④</strong> <span style="opacity:0.8;font-size:0.88em;">(9장 제2절 전기치료)</span></p><p>• <strong>해설</strong>: <strong>변조 교류전류</strong>는 통증관리 및 마사지 효과가 있어 가장 널리 쓰인다.</p>
 </div>
 </div></div></div>
-
-
-
 <div class="card" data-exam="true" data-fig-card="true" id="c3-hydrotemp">
 <div class="card-header"><span>3-2. 광선 스펙트럼 · 피부의 7대 기능 · 수치료 온도 6단계(통일기준 ★) · 주의점</span><div class="tag-group"><span class="tag tag-exam">수치료 온도 빨간색 ★</span></div></div>
 <div class="card-body">
@@ -3510,10 +3591,6 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <p><strong>정답: ④</strong> <span style="opacity:0.8;font-size:0.88em;">(9장 수치료 주의사항)</span></p><p>• <strong>해설</strong>: 수치료 시 <strong>치료 중 온도를 계속 확인</strong>해야 한다.</p>
 </div>
 </div></div></div>
-
-
-
-
 </div></section>
 <section class="section-block" id="sec-ch4">
 <div class="section-header" onclick="toggleSection(this)"><span class="sec-num">04</span><h2>12주차 · 제9장 경락체계 소통(疏通)치료 8종 — EST · TENS · ICT · SSP · MET · FES · ESWT · 견인</h2></div>
@@ -3616,7 +3693,6 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <a class="exam-q-jump" href="#c4-electro">4-1. 경락 소통치료 8종 (EST · TENS · ICT · SSP · FES · ESWT) ↗</a>
 </div>
 <div class="quiz-stem">경근간섭주파요법(ICT)의 금기증 5가지를 쓰시오.</div>
-
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_68" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_68" data-self="correct" type="button">⭕ 맞음</button>
@@ -3624,7 +3700,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <button class="quiz-btn btn-reset-one" data-qid="exam_68" type="button">↺ 초기화</button>
 </div>
 <div class="quiz-feedback" data-exp="1" id="fb-exam_68" style="display:none;">
-<p><strong>정답: 1. 동맥질환</strong> <span style="opacity:0.8;font-size:0.88em;">(9장 제3절 경근간섭저주파요법(ICT))</span></p><p>2. 출혈 위험이 있는 경우<br>3. 피부의 손상 부위<br>4. 악성 종양<br>5. 심박조율기 및 체내 전자기기 보유자<br>• <strong>해설</strong>: 12주차 강의록 ICT 금기증 5가지(별표 항목)를 그대로 암기해 적어야 한다. (그 외 주의사항: 심장과 폐 부위 사용 금지, 흡인 전극 장시간 사용 시 혈종 주의 등)</p>
+<p><strong>정답: 1. 동맥질환</strong> <span style="opacity:0.8;font-size:0.88em;">(9장 제3절 경근간섭저주파요법(ICT))</span></p><p>2. 출혈 위험이 있는 경우<br/>3. 피부의 손상 부위<br/>4. 악성 종양<br/>5. 심박조율기 및 체내 전자기기 보유자<br/>• <strong>해설</strong>: 12주차 강의록 ICT 금기증 5가지(별표 항목)를 그대로 암기해 적어야 한다. (그 외 주의사항: 심장과 폐 부위 사용 금지, 흡인 전극 장시간 사용 시 혈종 주의 등)</p>
 </div>
 </div><div class="quiz-card" data-answer="1" data-max="1" data-qid="exam_69" data-type="mcq" id="quiz-exam_69">
 <div class="quiz-head">
@@ -3693,7 +3769,6 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <a class="exam-q-jump" href="#c4-electro">4-1. 경락 소통치료 8종 (EST · TENS · ICT · SSP · FES · ESWT) ↗</a>
 </div>
 <div class="quiz-stem">경근간섭주파요법(ICT)의 금기증 5가지를 쓰시오</div>
-
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_72" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_72" data-self="correct" type="button">⭕ 맞음</button>
@@ -3713,7 +3788,6 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <a class="exam-q-jump" href="#c4-electro">4-1. 경락 소통치료 8종 (EST · TENS · ICT · SSP · FES · ESWT) ↗</a>
 </div>
 <div class="quiz-stem">TENS와 EST의 적응증 차이를 적으시오.</div>
-
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_73" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_73" data-self="correct" type="button">⭕ 맞음</button>
@@ -3721,7 +3795,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <button class="quiz-btn btn-reset-one" data-qid="exam_73" type="button">↺ 초기화</button>
 </div>
 <div class="quiz-feedback" data-exp="1" id="fb-exam_73" style="display:none;">
-<p><strong>정답: TENS(경피전기자극요법)</strong>: 감각신경(역치 이하로 Aδ섬유 자극)을 조절하여 <strong>급·만성 통증 감소</strong>에 적용한다. <span style="opacity:0.8;font-size:0.88em;">(9장 제3절 TENS와 EST)</span></p><p>• <strong>EST(혈위도전요법)</strong>: 운동신경을 흥분시켜 <strong>마비 또는 약화된 근육의 운동 및 운동감각 유지</strong>(근위축 예방·혈액순환 증진)에 적용한다.<br>• <strong>해설</strong>: 12주차 강의록 p.7 비교표의 핵심 차이(조절대상·적응증·운동신경 자극 여부)를 명확히 대조하여 서술한다.</p>
+<p><strong>정답: TENS(경피전기자극요법)</strong>: 감각신경(역치 이하로 Aδ섬유 자극)을 조절하여 <strong>급·만성 통증 감소</strong>에 적용한다. <span style="opacity:0.8;font-size:0.88em;">(9장 제3절 TENS와 EST)</span></p><p>• <strong>EST(혈위도전요법)</strong>: 운동신경을 흥분시켜 <strong>마비 또는 약화된 근육의 운동 및 운동감각 유지</strong>(근위축 예방·혈액순환 증진)에 적용한다.<br/>• <strong>해설</strong>: 12주차 강의록 p.7 비교표의 핵심 차이(조절대상·적응증·운동신경 자극 여부)를 명확히 대조하여 서술한다.</p>
 </div>
 </div><div class="quiz-card" data-answer="3" data-max="1" data-qid="exam_74" data-type="mcq" id="quiz-exam_74">
 <div class="quiz-head">
@@ -3828,7 +3902,6 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <a class="exam-q-jump" href="#c4-electro">4-1. 경락 소통치료 8종 (EST · TENS · ICT · SSP · FES · ESWT) ↗</a>
 </div>
 <div class="quiz-stem">경근간섭저주파요법(ICT)의 금기증을 5가지 적으시오</div>
-
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_79" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_79" data-self="correct" type="button">⭕ 맞음</button>
@@ -3848,7 +3921,6 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <a class="exam-q-jump" href="#c4-electro">4-1. 경락 소통치료 8종 (EST · TENS · ICT · SSP · FES · ESWT) ↗</a>
 </div>
 <div class="quiz-stem">TENS와 ETS의 적응증 차이를 적으시오.</div>
-
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_80" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_80" data-self="correct" type="button">⭕ 맞음</button>
@@ -3856,13 +3928,9 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <button class="quiz-btn btn-reset-one" data-qid="exam_80" type="button">↺ 초기화</button>
 </div>
 <div class="quiz-feedback" data-exp="1" id="fb-exam_80" style="display:none;">
-<p><strong>정답: TENS(경피전기자극요법)</strong>: 감각신경(Aδ섬유)을 자극하여 <strong>급·만성 통증 감소</strong>에 적용한다. <span style="opacity:0.8;font-size:0.88em;">(9장 제3절 TENS와 EST)</span></p><p>• <strong>EST(혈위도전요법, 문항 표기 ETS)</strong>: 운동신경을 흥분시켜 <strong>마비 또는 약화된 근육의 운동 및 운동감각 유지</strong>에 적용한다.<br>• <strong>해설</strong>: 20학번 69번과 동일 문항이다(원문의 &#x27;ETS&#x27;는 EST의 오기).</p>
+<p><strong>정답: TENS(경피전기자극요법)</strong>: 감각신경(Aδ섬유)을 자극하여 <strong>급·만성 통증 감소</strong>에 적용한다. <span style="opacity:0.8;font-size:0.88em;">(9장 제3절 TENS와 EST)</span></p><p>• <strong>EST(혈위도전요법, 문항 표기 ETS)</strong>: 운동신경을 흥분시켜 <strong>마비 또는 약화된 근육의 운동 및 운동감각 유지</strong>에 적용한다.<br/>• <strong>해설</strong>: 20학번 69번과 동일 문항이다(원문의 'ETS'는 EST의 오기).</p>
 </div>
 </div></div></div>
-
-
-
-
 </div></section>
 <section class="section-block" id="sec-ch5">
 <div class="section-header" onclick="toggleSection(this)"><span class="sec-num">05</span><h2>12주차 후반~13주차 전반 · 온냉자극 10종 · 조정치료 11종(통전·광선·수치료) · 부항</h2></div>
@@ -3897,7 +3965,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 </div>
 <a class="exam-q-jump" href="#c5-thermal">5-1. 온냉자극 치료 (핫팩 · 파라핀 · 적외선 · 냉각 · 초음파 · 극초단파) ↗</a>
 </div>
-<div class="quiz-stem">다음 중 체내에 금속물이 있는 환자에게 시술해도 되는 요법으로 옳은 것은?<br>가. 저주파요법(EST)  나. 경근간섭저주파요법(ICT)  다. 극초단파요법(microwave)  라. 초음파요법(ultrasound)</div>
+<div class="quiz-stem">다음 중 체내에 금속물이 있는 환자에게 시술해도 되는 요법으로 옳은 것은?<br/>가. 저주파요법(EST)  나. 경근간섭저주파요법(ICT)  다. 극초단파요법(microwave)  라. 초음파요법(ultrasound)</div>
 <div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_81" type="button">① 가 나 다</button><button class="quiz-opt" data-idx="1" data-qid="exam_81" type="button">② 가 다</button><button class="quiz-opt" data-idx="2" data-qid="exam_81" type="button">③ 나 라</button><button class="quiz-opt" data-idx="3" data-qid="exam_81" type="button">④ 라</button><button class="quiz-opt" data-idx="4" data-qid="exam_81" type="button">⑤ 가 나 라</button></div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-grade-one" data-qid="exam_81" type="button">✅ 채점하기</button>
@@ -3954,7 +4022,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 </div>
 <a class="exam-q-jump" href="#c5-thermal">5-1. 온냉자극 치료 (핫팩 · 파라핀 · 적외선 · 냉각 · 초음파 · 극초단파) ↗</a>
 </div>
-<div class="quiz-stem">경피 적외선 조사요법의 금기 및 주의사항이 아닌 것은?<br>가. 장시간 광범위하게 노출<br>나. 동맥경화, 동맥손상, 방사선 치료 받은 후 2개월 이내<br>다. 감염이나 염증성 질환등의 피부손상<br>라. 신체검사나 치료 전에 국소부위의 가열</div>
+<div class="quiz-stem">경피 적외선 조사요법의 금기 및 주의사항이 아닌 것은?<br/>가. 장시간 광범위하게 노출<br/>나. 동맥경화, 동맥손상, 방사선 치료 받은 후 2개월 이내<br/>다. 감염이나 염증성 질환등의 피부손상<br/>라. 신체검사나 치료 전에 국소부위의 가열</div>
 <div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_84" type="button">① 가, 나</button><button class="quiz-opt" data-idx="1" data-qid="exam_84" type="button">② 가, 다</button><button class="quiz-opt" data-idx="2" data-qid="exam_84" type="button">③ 가, 나, 다</button><button class="quiz-opt" data-idx="3" data-qid="exam_84" type="button">④ 라</button><button class="quiz-opt" data-idx="4" data-qid="exam_84" type="button">⑤ 가, 나, 다, 라</button></div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-grade-one" data-qid="exam_84" type="button">✅ 채점하기</button>
@@ -3962,7 +4030,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <button class="quiz-btn btn-reset-one" data-qid="exam_84" type="button">↺ 다시 풀기</button>
 </div>
 <div class="quiz-feedback" data-exp="1" id="fb-exam_84" style="display:none;">
-<p><strong>정답: ④ (라 — 단, 강의록 원문 기준으로는 1개월 이내인지 2개월 이내인지 주의: 20·21학번 기출에서 &#x27;방사선 치료 후 1개월&#x27;이 오답 선지로 출제됨)</strong> <span style="opacity:0.8;font-size:0.88em;">(9장 경피적외선조사요법)</span></p><p>• <strong>해설</strong>: 적외선 조사요법은 안구에 장시간 광범위하게 노출하는 것, 동맥경화·동맥손상, 방사선 치료 후 <strong>2개월</strong>(또는 3개월) 이내, 감염·급성 염증성 피부손상 등이 금기 및 주의사항이다. &#x27;신체검사나 치료 전에 국소부위의 가열&#x27;은 적외선 치료의 금기/주의사항 맥락에서 오답 또는 예외로 분류된다(참고: 21학번 29번에서는 &#x27;방사선 치료 받은 지 1개월이 지난 시점&#x27;이 명확한 오답으로 출제됨).</p>
+<p><strong>정답: ④ (라 — 단, 강의록 원문 기준으로는 1개월 이내인지 2개월 이내인지 주의: 20·21학번 기출에서 '방사선 치료 후 1개월'이 오답 선지로 출제됨)</strong> <span style="opacity:0.8;font-size:0.88em;">(9장 경피적외선조사요법)</span></p><p>• <strong>해설</strong>: 적외선 조사요법은 안구에 장시간 광범위하게 노출하는 것, 동맥경화·동맥손상, 방사선 치료 후 <strong>2개월</strong>(또는 3개월) 이내, 감염·급성 염증성 피부손상 등이 금기 및 주의사항이다. '신체검사나 치료 전에 국소부위의 가열'은 적외선 치료의 금기/주의사항 맥락에서 오답 또는 예외로 분류된다(참고: 21학번 29번에서는 '방사선 치료 받은 지 1개월이 지난 시점'이 명확한 오답으로 출제됨).</p>
 </div>
 </div><div class="quiz-card" data-answer="1" data-max="1" data-qid="exam_85" data-type="mcq" id="quiz-exam_85">
 <div class="quiz-head">
@@ -3992,7 +4060,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 </div>
 <a class="exam-q-jump" href="#c5-thermal">5-1. 온냉자극 치료 (핫팩 · 파라핀 · 적외선 · 냉각 · 초음파 · 극초단파) ↗</a>
 </div>
-<div class="quiz-stem">경피경근온열기법에 대한 맞는 것을 고르시오.<br>ㄱ. 팩의 온도는 100도로 한다.<br>ㄴ. 타올로 6-7겹을 감싼다<br>ㄷ. 환자의 접촉부위는 60도로 한다<br>ㄹ. 비염증성 급만성 질환에 사용한다</div>
+<div class="quiz-stem">경피경근온열기법에 대한 맞는 것을 고르시오.<br/>ㄱ. 팩의 온도는 100도로 한다.<br/>ㄴ. 타올로 6-7겹을 감싼다<br/>ㄷ. 환자의 접촉부위는 60도로 한다<br/>ㄹ. 비염증성 급만성 질환에 사용한다</div>
 <div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_86" type="button">① ㄱ,ㄴ</button><button class="quiz-opt" data-idx="1" data-qid="exam_86" type="button">② ㄱ,ㄷ</button><button class="quiz-opt" data-idx="2" data-qid="exam_86" type="button">③ ㄴ,ㄷ</button><button class="quiz-opt" data-idx="3" data-qid="exam_86" type="button">④ ㄴ,ㄹ</button><button class="quiz-opt" data-idx="4" data-qid="exam_86" type="button">⑤ ㄷ,ㄹ</button></div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-grade-one" data-qid="exam_86" type="button">✅ 채점하기</button>
@@ -4106,7 +4174,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 </div>
 <a class="exam-q-jump" href="#c5-thermal">5-1. 온냉자극 치료 (핫팩 · 파라핀 · 적외선 · 냉각 · 초음파 · 극초단파) ↗</a>
 </div>
-<div class="quiz-stem">경피경근온열 기법에 대한 설명으로 옳은 것만을 선택한 것은?<br>가. 팩의 온도는 100도로 한다.<br>나. 팩을 6-7겹의 타올로 싸서 이동한다.<br>다. 환자의 접촉되는 온도를 60도 정도로 한다.<br>라. 비염증성 급만성 근육통에 사용한다.</div>
+<div class="quiz-stem">경피경근온열 기법에 대한 설명으로 옳은 것만을 선택한 것은?<br/>가. 팩의 온도는 100도로 한다.<br/>나. 팩을 6-7겹의 타올로 싸서 이동한다.<br/>다. 환자의 접촉되는 온도를 60도 정도로 한다.<br/>라. 비염증성 급만성 근육통에 사용한다.</div>
 <div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_92" type="button">① 가, 나</button><button class="quiz-opt" data-idx="1" data-qid="exam_92" type="button">② 가, 다</button><button class="quiz-opt" data-idx="2" data-qid="exam_92" type="button">③ 나, 다</button><button class="quiz-opt" data-idx="3" data-qid="exam_92" type="button">④ 다, 라</button><button class="quiz-opt" data-idx="4" data-qid="exam_92" type="button">⑤ 나, 라</button></div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-grade-one" data-qid="exam_92" type="button">✅ 채점하기</button>
@@ -4231,9 +4299,6 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <p><strong>정답: ②</strong> <span style="opacity:0.8;font-size:0.88em;">(9장 파라핀욕)</span></p><p>• <strong>해설</strong>: 파라핀욕의 치료 온도는 38~44℃가 아니라 <strong>45~54℃(또는 50~55℃)</strong>이다.</p>
 </div>
 </div></div></div>
-
-
-
 <div class="card" data-exam="true" data-fig-card="true" id="c5-adjust">
 <div class="card-header"><span>5-2. 제5절 조정치료 11종(통전·광선·UV·레이저·TDP·수치료) &amp; 부항요법 ★</span><div class="tag-group"><span class="tag tag-exam">교대욕 · 좌욕 vs 반신욕 · 자락관 ★</span></div></div>
 <div class="card-body">
@@ -4312,7 +4377,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 </div>
 <a class="exam-q-jump" href="#c5-adjust">5-2. 조정치료 (통전약물 · 가시광선 · UV · 레이저 · TDP · 수치료) &amp; 부항 ↗</a>
 </div>
-<div class="quiz-stem">종합 가시광선 조사요법에 대한 설명으로 옳은 것을 모두 고르시오<br>ㄱ. 결핵병소가 있는 환자의 병소에 직접 조사한다.<br>ㄴ. 조사각도는 수직상하로 향한다.<br>ㄷ. 안면조사 서 눈을 가리고 실시한다.<br>ㄹ. 조사부위에 따라 알맞은 집광기를 선별한다.</div>
+<div class="quiz-stem">종합 가시광선 조사요법에 대한 설명으로 옳은 것을 모두 고르시오<br/>ㄱ. 결핵병소가 있는 환자의 병소에 직접 조사한다.<br/>ㄴ. 조사각도는 수직상하로 향한다.<br/>ㄷ. 안면조사 서 눈을 가리고 실시한다.<br/>ㄹ. 조사부위에 따라 알맞은 집광기를 선별한다.</div>
 <div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_102" type="button">① ㄱ ㄴ</button><button class="quiz-opt" data-idx="1" data-qid="exam_102" type="button">② ㄱ ㄷ</button><button class="quiz-opt" data-idx="2" data-qid="exam_102" type="button">③ ㄴ ㄷ</button><button class="quiz-opt" data-idx="3" data-qid="exam_102" type="button">④ ㄴ ㄹ</button><button class="quiz-opt" data-idx="4" data-qid="exam_102" type="button">⑤ ㄷ ㄹ</button></div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-grade-one" data-qid="exam_102" type="button">✅ 채점하기</button>
@@ -4483,7 +4548,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 </div>
 <a class="exam-q-jump" href="#c5-adjust">5-2. 조정치료 (통전약물 · 가시광선 · UV · 레이저 · TDP · 수치료) &amp; 부항 ↗</a>
 </div>
-<div class="quiz-stem">종합가시광선조사요법(carbon)의 주의사항에 대한 내용으로 올바른 것은?<br>ㄱ. 결핵병소가 있는 환자의 병소에 직접적인 조사는 삼가야 한다.<br>ㄴ. 조사각도는 수직상하로 향하게 한다.<br>ㄷ. 안면조사 시 눈을 가리고 실시한다.<br>ㄹ. 조사시간에 따라 알맞은 집광기를 선별해야한다.</div>
+<div class="quiz-stem">종합가시광선조사요법(carbon)의 주의사항에 대한 내용으로 올바른 것은?<br/>ㄱ. 결핵병소가 있는 환자의 병소에 직접적인 조사는 삼가야 한다.<br/>ㄴ. 조사각도는 수직상하로 향하게 한다.<br/>ㄷ. 안면조사 시 눈을 가리고 실시한다.<br/>ㄹ. 조사시간에 따라 알맞은 집광기를 선별해야한다.</div>
 <div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_111" type="button">① ㄱㄴ</button><button class="quiz-opt" data-idx="1" data-qid="exam_111" type="button">② ㄴㄷ</button><button class="quiz-opt" data-idx="2" data-qid="exam_111" type="button">③ ㄷㄹ</button><button class="quiz-opt" data-idx="3" data-qid="exam_111" type="button">④ ㄱㄷ</button><button class="quiz-opt" data-idx="4" data-qid="exam_111" type="button">⑤ ㄱㄹ</button></div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-grade-one" data-qid="exam_111" type="button">✅ 채점하기</button>
@@ -4617,7 +4682,6 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <a class="exam-q-jump" href="#c5-adjust">5-2. 조정치료 (통전약물 · 가시광선 · UV · 레이저 · TDP · 수치료) &amp; 부항 ↗</a>
 </div>
 <div class="quiz-stem">골반 이하를 침수시키는 부분 침수욕의 적응증 4개를 쓰시오</div>
-
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_118" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_118" data-self="correct" type="button">⭕ 맞음</button>
@@ -4625,7 +4689,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <button class="quiz-btn btn-reset-one" data-qid="exam_118" type="button">↺ 초기화</button>
 </div>
 <div class="quiz-feedback" data-exp="1" id="fb-exam_118" style="display:none;">
-<p><strong>정답: 半身浴(반신욕)(골반 이하 침수)의 적응증 4가지: ① 요통·좌골신경통 등 하지 근골격계 통증 ② 냉증(수족냉증·하복부 냉증) ③ 부인과 질환(월경통 등) ④ 혈액순환 장애·만성 피로 (또는 불면증, 고혈압·심장질환 환자의 전신욕 대체 등)</strong> <span style="opacity:0.8;font-size:0.88em;">(9장 수치료(부분침수욕))</span></p><p>• <strong>해설</strong>: 강의록에서 &quot;좌욕(골반 부위 침수)과 반신욕(골반 이하 침수)을 혼동해서 적지 않도록 주의&quot;하라고 강조한 부분이다. 질문이 &#x27;골반 이하를 침수시키는 부분 침수욕&#x27;이므로 <strong>반신욕</strong>의 적응증 4가지를 적어야 한다.</p>
+<p><strong>정답: 半身浴(반신욕)(골반 이하 침수)의 적응증 4가지: ① 요통·좌골신경통 등 하지 근골격계 통증 ② 냉증(수족냉증·하복부 냉증) ③ 부인과 질환(월경통 등) ④ 혈액순환 장애·만성 피로 (또는 불면증, 고혈압·심장질환 환자의 전신욕 대체 등)</strong> <span style="opacity:0.8;font-size:0.88em;">(9장 수치료(부분침수욕))</span></p><p>• <strong>해설</strong>: 강의록에서 "좌욕(골반 부위 침수)과 반신욕(골반 이하 침수)을 혼동해서 적지 않도록 주의"하라고 강조한 부분이다. 질문이 '골반 이하를 침수시키는 부분 침수욕'이므로 <strong>반신욕</strong>의 적응증 4가지를 적어야 한다.</p>
 </div>
 </div><div class="quiz-card" data-answer="4" data-max="1" data-qid="exam_119" data-type="mcq" id="quiz-exam_119">
 <div class="quiz-head">
@@ -4846,7 +4910,6 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <a class="exam-q-jump" href="#c5-adjust">5-2. 조정치료 (통전약물 · 가시광선 · UV · 레이저 · TDP · 수치료) &amp; 부항 ↗</a>
 </div>
 <div class="quiz-stem">골반 이하를 침수시키는 부분 침수욕의 적응증 4개를 쓰시오.</div>
-
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_130" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_130" data-self="correct" type="button">⭕ 맞음</button>
@@ -4857,10 +4920,6 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <p><strong>정답: 半身浴(반신욕)의 적응증 4가지: ① 말초혈액순환 증진 ② 부종 제거 ③ 피로회복 ④ 신경통 (또는 요통·냉증·부인과 질환)</strong> <span style="opacity:0.8;font-size:0.88em;">(9장 수치료(부분침수욕))</span></p><p>• <strong>해설</strong>: 20학번 70번과 동일 문항이다.</p>
 </div>
 </div></div></div>
-
-
-
-
 </div></section>
 <section class="section-block" id="sec-ch6">
 <div class="section-header" onclick="toggleSection(this)"><span class="sec-num">06</span><h2>13주차 후반 · 도인/기공(오금희/팔단금) &amp; 제10장 양생 · 보완대체의학(CAM) 7대 영역</h2></div>
@@ -4883,7 +4942,6 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <a class="exam-q-jump" href="#c6-doin">6-1. 도인 · 기공 · 오금희 · 팔단금 ↗</a>
 </div>
 <div class="quiz-stem">송나라부터 유래되어 현재까지 전해오며 청나라 말기에 정형화된 것으로, 여덟 부분의 동작으로 구성된 의료보건 체조로써 도인요법 발전사에 중요한 위치를 차지한 도인법은?</div>
-
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_131" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_131" data-self="correct" type="button">⭕ 맞음</button>
@@ -4894,9 +4952,6 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <p><strong>정답: 八段錦(팔단금)</strong> <span style="opacity:0.8;font-size:0.88em;">(9장 제6절 도인·기공(팔단금))</span></p><p>• <strong>해설</strong>: <strong>八段錦(팔단금)</strong>은 송나라 때 세상에 나와 청나라 말기에 정형화된 8개 동작의 의료보건 체조이다.</p>
 </div>
 </div></div></div>
-
-
-
 <div class="card" data-exam="true" data-fig-card="true" id="c6-cam">
 <div class="card-header"><span>6-2. 제10장 양생(養生) &amp; 보완대체의학(CAM) 7대 영역 — 동종요법 · AK · 절식 · 아로마 · 기능의학 ★</span><div class="tag-group"><span class="tag tag-exam">AK · 절식 4기 · 기능의학 ★★</span></div></div>
 <div class="card-body">
@@ -4910,7 +4965,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <thead><tr><th style="width:17%;">CAM 7대 영역</th><th style="width:35%;">세부 요법 · 핵심 원리 및 시험 포인트 ★</th><th style="width:48%;">한의학 연관성</th></tr></thead>
 <tbody>
 <tr><td><strong>1. ♥ 전통의학적 치료</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k"><strong>♥ 아유르베다</strong></th><td class="sub-v">5원소(허공·地(지)·水(수)·火(화)·風(풍))→<strong>♥ Tridosha(Vata·Pitta·Kapha) 7가지 체질 구별</strong>, 건강 조건: 소변·대변·땀 배설 + 소화 불 성분 <strong>♥ 아그니(Agni) 균형</strong>(척추 변위 진단은 카이로프랙틱), 치료 <strong>Pancha karma(5정화법)</strong></td></tr><tr><th class="sub-k"><strong>♥ 동종요법</strong></th><td class="sub-v"><em>(Homeopathy, 하네만)</em> <strong>♥ 유사법칙(다량=질병 유발, 극소량=질병 치료) · 극미량(희석↑ 효력↑, 농축 X) · 전인적 개별화(개인마다 다른 치료)</strong> (키니네)</td></tr><tr><th class="sub-k"><strong>자연요법</strong></th><td class="sub-v">생기설·비침습 자기회복</td></tr></tbody></table></td><td>동종요법 = <br/><strong>♥ 隨證治療(수증치료)·以毒除毒(이독제독)♥ ·反治法(반치법)</strong> 상응<br/>(아유르베다 3체질 vs 사상 4체질)</td></tr>
-<tr><td><strong>2. ♥ 수기의학적 치료</strong></td><td>· <strong>마사지</strong>(경찰·안마·고타·마찰·강찰·압박·타진)<br/>· <strong>♥ 턱관절균형의학(척추기능요법)</strong>: 턱관절=뇌/척주 균형 핵심(구강내 균형장치). <strong>♥ 균형 위치 진단법 4종: 경추촉진검사·측경부근긴장검사·경추회전제한검사·접촉반응분석법</strong>(경부수평균형검사 X)<br/>· <strong>응용근신경학(♥ AK, Goodheart, 'Life is Motion')</strong>: 건강 삼각형(<strong>구조[카이로]·화학[영양]·정신[신경]</strong>), <strong>추간공 5요소(N·NL[Chapman]·NV[Bennett]·CSF·AMC[경락])</strong> + 6th Nut</td><td><strong>♥ 整體觀(정체관)·심신의학·조화와 통일 추구·근육과 경락의 연관관계</strong> (근육학과 내과학의 조화 X), 건강삼각형=음양오행 조화</td></tr>
+<tr><td><strong>2. ♥ 수기의학적 치료</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v" colspan="2"><strong>마사지</strong>(경찰·안마·고타·마찰·강찰·압박·타진)</td></tr><tr><th class="sub-k">♥ 턱관절균형의학(척추기능요법)</th><td class="sub-v">턱관절=뇌/척주 균형 핵심(구강내 균형장치). <strong>♥ 균형 위치 진단법 4종: 경추촉진검사·측경부근긴장검사·경추회전제한검사·접촉반응분석법</strong>(경부수평균형검사 X)</td></tr><tr><td class="sub-v" colspan="2"><strong>응용근신경학(♥ AK, Goodheart, 'Life is Motion')</strong>: 건강 삼각형(<strong>구조[카이로]·화학[영양]·정신[신경]</strong>), <strong>추간공 5요소(N·NL[Chapman]·NV[Bennett]·CSF·AMC[경락])</strong> + 6th Nut</td></tr></tbody></table></td><td><strong>♥ 整體觀(정체관)·심신의학·조화와 통일 추구·근육과 경락의 연관관계</strong> (근육학과 내과학의 조화 X), 건강삼각형=음양오행 조화</td></tr>
 <tr><td><strong>3. ♥ 외부에너지</strong></td><td>· <strong>♥ 태극권</strong>(陳(진)·楊(양)·孫(손)·관절염 태극권 Paul Lam; 도가 양생이론 바탕·내면 수련 중시·부드럽고 과격하지 않음·넓은 장소/특별 기구 불필요, 공격성 기술 X)<br/>· <strong>기공</strong>(조신·조식·조심, 척추 일직선, 정적) ↔ 도인(동적)<br/>· <strong>기치료(레이키)</strong>: 우스이 미카오, 12기본점 접촉·4단계 전수</td><td>정기신(精氣神) 수련, 단전 축기</td></tr>
 <tr><td><strong>4. ♥ 식이요법</strong><br/>(<strong>절식 ★</strong>·영양)</td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">· <strong>♥ 절식요법(節食療法)</strong>:</td></tr><tr><td class="sub-v">① <strong>감식기</strong>(단식일 1~1.5일 준비·자발성·<strong>♥ 최종일 구충제 복용</strong>)</td></tr><tr><td class="sub-v">② <strong>단식기</strong>(평균 <strong>600g/일</strong> 감량, <strong>♥ 1일 4km 보행 활력 유지</strong>, <strong>ADH↑ 소변감소·요산↑·아세톤뇨·저나트륨</strong>; <strong>체중 1/4 감량 시 중단</strong>, 1/3=기아!)</td></tr><tr><td class="sub-v">③ <strong>♥ 복식기(단식일수의 2배 점증식! ♥ 자극적·감정적 행동 및 과격 운동 삼감</strong>, 4km 보행은 단식기!)</td></tr><tr><td class="sub-v">④ <strong>♥ 식이요법기(단식일수의 6배! ♥ 섭생·절제·식염 제한·감미류/지방/자극성 식품 유의)</strong>. 금기: 조현병·활동성결핵·중증궤양·인슐린 6개월+/스테로이드 3개월+·임부·수술필요·연소/고령<br/>· 식이영양 10분류(글루텐프리·저퓨린=통풍 등)</td></tr></tbody></table></td><td>절식 원리: <strong>땀/토/하(汗吐下) 삼법(三法) · 조기치신(調氣治神)</strong> (양방 = <strong>HPA축 재조정</strong>)</td></tr>
 <tr><td><strong>5. 명상·심리</strong></td><td>· 명상(집중명상 vs 마음챙김 알아차림명상, 이정변기요법) · 요가(7유파·차크라·반다)<br/>· <strong>바이오피드백</strong>(EEG·ECG·EMG·EDG·체온 자기조절)<br/>· 최면(4요소: 몰입·통제·해리·피암시성)</td><td>심신일여(心身一如)·신형일체(神形一體)</td></tr>
@@ -4958,7 +5013,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <button class="quiz-btn btn-reset-one" data-qid="exam_133" type="button">↺ 다시 풀기</button>
 </div>
 <div class="quiz-feedback" data-exp="1" id="fb-exam_133" style="display:none;">
-<p><strong>정답: ①</strong> <span style="opacity:0.8;font-size:0.88em;">(10장 기능의학)</span></p><p>• <strong>해설</strong>: 기능의학(Functional medicine)의 주된 관심분야는 ① 동화·이화·배설·흡수 ② 면역과 염증의 불균형 ③ 장내 미생물의 불균형 ④ 산화적 스트레스 ⑤ 호르몬·신경전달물질의 불균형 ⑥ 구조적 불균형 ⑦ 심리적·영적 불균형 등이다. &#x27;조혈과 파혈의 불균형&#x27;은 해당하지 않는다.</p>
+<p><strong>정답: ①</strong> <span style="opacity:0.8;font-size:0.88em;">(10장 기능의학)</span></p><p>• <strong>해설</strong>: 기능의학(Functional medicine)의 주된 관심분야는 ① 동화·이화·배설·흡수 ② 면역과 염증의 불균형 ③ 장내 미생물의 불균형 ④ 산화적 스트레스 ⑤ 호르몬·신경전달물질의 불균형 ⑥ 구조적 불균형 ⑦ 심리적·영적 불균형 등이다. '조혈과 파혈의 불균형'은 해당하지 않는다.</p>
 </div>
 </div><div class="quiz-card" data-answer="4" data-max="1" data-qid="exam_134" data-type="mcq" id="quiz-exam_134">
 <div class="quiz-head">
@@ -4996,7 +5051,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <button class="quiz-btn btn-reset-one" data-qid="exam_135" type="button">↺ 다시 풀기</button>
 </div>
 <div class="quiz-feedback" data-exp="1" id="fb-exam_135" style="display:none;">
-<p><strong>정답: ⑤</strong> <span style="opacity:0.8;font-size:0.88em;">(10장 수기의학(척추기능요법))</span></p><p>• <strong>해설</strong>: 턱관절균형요법에서 턱의 균형위치를 찾는 진단법 4가지는 <strong>경추촉진검사, 측경부근긴장검사, 경추회전제한검사, 접촉반응분석법</strong>이다. &#x27;경부수평균형검사&#x27;는 해당하지 않는다.</p>
+<p><strong>정답: ⑤</strong> <span style="opacity:0.8;font-size:0.88em;">(10장 수기의학(척추기능요법))</span></p><p>• <strong>해설</strong>: 턱관절균형요법에서 턱의 균형위치를 찾는 진단법 4가지는 <strong>경추촉진검사, 측경부근긴장검사, 경추회전제한검사, 접촉반응분석법</strong>이다. '경부수평균형검사'는 해당하지 않는다.</p>
 </div>
 </div><div class="quiz-card" data-answer="1" data-max="1" data-qid="exam_136" data-type="mcq" id="quiz-exam_136">
 <div class="quiz-head">
@@ -5034,7 +5089,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <button class="quiz-btn btn-reset-one" data-qid="exam_137" type="button">↺ 다시 풀기</button>
 </div>
 <div class="quiz-feedback" data-exp="1" id="fb-exam_137" style="display:none;">
-<p><strong>정답: ①</strong> <span style="opacity:0.8;font-size:0.88em;">(10장 기능의학)</span></p><p>• <strong>해설</strong>: &#x27;조혈과 파혈의 불균형&#x27;은 기능의학의 주된 관심분야에 해당하지 않는다.</p>
+<p><strong>정답: ①</strong> <span style="opacity:0.8;font-size:0.88em;">(10장 기능의학)</span></p><p>• <strong>해설</strong>: '조혈과 파혈의 불균형'은 기능의학의 주된 관심분야에 해당하지 않는다.</p>
 </div>
 </div><div class="quiz-card" data-answer="4" data-max="1" data-qid="exam_138" data-type="mcq" id="quiz-exam_138">
 <div class="quiz-head">
@@ -5083,7 +5138,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 </div>
 <a class="exam-q-jump" href="#c6-cam">6-2. 양생 &amp; 보완대체의학(CAM) 7대 영역 · 기능의학 ↗</a>
 </div>
-<div class="quiz-stem">아유르베다의학에 대한 설명으로 옳은 것은?<br>ㄱ. 질병의 진단은 주로 척추의 변위에 근거한다.<br>ㄴ. 소변 대변 땀의 배설이 올바르면 건강하다고 간주한다.<br>ㄷ. 인체 내 4가지 기본요소의 조합으로 체질이 정해진다.<br>ㄹ. 개인의 체질은 tridosha에 의해 7가지로 구별된다.</div>
+<div class="quiz-stem">아유르베다의학에 대한 설명으로 옳은 것은?<br/>ㄱ. 질병의 진단은 주로 척추의 변위에 근거한다.<br/>ㄴ. 소변 대변 땀의 배설이 올바르면 건강하다고 간주한다.<br/>ㄷ. 인체 내 4가지 기본요소의 조합으로 체질이 정해진다.<br/>ㄹ. 개인의 체질은 tridosha에 의해 7가지로 구별된다.</div>
 <div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_140" type="button">① ㄱㄴㄷ</button><button class="quiz-opt" data-idx="1" data-qid="exam_140" type="button">② ㄱㄷ</button><button class="quiz-opt" data-idx="2" data-qid="exam_140" type="button">③ ㄴㄹ</button><button class="quiz-opt" data-idx="3" data-qid="exam_140" type="button">④ ㄹ</button><button class="quiz-opt" data-idx="4" data-qid="exam_140" type="button">⑤ ㄱㄴㄷㄹ</button></div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-grade-one" data-qid="exam_140" type="button">✅ 채점하기</button>
@@ -5121,8 +5176,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 </div>
 <a class="exam-q-jump" href="#c6-cam">6-2. 양생 &amp; 보완대체의학(CAM) 7대 영역 · 기능의학 ↗</a>
 </div>
-<div class="quiz-stem">빈칸에 들어갈 말을 쓰시오.<br>동종요법에서 유사의 원리는 한의학의 ( )나 反治法에 상당하다.</div>
-
+<div class="quiz-stem">빈칸에 들어갈 말을 쓰시오.<br/>동종요법에서 유사의 원리는 한의학의 ( )나 反治法에 상당하다.</div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_142" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_142" data-self="correct" type="button">⭕ 맞음</button>
@@ -5130,7 +5184,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <button class="quiz-btn btn-reset-one" data-qid="exam_142" type="button">↺ 초기화</button>
 </div>
 <div class="quiz-feedback" data-exp="1" id="fb-exam_142" style="display:none;">
-<p><strong>정답: 以毒除毒(이독제독) (또는 以毒攻毒(이독공독))</strong> <span style="opacity:0.8;font-size:0.88em;">(10장 전통의학(동종요법))</span></p><p>• <strong>해설</strong>: 13주차 강의록 p.37에 &quot;유사의 원리: <strong>以毒除毒(이독제독)</strong>, <strong>反治法(반치법)</strong>에 상응함&quot;으로 명시되어 있다.</p>
+<p><strong>정답: 以毒除毒(이독제독) (또는 以毒攻毒(이독공독))</strong> <span style="opacity:0.8;font-size:0.88em;">(10장 전통의학(동종요법))</span></p><p>• <strong>해설</strong>: 13주차 강의록 p.37에 "유사의 원리: <strong>以毒除毒(이독제독)</strong>, <strong>反治法(반치법)</strong>에 상응함"으로 명시되어 있다.</p>
 </div>
 </div><div class="quiz-card" data-qid="exam_143" data-type="short" id="quiz-exam_143">
 <div class="quiz-head">
@@ -5142,7 +5196,6 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <a class="exam-q-jump" href="#c6-cam">6-2. 양생 &amp; 보완대체의학(CAM) 7대 영역 · 기능의학 ↗</a>
 </div>
 <div class="quiz-stem">아유르베다의학에서 건강의 조건으로 소화에 관여하는 불의 성분인 ( ) 가 균형잡힌 상태를 중요시한다.</div>
-
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_143" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_143" data-self="correct" type="button">⭕ 맞음</button>
@@ -5150,13 +5203,9 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <button class="quiz-btn btn-reset-one" data-qid="exam_143" type="button">↺ 초기화</button>
 </div>
 <div class="quiz-feedback" data-exp="1" id="fb-exam_143" style="display:none;">
-<p><strong>정답: 아그니(agni)</strong> <span style="opacity:0.8;font-size:0.88em;">(10장 전통의학(아유르베다의학))</span></p><p>• <strong>해설</strong>: 13주차 강의록 p.35에 &quot;소화에 관여하는 불의 성분인 <strong>아그니(agni)</strong>가 균형 잡힌 상태&quot;로 명시되어 있다.</p>
+<p><strong>정답: 아그니(agni)</strong> <span style="opacity:0.8;font-size:0.88em;">(10장 전통의학(아유르베다의학))</span></p><p>• <strong>해설</strong>: 13주차 강의록 p.35에 "소화에 관여하는 불의 성분인 <strong>아그니(agni)</strong>가 균형 잡힌 상태"로 명시되어 있다.</p>
 </div>
 </div></div></div>
-
-
-
-
 </div></section>
 </main>
 </div>
@@ -5424,7 +5473,7 @@ const FIG_DATA = {};
 <button class="sm-btn" id="sm-clear-all" title="이 과목 필기 전체 지우기" type="button">🗑️</button>
 <button class="sm-btn" id="sm-export" title="필기 JSON 백업" type="button">💾</button>
 <button class="sm-btn" id="sm-import" title="필기 JSON 불러오기" type="button">📂</button>
-<input spellcheck="false" accept=".json" id="sm-import-file" style="display:none;" type="file"/>
+<input accept=".json" id="sm-import-file" spellcheck="false" style="display:none;" type="file"/>
 </div>
 </div>
 <!-- STUDY_MARKUP_BAR_END -->
