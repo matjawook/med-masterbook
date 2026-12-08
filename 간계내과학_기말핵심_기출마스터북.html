@@ -2233,7 +2233,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <div class="mode-bar-inner">
 <div class="mode-btn-group">
 <span class="mode-label">📌 학습 필터:</span>
-<button class="mode-btn active" data-mode="all" onclick="setViewMode('all', this)" type="button">📚 전체 통합 마스터 (10·11·13주차)</button>
+<button class="mode-btn active" data-mode="all" onclick="setViewMode('all', this)" type="button">📚 전체 통합 마스터 (10·11·13·14주차)</button>
 <button class="mode-btn" data-mode="exam" onclick="setViewMode('exam', this)" type="button">🔥 교수님 출제예고·강조 집중</button>
 <button class="mode-btn" data-mode="rx" onclick="setViewMode('rx', this)" type="button">💊 처방·변증 핵심만</button>
 <button class="mode-btn" data-mode="fig" onclick="setViewMode('fig', this)" type="button">🖼️ 도판·도식 포함 카드만</button>
@@ -2241,21 +2241,21 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 </div>
 <span class="mode-stat" id="modeStatText">현재 표시: 전체 통합 마스터 뷰 (도식 클릭 시 확대 · 핵심 확인 즉시채점)</span>
 </div>
-</div>
+<div class="toc-group"><span class="toc-group-label">🩸 07. 14주차: 호중구감소증 · 골수섬유증·MDS · 자반증(ITP·HSP) · 혈우병 · 혈관계질환·DIC</span><ul class="toc-list"><li><a href="#c7-neutropenia" onclick="toggleTocDrawer(false)">🔥 7-1. 제12장 호중구감소증 — ANC 계산 ★★ · 4형 辨證施治(변증시치)</a></li><li><a href="#c7-mf-mds" onclick="toggleTocDrawer(false)">🧬 7-2. 제13장 골수섬유증(MF) &amp; 골수형성이상증후군(MDS)</a></li><li><a href="#c7-bleed-purpura" onclick="toggleTocDrawer(false)">🔥 7-3. 제14장 출혈질환 개요 · vWD · 자반증 분류 ★★</a></li><li><a href="#c7-itp" onclick="toggleTocDrawer(false)">🔥 7-4. 제15장 특발성혈소판감소성 자반증(ITP) — 급성 vs 만성 · 3형 변증 ★★</a></li><li><a href="#c7-hsp" onclick="toggleTocDrawer(false)">🔥 7-5. 제16장 IgA 혈관염(HSP) — 3대 징후 · 3형 辨證施治(변증시치) ★★</a></li><li><a href="#c7-hemophilia" onclick="toggleTocDrawer(false)">🔥 7-6. 제17장 혈우병 · [표 3-17-3] 기초검사(BT·PT·PTT) ★★★</a></li><li><a href="#c7-vascular-dic" onclick="toggleTocDrawer(false)">🔥 7-7. 제18~19장 혈관계 질환(Osler-Rendu-Weber) · DIC 5대 소견 · 지혈약물 ★★</a></li></ul></div></div>
 <div class="container">
 <main class="main-content">
 <div class="quiz-toolbar quiz-global-bar" id="quiz-summary-bar">
 <div class="quiz-score-box">
 <span>현재 점수</span>
-<span class="quiz-score-num" id="quizScoreBadge">0 / 59</span>
-<span id="quizSolvedBadge" style="font-size:0.86rem;opacity:0.85;">채점 완료: 0 / 59</span>
+<span class="quiz-score-num" id="quizScoreBadge">0 / 75</span>
+<span id="quizSolvedBadge" style="font-size:0.86rem;opacity:0.85;">채점 완료: 0 / 75</span>
 </div>
 <div class="quiz-toolbar-btns">
 <button class="quiz-btn primary" onclick="gradeAllQuizzes()" type="button">🎯 전체 채점하기</button>
 <button class="quiz-btn" onclick="revealAllQuizExplanations()" type="button">📖 전체 정답·해설 보기</button>
 <button class="quiz-btn" onclick="resetAllQuizzes()" type="button">🔄 전체 초기화</button>
 </div>
-<div class="quiz-jump-row"><span class="quiz-jump-label">📍 세부챕터별 기말 기출 바로가기:</span><a class="quiz-jump-pill" href="#subquiz-c1-anemia-intro">1-1. 빈혈 개요 · WHO 진단 기준 · 산소공급과 고심박출성 심부전 (4) ↓</a><a class="quiz-jump-pill" href="#subquiz-c1-iron-meta">1-2. 철대사(흡수·수송·저장) · TIBC/UIBC 계산 · 철결핍 진행/회복 순서 (5) ↓</a><a class="quiz-jump-pill" href="#subquiz-c1-ida-clinic">1-3. 철결핍빈혈(IDA) 원인 · 특이 임상증상 · 검사 · 주의 약물 (4) ↓</a><a class="quiz-jump-pill" href="#subquiz-c1-ida-km">1-4. 철결핍빈혈(IDA) 辨證施治(변증시치) (2) ↓</a><a class="quiz-jump-pill" href="#subquiz-c2-megalo">2-1. 거대적혈모구빈혈 — Vit B₁₂ vs 엽산 결핍 · 악성빈혈 · 무효조혈 (4) ↓</a><a class="quiz-jump-pill" href="#subquiz-c2-megalo-km">2-2. 거대적혈모구빈혈 辨證施治(변증시치) (1) ↓</a><a class="quiz-jump-pill" href="#subquiz-c2-aplastic">2-3. 재생불량빈혈(AA) · Fanconi · 범혈구감소 감별 &amp; 3형 辨證施治(변증시치) (7) ↓</a><a class="quiz-jump-pill" href="#subquiz-c3-hemo-basic">3-1. 용혈성 빈혈 개요 · 혈관내 vs 혈관외 용혈 감별 · 선천성 (4) ↓</a><a class="quiz-jump-pill" href="#subquiz-c3-pnh-aiha">3-2. 후천성 용혈빈혈 — PNH · AIHA · 적혈구파괴 (4) ↓</a><a class="quiz-jump-pill" href="#subquiz-c3-hemo-km">3-3. 용혈성 빈혈 한의학 병기 &amp; 3형 辨證施治(변증시치) (1) ↓</a><a class="quiz-jump-pill" href="#subquiz-c4-bleed">4-1. 제7장 출혈성 빈혈 — 급·만성 실혈 기준 &amp; 4형 辨證施治(변증시치) (1) ↓</a><a class="quiz-jump-pill" href="#subquiz-c4-pv">4-2. 제8장 적혈구증가증 · 진성적혈구증가증(PV) (3) ↓</a><a class="quiz-jump-pill" href="#subquiz-c5-leukemia-cls">5-1. 백혈병 분류(AML·ALL·CML·CLL) · MPO · 필라델피아 염색체 (7) ↓</a><a class="quiz-jump-pill" href="#subquiz-c5-leukemia-tx">5-2. 백혈병 관해 4대 기준 · 한·양방 치료 &amp; 5형 辨證施治(변증시치) (2) ↓</a><a class="quiz-jump-pill" href="#subquiz-c6-lymphoma">6-1. 제10장 악성림프종 — 호지킨 vs 비호지킨 · B증상 · Ann-Arbor (5) ↓</a><a class="quiz-jump-pill" href="#subquiz-c6-lymphoma-km">6-2. 악성림프종 한방 辨證施治(변증시치) — 3형 (1) ↓</a><a class="quiz-jump-pill" href="#subquiz-c6-myeloma">6-3. 제11장 다발성 골수종(MM) · 한방 치법 (3) ↓</a><a class="quiz-jump-pill" href="#subquiz-c6-diff-summary">6-4. MCV 기반 빈혈 감별 진단 알고리즘 (1) ↓</a></div>
+<div class="quiz-jump-row"><span class="quiz-jump-label">📍 세부챕터별 기말 기출 바로가기:</span><a class="quiz-jump-pill" href="#subquiz-c1-anemia-intro">1-1. 빈혈 개요 · WHO 진단 기준 · 산소공급과 고심박출성 심부전 (4) ↓</a><a class="quiz-jump-pill" href="#subquiz-c1-iron-meta">1-2. 철대사(흡수·수송·저장) · TIBC/UIBC 계산 · 철결핍 진행/회복 순서 (5) ↓</a><a class="quiz-jump-pill" href="#subquiz-c1-ida-clinic">1-3. 철결핍빈혈(IDA) 원인 · 특이 임상증상 · 검사 · 주의 약물 (4) ↓</a><a class="quiz-jump-pill" href="#subquiz-c1-ida-km">1-4. 철결핍빈혈(IDA) 辨證施治(변증시치) (2) ↓</a><a class="quiz-jump-pill" href="#subquiz-c2-megalo">2-1. 거대적혈모구빈혈 — Vit B₁₂ vs 엽산 결핍 · 악성빈혈 · 무효조혈 (4) ↓</a><a class="quiz-jump-pill" href="#subquiz-c2-megalo-km">2-2. 거대적혈모구빈혈 辨證施治(변증시치) (1) ↓</a><a class="quiz-jump-pill" href="#subquiz-c2-aplastic">2-3. 재생불량빈혈(AA) · Fanconi · 범혈구감소 감별 &amp; 3형 辨證施治(변증시치) (7) ↓</a><a class="quiz-jump-pill" href="#subquiz-c3-hemo-basic">3-1. 용혈성 빈혈 개요 · 혈관내 vs 혈관외 용혈 감별 · 선천성 (4) ↓</a><a class="quiz-jump-pill" href="#subquiz-c3-pnh-aiha">3-2. 후천성 용혈빈혈 — PNH · AIHA · 적혈구파괴 (4) ↓</a><a class="quiz-jump-pill" href="#subquiz-c3-hemo-km">3-3. 용혈성 빈혈 한의학 병기 &amp; 3형 辨證施治(변증시치) (1) ↓</a><a class="quiz-jump-pill" href="#subquiz-c4-bleed">4-1. 제7장 출혈성 빈혈 — 급·만성 실혈 기준 &amp; 4형 辨證施治(변증시치) (1) ↓</a><a class="quiz-jump-pill" href="#subquiz-c4-pv">4-2. 제8장 적혈구증가증 · 진성적혈구증가증(PV) (3) ↓</a><a class="quiz-jump-pill" href="#subquiz-c5-leukemia-cls">5-1. 백혈병 분류(AML·ALL·CML·CLL) · MPO · 필라델피아 염색체 (7) ↓</a><a class="quiz-jump-pill" href="#subquiz-c5-leukemia-tx">5-2. 백혈병 관해 4대 기준 · 한·양방 치료 &amp; 5형 辨證施治(변증시치) (2) ↓</a><a class="quiz-jump-pill" href="#subquiz-c6-lymphoma">6-1. 제10장 악성림프종 — 호지킨 vs 비호지킨 · B증상 · Ann-Arbor (5) ↓</a><a class="quiz-jump-pill" href="#subquiz-c6-lymphoma-km">6-2. 악성림프종 한방 辨證施治(변증시치) — 3형 (1) ↓</a><a class="quiz-jump-pill" href="#subquiz-c6-myeloma">6-3. 제11장 다발성 골수종(MM) · 한방 치법 (3) ↓</a><a class="quiz-jump-pill" href="#subquiz-c6-diff-summary">6-4. MCV 기반 빈혈 감별 진단 알고리즘 (1) ↓</a><a class="quiz-jump-pill" href="#subquiz-c7-neutropenia">7-1. 호중구감소증 · MDS (1) ↓</a><a class="quiz-jump-pill" href="#subquiz-c7-bleed-purpura">7-3. 출혈개요 · vWD · 혈소판감소증 (3) ↓</a><a class="quiz-jump-pill" href="#subquiz-c7-itp">7-4. ITP (4) ↓</a><a class="quiz-jump-pill" href="#subquiz-c7-hsp">7-5. IgA 혈관염(HSP) (1) ↓</a><a class="quiz-jump-pill" href="#subquiz-c7-hemophilia">7-6. 혈우병 · 기초검사 (4) ↓</a><a class="quiz-jump-pill" href="#subquiz-c7-vascular-dic">7-7. 혈관계질환 · DIC (3) ↓</a></div>
 </div>
 <section class="section-block" id="sec-ch1">
 <div class="section-header" onclick="toggleSection(this)"><span class="sec-num">01</span><h2>10주차① · 제2~3장 빈혈 개요 · 철대사 &amp; 철결핍빈혈(IDA)</h2></div>
@@ -4042,6 +4042,306 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 
 
 
+
+</div>
+</section>
+<section class="section-block" id="sec-ch7">
+<div class="section-header" onclick="toggleSection(this)"><span class="sec-num">07</span><h2>14주차 · 제12~19장 호중구감소증 · 골수섬유증·MDS · 자반증(ITP·HSP) · 혈우병 · 혈관계질환·DIC</h2></div>
+<div class="section-body">
+
+<div class="card" data-exam="true" data-rx="true" id="c7-neutropenia">
+<div class="card-header"><span>7-1. 제12장 호중구감소증 — ANC 계산법 ★★ · 수치별 감염 위험 · 4형 辨證施治(변증시치)</span><div class="tag-group"><span class="tag tag-exam">14주차 핵심 ★★</span><span class="tag tag-rx">4변증</span></div></div>
+<div class="card-body">
+<div class="exam-box">
+<div class="exam-box-title">🔥 교수님 강조 핵심 (ANC 계산 문제 + 수치별 티칭 포인트):</div>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:24%;">구분 · 항목</th><th style="width:76%;">핵심 내용 · 수치 기준 · 임상 주의점</th></tr></thead><tbody>
+<tr><td><strong>♥ ANC(절대호중구수) 계산</strong></td><td><strong>ANC = 백혈구 수(WBC) × 호중구 비율(%)</strong> (WBC 단위는 <code>10³</code>으로 주어짐).<br>예) WBC <code>4.5</code>(4,500개), 호중구 <code>70%</code> → <code>4,500 × 0.7 = 3,150개</code> (정상). (호중구 <strong>1,000 미만</strong>이면 항암화학요법 불가!)</td></tr>
+<tr><td><strong>ANC 수치별 임상 의미</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody>
+<tr><td class="sub-k">≥ 1,500/mm³</td><td class="sub-v"><strong>정상</strong></td></tr>
+<tr><td class="sub-k">1,000 ~ 1,500</td><td class="sub-v">감염질환에 대한 감수성 증가</td></tr>
+<tr><td class="sub-k">500 ~ 1,000</td><td class="sub-v"><strong>중등증</strong> — 반복되는 감염증, 발열을 동반한 경한 감염 우려</td></tr>
+<tr><td class="sub-k">&lt; 500/mm³</td><td class="sub-v"><strong>무과립구증(중증)</strong> — 구강·장내 내인성 미생물 조절 장애로 심한 감염 우려</td></tr>
+<tr><td class="sub-k">≤ 200/mm³</td><td class="sub-v"><strong>심각한 위험 상태</strong> — 생명에 위협</td></tr>
+</tbody></table></td></tr>
+<tr><td><strong>병인 &amp; 유발 요인</strong></td><td>약제(<strong>항암화학요법</strong>, 과민성 반응) · 방사선조사 · 범혈구감소증 유발 질환(<strong>재생불량성 빈혈, 급성 백혈병, 골수형성이상증후군, PNH, 거대적혈모구 빈혈</strong>). ※ 스테로이드·세균감염은 호중구 <em>증가증</em> 유발!</td></tr>
+<tr><td><strong>주증 분석 (3대 주증)</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody>
+<tr><td class="sub-k">發熱(발열)</td><td class="sub-v">感染(감염) 시 발생. <strong>高熱(고열)</strong> = 邪氣(사기)盛(사기성)·實熱證(실열증) / <strong>無熱·微熱(무열·미열)</strong> = 邪氣(사기) 편성 + 正氣不足(정기부족: 항암제 독성).</td></tr>
+<tr><td class="sub-k">口瘡(구창)</td><td class="sub-v">구강감염 호발. <strong>虛證(허증)</strong> = 色不紅(색불홍)·종창 뚜렷하지 않음·저열 / <strong>實證(실증)</strong> = 紅腫(홍종)·疼痛(동통)·급속 진행.</td></tr>
+<tr><td class="sub-k">貧血(빈혈)</td><td class="sub-v">호중구 감소 단독이 아닌 <strong>범혈구감소증</strong> 동반 시 출현. (감염 없으면 호중구감소 자체만으로는 무증상·피로권태 수반).</td></tr>
+</tbody></table></td></tr>
+</tbody></table></div>
+</div>
+<div class="table-wrap"><table class="tbl"><thead><tr><th style="width:18%;">변증 유형</th><th style="width:36%;">핵심 증상</th><th style="width:18%;">치법</th><th style="width:28%;">대표 처방</th></tr></thead><tbody>
+<tr><td><strong>① 邪毒壅盛(사독옹성)</strong></td><td>고열, 오한, 구창 등 감염이 한창 심할 때</td><td>淸熱解毒(청열해독)</td><td>回春凉膈散(회춘량격산) 加(가) 金銀花(금은화) (인후종통: 금은화·현삼·산두근·우방자 / 구설생창: 맥문동·서각 / 회복시: 托裏消毒飮(탁리소독음))</td></tr>
+<tr><td><strong>② 氣血兩虛(기혈량허)</strong></td><td>권태무력, 식사량 감소, 少氣懶言(소기나언), 현훈, 심계, 안색창백 (열증 없이 범혈구감소증 유사)</td><td>氣血雙補(기혈쌍보)</td><td>八物湯(팔물탕), 十全大補湯(십전대보탕), 益氣補血湯(익기보혈탕)</td></tr>
+<tr><td><strong>③ 脾腎陽虛(비신양허)</strong></td><td>피권무력, 畏寒肢冷(외한지랭), 식소변당, 이명, 설질담, 설태박백, 맥침세</td><td>溫補脾腎(온보비신)</td><td>八味元(팔미원), 右歸飮(우귀음) 合(합) 理中湯(이중탕)</td></tr>
+<tr><td><strong>④ 肝腎陰虛(간신음허)</strong></td><td>면색창백, 피로, 두훈, 오심번열, 오후미열, 도한, 요슬통, 맥침세삭</td><td>滋腎養肝(자신양간), 滋陰降火(자음강화)</td><td>六味地黃湯(육미지황탕), 四六湯(사육탕)</td></tr>
+</tbody></table></div>
+
+</div>
+</div>
+<div class="card chapter-quiz-card" data-exam="true" id="subquiz-c7-neutropenia"><div class="card-header"><span>📝 7-1. 호중구감소증 기말 기출 (1문항 · 기존 19/20학번 46번은 2-3 연계)</span><div class="tag-group"><span class="tag tag-exam">3-2 기말 기출 · 즉시 채점</span></div></div><div class="card-body">
+<div class="quiz-card" data-answer="0,3,4" data-max="3" data-qid="exam_60" data-type="mcq" id="quiz-exam_60">
+<div class="quiz-head"><div class="quiz-badges"><span class="exam-q-badge">간계 20학번 3-2 기말 47번</span><span class="quiz-type-badge">복수 선택 (3개)</span><span class="quiz-status-pill" id="status-exam_60">미채점</span></div><a class="exam-q-jump" href="#c7-neutropenia">7-1. 호중구감소증 ↗</a></div>
+<div class="quiz-stem">호중구 감소증 유발 요인을 모두 고르시오.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_60" type="button">① 항암화학요법</button><button class="quiz-opt" data-idx="1" data-qid="exam_60" type="button">② 스테로이드 요법</button><button class="quiz-opt" data-idx="2" data-qid="exam_60" type="button">③ 철결핍성 빈혈</button><button class="quiz-opt" data-idx="3" data-qid="exam_60" type="button">④ 재생불량성 빈혈</button><button class="quiz-opt" data-idx="4" data-qid="exam_60" type="button">⑤ 거대적아구성 빈혈</button></div>
+<div class="quiz-actions"><button class="quiz-btn primary" onclick="gradeQuiz('exam_60')" type="button">✓ 채점하기</button><button class="quiz-btn" onclick="revealQuiz('exam_60')" type="button">📖 정답·해설</button><button class="quiz-btn" onclick="resetQuiz('exam_60')" type="button">↺ 다시 풀기</button></div>
+<div class="quiz-feedback" id="fb-exam_60"><p><strong>정답: ① 항암화학요법, ④ 재생불량성 빈혈, ⑤ 거대적아구성 빈혈</strong><br>• 항암제·방사선 조사는 골수 억제로 호중구감소증을 유발하며, 재생불량성 빈혈·거대적혈모구빈혈·MDS·PNH 등 범혈구감소증 질환에서도 호중구가 감소한다.<br>• ② 스테로이드 투여는 호중구 <em>증가증</em>을 유발하며, ③ 철결핍성 빈혈은 호중구감소증의 대표 유발 요인이 아니다.</p></div>
+</div>
+
+</div>
+</div>
+
+<div class="card" id="c7-mf-mds">
+<div class="card-header"><span>7-2. 제13장 기타 조혈계 종양 — 골수섬유증(MF) &amp; 골수형성이상증후군(MDS)</span><div class="tag-group"><span class="tag tag-prof">14주차 핵심</span></div></div>
+<div class="card-body">
+<div class="table-wrap"><table class="tbl"><thead><tr><th style="width:20%;">질환</th><th style="width:80%;">핵심 병태 · 특징 소견 · 예후 · 치료</th></tr></thead><tbody>
+<tr><td><strong>골수섬유증<br>(Myelofibrosis, MF)</strong></td><td>• <strong>골수증식종양(MPN)</strong>에 포함(PV·CML·본태성혈소판증과 함께).<br>• <strong>원인</strong>: 일차성은 <strong>JAK2, MPL</strong> 유전자 변이 / 이차성은 혈액질환·감염·자가면역질환.<br>• <strong>증상·진단</strong>: 빈혈·감염 + 골수외 조혈 보상작용으로 <strong>간비종대</strong> 촉지. 말초혈액 도말에서 <strong>눈물방울 모양 적혈구</strong> 관찰!<br>• <strong>치료</strong>: 무증상·저위험은 추적관찰, 젊은 환자는 선택적 조혈모세포이식, 중등도~고위험군은 <strong>JAK2 억제제(Ruxolitinib)</strong> 투여.</td></tr>
+<tr><td><strong>골수형성이상증후군<br>(MDS)</strong></td><td>• 조혈모세포 형태·기능 이상 → 초기 <strong>범혈구감소증</strong>, 10~40%가 <strong>급성골수성백혈병(AML)</strong>으로 이행 (골수 모세포 <strong>≥ 20%</strong> 시 급성백혈병 진단!).<br>• <strong>염색체 예후</strong>: 불응성 철아구성 빈혈형 · <strong>5번 염색체 소실(5q-)</strong> = 예후 <strong>양호</strong> / <strong>단일 7번 염색체(-7)</strong> = 예후 <strong>불량</strong>.<br>• <strong>치료</strong>: 저위험군은 보존적 치료·면역억제제·조혈성장촉진인자 / 고위험군은 <strong>동종 조혈모세포이식</strong>이 유일한 완치법.</td></tr>
+</tbody></table></div>
+</div>
+</div>
+
+<div class="card" data-exam="true" id="c7-bleed-purpura">
+<div class="card-header"><span>7-3. 제14장 출혈질환 개요 · von Willebrand 병 · 자반증 분류 &amp; 약물성 자반증 ★★</span><div class="tag-group"><span class="tag tag-exam">14주차 최빈출 ★★</span></div></div>
+<div class="card-body">
+<div class="exam-box">
+<div class="exam-box-title">🔥 혈전성 vs 출혈성 질환 · 지혈 인자 · von Willebrand 병 (vWD):</div>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:22%;">구분</th><th style="width:39%;">혈전성 질환</th><th style="width:39%;">출혈성 질환</th></tr></thead><tbody>
+<tr><td><strong>혈소판 이상</strong></td><td>TTP, HUS, 본태성혈소판혈증, PV, HIT</td><td>ITP, 속발성 혈소판감소증, <strong>vWD</strong>, <strong>Bernard-Soulier(부착장애)</strong>, <strong>Glanzmann(응집장애)</strong>, 저장풀질환(방출장애)</td></tr>
+<tr><td><strong>응고계 이상</strong></td><td>DIC, AT·Protein C·Protein S 이상증, 항인지질항체증후군</td><td><strong>DIC</strong>, <strong>혈우병(8·9·11인자)</strong>, <strong>vWD</strong>, Vit K 결핍, 무피브리노겐혈증, 간질환</td></tr>
+<tr><td><strong>섬유소용해계</strong></td><td>DIC, Plasminogen 이상증, PA 결핍증</td><td>DIC, α2-PI 이상증, PAI 이상증, t-PA 투여</td></tr>
+<tr><td><strong>혈관 이상</strong></td><td>TTP, HUS, 대동맥염, ASO, TAO, 혈관종</td><td>TTP, HUS, <strong>알레르기성 자반병(HSP)</strong>, <strong>유전성출혈모세혈관확장증</strong>, <strong>Ehlers-Danlos</strong>, <strong>괴혈병(Vit C 결핍)</strong></td></tr>
+<tr><td><strong>혈류 이상</strong></td><td>심방세동, 이코노미클래스 증후군, 폐혈전색전증, 수술 후</td><td>— (혈류 이상은 혈전성 질환에만 해당)</td></tr>
+</tbody></table></div>
+</div>
+<div class="table-wrap"><table class="tbl"><thead><tr><th style="width:22%;">핵심 개념</th><th style="width:78%;">세부 정리 및 암기 포인트</th></tr></thead><tbody>
+<tr><td><strong>♥ von Willebrand 병<br>(vWD)</strong></td><td>혈소판이 내피하조직에 <strong>부착</strong>하도록 하며 <strong>제8인자(Factor VIII)의 보조체</strong> 역할 → 결핍 시 <strong>1차 지혈(BT 연장)과 2차 지혈(aPTT 연장) 모두 장애!</strong></td></tr>
+<tr><td><strong>질적·기능적 혈소판 장애</strong></td><td>① <strong>Bernard-Soulier 증후군</strong>: 부착 장애 / ② <strong>Glanzmann 혈소판무력증</strong>: 응집 장애 / ③ <strong>저장풀질환(Storage pool)</strong>: 방출 장애 / ④ <strong>Wiskott-Aldrich 증후군</strong>: 선천성 면역결핍 동반. (후천성: 아스피린, 항히스타민제, 항생제, 알코올, 스테로이드, 요독증).</td></tr>
+<tr><td><strong>자반증 분류 &amp; 약물</strong></td><td>• <strong>혈소판감소성 자반증</strong>: 수명 감소(ITP, 약물성, DIC) / 형성 부전(재생불량빈혈, 백혈병, 방사선).<br>• <strong>비혈소판감소성 자반증</strong>: 알레르기성 자반증(HSP), 혈소판 기능장애.<br>• <strong>약물성 자반증</strong>: quinidine, quinine, sulfonamide, thiazide, aspirin, penicillin 등. 원인 약물 중단 시 수일 내 회복 → <strong>2~3주 이상 지속 시 약물성 제외</strong>.</td></tr>
+<tr><td><strong>혈소판 수혈 &amp; 수치</strong></td><td>정상 혈소판 15~45만/mm³(교과서 24~30만). 수명 1주~10일(교과서 14~25일). <strong>6~9만</strong>: 가벼운 타박에도 자반 / <strong>3~6만</strong>: 점상출혈·자연출혈 가능 / <strong>2만 이하</strong>: 생명을 위협하는 자연출혈. 혈소판 감소 시 혈병퇴축 <em>저하</em>, 모세혈관 저항 감소.</td></tr>
+</tbody></table></div>
+
+</div>
+</div>
+<div class="card chapter-quiz-card" data-exam="true" id="subquiz-c7-bleed-purpura"><div class="card-header"><span>📝 7-3. 출혈질환 개요 · vWD · 혈소판감소증 기말 기출 (3문항)</span><div class="tag-group"><span class="tag tag-exam">3-2 기말 기출 · 즉시 채점</span></div></div><div class="card-body">
+
+<div class="quiz-card" data-answer="1" data-max="1" data-qid="exam_61" data-type="mcq" id="quiz-exam_61">
+<div class="quiz-head"><div class="quiz-badges"><span class="exam-q-badge">간계 19학번 3-2 기말 27번</span><span class="quiz-type-badge">객관식</span><span class="quiz-status-pill" id="status-exam_61">미채점</span></div><a class="exam-q-jump" href="#c7-bleed-purpura">7-3. vWD ↗</a></div>
+<div class="quiz-stem">혈소판이 내피하조직에 부착하도록 하며 8인자의 보조체 역할을 하는 것이 부족할 때 생기는 병은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_61" type="button">① 브레너드-쇼더 증후군</button><button class="quiz-opt" data-idx="1" data-qid="exam_61" type="button">② 폰빌레브란트병</button><button class="quiz-opt" data-idx="2" data-qid="exam_61" type="button">③ 저장풀증후군</button><button class="quiz-opt" data-idx="3" data-qid="exam_61" type="button">④ 혈소판무력증</button><button class="quiz-opt" data-idx="4" data-qid="exam_61" type="button">⑤ 혈우병</button></div>
+<div class="quiz-actions"><button class="quiz-btn primary" onclick="gradeQuiz('exam_61')" type="button">✓ 채점하기</button><button class="quiz-btn" onclick="revealQuiz('exam_61')" type="button">📖 정답·해설</button><button class="quiz-btn" onclick="resetQuiz('exam_61')" type="button">↺ 다시 풀기</button></div>
+<div class="quiz-feedback" id="fb-exam_61"><p><strong>정답: ② 폰빌레브란트병(von Willebrand disease)</strong><br>• von Willebrand 인자는 1차 지혈(혈소판의 내피하조직 부착)과 2차 지혈(제8인자 안정화 보조체) 모두에 관여하므로, 결핍 시 BT와 aPTT가 함께 연장된다.</p></div>
+</div>
+
+<div class="quiz-card" data-answer="1" data-max="1" data-qid="exam_62" data-type="mcq" id="quiz-exam_62">
+<div class="quiz-head"><div class="quiz-badges"><span class="exam-q-badge">간계 20학번 3-2 기말 26번</span><span class="quiz-type-badge">객관식</span><span class="quiz-status-pill" id="status-exam_62">미채점</span></div><a class="exam-q-jump" href="#c7-bleed-purpura">7-3. vWD ↗</a></div>
+<div class="quiz-stem">1차 지혈과정 중 혈소판 부착 부위와 관련하여 혈소판이 내피하조직에 부착하도록 하며 8인자의 보조체 역할이 부족할 때 생기는 병은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_62" type="button">① Bernard-Soulier syndrome</button><button class="quiz-opt" data-idx="1" data-qid="exam_62" type="button">② Von Willebrand disease</button><button class="quiz-opt" data-idx="2" data-qid="exam_62" type="button">③ 저장풀 증후군(storage pool)</button><button class="quiz-opt" data-idx="3" data-qid="exam_62" type="button">④ 혈소판무력증(Glanzmann)</button><button class="quiz-opt" data-idx="4" data-qid="exam_62" type="button">⑤ 혈우병</button></div>
+<div class="quiz-actions"><button class="quiz-btn primary" onclick="gradeQuiz('exam_62')" type="button">✓ 채점하기</button><button class="quiz-btn" onclick="revealQuiz('exam_62')" type="button">📖 정답·해설</button><button class="quiz-btn" onclick="resetQuiz('exam_62')" type="button">↺ 다시 풀기</button></div>
+<div class="quiz-feedback" id="fb-exam_62"><p><strong>정답: ② Von Willebrand disease</strong><br>• Bernard-Soulier(부착장애), 저장풀(방출장애), Glanzmann(응집장애)와 달리 8인자 보조체 역할까지 겸하는 것은 von Willebrand 인자이다.</p></div>
+</div>
+
+<div class="quiz-card" data-answer="0" data-max="1" data-qid="exam_63" data-type="mcq" id="quiz-exam_63">
+<div class="quiz-head"><div class="quiz-badges"><span class="exam-q-badge">간계 20학번 3-2 기말 48번</span><span class="quiz-type-badge">객관식</span><span class="quiz-status-pill" id="status-exam_63">미채점</span></div><a class="exam-q-jump" href="#c7-bleed-purpura">7-3. 혈소판감소증 ↗</a></div>
+<div class="quiz-stem">혈소판감소증에 대한 설명 중 옳은 것은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_63" type="button">① 면역 특발성 자반증은 혈소판자가항체로 인해 혈소판이 파괴된다</button><button class="quiz-opt" data-idx="1" data-qid="exam_63" type="button">② 응고장애와 관련이 가장 깊다.</button><button class="quiz-opt" data-idx="2" data-qid="exam_63" type="button">③ spleen의 비대에 따라 희석되면서 혈소판 감소가 나타난다</button><button class="quiz-opt" data-idx="3" data-qid="exam_63" type="button">④ 혈소판 감소증으로 인한 출혈은 비뇨 위장 피부 점막에 출혈이 가장 흔하다</button><button class="quiz-opt" data-idx="4" data-qid="exam_63" type="button">⑤ 자가면역성 용혈성 빈혈은 재생불량성 빈혈이나 급성 골수성 백혈병으로 진행가능하다.</button></div>
+<div class="quiz-actions"><button class="quiz-btn primary" onclick="gradeQuiz('exam_63')" type="button">✓ 채점하기</button><button class="quiz-btn" onclick="revealQuiz('exam_63')" type="button">📖 정답·해설</button><button class="quiz-btn" onclick="resetQuiz('exam_63')" type="button">↺ 다시 풀기</button></div>
+<div class="quiz-feedback" id="fb-exam_63"><p><strong>정답: ① 면역 특발성 자반증은 혈소판자가항체로 인해 혈소판이 파괴된다</strong><br>• ITP는 혈중 항혈소판 자가항체(IgG)에 의한 혈소판 파괴 항진이 주병태이다. ② 1차 지혈 장애와 관련이 깊다(응고인자 정상).</p></div>
+</div>
+
+</div>
+</div>
+
+<div class="card" data-exam="true" data-rx="true" id="c7-itp">
+<div class="card-header"><span>7-4. 제15장 특발성혈소판감소성 자반증(ITP) — 급성 vs 만성(6개월) · 3형 辨證施治(변증시치) ★★</span><div class="tag-group"><span class="tag tag-exam">14주차 최빈출 ★★</span><span class="tag tag-rx">3변증</span></div></div>
+<div class="card-body">
+<div class="exam-box"><strong>시험 주의:</strong> 국시와 달리 기말고사에서는 한글 병명 없이 약자 <strong>ITP</strong>로만 출제될 수 있음! 혈소판 자가항체(IgG)로 인한 파괴 → <strong>혈소판↓, BT 연장</strong>, <strong>PT·aPTT·적혈구·백혈구 정상</strong>, 골수천자 시 <strong>거대핵세포 증가</strong>, 혈소판 수명 단축(1주 → 1일).</div>
+<div class="table-wrap"><table class="tbl"><thead><tr><th style="width:18%;">구분 (기준: 6개월)</th><th style="width:41%;">급성 ITP (6개월 미만)</th><th style="width:41%;">만성 ITP (6개월 이상)</th></tr></thead><tbody>
+<tr><td><strong>호발 연령 / 성차</strong></td><td><strong>2~6세 소아</strong> (10세 이하) · <strong>남녀 차이 없음(1:1)</strong></td><td><strong>20~40대 성인</strong> (고령 60~80세 포함) · <strong>여성 호발(남:여 = 1:3~3.7)</strong></td></tr>
+<tr><td><strong>발병 요인 / 양상</strong></td><td>갑자기 발병 · <strong>바이러스 상기도 감염(약 70%)</strong>·예방접종 1~3주 후</td><td>완만하고 서서히 발병 · 특별한 선행 요인 없음</td></tr>
+<tr><td><strong>경과 및 예후</strong></td><td>수주~3개월, <strong>80% 이상 자연관해</strong> (혈소판 &lt; 2만 흔하나 예후 양호, 항체 증명 X)</td><td><strong>자연관해 드묾</strong> · 악화와 완화 반복 · 하지 자반 현저</td></tr>
+<tr><td><strong>치료 목표 · 방법</strong></td><td>대부분 자연치유 → <strong>대증요법·경과관찰</strong> (필요시 경구 부신피질호르몬제 3~4주)</td><td><strong>출혈경향 개선이 목표</strong> (정상치 복귀 X!). 부신피질호르몬제 · 고용량 dexamethasone · 비장적출술(Plt &lt; 1만 &amp; 출혈위험)</td></tr>
+</tbody></table></div>
+<div class="table-wrap"><table class="tbl"><thead><tr><th style="width:20%;">한의학 3변증 · 順逆(순역)</th><th style="width:40%;">임상 증상</th><th style="width:40%;">치법 및 대표 처방</th></tr></thead><tbody>
+<tr><td><strong>① 氣不攝血(기불섭혈)<br>(= 脾虛(비허)형)</strong></td><td>면색창백, 피로, 권태, 핍력, 두훈, 가벼운 운동 시 자반 악화, 설질담 태박, 맥유완</td><td><strong>補氣益氣(보기익기), 補脾攝血(보비섭혈)</strong><br>→ <strong>益胃升陽湯(익위승양탕)</strong>, 壽脾煎(수비전) + 八物湯(팔물탕) / <strong>益氣補血湯(익기보혈탕)</strong></td></tr>
+<tr><td><strong>② 陰虛火旺(음허화왕)</strong></td><td>미열, 도한, 설질홍색이소진, 태소, 면색담홍, 하지 자반 심함</td><td><strong>滋陰淸火(자음청화), 凉血止血(양혈지혈)</strong><br>→ <strong>大補陰丸(대보음환) 加(가) 地楡(지유)·荊芥穗(형개수)</strong></td></tr>
+<tr><td><strong>③ 血熱發斑(혈열발반)</strong></td><td>발열 급속, 피부 자반 심함(급성기), 뉵혈·치은출혈·변혈·자궁출혈 빈번</td><td><strong>淸血凉血(청혈량혈), 理血止血(이혈지혈)</strong><br>→ <strong>淸血地黃湯(청혈지황탕), 犀角地黃湯(서각지황탕) 加(가) 地楡(지유)·荊芥穗(형개수)</strong></td></tr>
+<tr><td><strong>發斑(발반) 順症(순증) vs 逆症(역증)</strong></td><td colspan="2">• <strong>順症(순증)</strong>: 반점이 희소하고 윤택한 홍색, <strong>흉복 → 사지</strong>로 파급하며 경감(정기 미쇠).<br>• <strong>逆症(역증)</strong>: 반점이 조밀하고 심홍자흑색, <strong>사지 → 흉복</strong>으로 파급(정기 부족). (두개내출혈 예방 위해 Plt &lt; 2만 시 혈소판 수혈 고려).</td></tr>
+</tbody></table></div>
+
+</div>
+</div>
+<div class="card chapter-quiz-card" data-exam="true" id="subquiz-c7-itp"><div class="card-header"><span>📝 7-4. 특발성혈소판감소성 자반증(ITP) 기말 기출 (4문항)</span><div class="tag-group"><span class="tag tag-exam">3-2 기말 기출 · 즉시 채점</span></div></div><div class="card-body">
+
+<div class="quiz-card" data-answer="2" data-max="1" data-qid="exam_64" data-type="mcq" id="quiz-exam_64">
+<div class="quiz-head"><div class="quiz-badges"><span class="exam-q-badge">간계 19학번 3-2 기말 47번</span><span class="quiz-type-badge">객관식</span><span class="quiz-status-pill" id="status-exam_64">미채점</span></div><a class="exam-q-jump" href="#c7-itp">7-4. ITP ↗</a></div>
+<div class="quiz-stem">58세 여자가 멍이 잘 들어 병원에 왔다. 일주일 전부터 입안과 양 하지가 특히 심하다. 혈액 검사가 다음과 같을 때, 진단은?<br>Hemoglobin 12.3 g/dL, WBC 4,700/mm³, Platelet 7,000/mm³, 프로트롬빈시간(PT) 12.7초, 활성화부분트롬보플라스틴시간(aPTT) 35.5초</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_64" type="button">① 골수형성이상증후군</button><button class="quiz-opt" data-idx="1" data-qid="exam_64" type="button">② 재생불량성빈혈</button><button class="quiz-opt" data-idx="2" data-qid="exam_64" type="button">③ 특발성혈소판감소성자반증</button><button class="quiz-opt" data-idx="3" data-qid="exam_64" type="button">④ 급성골수성백혈병</button><button class="quiz-opt" data-idx="4" data-qid="exam_64" type="button">⑤ 파종성혈관내응고</button></div>
+<div class="quiz-actions"><button class="quiz-btn primary" onclick="gradeQuiz('exam_64')" type="button">✓ 채점하기</button><button class="quiz-btn" onclick="revealQuiz('exam_64')" type="button">📖 정답·해설</button><button class="quiz-btn" onclick="resetQuiz('exam_64')" type="button">↺ 다시 풀기</button></div>
+<div class="quiz-feedback" id="fb-exam_64"><p><strong>정답: ③ 특발성혈소판감소성자반증(ITP)</strong><br>• Hb·WBC·PT·aPTT는 모두 정상이고, 오직 <strong>혈소판만 7,000/mm³</strong>로 단독 감소한 구강·하지 점상/반상 출혈이므로 ITP이다.</p></div>
+</div>
+
+<div class="quiz-card" data-answer="2" data-max="1" data-qid="exam_65" data-type="mcq" id="quiz-exam_65">
+<div class="quiz-head"><div class="quiz-badges"><span class="exam-q-badge">간계 19학번 3-2 기말 48번</span><span class="quiz-type-badge">객관식</span><span class="quiz-status-pill" id="status-exam_65">미채점</span></div><a class="exam-q-jump" href="#c7-itp">7-4. ITP 변증 ↗</a></div>
+<div class="quiz-stem">다리에 출혈점이 있다. 이주 전부터 가벼운 운동을 하면 심해진다. 얼굴이 창백하다. 권태무력하고 힘이 없다. 기침, 콧물, 발열이 3일 전에 있었다. 설태박질담하고, 맥유완하다. 처방은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_65" type="button">① 서각지황탕 가 지유초 형개초</button><button class="quiz-opt" data-idx="1" data-qid="exam_65" type="button">② 대보음환 가 지유초 형개초</button><button class="quiz-opt" data-idx="2" data-qid="exam_65" type="button">③ 익위승양탕 합 익기보혈탕</button><button class="quiz-opt" data-idx="3" data-qid="exam_65" type="button">④ 보중익기탕 가 도인 홍화</button><button class="quiz-opt" data-idx="4" data-qid="exam_65" type="button">⑤ 삼출건비탕</button></div>
+<div class="quiz-actions"><button class="quiz-btn primary" onclick="gradeQuiz('exam_65')" type="button">✓ 채점하기</button><button class="quiz-btn" onclick="revealQuiz('exam_65')" type="button">📖 정답·해설</button><button class="quiz-btn" onclick="resetQuiz('exam_65')" type="button">↺ 다시 풀기</button></div>
+<div class="quiz-feedback" id="fb-exam_65"><p><strong>정답: ③ 익위승양탕 합 익기보혈탕</strong><br>• 안색창백·권태무력·설태박질담·맥유완은 ITP의 <strong>氣不攝血(기불섭혈·비허)형</strong> 전형적 소견으로, 益胃升陽湯(익위승양탕)에 八物湯(팔물탕)이나 益氣補血湯(익기보혈탕)을 합방한다.</p></div>
+</div>
+
+<div class="quiz-card" data-answer="3" data-max="1" data-qid="exam_66" data-type="mcq" id="quiz-exam_66">
+<div class="quiz-head"><div class="quiz-badges"><span class="exam-q-badge">간계 21학번 3-2 기말 47번</span><span class="quiz-type-badge">객관식</span><span class="quiz-status-pill" id="status-exam_66">미채점</span></div><a class="exam-q-jump" href="#c7-itp">7-4. 급성 ITP ↗</a></div>
+<div class="quiz-stem">급성 ITP에 대한 설명으로 옳은 것은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_66" type="button">① 20~40대에게 많다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_66" type="button">② 남자에게 많다.</button><button class="quiz-opt" data-idx="2" data-qid="exam_66" type="button">③ 자연관해가 드물다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_66" type="button">④ 바이러스(선행 감염 후 발병한다).</button><button class="quiz-opt" data-idx="4" data-qid="exam_66" type="button">⑤ 병정이 완만하고 길다.</button></div>
+<div class="quiz-actions"><button class="quiz-btn primary" onclick="gradeQuiz('exam_66')" type="button">✓ 채점하기</button><button class="quiz-btn" onclick="revealQuiz('exam_66')" type="button">📖 정답·해설</button><button class="quiz-btn" onclick="resetQuiz('exam_66')" type="button">↺ 다시 풀기</button></div>
+<div class="quiz-feedback" id="fb-exam_66"><p><strong>정답: ④ 바이러스(선행 감염 후 발병)</strong><br>• 급성 ITP는 2~6세 소아 호발, 남녀 차이 없음(1:1), 약 70%에서 바이러스성 상기도감염이 선행하며 80% 이상 자연관해된다. ①·③·⑤는 만성 ITP의 특징.</p></div>
+</div>
+
+<div class="quiz-card" data-answer="2" data-max="1" data-qid="exam_67" data-type="mcq" id="quiz-exam_67">
+<div class="quiz-head"><div class="quiz-badges"><span class="exam-q-badge">간계 21학번 3-2 기말 48번</span><span class="quiz-type-badge">객관식</span><span class="quiz-status-pill" id="status-exam_67">미채점</span></div><a class="exam-q-jump" href="#c7-itp">7-4. ITP 변증 ↗</a></div>
+<div class="quiz-stem">28세 여성이 1개월 전에 Idiopathic thrombocytopenic purpura 진단 받았다. 발열이 심하고 皮膚(피부) 紫斑(자반)이 나타나고, 출혈로 인한 便血(변혈), 齒齦出血(치은출혈)이 빈번하다. 변증으로 옳은 것은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_67" type="button">① 氣不攝血(기불섭혈)</button><button class="quiz-opt" data-idx="1" data-qid="exam_67" type="button">② 陰虛火旺(음허화왕)</button><button class="quiz-opt" data-idx="2" data-qid="exam_67" type="button">③ 血熱發斑(혈열발반)</button><button class="quiz-opt" data-idx="3" data-qid="exam_67" type="button">④ 氣血兩虛(기혈량허)</button><button class="quiz-opt" data-idx="4" data-qid="exam_67" type="button">⑤ 熱毒內盛(열독내성)</button></div>
+<div class="quiz-actions"><button class="quiz-btn primary" onclick="gradeQuiz('exam_67')" type="button">✓ 채점하기</button><button class="quiz-btn" onclick="revealQuiz('exam_67')" type="button">📖 정답·해설</button><button class="quiz-btn" onclick="resetQuiz('exam_67')" type="button">↺ 다시 풀기</button></div>
+<div class="quiz-feedback" id="fb-exam_67"><p><strong>정답: ③ 血熱發斑(혈열발반)</strong><br>• 급성기 발열이 심하고 자반과 뉵혈·치은출혈·변혈 등이 빈번한 경우 <strong>血熱發斑(혈열발반)</strong>형에 해당한다(淸血地黃湯(청혈지황탕), 犀角地黃湯(서각지황탕) 가미).</p></div>
+</div>
+
+</div>
+</div>
+
+<div class="card" data-exam="true" data-rx="true" id="c7-hsp">
+<div class="card-header"><span>7-5. 제16장 IgA 혈관염(HSP · 알레르기성 자반증) — 3대 징후 · 3형 辨證施治(변증시치) ★★</span><div class="tag-group"><span class="tag tag-exam">14주차 핵심 ★★</span><span class="tag tag-rx">3변증</span></div></div>
+<div class="card-body">
+<div class="table-wrap"><table class="tbl"><thead><tr><th style="width:22%;">항목</th><th style="width:78%;">핵심 정리</th></tr></thead><tbody>
+<tr><td><strong>개요 · 병인</strong></td><td>Henoch-Schönlein purpura(HSP). 소아 <strong>2~8세 남아 호발(남:여 = 3:2)</strong>. 30~50% 상기도감염 선행. 본질은 <strong>소혈관의 면역복합체 혈관염</strong>이므로 혈액과 무관 → <strong>지혈·응고검사(혈소판·BT·PT·aPTT) 모두 정상!</strong> 반수 이상 <strong>IgA 상승</strong>, <strong>제13인자 저하</strong> 가능.</td></tr>
+<tr><td><strong>♥ 3대 주요 징후<br>(+ 신증상)</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody>
+<tr><td class="sub-k">① 특징적 자반</td><td class="sub-v"><strong>사지·둔부(종아리 아래쪽 앞면) 좌우 대칭</strong>, 손으로 만져지는 융기성 자반(얼굴·가슴 드묾, 초기 소양감 → 후기 소실).</td></tr>
+<tr><td class="sub-k">② 관절 증상</td><td class="sub-v">환자의 2/3~80% 발생. <strong>무릎·발목</strong>의 동통과 부종.</td></tr>
+<tr><td class="sub-k">③ 위장관 증상</td><td class="sub-v">환자의 약 2/3(62%). 반복적 <strong>복부 산통</strong>·오심·구토·혈변(장중첩증·충수염 유사).</td></tr>
+<tr><td class="sub-k">+ 신장 증상</td><td class="sub-v">약 1/2에서 혈뇨·단백뇨(紫斑性(자반성) 腎炎(신염)), 약 5% 만성 신장병 진행. (NSAIDs는 신기능 저하 시 금기).</td></tr>
+</tbody></table></td></tr>
+<tr><td><strong>변증시치 3형</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody>
+<tr><td class="sub-k">① 風邪發斑(풍사발반)</td><td class="sub-v">둔부 홍반·가려움·열감·세소 희소 담홍색 발반 → 祛風淸熱(거풍청열): <strong>荊防敗毒散(형방패독산) 加(가) 金銀花(금은화)·玄蔘(현삼)·蟬退(선퇴)·蒲公英(포공영)·黃芩(황금)</strong>.</td></tr>
+<tr><td class="sub-k">② 熱毒發斑(열독발반)</td><td class="sub-v">발반 색 紫暗(자암), 하지 우심, 극심한 발열 → 淸熱解毒(청열해독): <strong>黃連解毒湯(황련해독탕) 合(합) 地骨皮散(지골피산)</strong> or 犀角地黃湯(서각지황탕).</td></tr>
+<tr><td class="sub-k">③ 濕熱發斑(습열발반)</td><td class="sub-v">사지 연약무력, 관절 증상, 복통·구토·혈변·뇨혈 → 淸熱利濕(청열리습): <strong>淸心降火湯(청심강화탕) 合(합) 導赤散(도적산) 加(가) 지혈약</strong>.</td></tr>
+</tbody></table></td></tr>
+</tbody></table></div>
+
+</div>
+</div>
+<div class="card chapter-quiz-card" data-exam="true" id="subquiz-c7-hsp"><div class="card-header"><span>📝 7-5. IgA 혈관염(HSP) 기말 기출 (1문항)</span><div class="tag-group"><span class="tag tag-exam">3-2 기말 기출 · 즉시 채점</span></div></div><div class="card-body">
+<div class="quiz-card" data-answer="1" data-max="1" data-qid="exam_68" data-type="mcq" id="quiz-exam_68">
+<div class="quiz-head"><div class="quiz-badges"><span class="exam-q-badge">간계 21학번 3-2 기말 49번</span><span class="quiz-type-badge">객관식</span><span class="quiz-status-pill" id="status-exam_68">미채점</span></div><a class="exam-q-jump" href="#c7-hsp">7-5. IgA 혈관염 ↗</a></div>
+<div class="quiz-stem">8세 남아가 지속적인 자반을 보여서 내원하였다. 2년 전부터 간헐적으로 발생하였으며, Bleeding time 정상, Coagulation time 정상이다. 자반은 사지에 집중되었으며, 무릎과 발목의 통증과 부종이 생겼다. 진단은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_68" type="button">① ITP</button><button class="quiz-opt" data-idx="1" data-qid="exam_68" type="button">② IgA 혈관염</button><button class="quiz-opt" data-idx="2" data-qid="exam_68" type="button">③ 혈우병</button><button class="quiz-opt" data-idx="3" data-qid="exam_68" type="button">④ 제 8인자 결핍증</button><button class="quiz-opt" data-idx="4" data-qid="exam_68" type="button">⑤ 이상섬유소원혈증</button></div>
+<div class="quiz-actions"><button class="quiz-btn primary" onclick="gradeQuiz('exam_68')" type="button">✓ 채점하기</button><button class="quiz-btn" onclick="revealQuiz('exam_68')" type="button">📖 정답·해설</button><button class="quiz-btn" onclick="resetQuiz('exam_68')" type="button">↺ 다시 풀기</button></div>
+<div class="quiz-feedback" id="fb-exam_68"><p><strong>정답: ② IgA 혈관염(Henoch-Schönlein purpura)</strong><br>• 소아 남아 호발, BT·응고검사 모두 정상(비혈소판감소성 혈관염), 사지 자반 + 무릎·발목 관절통/부종은 IgA 혈관염의 전형이다.</p></div>
+</div>
+
+</div>
+</div>
+
+<div class="card" data-exam="true" id="c7-hemophilia">
+<div class="card-header"><span>7-6. 제17장 혈우병 · [표 3-17-3] 출혈이상 기초검사(BT·PT·PTT) ★★★</span><div class="tag-group"><span class="tag tag-exam">교수님 필수 암기 ★★★</span></div></div>
+<div class="card-body">
+<div class="exam-box">
+<div class="exam-box-title">🔥 [표 3-17-3] 출혈이상 기초검사 감별 (★ 꼭 알아두기 — 19·20·21학번 연속 출제):</div>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th>유형</th><th>혈소판 수</th><th>BT (혈소판)</th><th>PTT (내인성)</th><th>PT (외인성)</th><th>추정 진단 및 원인</th></tr></thead><tbody>
+<tr><td><strong>A</strong></td><td><strong>감소</strong></td><td><strong>연장</strong></td><td>정상</td><td>정상</td><td><strong>혈소판감소증</strong> (유전: Wiskott-Aldrich / 후천: <strong>ITP</strong>, 약물)</td></tr>
+<tr><td><strong>B</strong></td><td>정상</td><td><strong>연장</strong></td><td>정상</td><td>정상</td><td><strong>혈소판 기능이상</strong> (혈소판무력증, 저장풀병 / 약물, 요독증)</td></tr>
+<tr><td><strong>C</strong></td><td>정상</td><td><strong>연장</strong></td><td><strong>연장</strong></td><td>정상</td><td><strong>von Willebrand 병</strong> (혈소판 부착 + 8인자 보조체 이상)</td></tr>
+<tr><td><strong>D</strong></td><td>정상</td><td>정상</td><td><strong>연장</strong></td><td>정상</td><td><strong>내인성 경로 응고이상 — 혈우병(Ⅷ, Ⅸ, Ⅺ, Ⅻ 결핍)</strong>, 억제제</td></tr>
+<tr><td><strong>E</strong></td><td>정상</td><td>정상</td><td><strong>연장</strong></td><td><strong>연장</strong></td><td><strong>공통·다중 경로</strong> (<strong>제Ⅴ·Ⅹ·프로트롬빈·섬유소원</strong>, 간질환, Vit K 결핍, <strong>DIC</strong>)</td></tr>
+<tr><td><strong>F</strong></td><td>정상</td><td>정상</td><td>정상</td><td><strong>연장</strong></td><td><strong>외인성 경로 응고이상 — 제Ⅶ인자 결핍증</strong></td></tr>
+<tr><td><strong>G</strong></td><td>정상</td><td>정상</td><td>정상</td><td>정상</td><td><strong>제13인자 결핍</strong>, <strong>유전출혈모세혈관확장증</strong>, <strong>HSP(알레르기성 자반)</strong>, <strong>괴혈병(Vit C 결핍)</strong></td></tr>
+</tbody></table></div>
+</div>
+<div class="table-wrap"><table class="tbl"><thead><tr><th style="width:20%;">혈우병 핵심</th><th style="width:80%;">세부 내용 및 함정 포인트</th></tr></thead><tbody>
+<tr><td><strong>분류 · 유전 · 빈도</strong></td><td>• <strong>혈우병 A</strong>(제8인자, 80~85%, X-반성 열성) : <strong>혈우병 B</strong>(제9인자, ~15%, X-반성 열성) = <strong>5 : 1</strong>.<br>• <strong>혈우병 C</strong>(제11인자, &lt;5%, 상염색체 불완전 열성). <strong>여자는 보인자, 남자는 발현</strong>. 임상증상·예후 차이 없음.</td></tr>
+<tr><td><strong>증상 · 검사 · 한방</strong></td><td>• <strong>혈관절증(관절내출혈)</strong>: <strong>膝(슬) → 肘(주) → 足(족) → 肩(견) → 腕(완) → 股(고)</strong> 순 침범, <strong>관절강 내 출혈 시 예후 불량</strong>. 한방: 衄衊(뉵멸), 肌衄(기뉵).<br>• 혈소판 수·기능, BT, PT, 혈병퇴축, 섬유소용해시간 <strong>모두 정상</strong> / <strong>aPTT만 연장</strong>.</td></tr>
+<tr><td><strong>♥ 치료 &amp; 21야마 함정</strong></td><td>대증치료(압박, 냉찜질, 심하면 일시적 관절고정), 보충요법(FFP, 8/9인자 농축제제).<br><strong>★ 21야마 함정:</strong> <strong>급성기가 지나면 관절 위축 방지를 위해 운동을 시작해야 함!</strong> ("급성기 후 안정화를 위해 부목 고정" = <strong>오답</strong>!)</td></tr>
+</tbody></table></div>
+
+</div>
+</div>
+<div class="card chapter-quiz-card" data-exam="true" id="subquiz-c7-hemophilia"><div class="card-header"><span>📝 7-6. 혈우병 · 기초검사(BT·PT·PTT) 기말 기출 (4문항)</span><div class="tag-group"><span class="tag tag-exam">3-2 기말 기출 · 즉시 채점</span></div></div><div class="card-body">
+
+<div class="quiz-card" data-answer="0" data-max="1" data-qid="exam_69" data-type="mcq" id="quiz-exam_69">
+<div class="quiz-head"><div class="quiz-badges"><span class="exam-q-badge">간계 19학번 3-2 기말 28번</span><span class="quiz-type-badge">객관식</span><span class="quiz-status-pill" id="status-exam_69">미채점</span></div><a class="exam-q-jump" href="#c7-hemophilia">7-6. 기초검사 ↗</a></div>
+<div class="quiz-stem">혈액검사 결과가 다음과 같을 때, 결핍을 의심할 수 있는 응고인자는?<br>출혈시간(BT) 4분 (~7.1분) / 프로트롬빈시간(PT) 45초 (12.7~15.4) / 부분트롬보플라스틴 시간(PTT) 70초 (26.3~39.4)</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_69" type="button">① Ⅴ</button><button class="quiz-opt" data-idx="1" data-qid="exam_69" type="button">② Ⅶ</button><button class="quiz-opt" data-idx="2" data-qid="exam_69" type="button">③ Ⅷ</button><button class="quiz-opt" data-idx="3" data-qid="exam_69" type="button">④ Ⅸ</button><button class="quiz-opt" data-idx="4" data-qid="exam_69" type="button">⑤ Ⅻ</button></div>
+<div class="quiz-actions"><button class="quiz-btn primary" onclick="gradeQuiz('exam_69')" type="button">✓ 채점하기</button><button class="quiz-btn" onclick="revealQuiz('exam_69')" type="button">📖 정답·해설</button><button class="quiz-btn" onclick="resetQuiz('exam_69')" type="button">↺ 다시 풀기</button></div>
+<div class="quiz-feedback" id="fb-exam_69"><p><strong>정답: ① 제Ⅴ인자</strong><br>• BT 정상, PT 연장, aPTT 연장은 <strong>공통경로(I, II, V, X)</strong> 또는 다중 인자 결핍을 의미한다. 보기 중 공통경로 인자는 <strong>V(5번)</strong>이다(VII은 외인성, VIII·IX·XII은 내인성).</p></div>
+</div>
+
+<div class="quiz-card" data-answer="1" data-max="1" data-qid="exam_70" data-type="mcq" id="quiz-exam_70">
+<div class="quiz-head"><div class="quiz-badges"><span class="exam-q-badge">간계 20학번 3-2 기말 27번</span><span class="quiz-type-badge">객관식</span><span class="quiz-status-pill" id="status-exam_70">미채점</span></div><a class="exam-q-jump" href="#c7-hemophilia">7-6. 기초검사 ↗</a></div>
+<div class="quiz-stem">다음 혈액검사 소견 상 결핍인자를 고르시오.<br>출혈시간(BT) 4분 / PT 45초 (12.7~15.4) / aPTT 34초 (26.3~39.4)</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_70" type="button">① V</button><button class="quiz-opt" data-idx="1" data-qid="exam_70" type="button">② VII</button><button class="quiz-opt" data-idx="2" data-qid="exam_70" type="button">③ VIII</button><button class="quiz-opt" data-idx="3" data-qid="exam_70" type="button">④ IX</button><button class="quiz-opt" data-idx="4" data-qid="exam_70" type="button">⑤ XII</button></div>
+<div class="quiz-actions"><button class="quiz-btn primary" onclick="gradeQuiz('exam_70')" type="button">✓ 채점하기</button><button class="quiz-btn" onclick="revealQuiz('exam_70')" type="button">📖 정답·해설</button><button class="quiz-btn" onclick="resetQuiz('exam_70')" type="button">↺ 다시 풀기</button></div>
+<div class="quiz-feedback" id="fb-exam_70"><p><strong>정답: ② VII(제7인자)</strong><br>• BT 정상, aPTT 정상이고 <strong>PT만 단독 연장</strong>되었으므로 외인성 경로인 제7인자 결핍증이다.</p></div>
+</div>
+
+<div class="quiz-card" data-answer="0,4" data-max="2" data-qid="exam_71" data-type="mcq" id="quiz-exam_71">
+<div class="quiz-head"><div class="quiz-badges"><span class="exam-q-badge">간계 19학번 3-2 기말 49번</span><span class="quiz-type-badge">복수 선택 (2개)</span><span class="quiz-status-pill" id="status-exam_71">미채점</span></div><a class="exam-q-jump" href="#c7-hemophilia">7-6. 혈우병 ↗</a></div>
+<div class="quiz-stem">혈우병에 대한 설명으로 옳은 것을 모두 고르시오.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_71" type="button">① BT, PT 정상, aPTT 연장된다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_71" type="button">② 혈소판 감소로 섬유소용해시간이 늘어난다.</button><button class="quiz-opt" data-idx="2" data-qid="exam_71" type="button">③ 반성 우성 유전을 하는 선천성응고이상질환이다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_71" type="button">④ 혈우병A는 9인자의 결핍과 관련된다.</button><button class="quiz-opt" data-idx="4" data-qid="exam_71" type="button">⑤ 관절강 내 출혈의 경우 예후가 나쁘다.</button></div>
+<div class="quiz-actions"><button class="quiz-btn primary" onclick="gradeQuiz('exam_71')" type="button">✓ 채점하기</button><button class="quiz-btn" onclick="revealQuiz('exam_71')" type="button">📖 정답·해설</button><button class="quiz-btn" onclick="resetQuiz('exam_71')" type="button">↺ 다시 풀기</button></div>
+<div class="quiz-feedback" id="fb-exam_71"><p><strong>정답: ①, ⑤</strong><br>• 혈우병은 혈소판 수·기능·섬유소용해시간·BT·PT 모두 정상이고 aPTT만 연장되며, X-반성 <em>열성</em> 유전이고 A는 8인자 결핍이다. 관절강 내 출혈 반복 시 예후가 나쁘다.</p></div>
+</div>
+
+<div class="quiz-card" data-answer="1" data-max="1" data-qid="exam_72" data-type="mcq" id="quiz-exam_72">
+<div class="quiz-head"><div class="quiz-badges"><span class="exam-q-badge">간계 21학번 3-2 기말 50번</span><span class="quiz-type-badge">객관식</span><span class="quiz-status-pill" id="status-exam_72">미채점</span></div><a class="exam-q-jump" href="#c7-hemophilia">7-6. 혈우병 ↗</a></div>
+<div class="quiz-stem">다음 검사 결과에 알맞은 질환을 고르시오.<br>혈소판 수 정상 / BT 정상 / PT 정상 / PTT 연장</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_72" type="button">① ITP</button><button class="quiz-opt" data-idx="1" data-qid="exam_72" type="button">② 혈우병</button><button class="quiz-opt" data-idx="2" data-qid="exam_72" type="button">③ 간질환</button><button class="quiz-opt" data-idx="3" data-qid="exam_72" type="button">④ vitamin K 결핍증</button><button class="quiz-opt" data-idx="4" data-qid="exam_72" type="button">⑤ 알레르기성 자반</button></div>
+<div class="quiz-actions"><button class="quiz-btn primary" onclick="gradeQuiz('exam_72')" type="button">✓ 채점하기</button><button class="quiz-btn" onclick="revealQuiz('exam_72')" type="button">📖 정답·해설</button><button class="quiz-btn" onclick="resetQuiz('exam_72')" type="button">↺ 다시 풀기</button></div>
+<div class="quiz-feedback" id="fb-exam_72"><p><strong>정답: ② 혈우병</strong><br>• 혈소판·BT·PT 정상, PTT 단독 연장은 내인성 경로 응고인자 결핍인 혈우병의 전형적 소견이다.</p></div>
+</div>
+
+</div>
+</div>
+
+<div class="card" data-exam="true" data-rx="true" id="c7-vascular-dic">
+<div class="card-header"><span>7-7. 제18~19장 혈관계 질환(Osler-Rendu-Weber) · 파종성 혈관내 응고(DIC) ★★</span><div class="tag-group"><span class="tag tag-exam">14주차 핵심 ★★</span><span class="tag tag-rx">한방 지혈약</span></div></div>
+<div class="card-body">
+<div class="table-wrap"><table class="tbl"><thead><tr><th style="width:24%;">질환 · 구분</th><th style="width:76%;">핵심 정리</th></tr></thead><tbody>
+<tr><td><strong>유전출혈모세혈관확장증<br>(★ Osler-Rendu-Weber)</strong></td><td><strong>★ 영문명 객관식 선지 출제 예고!</strong> 혈관벽 탄력층·근육층 변화로 섬유혈관이형성 → 피부·비점막·구순·폐·뇌·위장관에 미만성 모세혈관확장증 및 동정맥기형.</td></tr>
+<tr><td><strong>결합조직장애 &amp; 괴혈병</strong></td><td>• <strong>Ehlers-Danlos</strong>: 콜라겐 결함 → 관절 과도이완·탈골·혈관 취약.<br>• <strong>Marfan 증후군</strong>: 심혈관계·눈·골격계 이상(큰 키, 긴 팔·하체).<br>• <strong>불완전골형성(Osteogenesis imperfecta)</strong>: 골강도 약화 → 쉽게 골절.<br>• <strong>괴혈병(Vit C 결핍)</strong>: 콜라겐 합성 장애 → 혈관벽 취약·혈소판 부착 저하.</td></tr>
+<tr><td><strong>♥ 파종성 혈관내 응고<br>(DIC) 병태·5대 검사</strong></td><td>• <strong>필수 전제</strong>: 질환이 아닌 병태이며, <strong>반드시 기저질환이 있음</strong>(감염증·패혈증, AML/APL, 산과질환, 대수술·화상·외상). <strong>응고와 섬유소용해가 동시에 항진</strong> → 장기증상(미세혈전) + 출혈증상 동시 출현.<br>• <strong>5대 검사 소견</strong>: ① <strong>혈소판 감소</strong>, ② <strong>BT·aPTT·PT·TT 모두 연장</strong>, ③ <strong>AT-III 감소</strong>, ④ <strong>FDP 증가 &amp; Fibrinogen 감소</strong>, ⑤ 말초혈액 도말 <strong>분열적혈구(schistocyte)</strong> 출현 &amp; <strong>ESR 지연(감소)</strong>!</td></tr>
+<tr><td><strong>DIC 치료 · 한방 지혈약</strong></td><td>• <strong>서양의학</strong>: <strong>기저질환 치료가 최우선</strong>. 응고 우위 시 Heparin(출혈 금기), 용해 우위 시 농축혈소판·FFP 보충.<br>• <strong>한의학</strong>: 초기 血熱成瘀(혈열성어) → 淸熱凉血(청열량혈)·活血化瘀(활혈화어) / 후기 血隨氣脫(혈수기탈) → 益氣攝血(익기섭혈: 益胃升陽湯(익위승양탕)), 行氣止血(행기지혈: 莎芎散(사궁산)), 淸血凉血止血(청혈량혈지혈: 犀角地黃湯(서각지황탕)).<br>• <strong>지혈 한약물</strong>: 탄닌 함유(地楡(지유), 側柏葉(측백엽), 蓮房(연방), 蒲黃(포황), 大薊·小薊(대계·소계), 仙鶴草(선학초)), 牡蠣(모려)·烏賊骨(오적골)·龍骨(용골)·赤石脂(적석지)·花蘂石(화예석)·伏龍肝(복룡간), 烏貝散(오패산).</td></tr>
+<tr><td><strong>제19장 기타 출혈성</strong></td><td>순환 응고 억제제(인자 간 반응 직접 차단 vs 점진적 불활성화) / 섬유소 용해계 이상(심한 간질환·백혈병 합병증, Plasmin 활성화, FDP 항응고 영향으로 PT·aPTT·TT 연장).</td></tr>
+</tbody></table></div>
+
+</div>
+</div>
+<div class="card chapter-quiz-card" data-exam="true" id="subquiz-c7-vascular-dic"><div class="card-header"><span>📝 7-7. 혈관계 질환 · DIC 기말 기출 (3문항)</span><div class="tag-group"><span class="tag tag-exam">3-2 기말 기출 · 즉시 채점</span></div></div><div class="card-body">
+
+<div class="quiz-card" data-answer="0" data-max="1" data-qid="exam_73" data-type="mcq" id="quiz-exam_73">
+<div class="quiz-head"><div class="quiz-badges"><span class="exam-q-badge">간계 20학번 3-2 기말 49번</span><span class="quiz-type-badge">객관식</span><span class="quiz-status-pill" id="status-exam_73">미채점</span></div><a class="exam-q-jump" href="#c7-vascular-dic">7-7. 혈관계 질환 ↗</a></div>
+<div class="quiz-stem">설명에 해당하는 질환을 고르시오.<br>「혈관벽의 탄력층과 근육층의 변화로 외상에 쉽게 출혈할 수 있는 혈관벽을 만드는 섬유혈관이형성으로 각종 장기에 미만성의 모세혈관 확장증 및 동정맥기형을 나타내는 유전질환」</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_73" type="button">① 선천성 출혈성 모세관확장증</button><button class="quiz-opt" data-idx="1" data-qid="exam_73" type="button">② 괴혈병</button><button class="quiz-opt" data-idx="2" data-qid="exam_73" type="button">③ 결합조직 장애</button><button class="quiz-opt" data-idx="3" data-qid="exam_73" type="button">④ 파종혈관내응고</button><button class="quiz-opt" data-idx="4" data-qid="exam_73" type="button">⑤ IgA 혈관염</button></div>
+<div class="quiz-actions"><button class="quiz-btn primary" onclick="gradeQuiz('exam_73')" type="button">✓ 채점하기</button><button class="quiz-btn" onclick="revealQuiz('exam_73')" type="button">📖 정답·해설</button><button class="quiz-btn" onclick="resetQuiz('exam_73')" type="button">↺ 다시 풀기</button></div>
+<div class="quiz-feedback" id="fb-exam_73"><p><strong>정답: ① 선천성 출혈성 모세관확장증 (Osler-Rendu-Weber disease)</strong><br>• 영문명 <strong>Osler-Rendu-Weber disease</strong>로도 출제되므로 반드시 함께 암기한다.</p></div>
+</div>
+
+<div class="quiz-card" data-answer="0" data-max="1" data-qid="exam_74" data-type="mcq" id="quiz-exam_74">
+<div class="quiz-head"><div class="quiz-badges"><span class="exam-q-badge">간계 19학번 3-2 기말 50번</span><span class="quiz-type-badge">객관식</span><span class="quiz-status-pill" id="status-exam_74">미채점</span></div><a class="exam-q-jump" href="#c7-vascular-dic">7-7. DIC ↗</a></div>
+<div class="quiz-stem">60대 남자가 복부 대동맥류 파열 수술 후 3일 뒤에 발열과 함께 수술 봉합 부위에서 지속적으로 출혈이 있었다. 혈액검사가 다음과 같을 때 가장 의심되는 진단은?<br>Hb 7.3 g/dL, 백혈구 16,700/mm³, 혈소판 35,000/mm³, PT 24초(12.7~15.4), aPTT 60초(26.3~39.4)</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_74" type="button">① 파종성 혈관 내 응고</button><button class="quiz-opt" data-idx="1" data-qid="exam_74" type="button">② 특발성 혈소판 감소성 자반증</button><button class="quiz-opt" data-idx="2" data-qid="exam_74" type="button">③ 혈우병</button><button class="quiz-opt" data-idx="3" data-qid="exam_74" type="button">④ 알레르기성 자반증</button></div>
+<div class="quiz-actions"><button class="quiz-btn primary" onclick="gradeQuiz('exam_74')" type="button">✓ 채점하기</button><button class="quiz-btn" onclick="revealQuiz('exam_74')" type="button">📖 정답·해설</button><button class="quiz-btn" onclick="resetQuiz('exam_74')" type="button">↺ 다시 풀기</button></div>
+<div class="quiz-feedback" id="fb-exam_74"><p><strong>정답: ① 파종성 혈관 내 응고(DIC)</strong><br>• 대동맥류 파열 수술(기저질환/조직손상) 후 <strong>혈소판 감소(35,000) + PT·aPTT 동시 연장</strong>이 나타났으므로 전형적인 DIC이다.</p></div>
+</div>
+
+<div class="quiz-card" data-answer="1" data-max="1" data-qid="exam_75" data-type="mcq" id="quiz-exam_75">
+<div class="quiz-head"><div class="quiz-badges"><span class="exam-q-badge">간계 20학번 3-2 기말 50번</span><span class="quiz-type-badge">객관식</span><span class="quiz-status-pill" id="status-exam_75">미채점</span></div><a class="exam-q-jump" href="#c7-vascular-dic">7-7. DIC ↗</a></div>
+<div class="quiz-stem">파종성 혈관 내 응고 장애(DIC)에 대한 설명으로 옳은 것은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_75" type="button">① 별 증상이 나타나지 않는다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_75" type="button">② 반드시 기저질환이 있다.</button><button class="quiz-opt" data-idx="2" data-qid="exam_75" type="button">③ 섬유소용해계가 비활성화된다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_75" type="button">④ 응고인자와 혈소판이 증가한다.</button><button class="quiz-opt" data-idx="4" data-qid="exam_75" type="button">⑤ PT, aPTT, BT가 감소한다.</button></div>
+<div class="quiz-actions"><button class="quiz-btn primary" onclick="gradeQuiz('exam_75')" type="button">✓ 채점하기</button><button class="quiz-btn" onclick="revealQuiz('exam_75')" type="button">📖 정답·해설</button><button class="quiz-btn" onclick="resetQuiz('exam_75')" type="button">↺ 다시 풀기</button></div>
+<div class="quiz-feedback" id="fb-exam_75"><p><strong>정답: ② 반드시 기저질환이 있다.</strong><br>• DIC는 독립 질환이 아닌 이차성 병태로 반드시 기저질환을 동반한다. 응고와 섬유소용해계가 모두 항진되며, 응고인자와 혈소판은 소모되어 감소하고 PT·aPTT·BT는 연장된다.</p></div>
+</div>
+</div>
+
+</div>
 
 </div>
 </section>

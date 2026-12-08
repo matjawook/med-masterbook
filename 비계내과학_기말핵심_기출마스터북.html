@@ -1053,7 +1053,7 @@ body.sm-mode-text .main-content {
 .sm-note {
   position: absolute;
   min-width: 120px;
-  max-width: 280px;
+  resize: both; overflow: auto; width: max-content; max-width: 480px;
   background: rgba(255, 251, 235, 0.96);
   border: 1.5px solid #f59e0b;
   border-radius: 8px;
@@ -1093,7 +1093,7 @@ body.sm-mode-text .main-content {
   outline: none;
   min-height: 24px;
   word-break: break-word;
-  white-space: pre-wrap;
+  white-space: pre; min-height: 24px;
 }
 .sm-note-body:empty::before {
   content: "메모 입력...";
@@ -1244,6 +1244,28 @@ body.hdr-collapsed #hdr-collapse-fab {
 /* readability-tuning */
 .quiz-stem, .quiz-opt, .quiz-feedback { line-height: 1.72; letter-spacing: 0.004em; word-break: keep-all; }
 body { letter-spacing: 0.003em; word-break: keep-all; }
+
+.sub-tbl { width: 100%; border-collapse: collapse; margin: 0; font-size: 0.88em; }
+.sub-tbl td { border: none; border-bottom: 1px dashed var(--line-soft); padding: 4px 6px; vertical-align: top; }
+.sub-tbl tr:last-child td { border-bottom: none; }
+.sub-k { width: 28%; font-weight: 700; color: var(--accent-ink); white-space: nowrap; }
+.sub-v { color: var(--ink); }
+.has-sub-tbl { padding: 4px 6px !important; }
+.callout { margin: 10px 0; padding: 10px 14px; border-radius: 8px; border-left: 4px solid var(--accent); background: rgba(217,119,6,0.07); font-size: 0.92rem; line-height: 1.6; }
+.callout.warn { border-left-color: #b91c1c; background: rgba(185,28,28,0.06); }
+
+
+/* Subjective / Essay Answer Input Box */
+.subj-answer-wrap { margin: 10px 0 12px; }
+.subj-answer-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; font-size: 0.78rem; color: var(--muted, #6b655c); }
+.subj-answer-label { font-weight: 600; letter-spacing: -0.01em; }
+.subj-answer-clear { border: none; background: transparent; color: var(--muted, #8a8175); font-size: 0.76rem; cursor: pointer; padding: 2px 6px; border-radius: 4px; font-family: inherit; }
+.subj-answer-clear:hover { background: rgba(185, 28, 28, 0.08); color: #b91c1c; }
+.subj-answer-input { width: 100%; box-sizing: border-box; min-height: 62px; padding: 10px 12px; border: 1.5px solid var(--line, #d8d1c5); border-radius: 8px; background: var(--paper, #fffdf9); color: var(--ink, #1f1b16); font-family: inherit; font-size: 0.92rem; line-height: 1.55; resize: vertical; transition: border-color 0.15s, box-shadow 0.15s; }
+.subj-answer-input:focus { outline: none; border-color: var(--accent, #c2410c); box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.12); }
+.subj-answer-input::placeholder { color: var(--muted, #9a9286); opacity: 0.85; font-size: 0.86rem; }
+[data-theme="dark"] .subj-answer-input { background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.16); color: var(--ink, #ece7df); }
+
 </style>
 <style id="araseo-editorial-theme">
 /* === araseo.xyz Warm-Paper Neo-Editorial Swiss Terminal Override === */
@@ -2088,10 +2110,17 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 <a class="qnav-link qnav-ex" href="#quiz-summary-bar">🏆 기출 채점바</a><a class="qnav-link qnav-ex" href="#sec-g1">01. 9주차</a><a class="qnav-link qnav-ex" href="#sec-g2">02. 11주차</a><a class="qnav-link qnav-ex" href="#sec-g3">03. 12주차</a><a class="qnav-link qnav-ex" href="#sec-g4">04. 경계 (참고 문항)</a>
 </div>
 <div class="toc-drawer" id="tocDrawer">
+<div class="toc-group"><span class="toc-group-label">🧠 01. 1~4주차: 칠정(七情) · 思(사) 각론 · 七氣(칠기)·九氣(구기) · 담음·화</span><ul class="toc-list"><li><a href="#c1-qijung" onclick="toggleTocDrawer(false)">🔥 1-1. 칠정 총론 · 思傷脾(사상비) · 氣結生痰(기결생담)</a></li><li><a href="#c1-qigi-diff" onclick="toggleTocDrawer(false)">💊 1-2. 七氣(칠기)·九氣(구기) · 매핵기·경계·五志相勝(오지상승)</a></li></ul></div>
+<div class="toc-group"><span class="toc-group-label">🤢 02. 6·9주차: 기능성소화불량증(FD) — Rome IV/V · 심하비 · 뇌-장 축</span><ul class="toc-list"><li><a href="#c2-fd-core" onclick="toggleTocDrawer(false)">🔥 2-1. FD 정의 · Rome IV/V(2026) · 痞(비) vs 脹滿(창만)</a></li><li><a href="#c2-fd-tx" onclick="toggleTocDrawer(false)">💊 2-2. 傷食(상식) vs 七情(칠정·악식) ★★ · 心脾鬱結(심비울결) · 한양방 통합치료</a></li></ul></div>
+<div class="toc-group"><span class="toc-group-label">🔥 03. 10주차: 위식도역류질환(GERD) — 呑酸(탄산)·吐酸(토산) · Lyon 2.0 · P-CAB</span><ul class="toc-list"><li><a href="#c3-gerd" onclick="toggleTocDrawer(false)">🔥 3-1. 呑酸·吐酸(탄산·토산) 방향·한열 본말 · PPI 불응성 NERD · 치법</a></li></ul></div>
+<div class="toc-group"><span class="toc-group-label">💧 04. 11·12주차: 습병(濕病(습병)) — 외습/내습 · 대발한·하법 금기 · 습온</span><ul class="toc-list"><li><a href="#c4-damp" onclick="toggleTocDrawer(false)">🔥 4-1. 외습 vs 내습 · 2대 금기(痓·액상한출) · 上下分消(상하분소) · 습온</a></li></ul></div>
+<div class="toc-group"><span class="toc-group-label">🌿 05. 13주차: 평위산(平胃散(평위산)) — 胃實(위실) 조습제 · 7축 연계 · 대면강의</span><ul class="toc-list"><li><a href="#c5-pyeongwi" onclick="toggleTocDrawer(false)">🔥 5-1. 평위산 구성·식적 가미 · 4주 경계선 · 傷寒挾內傷(상한협내상)</a></li></ul></div>
+
 <div class="toc-group"><span class="toc-group-label">01. 9주차 (43문항)</span><ul class="toc-list"><li><a href="#subquiz-g1" onclick="toggleTocDrawer(false)">📝 9주차 기출 43문항</a></li></ul></div>
 <div class="toc-group"><span class="toc-group-label">02. 11주차 (9문항)</span><ul class="toc-list"><li><a href="#subquiz-g2" onclick="toggleTocDrawer(false)">📝 11주차 기출 9문항</a></li></ul></div>
 <div class="toc-group"><span class="toc-group-label">03. 12주차 (3문항)</span><ul class="toc-list"><li><a href="#subquiz-g3" onclick="toggleTocDrawer(false)">📝 12주차 기출 3문항</a></li></ul></div>
 <div class="toc-group"><span class="toc-group-label">04. 경계 (참고 문항) (21문항)</span><ul class="toc-list"><li><a href="#subquiz-g4" onclick="toggleTocDrawer(false)">📝 경계 (참고 문항) 기출 21문항</a></li></ul></div>
+<div class="toc-group"><span class="toc-group-label">05. 13주차 · 질적 평가 퀴즈 (3문항)</span><ul class="toc-list"><li><a href="#subquiz-g5" onclick="toggleTocDrawer(false)">📝 비계 질적 평가 퀴즈 3문항</a></li></ul></div>
 </div>
 </nav>
 <!-- Filter Mode Bar -->
@@ -2113,16 +2142,119 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 <div class="quiz-toolbar quiz-global-bar" id="quiz-summary-bar">
 <div class="quiz-score-box">
 <span>현재 점수</span>
-<span class="quiz-score-num" id="quizScoreBadge">0 / 76</span>
-<span id="quizSolvedBadge" style="font-size:0.86rem;opacity:0.85;">채점 완료: 0 / 76</span>
+<span class="quiz-score-num" id="quizScoreBadge">0 / 79</span>
+<span id="quizSolvedBadge" style="font-size:0.86rem;opacity:0.85;">채점 완료: 0 / 79</span>
 </div>
 <div class="quiz-toolbar-btns">
 <button class="quiz-btn primary" onclick="gradeAllQuizzes()" type="button">🎯 전체 채점하기</button>
 <button class="quiz-btn" onclick="revealAllQuizExplanations()" type="button">📖 전체 정답·해설 보기</button>
 <button class="quiz-btn" onclick="resetAllQuizzes()" type="button">🔄 전체 초기화</button>
 </div>
-<div class="quiz-jump-row"><span class="quiz-jump-label">📍 주차별 기말 기출 바로가기 (포함 55 · 경계 21 = 76문항):</span><a class="quiz-jump-pill" href="#subquiz-g1">9주차 (43) ↓</a><a class="quiz-jump-pill" href="#subquiz-g2">11주차 (9) ↓</a><a class="quiz-jump-pill" href="#subquiz-g3">12주차 (3) ↓</a><a class="quiz-jump-pill" href="#subquiz-g4">경계 (참고 문항) (21) ↓</a></div>
+<div class="quiz-jump-row"><span class="quiz-jump-label">📍 주차별 기말 기출 바로가기 (포함 58 · 경계 21 = 79문항):</span><a class="quiz-jump-pill" href="#subquiz-g1">9주차 (43) ↓</a><a class="quiz-jump-pill" href="#subquiz-g2">11주차 (9) ↓</a><a class="quiz-jump-pill" href="#subquiz-g3">12주차 (3) ↓</a><a class="quiz-jump-pill" href="#subquiz-g4">경계 (참고 문항) (21) ↓</a><a class="quiz-jump-pill" href="#subquiz-g5">13주차 질적평가 (3) ↓</a></div>
 </div>
+
+<section class="section-block" id="sec-ch1">
+<div class="section-header" onclick="toggleSection(this)"><span class="sec-num">요약 01</span><h2>1~4주차 · 칠정(七情) 총론 · 思(사) 각론 · 七氣(칠기)·九氣(구기) · 담음·화 감별</h2></div>
+<div class="section-body">
+<div class="card" data-exam="true" data-rx="true" id="c1-qijung">
+<div class="card-header"><span>1-1. 칠정(七情) 총론 · 思傷脾(사상비) · 氣結生痰(기결생담) ★★</span><div class="tag-group"><span class="tag tag-exam">1~4주차 핵심 ★★</span><span class="tag tag-rx">칠정 처방</span></div></div>
+<div class="card-body">
+<div class="table-wrap"><table class="tbl"><thead><tr><th style="width:22%;">핵심 주제</th><th style="width:78%;">정리 및 교수님 강조 포인트</th></tr></thead><tbody>
+<tr><td><strong>왜 思(사)를 비계에서<br>각론으로 다루는가?</strong></td><td>• 칠정(喜怒憂思悲恐驚(희노우사비공경)) 중 <strong>思(사) → 脾(비) 손상 (思傷脾(사상비), 思則氣結(사칙기결))</strong>.<br>• 脾(비)는 <strong>意(의)</strong>를 저장(意爲脾神也(의위비신야)): 愁憂不解則傷意(수우불해즉상의) → 중초 기기 울결 → 식욕부진·심하비·권태무력 유발.</td></tr>
+<tr><td><strong>♥ 2·3교시 관통 강령</strong></td><td><strong>「氣結生痰(기결생담)」</strong> — 1교시(칠정이 만든 산물은 약으로 치운다) → 2교시(氣鬱(기울)은 사람이 푼다: 歸脾湯(귀비탕)·심비울결) → 3교시(처방이 닿는 지점: 부위별 기통 논리) → 4교시(溫膽湯(온담탕)·담음 병증 회수).</td></tr>
+<tr><td><strong>기울과 칠정의 기병</strong></td><td>• 怒則氣上(노칙기상), 喜則氣緩(희칙기완), 悲則氣消(비칙기소), 恐則氣下(공칙기하), 驚則氣亂(경칙기란), 思則氣結(사칙기결).<br>• <strong>瘦人多是血虛(수인다시혈허)</strong> vs <strong>肥人多是痰飲(비인다시담음)</strong>.</td></tr>
+</tbody></table></div>
+</div>
+</div>
+
+<div class="card" data-rx="true" id="c1-qigi-diff">
+<div class="card-header"><span>1-2. 七氣(칠기)·九氣(구기) · 매핵기·경계정충 · 五志相勝(오지상승)</span><div class="tag-group"><span class="tag tag-rx">대표 처방</span></div></div>
+<div class="card-body">
+<div class="table-wrap"><table class="tbl"><thead><tr><th style="width:22%;">병증 · 개념</th><th style="width:78%;">병리 및 대표 처방</th></tr></thead><tbody>
+<tr><td><strong>七氣(칠기) vs 九氣(구기)</strong></td><td>• <strong>七氣(칠기)</strong>(喜怒憂思悲恐驚(희노우사비공경)) → <strong>七氣湯(칠기탕) / 分心氣飮(분심기음)</strong>.<br>• <strong>九氣(구기)</strong>(칠정 + 寒(한)·熱(열); 『소문·거통론』): 寒則氣收(한칙기수), 炅則氣泄(경칙기설).</td></tr>
+<tr><td><strong>매핵기(梅核氣(매핵기)) &amp; 경계정충</strong></td><td>• <strong>매핵기</strong>: 氣鬱(기울) + 痰(담)이 인후에 뭉쳐 뱉어도 나오지 않고 삼켜도 넘어가지 않는 증상(기질 검사 정상) → <strong>四七湯(사칠탕) · 加味四七湯(가미사칠탕)</strong>.<br>• <strong>경계·정충(驚悸(경계)·怔忡(정충))</strong>: 심비울결·담화 → <strong>歸脾湯(귀비탕) · 溫膽湯(온담탕)</strong>.</td></tr>
+<tr><td><strong>五志相勝(오지상승)</strong></td><td>오행 상극 원리 활용 정서 치료: <strong>怒勝思(노승사 · 木克土(목극토))</strong>, <strong>思勝恐(사승공 · 土克水(토극수))</strong>, <strong>恐勝喜(공승희 · 水克火(수극화))</strong>, <strong>喜勝悲(희승비 · 火克金(화극금))</strong>, <strong>悲勝怒(비승노 · 金克木(금극목))</strong>.</td></tr>
+</tbody></table></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section-block" id="sec-ch2">
+<div class="section-header" onclick="toggleSection(this)"><span class="sec-num">요약 02</span><h2>6·9주차 · 기능성소화불량증(FD) — Rome IV/V · 심하비 vs 창만 · 傷食(상식) vs 七情(칠정)</h2></div>
+<div class="section-body">
+<div class="card" data-exam="true" id="c2-fd-core">
+<div class="card-header"><span>2-1. 기능성소화불량증(FD) 정의 · Rome IV / Rome V(2026) · 痞(비) vs 脹滿(창만)</span><div class="tag-group"><span class="tag tag-exam">6·9주차 핵심 ★★</span></div></div>
+<div class="card-body">
+<div class="table-wrap"><table class="tbl"><thead><tr><th style="width:22%;">항목</th><th style="width:78%;">핵심 정리</th></tr></thead><tbody>
+<tr><td><strong>정의 &amp; 역학</strong></td><td>상부위장관 내시경 등 검사상 증상을 설명할 기질적 원인이 없는 경우(약 <strong>70%</strong>). 과거 기질-기능 이분법에서 최근 <strong>십이지장 산 청소능 감소·미세염증(호산구 침윤·CRH 분비)·장벽 손상</strong> 등 미세 기질적 변화 제시.</td></tr>
+<tr><td><strong>Rome IV vs Rome V(2026)</strong></td><td>• <strong>Rome IV</strong>: <strong>PDS</strong>(식후고통증후군 — 식후 포만감·조기 만복감) vs <strong>EPS</strong>(명치통증증후군 — 상복부 통증·작열감).<br>• <strong>Rome V(2026)</strong>: 통증 기전으로 <strong>중추 감작(Central sensitization)</strong>과 <strong>뇌-장 축(Gut-Brain axis)</strong>을 전면에 세우고 <strong>신경조절제·행동치료</strong> 강조.</td></tr>
+<tr><td><strong>痞(비) vs 脹滿(창만)</strong></td><td>• <strong>心下痞(심하비)</strong>: 病位(병위)는 명치·中脘(중완). 안으로 막혀 답답하나 배가 겉으로 불러오르거나 단단히 만져지지 않음 → <strong>半夏瀉心湯(반하사심탕 · 辛開苦降(신개고강))</strong>.<br>• <strong>脹滿(창만)</strong>: 배가 실제로 불러오고 팽만감·복수·가스 동반(비와 창만은 시간 축에서 이어질 수 있음).</td></tr>
+</tbody></table></div>
+</div>
+</div>
+
+<div class="card" data-exam="true" data-rx="true" id="c2-fd-tx">
+<div class="card-header"><span>2-2. 傷食(상식) vs 七情(칠정) 감별 · 惡食(악식) ★★ · 心脾鬱結(심비울결) · 통합 치료</span><div class="tag-group"><span class="tag tag-exam">교수님 최강조 ★★</span><span class="tag tag-rx">FD 처방</span></div></div>
+<div class="card-body">
+<div class="callout"><strong>★ 가장 중요한 감별 문진 한 줄:</strong> 맥으로는 식상과 칠정을 가를 수 없다(七情動氣(칠정동기) · 脈與飲食無二(맥여음식무이)). <strong>「傷食則必惡食(상식즉필악식)」</strong> vs <strong>「七情則雖作飽(칠정즉수작포) 亦不惡食(역불악식)」</strong> — 음식에 상하면 반드시 음식이 싫어지지만, 칠정상은 배가 불러도 음식을 싫어하지는 않는다!</div>
+<div class="table-wrap"><table class="tbl"><thead><tr><th style="width:22%;">변증 · 전략</th><th style="width:78%;">핵심 내용 및 처방</th></tr></thead><tbody>
+<tr><td><strong>칠정·뇌-장 축 병리</strong></td><td>• <strong>心脾鬱結(심비울결)</strong> · <strong>肝胃不和(간위불화)</strong> · <strong>肝脾不和(간비불화)</strong>.<br>• 장의 호산구도 CRH 분비 → 장벽 손상과 염증 악순환 → <strong>四逆散(사역산), 柴胡疏肝散(시호소간산), 逍遙散(소요산)</strong>.</td></tr>
+<tr><td><strong>한양방 약물 근거</strong></td><td>• <strong>양방</strong>: 제균치료, PPI(위산 억제 효과가 위가 아니라 <strong>십이지장</strong> 산 부하 감소 때문!), 위장관 운동촉진제, 신경조절제.<br>• <strong>한방</strong>: <strong>半夏瀉心湯(반하사심탕)</strong>(한열착잡·심하비), <strong>六君子湯(육군자탕)</strong>(비기허·위적응장애), <strong>平胃散(평위산)</strong>(습체·식상), <strong>逍遙散(소요산)</strong>(간울비허).</td></tr>
+</tbody></table></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section-block" id="sec-ch3">
+<div class="section-header" onclick="toggleSection(this)"><span class="sec-num">요약 03</span><h2>10주차 · 위식도역류질환(GERD) — 呑酸(탄산)·吐酸(토산) 방향의 병 · Lyon 2.0 · P-CAB</h2></div>
+<div class="section-body">
+<div class="card" data-exam="true" data-rx="true" id="c3-gerd">
+<div class="card-header"><span>3-1. 呑酸(탄산)·吐酸(토산) 병기 · 한열 본말 · Lyon 2.0 &amp; PPI 불응성 NERD</span><div class="tag-group"><span class="tag tag-exam">10주차 핵심</span><span class="tag tag-rx">GERD 처방</span></div></div>
+<div class="card-body">
+<div class="table-wrap"><table class="tbl"><thead><tr><th style="width:22%;">항목</th><th style="width:78%;">핵심 정리</th></tr></thead><tbody>
+<tr><td><strong>방향의 병 &amp; 한열 본말</strong></td><td>• <strong>呑酸(탄산)·吐酸(토산)</strong>: 아래로 내려가야 할 위기가 거꾸로 올라오는 <strong>방향의 병(氣逆(기역))</strong>.<br>• <strong>한열 논쟁(본말)</strong>: 丹溪(단계: 濕熱(습열) 鬱積(울적)이 本(본)) vs 東垣(동원: 寒(한)과 비위허가 表(표)·구분) — 肝鬱化火(간울화화)·痰火(담화)가 대표 병기.</td></tr>
+<tr><td><strong>진단 · 치료 스펙트럼</strong></td><td>• <strong>Lyon 2.0 합의</strong>: 내시경·보행성 pH·임피던스 검사로 확정적 GERD 진단 기준 정립.<br>• <strong>PPI 불응성 NERD</strong>(내시경 정상 비미란성 역류질환에서 불응이 미란성의 약 2배) → <strong>P-CAB</strong>(칼륨경쟁적 위산분비억제제) 활용 + 과민성/칠정/운동장애 교정 필요.</td></tr>
+<tr><td><strong>한의학 통합 치법</strong></td><td>• <strong>左金丸(좌금환)</strong>: 黃連(황련) 6 : 吳茱萸(오수유) 1 — 간화범위 탄산·토산의 대표방.<br>• <strong>半夏瀉心湯(반하사심탕)</strong>(심하비·상역), <strong>二陳湯(이진탕) / 溫膽湯(온담탕)</strong>(담화), <strong>香砂六君子湯(향사육군자탕)</strong>(비위기허 동반 시).</td></tr>
+</tbody></table></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section-block" id="sec-ch4">
+<div class="section-header" onclick="toggleSection(this)"><span class="sec-num">요약 04</span><h2>11·12주차 · 습병(濕病(습병)) — 외습 vs 내습 · 2대 금기 · 上下分消(상하분소) · 습온</h2></div>
+<div class="section-body">
+<div class="card" data-exam="true" data-rx="true" id="c4-damp">
+<div class="card-header"><span>4-1. 습병 총론·각론 — 외습 vs 내습 · 대발한/하법 금기 · 濕溫(습온) ★★</span><div class="tag-group"><span class="tag tag-exam">11·12주차 핵심 ★★</span><span class="tag tag-rx">삼초 치법</span></div></div>
+<div class="card-body">
+<div class="table-wrap"><table class="tbl"><thead><tr><th style="width:22%;">항목</th><th style="width:78%;">핵심 정리</th></tr></thead><tbody>
+<tr><td><strong>外濕(외습) vs 內濕(내습)</strong></td><td>• <strong>外濕(외습)</strong>: 장마·저지대·반지하 주거 등 환경 습기(<strong>邪由口鼻而入(사유구비이입)</strong>, 표습·관절통·날씨 따라 악화).<br>• <strong>內濕(내습)</strong>: 소주·음주·생랭과식·비운화 실조로 내부에서 발생. (임상 증례에서 외습과 내습이 <em>동시에</em> 겹치는 경우 많음).</td></tr>
+<tr><td><strong>♥ 습병 2대 치료 금기</strong></td><td>① <strong>대발한(大發汗(대발한)) 금기</strong>: <strong>「濕家大發汗(대발한)則成痓(습가대발한칙성치)」</strong> — 땀을 크게 내면 진액 손상·풍습만 남아 경련(痓(치)) 유발.<br>② <strong>하법(下法(하법)) 금기</strong>: 오치(誤治)로 <strong>額上汗出(액상한출 · 이마에 땀)</strong>·소변불리·단기 등 위험 징후 발생.</td></tr>
+<tr><td><strong>치법 · 삼초 가감 · 각기</strong></td><td>• 대원칙: <strong>上下分消(상하분소)</strong>, <strong>開鬼門(개귀문) 潔淨府(결정부 · 미한·이뇨)</strong>.<br>• 삼초 가감표: 상초 <strong>黃芩(황금)</strong> · 중초 <strong>黃連(황련)</strong> · 하초 <strong>黃柏(황백)</strong>.<br>• 각기·표실 습병: <strong>麻杏薏甘湯(마행의감탕)</strong>, <strong>薏苡仁湯(의이인탕)</strong> (의이인의 지리·산택 감각).</td></tr>
+<tr><td><strong>濕鬱火熱(습울화열) · 濕溫(습온)</strong></td><td>• 『의학정전』·『단계심법』: 氣鬱而濕滯(기울이습체) 濕滯而成熱(습체이성열) → 부종·창만·날씨 감응 통증.<br>• <strong>濕溫(습온) <code>至忽攻心便死(지홀공심변사)</code></strong>: 점점 심해지다 갑자기 심(心)을 공격하면 급사(현대 임상: 중증 심근염·패혈증 쇼크 등 치명적 합병증 경고).</td></tr>
+</tbody></table></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section-block" id="sec-ch5">
+<div class="section-header" onclick="toggleSection(this)"><span class="sec-num">요약 05</span><h2>13주차 · 평위산(平胃散(평위산)) — 胃實(위실) 조습제 · 식적 가미 · 4주 경계선 · 대면강의</h2></div>
+<div class="section-body">
+<div class="card" data-exam="true" data-rx="true" id="c5-pyeongwi">
+<div class="card-header"><span>5-1. 평위산(平胃散(평위산)) 병기·구성 · 7축 연계방 · 대면강의 핵심 ★★</span><div class="tag-group"><span class="tag tag-exam">13주차 핵심 ★★</span><span class="tag tag-rx">평위산 가감</span></div></div>
+<div class="card-body">
+<div class="table-wrap"><table class="tbl"><thead><tr><th style="width:22%;">항목</th><th style="width:78%;">핵심 정리</th></tr></thead><tbody>
+<tr><td><strong>정체 · 구성 · 식적 가미</strong></td><td>• <strong>胃實(위실)의 燥濕劑(조습제)</strong> (습체·불사음식·완복창만).<br>• 구성: <strong>蒼朮(창출 · 군약, 조습건비) · 厚朴(후박 · 행기소만) · 陳皮(진피 · 이기화습) · 甘草(감초)</strong> + 생강·대조.<br>• <strong>食積(식적)</strong> 겸유 시 반드시 <strong>山楂(산사) · 神麴(신국) · 麥芽(맥아)</strong>를 가함 (<em>평위산 자체는 조습제이므로 소식약 가미 필수</em>).</td></tr>
+<tr><td><strong>♥ 4주 경계선 &amp; 어혈 감별</strong></td><td>• 보약이 아니라 거사·조습제이므로 <strong>4주 이상 장기 복용 권고 전 내시경·기질 질환 배제 우선</strong>.<br>• <strong>어혈 감별</strong>: <strong>面黃(면황)·糞黑(분흑)</strong> — 황달/어혈과 상부위장관 출혈(흑변) 감별은 한의사의 필수 예의!</td></tr>
+<tr><td><strong>대면강의 핵심 조문</strong></td><td>• <strong>「傷寒挾內傷者(상한협내상자) 十居八九(십거팔구)」</strong> → 내상을 겸한 상한에서 기본으로 삼아 가감하는 처방이 <strong>平胃散(평위산)</strong>.<br>• <strong>三焦病治法(삼초병치법)</strong>: 대소변을 통하게 하여 濕熱(습열)을 제거하나, 인위적 이뇨 과다 시 오히려 <strong>양기 타격</strong> 주의.<br>• <strong>食積腹痛(식적복통)</strong>: 痛甚欲大便(통심욕대변) 利後痛減(이후통감) → 건강·창출·천궁·백지·향부자 등으로 溫散(온산)하고 <strong>峻利藥(준리약) 공하법 남용 금지</strong>.</td></tr>
+</tbody></table></div>
+</div>
+</div>
+</div>
+</section>
 <section class="section-block" id="sec-g1">
 <div class="section-header" onclick="toggleSection(this)"><span class="sec-num">01</span><h2>9주차 · 선별 기출 (43문항)</h2></div>
 <div class="section-body">
@@ -2136,14 +2268,14 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 <a class="exam-q-jump" href="#sec-g1">9주차 ↗</a>
 </div>
 <div class="quiz-stem">기능성 소화불량에 대한 설명으로 옳지 않은 것을 고르시오.</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_1" type="button">① 음식물 섭취 후 위 기저부가 적절히 이완되지 못하여 위 적응 장애가 일어난다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_1" type="button">② 위 적응 장애는 위주수납(胃主受納)의 문제이다.</button><button class="quiz-opt" data-idx="2" data-qid="exam_1" type="button">③ 소화불량 문제는 위장의 연동 수축 운동 문제로 간기(肝氣)의 도움이 필요하다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_1" type="button">④ 지연된 위 배출은 적절한 시간 내에 음식을 배출하지 못한 것이므로 위주강(胃主降)이 제대로 작동하지 않은 것이다.</button><button class="quiz-opt" data-idx="4" data-qid="exam_1" type="button">⑤ 미주신경의 문제로 인한 위 장애는 간기울결(肝氣鬱結), 심비울결(心脾鬱結)과 관련이 있다.</button></div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_1" type="button">① 음식물 섭취 후 위 기저부가 적절히 이완되지 못하여 위 적응 장애가 일어난다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_1" type="button">② 위 적응 장애는 위주수납(胃主受納)의 문제이다.</button><button class="quiz-opt" data-idx="2" data-qid="exam_1" type="button">③ 소화불량 문제는 위장의 연동 수축 운동 문제로 간기(肝氣)의 도움이 필요하다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_1" type="button">④ 지연된 위 배출은 적절한 시간 내에 음식을 배출하지 못한 것이므로 위주강(胃主降)이 제대로 작동하지 않은 것이다.</button><button class="quiz-opt" data-idx="4" data-qid="exam_1" type="button">⑤ 미주신경의 문제로 인한 위 장애는 간기울결(肝氣鬱結), 심비울결(心脾鬱結(심비울결))과 관련이 있다.</button></div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-grade-one" data-qid="exam_1" type="button">✅ 채점하기</button>
 <button class="quiz-btn btn-exp-one" data-qid="exam_1" type="button">📖 정답·해설</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_1" type="button">↺ 다시 풀기</button>
 </div>
 <div class="quiz-feedback" data-exp="1" id="fb-exam_1" style="display:none;">
-<p><strong>정답: 없음 (모두 옳은 설명; 출제 의도 확인 시 ③ 또는 전원 정답 가능성 — 단, 한의학·신경과학 대응 관점에서 모두 옳음)</strong> <span style="opacity:0.8;font-size:0.88em;">(9주차 p.2, p.3, p.19)</span></p><p>• 9주차 p.3, p.19에서 기능성소화불량증(FD)의 병태생리인 위 적응 장애(위주수납(胃主受納)), 위 배출 지연(위주강(胃主降)/화강(和降)), 미주신경 긴장도 저하와 칠정상(七情傷)·간기울결(肝氣鬱結)·심비울결(心脾鬱結)의 대응을 직접 다룬다.</p><p>• ① (O) 식후 위 기저부 이완 부전은 위 적응 장애를 일으켜 조기 포만감을 유발한다.<br>• ② (O) 위가 음식물을 받아들이는 기능은 위주수납(胃主受納)에 해당한다.<br>• ③ (O) 위장의 연동·소통 운동은 간(肝)의 소설(疏泄) 기능(간기(肝氣))의 조화를 필요로 한다.<br>• ④ (O) 위 배출 지연은 아래로 내려보내는 위주강(胃主降) 기능 장애에 해당한다.<br>• ⑤ (O) 9주차 p.3에서 <code>憂則氣閉塞(우칙기폐색)</code>이 미주신경 긴장도 저하와 대응하며 간기울결(肝氣鬱結)·심비울결(心脾鬱結)과 연결된다.</p>
+<p><strong>정답: 없음 (모두 옳은 설명; 출제 의도 확인 시 ③ 또는 전원 정답 가능성 — 단, 한의학·신경과학 대응 관점에서 모두 옳음)</strong> <span style="opacity:0.8;font-size:0.88em;">(9주차 p.2, p.3, p.19)</span></p><p>• 9주차 p.3, p.19에서 기능성소화불량증(FD)의 병태생리인 위 적응 장애(위주수납(胃主受納)), 위 배출 지연(위주강(胃主降)/화강(和降)), 미주신경 긴장도 저하와 칠정상(七情傷)·간기울결(肝氣鬱結)·심비울결(心脾鬱結(심비울결))의 대응을 직접 다룬다.</p><p>• ① (O) 식후 위 기저부 이완 부전은 위 적응 장애를 일으켜 조기 포만감을 유발한다.<br>• ② (O) 위가 음식물을 받아들이는 기능은 위주수납(胃主受納)에 해당한다.<br>• ③ (O) 위장의 연동·소통 운동은 간(肝)의 소설(疏泄) 기능(간기(肝氣))의 조화를 필요로 한다.<br>• ④ (O) 위 배출 지연은 아래로 내려보내는 위주강(胃主降) 기능 장애에 해당한다.<br>• ⑤ (O) 9주차 p.3에서 <code>憂則氣閉塞(우칙기폐색)</code>이 미주신경 긴장도 저하와 대응하며 간기울결(肝氣鬱結)·심비울결(心脾鬱結(심비울결))과 연결된다.</p>
 </div>
 </div><div class="quiz-card" data-qid="exam_2" data-type="short" id="quiz-exam_2">
 <div class="quiz-head">
@@ -2201,7 +2333,7 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 <button class="quiz-btn btn-reset-one" data-qid="exam_4" type="button">↺ 다시 풀기</button>
 </div>
 <div class="quiz-feedback" data-exp="1" id="fb-exam_4" style="display:none;">
-<p><strong>정답: ④</strong> <span style="opacity:0.8;font-size:0.88em;">(9주차 p.2~3, p.8)</span></p><p>• 9주차 p.2 원문 <code>皇甫謐曰 思發於脾而成於心 過節則二藏俱傷(황보밀왈 사발어비이성어심 과절칙이장구상)</code>에 근거한다. 생각(思)은 비(脾)에서 발하여 <strong>심(心)</strong>에서 완성되므로, 지나치면 <strong>심(心)과 비(脾)</strong> 두 장이 함께 상한다(심비울결(心脾鬱結)).</p><p>• ① (O) <code>思傷脾者 氣留不行 積聚中脘(적취중완) 不得飮食 腹脹滿 四肢怠惰(사상비자 기류부행 적취중완 부득음식 복창만 사지태타)</code> 원문 그대로다.<br>• ② (O) <code>氣留不行(기류부행)</code>으로 기의 순환 장애가 생긴다.<br>• ③ (O) 9주차 p.2·p.8에서 병위를 중완(中脘)으로 특정하고 복진 시 중완 부위를 확인한다.<br>• ④ (X) 생각은 비(脾)에서 발하여 <strong>심(心)</strong>에서 이루어지므로(<code>思發於脾而成於心(사발어비이성어심)</code>), 지나치면 간비(肝脾)가 아니라 심비(心脾)가 함께 상한다.<br>• ⑤ (O) <code>繫心不散(계심부산)</code>으로 심기(心氣) 역시 흩어지지 않고 머무른다.</p>
+<p><strong>정답: ④</strong> <span style="opacity:0.8;font-size:0.88em;">(9주차 p.2~3, p.8)</span></p><p>• 9주차 p.2 원문 <code>皇甫謐曰 思發於脾而成於心 過節則二藏俱傷(황보밀왈 사발어비이성어심 과절칙이장구상)</code>에 근거한다. 생각(思)은 비(脾)에서 발하여 <strong>심(心)</strong>에서 완성되므로, 지나치면 <strong>심(心)과 비(脾)</strong> 두 장이 함께 상한다(심비울결(心脾鬱結(심비울결))).</p><p>• ① (O) <code>思傷脾者 氣留不行 積聚中脘(적취중완) 不得飮食 腹脹滿 四肢怠惰(사상비자 기류부행 적취중완 부득음식 복창만 사지태타)</code> 원문 그대로다.<br>• ② (O) <code>氣留不行(기류부행)</code>으로 기의 순환 장애가 생긴다.<br>• ③ (O) 9주차 p.2·p.8에서 병위를 중완(中脘)으로 특정하고 복진 시 중완 부위를 확인한다.<br>• ④ (X) 생각은 비(脾)에서 발하여 <strong>심(心)</strong>에서 이루어지므로(<code>思發於脾而成於心(사발어비이성어심)</code>), 지나치면 간비(肝脾)가 아니라 심비(心脾)가 함께 상한다.<br>• ⑤ (O) <code>繫心不散(계심부산)</code>으로 심기(心氣) 역시 흩어지지 않고 머무른다.</p>
 </div>
 </div><div class="quiz-card" data-answer="0,3" data-max="2" data-qid="exam_5" data-type="mcq" id="quiz-exam_5">
 <div class="quiz-head">
@@ -2232,14 +2364,14 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 <a class="exam-q-jump" href="#sec-g1">9주차 ↗</a>
 </div>
 <div class="quiz-stem">오식(惡食)에 대한 설명으로 옳지 않은 것은?</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_6" type="button">① 음식상(飮食傷)으로 음식을 싫어하면 신트림을 하며 냄새나는 방귀가 나간다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_6" type="button">② 식울(食鬱)로 신트림을 하며 음식을 싫어하는 증상에는 창출(蒼朮), 향부자(香附子), 산사(山査), 신곡(神麴)을 사용한다.</button><button class="quiz-opt" data-idx="2" data-qid="exam_6" type="button">③ 음식이 가슴에 걸린 듯한 증에는 평위산(平胃散)에 백출(白朮), 산사(山査), 천궁(川芎), 창출(蒼朮)을 더 넣어 쓴다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_6" type="button">④ 생각이 많아 비장(脾臟)을 상하면 음식 생각이 없다.</button><button class="quiz-opt" data-idx="4" data-qid="exam_6" type="button">⑤ 갑자기 권력을 잃어 밥맛이 없고 정신이 나른해지는데에 소합향원(蘇合香元)을 사용한다.</button></div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_6" type="button">① 음식상(飮食傷)으로 음식을 싫어하면 신트림을 하며 냄새나는 방귀가 나간다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_6" type="button">② 식울(食鬱)로 신트림을 하며 음식을 싫어하는 증상에는 창출(蒼朮), 향부자(香附子), 산사(山査), 신곡(神麴)을 사용한다.</button><button class="quiz-opt" data-idx="2" data-qid="exam_6" type="button">③ 음식이 가슴에 걸린 듯한 증에는 평위산(平胃散(평위산))에 백출(白朮), 산사(山査), 천궁(川芎), 창출(蒼朮)을 더 넣어 쓴다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_6" type="button">④ 생각이 많아 비장(脾臟)을 상하면 음식 생각이 없다.</button><button class="quiz-opt" data-idx="4" data-qid="exam_6" type="button">⑤ 갑자기 권력을 잃어 밥맛이 없고 정신이 나른해지는데에 소합향원(蘇合香元)을 사용한다.</button></div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-grade-one" data-qid="exam_6" type="button">✅ 채점하기</button>
 <button class="quiz-btn btn-exp-one" data-qid="exam_6" type="button">📖 정답·해설</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_6" type="button">↺ 다시 풀기</button>
 </div>
 <div class="quiz-feedback" data-exp="1" id="fb-exam_6" style="display:none;">
-<p><strong>정답: ③</strong> <span style="opacity:0.8;font-size:0.88em;">(9주차 p.16 · 12주차 p.25 · 13주차 p.14)</span></p><p>• 9주차 p.16 <code>傷食之證(상식지증) ... 飽悶惡食不食 噯氣作酸 下泄臭屁(상식지증 ... 포민악식부식 애기작산 하설취비)</code>, 12주차 p.25 <code>食鬱(식울): 噫酸惡食(희산악식) ... 宜用蒼朮香附山楂子神麴(식울: 희산오식 ... 의용창출향부산사자신국)</code>에 정면으로 근거한다. 평위산(平胃散)에는 이미 창출(蒼朮)이 군약으로 들어있어 ③의 가미 약재 구성이 틀렸다.</p><p>• ① (O) 음식상 시 <code>噯氣作酸 下泄臭屁(애기작산 하설취비)</code>가 나타난다.<br>• ② (O) 12주차 p.25 식울(食鬱(식울)) 치법에 창출·향부자·산사자·신국(·침사)을 쓴다고 명시되어 있다.<br>• ③ (X) 평위산(平胃散) 자체가 창출·진피·후박·감초로 구성되므로 백출·창출 중복 가미가 부적절하다(가슴에 걸리는 담음·식적에는 이진탕·향사평위산 등을 고려).<br>• ④ (O) <code>思傷脾(사상비)</code>·<code>憂抑傷脾 不思飮食(우억상비 부사음식)</code>으로 밥 생각이 없어진다(불사식(不思食)).<br>• ⑤ (O) 탈영실정(脫營失精)으로 갑작스런 상실 후 나른하고 식욕이 없을 때 소합향원(蘇合香元)을 쓴다.</p>
+<p><strong>정답: ③</strong> <span style="opacity:0.8;font-size:0.88em;">(9주차 p.16 · 12주차 p.25 · 13주차 p.14)</span></p><p>• 9주차 p.16 <code>傷食之證(상식지증) ... 飽悶惡食不食 噯氣作酸 下泄臭屁(상식지증 ... 포민악식부식 애기작산 하설취비)</code>, 12주차 p.25 <code>食鬱(식울): 噫酸惡食(희산악식) ... 宜用蒼朮香附山楂子神麴(식울: 희산오식 ... 의용창출향부산사자신국)</code>에 정면으로 근거한다. 평위산(平胃散(평위산))에는 이미 창출(蒼朮)이 군약으로 들어있어 ③의 가미 약재 구성이 틀렸다.</p><p>• ① (O) 음식상 시 <code>噯氣作酸 下泄臭屁(애기작산 하설취비)</code>가 나타난다.<br>• ② (O) 12주차 p.25 식울(食鬱(식울)) 치법에 창출·향부자·산사자·신국(·침사)을 쓴다고 명시되어 있다.<br>• ③ (X) 평위산(平胃散(평위산)) 자체가 창출·진피·후박·감초로 구성되므로 백출·창출 중복 가미가 부적절하다(가슴에 걸리는 담음·식적에는 이진탕·향사평위산 등을 고려).<br>• ④ (O) <code>思傷脾(사상비)</code>·<code>憂抑傷脾 不思飮食(우억상비 부사음식)</code>으로 밥 생각이 없어진다(불사식(不思食)).<br>• ⑤ (O) 탈영실정(脫營失精)으로 갑작스런 상실 후 나른하고 식욕이 없을 때 소합향원(蘇合香元)을 쓴다.</p>
 </div>
 </div><div class="quiz-card" data-answer="1" data-max="1" data-qid="exam_7" data-type="mcq" id="quiz-exam_7">
 <div class="quiz-head">
@@ -2327,14 +2459,14 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 <a class="exam-q-jump" href="#sec-g1">9주차 ↗</a>
 </div>
 <div class="quiz-stem">七氣에 대한 설명으로 옳지 않은 것은?</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_11" type="button">① 기결(氣結)하면 담음(痰飲)을 형성하고 담음(痰飲)이 형성되면 기결(氣結)을 더욱 조장한다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_11" type="button">② 기결(氣結)에는 담음(痰飲)을 먼저 제거해야 한다.</button><button class="quiz-opt" data-idx="2" data-qid="exam_11" type="button">③ 담음(痰飲)을 제거하려면 가장 먼저 분도(分導)해야 한다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_11" type="button">④ 지각(枳殼), 귤홍(橘紅)은 담음(痰飲)을 제거하는데 사용된다.</button><button class="quiz-opt" data-idx="4" data-qid="exam_11" type="button">⑤ 칠기(七氣)의 주요 증상은 매핵기(梅核氣)이다.</button></div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_11" type="button">① 기결(氣結)하면 담음(痰飲)을 형성하고 담음(痰飲)이 형성되면 기결(氣結)을 더욱 조장한다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_11" type="button">② 기결(氣結)에는 담음(痰飲)을 먼저 제거해야 한다.</button><button class="quiz-opt" data-idx="2" data-qid="exam_11" type="button">③ 담음(痰飲)을 제거하려면 가장 먼저 분도(分導)해야 한다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_11" type="button">④ 지각(枳殼), 귤홍(橘紅)은 담음(痰飲)을 제거하는데 사용된다.</button><button class="quiz-opt" data-idx="4" data-qid="exam_11" type="button">⑤ 칠기(七氣)의 주요 증상은 매핵기(梅核氣(매핵기))이다.</button></div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-grade-one" data-qid="exam_11" type="button">✅ 채점하기</button>
 <button class="quiz-btn btn-exp-one" data-qid="exam_11" type="button">📖 정답·해설</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_11" type="button">↺ 다시 풀기</button>
 </div>
 <div class="quiz-feedback" data-exp="1" id="fb-exam_11" style="display:none;">
-<p><strong>정답: ②</strong> <span style="opacity:0.8;font-size:0.88em;">(9주차 p.3~4)</span></p><p>• 9주차 p.3 <code>人有七情 病生七氣 氣結則生痰 痰盛則氣愈結(인유칠정 병생칠기 기결칙생담 담성칙기유결)</code>, p.4 <code>梅核氣(매핵기)</code>, p.5 <code>治鬱之法 順氣爲先(치울지법 순기위선)</code>에 직접 근거한다. 담음을 치료할 때도 먼저 기를 순조롭게 하는 것(순기(順氣))이 우선이다.</p><p>• ① (O) 9주차 p.3 원문 그대로 기결과 담음은 서로를 조장하는 악순환을 이룬다.<br>• ② (X) 기결·기울 치료는 담음 제거보다 <strong>순기(順氣)</strong>가 먼저이다(<code>順氣爲先(순기위선)</code>).<br>• ③ (O) 담음은 먼저 순기한 뒤 나누어 배출(분도(分導))한다.<br>• ④ (O) 지각(枳殼)·귤홍(橘紅)은 이기화담(理氣化痰)하여 담음을 제거하는 약재이다.<br>• ⑤ (O) 9주차 p.4에서 칠기(七氣)가 담연과 엉겨 목에 걸리는 것이 매핵기(梅核氣)임을 강조한다.</p>
+<p><strong>정답: ②</strong> <span style="opacity:0.8;font-size:0.88em;">(9주차 p.3~4)</span></p><p>• 9주차 p.3 <code>人有七情 病生七氣 氣結則生痰 痰盛則氣愈結(인유칠정 병생칠기 기결칙생담 담성칙기유결)</code>, p.4 <code>梅核氣(매핵기)</code>, p.5 <code>治鬱之法 順氣爲先(치울지법 순기위선)</code>에 직접 근거한다. 담음을 치료할 때도 먼저 기를 순조롭게 하는 것(순기(順氣))이 우선이다.</p><p>• ① (O) 9주차 p.3 원문 그대로 기결과 담음은 서로를 조장하는 악순환을 이룬다.<br>• ② (X) 기결·기울 치료는 담음 제거보다 <strong>순기(順氣)</strong>가 먼저이다(<code>順氣爲先(순기위선)</code>).<br>• ③ (O) 담음은 먼저 순기한 뒤 나누어 배출(분도(分導))한다.<br>• ④ (O) 지각(枳殼)·귤홍(橘紅)은 이기화담(理氣化痰)하여 담음을 제거하는 약재이다.<br>• ⑤ (O) 9주차 p.4에서 칠기(七氣)가 담연과 엉겨 목에 걸리는 것이 매핵기(梅核氣(매핵기))임을 강조한다.</p>
 </div>
 </div><div class="quiz-card" data-answer="0" data-max="1" data-qid="exam_12" data-type="mcq" id="quiz-exam_12">
 <div class="quiz-head">
@@ -2384,14 +2516,14 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 <a class="exam-q-jump" href="#sec-g1">9주차 ↗</a>
 </div>
 <div class="quiz-stem">오식(惡食)에 대한 설명으로 옳지 않은 것은?</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_14" type="button">① 음식상(飮食傷)으로 음식을 싫어하면 신트림을 하며 냄새나는 방귀를 뀐다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_14" type="button">② 식울(食鬱)로 신트림을 하며 음식을 싫어하는 증상에는 창출(蒼朮), 향부자(香附子), 산사(山査), 신곡(神麴)을 사용한다.</button><button class="quiz-opt" data-idx="2" data-qid="exam_14" type="button">③ 음식이 가슴에 걸리는 증상에는 평위산(平胃散)에 백출(白朮), 산사(山査), 천궁(川芎), 창출(蒼朮)을 가하여 사용한다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_14" type="button">④ 생각이 많아 비장(脾臟)을 상하면 음식을 먹지 못하고, 배가 부르며, 피로가 생긴다.</button><button class="quiz-opt" data-idx="4" data-qid="exam_14" type="button">⑤ 갑자기 권력을 잃으면 밥맛이 없고 정신이 나른해 지는데 소합향원(蘇合香元)을 쓴다.</button></div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_14" type="button">① 음식상(飮食傷)으로 음식을 싫어하면 신트림을 하며 냄새나는 방귀를 뀐다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_14" type="button">② 식울(食鬱)로 신트림을 하며 음식을 싫어하는 증상에는 창출(蒼朮), 향부자(香附子), 산사(山査), 신곡(神麴)을 사용한다.</button><button class="quiz-opt" data-idx="2" data-qid="exam_14" type="button">③ 음식이 가슴에 걸리는 증상에는 평위산(平胃散(평위산))에 백출(白朮), 산사(山査), 천궁(川芎), 창출(蒼朮)을 가하여 사용한다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_14" type="button">④ 생각이 많아 비장(脾臟)을 상하면 음식을 먹지 못하고, 배가 부르며, 피로가 생긴다.</button><button class="quiz-opt" data-idx="4" data-qid="exam_14" type="button">⑤ 갑자기 권력을 잃으면 밥맛이 없고 정신이 나른해 지는데 소합향원(蘇合香元)을 쓴다.</button></div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-grade-one" data-qid="exam_14" type="button">✅ 채점하기</button>
 <button class="quiz-btn btn-exp-one" data-qid="exam_14" type="button">📖 정답·해설</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_14" type="button">↺ 다시 풀기</button>
 </div>
 <div class="quiz-feedback" data-exp="1" id="fb-exam_14" style="display:none;">
-<p><strong>정답: ③</strong> <span style="opacity:0.8;font-size:0.88em;">(9주차 p.16 · 12주차 p.25 · 13주차 p.14)</span></p><p>• 19학번 3-2 기말 12번과 동일 문항으로 9주차 p.16, 12주차 p.25 <code>食鬱(식울)</code>, 13주차 평위산(平胃散) 가감과 직접 일치한다.</p><p>• ① (O) <code>噯氣作酸 下泄臭屁(애기작산 하설취비)</code>가 식상증의 특징이다.<br>• ② (O) 12주차 p.25 식울 치법에 창출·향부자·산사자·신국을 사용한다.<br>• ③ (X) 평위산에 이미 창출이 포함되어 있어 백출·창출을 중복 가미하지 않는다.<br>• ④ (O) <code>思傷脾(사상비)</code> 시 식욕 저하·복창만·사지태타가 나타난다.<br>• ⑤ (O) 탈영실정(脫營失精)에 소합향원(蘇合香元)을 쓴다.</p>
+<p><strong>정답: ③</strong> <span style="opacity:0.8;font-size:0.88em;">(9주차 p.16 · 12주차 p.25 · 13주차 p.14)</span></p><p>• 19학번 3-2 기말 12번과 동일 문항으로 9주차 p.16, 12주차 p.25 <code>食鬱(식울)</code>, 13주차 평위산(平胃散(평위산)) 가감과 직접 일치한다.</p><p>• ① (O) <code>噯氣作酸 下泄臭屁(애기작산 하설취비)</code>가 식상증의 특징이다.<br>• ② (O) 12주차 p.25 식울 치법에 창출·향부자·산사자·신국을 사용한다.<br>• ③ (X) 평위산에 이미 창출이 포함되어 있어 백출·창출을 중복 가미하지 않는다.<br>• ④ (O) <code>思傷脾(사상비)</code> 시 식욕 저하·복창만·사지태타가 나타난다.<br>• ⑤ (O) 탈영실정(脫營失精)에 소합향원(蘇合香元)을 쓴다.</p>
 </div>
 </div><div class="quiz-card" data-answer="1,2" data-max="2" data-qid="exam_15" data-type="mcq" id="quiz-exam_15">
 <div class="quiz-head">
@@ -2441,14 +2573,14 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 <a class="exam-q-jump" href="#sec-g1">9주차 ↗</a>
 </div>
 <div class="quiz-stem">氣鬱에 관해서 옳은 것을 고르시오(1)</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_17" type="button">① 氣之初病其端甚微 或因七情或感六氣或因飮食 (기지초병기단심미 혹인칠정혹감륙기혹인음식)</button><button class="quiz-opt" data-idx="1" data-qid="exam_17" type="button">② 氣鬱而濕滯濕滯而成痰 熱鬱而成痰 痰滯而血不行 (기울이습체습체이성담 열울이성담 담체이혈부행)</button><button class="quiz-opt" data-idx="2" data-qid="exam_17" type="button">③ 鬱者 病結不散也. 氣鬱不散 平胃散煎水吞下(평위산전수탄하) 交感丹 (울자 병결부산야. 기울부산 평위산전수탄하 교감단)</button><button class="quiz-opt" data-idx="3" data-qid="exam_17" type="button">④ 以致津液不行 淸濁相干 自氣成積自積成積(자적성적) 氣爲之鬱或痞(혹비)或痛 (이치진액부행 청탁상간 자기성적자적성적 기위지울혹비혹통)</button><button class="quiz-opt" data-idx="4" data-qid="exam_17" type="button">⑤ 血凝氣滯 宜順氣導痰湯 痰壅氣滯 宜復元通氣散 (혈응기체 의순기도담탕 담옹기체 의복원통기산)</button></div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_17" type="button">① 氣之初病其端甚微 或因七情或感六氣或因飮食 (기지초병기단심미 혹인칠정혹감륙기혹인음식)</button><button class="quiz-opt" data-idx="1" data-qid="exam_17" type="button">② 氣鬱而濕滯濕滯而成痰 熱鬱而成痰 痰滯而血不行 (기울이습체습체이성담 열울이성담 담체이혈부행)</button><button class="quiz-opt" data-idx="2" data-qid="exam_17" type="button">③ 鬱者 病結不散也. 氣鬱不散 平胃散(평위산)煎水吞下(평위산전수탄하) 交感丹 (울자 병결부산야. 기울부산 평위산전수탄하 교감단)</button><button class="quiz-opt" data-idx="3" data-qid="exam_17" type="button">④ 以致津液不行 淸濁相干 自氣成積自積成積(자적성적) 氣爲之鬱或痞(혹비)或痛 (이치진액부행 청탁상간 자기성적자적성적 기위지울혹비혹통)</button><button class="quiz-opt" data-idx="4" data-qid="exam_17" type="button">⑤ 血凝氣滯 宜順氣導痰湯 痰壅氣滯 宜復元通氣散 (혈응기체 의순기도담탕 담옹기체 의복원통기산)</button></div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-grade-one" data-qid="exam_17" type="button">✅ 채점하기</button>
 <button class="quiz-btn btn-exp-one" data-qid="exam_17" type="button">📖 정답·해설</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_17" type="button">↺ 다시 풀기</button>
 </div>
 <div class="quiz-feedback" data-exp="1" id="fb-exam_17" style="display:none;">
-<p><strong>정답: ①</strong> <span style="opacity:0.8;font-size:0.88em;">(9주차 p.3, p.5 · 12주차 p.24)</span></p><p>• 9주차 p.3 <code>或因七情 或感六氣 或因飮食 以致津液不行 淸濁相干 自氣成積 自積成痰 氣爲之鬱 或痞(혹비)或痛(혹인칠정 혹감육기 혹인음식 이치진액부행 청탁상간 자기성적 자적성담 기위지울 혹비혹통)</code> 및 12주차 p.24 <code>鬱者 病結不散也(울자 병결부산야)</code> 원문에 직접 근거한다.</p><p>• ① (O) 기병의 시작은 매우 미세하며 칠정·육기·음식으로 인한다.<br>• ② (X) <code>氣鬱而濕滯 濕滯而成熱(기울이습체 습체이성열)</code>이지 바로 담이 되는 것이 아니다.<br>• ③ (X) 교감단(交感丹)은 평위산 전수가 아니라 향부자·복령 등으로 구성된 처방이며 <code>平胃散煎水吞下(평위산전수탄하)</code>는 해당 조문이 아니다.<br>• ④ (X) <code>自積成痰(자적성담)</code>이어야 하는데 <code>自積成積(자적성적)</code>으로 잘못 표기되었다.<br>• ⑤ (X) 처방이 서로 바뀌었다(혈응기체에는 복원통기산(復元通氣散)류, 담옹기체에는 순기도담탕(順氣導痰湯)).</p>
+<p><strong>정답: ①</strong> <span style="opacity:0.8;font-size:0.88em;">(9주차 p.3, p.5 · 12주차 p.24)</span></p><p>• 9주차 p.3 <code>或因七情 或感六氣 或因飮食 以致津液不行 淸濁相干 自氣成積 自積成痰 氣爲之鬱 或痞(혹비)或痛(혹인칠정 혹감육기 혹인음식 이치진액부행 청탁상간 자기성적 자적성담 기위지울 혹비혹통)</code> 및 12주차 p.24 <code>鬱者 病結不散也(울자 병결부산야)</code> 원문에 직접 근거한다.</p><p>• ① (O) 기병의 시작은 매우 미세하며 칠정·육기·음식으로 인한다.<br>• ② (X) <code>氣鬱而濕滯(기울이습체) 濕滯而成熱(습체이성열)</code>이지 바로 담이 되는 것이 아니다.<br>• ③ (X) 교감단(交感丹)은 평위산 전수가 아니라 향부자·복령 등으로 구성된 처방이며 <code>平胃散(평위산)煎水吞下(평위산전수탄하)</code>는 해당 조문이 아니다.<br>• ④ (X) <code>自積成痰(자적성담)</code>이어야 하는데 <code>自積成積(자적성적)</code>으로 잘못 표기되었다.<br>• ⑤ (X) 처방이 서로 바뀌었다(혈응기체에는 복원통기산(復元通氣散)류, 담옹기체에는 순기도담탕(順氣導痰湯)).</p>
 </div>
 </div><div class="quiz-card" data-answer="0,1,4" data-max="3" data-qid="exam_18" data-type="mcq" id="quiz-exam_18">
 <div class="quiz-head">
@@ -2486,7 +2618,7 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 <button class="quiz-btn btn-reset-one" data-qid="exam_19" type="button">↺ 다시 풀기</button>
 </div>
 <div class="quiz-feedback" data-exp="1" id="fb-exam_19" style="display:none;">
-<p><strong>정답: ⑤</strong> <span style="opacity:0.8;font-size:0.88em;">(9주차 p.2, p.4)</span></p><p>• 9주차 p.2 <code>思發於脾而成於心 過節則二藏俱傷(사발어비이성어심 과절칙이장구상)</code> 및 p.4 오지상승(怒勝思(노승사))과 직접 일치한다. <code>恐懼流淫而不止(공구류음이부지)</code>는 비가 아니라 <strong>신(腎)</strong> 또는 정(精)을 상한 증상(<code>恐懼而不解則傷精 精傷則骨痠痿厥 精時自下</code>)이다.</p><p>• ① (O) <code>因志而存變謂之思(인지이존변위지사)</code>이다.<br>• ② (O) 목극토(木克土)로 노(怒)가 사(思)를 이기고(<code>怒勝思</code>), 기쁨으로 맺힌 기를 풀어준다.<br>• ③ (O) 9주차 p.2 원문 그대로 옳다.<br>• ④ (O) 생각이 많으면 신(神)이 위태로워진다(<code>多思則(사즉)神殆(다사칙신태)</code>).<br>• ⑤ (X) 비(脾)를 상하면 중완이 막혀 음식 섭취가 어렵고 복창만·사지태타가 오며, <code>恐懼流淫(공구류음)</code>은 신정(腎精) 손상이다.</p>
+<p><strong>정답: ⑤</strong> <span style="opacity:0.8;font-size:0.88em;">(9주차 p.2, p.4)</span></p><p>• 9주차 p.2 <code>思發於脾而成於心 過節則二藏俱傷(사발어비이성어심 과절칙이장구상)</code> 및 p.4 오지상승(怒勝思(노승사))과 직접 일치한다. <code>恐懼流淫而不止(공구류음이부지)</code>는 비가 아니라 <strong>신(腎)</strong> 또는 정(精)을 상한 증상(<code>恐懼而不解則傷精 精傷則骨痠痿厥 精時自下</code>)이다.</p><p>• ① (O) <code>因志而存變謂之思(인지이존변위지사)</code>이다.<br>• ② (O) 목극토(木克土(목극토))로 노(怒)가 사(思)를 이기고(<code>怒勝思</code>), 기쁨으로 맺힌 기를 풀어준다.<br>• ③ (O) 9주차 p.2 원문 그대로 옳다.<br>• ④ (O) 생각이 많으면 신(神)이 위태로워진다(<code>多思則(사즉)神殆(다사칙신태)</code>).<br>• ⑤ (X) 비(脾)를 상하면 중완이 막혀 음식 섭취가 어렵고 복창만·사지태타가 오며, <code>恐懼流淫(공구류음)</code>은 신정(腎精) 손상이다.</p>
 </div>
 </div><div class="quiz-card" data-answer="1,2,3" data-max="3" data-qid="exam_20" data-type="mcq" id="quiz-exam_20">
 <div class="quiz-head">
@@ -2593,7 +2725,7 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 <a class="exam-q-jump" href="#sec-g1">9주차 ↗</a>
 </div>
 <div class="quiz-stem">七氣에 대한 설명으로 옳지 않은 것은?</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_25" type="button">① 기결(氣結)하면 담음(痰飲)을 형성하고 담음(痰飲)이 형성되면 기결(氣結)을 더욱 조장한다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_25" type="button">② 기결(氣結)에는 담음(痰飲)을 먼저 제거해야 한다.</button><button class="quiz-opt" data-idx="2" data-qid="exam_25" type="button">③ 담음(痰飲)을 제거하려면 가장 먼저 분도(分導)해야 한다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_25" type="button">④ 지각(枳殼), 귤피(橘皮)는 담음(痰飲)을 제거하는데 사용된다.</button><button class="quiz-opt" data-idx="4" data-qid="exam_25" type="button">⑤ 칠기(七氣)의 주요 증상은 매핵기(梅核氣)이다.</button></div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_25" type="button">① 기결(氣結)하면 담음(痰飲)을 형성하고 담음(痰飲)이 형성되면 기결(氣結)을 더욱 조장한다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_25" type="button">② 기결(氣結)에는 담음(痰飲)을 먼저 제거해야 한다.</button><button class="quiz-opt" data-idx="2" data-qid="exam_25" type="button">③ 담음(痰飲)을 제거하려면 가장 먼저 분도(分導)해야 한다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_25" type="button">④ 지각(枳殼), 귤피(橘皮)는 담음(痰飲)을 제거하는데 사용된다.</button><button class="quiz-opt" data-idx="4" data-qid="exam_25" type="button">⑤ 칠기(七氣)의 주요 증상은 매핵기(梅核氣(매핵기))이다.</button></div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-grade-one" data-qid="exam_25" type="button">✅ 채점하기</button>
 <button class="quiz-btn btn-exp-one" data-qid="exam_25" type="button">📖 정답·해설</button>
@@ -2650,14 +2782,14 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 <a class="exam-q-jump" href="#sec-g1">9주차 ↗</a>
 </div>
 <div class="quiz-stem">惡食에 대한 설명으로 옳지 않은 것은?</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_28" type="button">① 음식상(飮食傷)으로 음식을 싫어하면 신트림을 하며 냄새나는 방귀가 나간다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_28" type="button">② 식울(食鬱)로 신트림을 하며 음식을 싫어하는 증상에는 창출(蒼朮), 향부자(香附子), 산사(山査), 신곡(神麴)을 사용한다.</button><button class="quiz-opt" data-idx="2" data-qid="exam_28" type="button">③ 음식이 가슴에 걸린 듯한 등에는 평위산(平胃散)에 백출(白朮), 산사(山査), 천궁(川芎), 창출(蒼朮)을 더 넣어 쓴다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_28" type="button">④ 생각이 많아 비장(脾臟)을 상하면 음식 생각이 없다.</button><button class="quiz-opt" data-idx="4" data-qid="exam_28" type="button">⑤ 갑자기 권력을 잃어 밥맛이 없고 정신이 나른해지는데에 소합향원(蘇合香元)을 사용한다.</button></div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_28" type="button">① 음식상(飮食傷)으로 음식을 싫어하면 신트림을 하며 냄새나는 방귀가 나간다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_28" type="button">② 식울(食鬱)로 신트림을 하며 음식을 싫어하는 증상에는 창출(蒼朮), 향부자(香附子), 산사(山査), 신곡(神麴)을 사용한다.</button><button class="quiz-opt" data-idx="2" data-qid="exam_28" type="button">③ 음식이 가슴에 걸린 듯한 등에는 평위산(平胃散(평위산))에 백출(白朮), 산사(山査), 천궁(川芎), 창출(蒼朮)을 더 넣어 쓴다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_28" type="button">④ 생각이 많아 비장(脾臟)을 상하면 음식 생각이 없다.</button><button class="quiz-opt" data-idx="4" data-qid="exam_28" type="button">⑤ 갑자기 권력을 잃어 밥맛이 없고 정신이 나른해지는데에 소합향원(蘇合香元)을 사용한다.</button></div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-grade-one" data-qid="exam_28" type="button">✅ 채점하기</button>
 <button class="quiz-btn btn-exp-one" data-qid="exam_28" type="button">📖 정답·해설</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_28" type="button">↺ 다시 풀기</button>
 </div>
 <div class="quiz-feedback" data-exp="1" id="fb-exam_28" style="display:none;">
-<p><strong>정답: ③</strong> <span style="opacity:0.8;font-size:0.88em;">(9주차 p.16 · 12주차 p.25 · 13주차 p.14)</span></p><p>• 19학번 3-2 기말 12번, 20학번 3-1 기말 12번과 동일 문항이다.</p><p>• ①, ②, ④, ⑤ (O) 9주차 p.16·12주차 p.25와 일치한다.<br>• ③ (X) 평위산(平胃散)에 이미 창출(蒼朮)이 포함되어 있어 백출·창출 가미 설명이 틀렸다.</p>
+<p><strong>정답: ③</strong> <span style="opacity:0.8;font-size:0.88em;">(9주차 p.16 · 12주차 p.25 · 13주차 p.14)</span></p><p>• 19학번 3-2 기말 12번, 20학번 3-1 기말 12번과 동일 문항이다.</p><p>• ①, ②, ④, ⑤ (O) 9주차 p.16·12주차 p.25와 일치한다.<br>• ③ (X) 평위산(平胃散(평위산))에 이미 창출(蒼朮)이 포함되어 있어 백출·창출 가미 설명이 틀렸다.</p>
 </div>
 </div><div class="quiz-card" data-answer="4" data-max="1" data-qid="exam_29" data-type="mcq" id="quiz-exam_29">
 <div class="quiz-head">
@@ -2974,7 +3106,7 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 <button class="quiz-btn btn-reset-one" data-qid="exam_44" type="button">↺ 다시 풀기</button>
 </div>
 <div class="quiz-feedback" data-exp="1" id="fb-exam_44" style="display:none;">
-<p><strong>정답: ④</strong> <span style="opacity:0.8;font-size:0.88em;">(11주차 p.11 · 12주차 p.5 · 13주차 p.5)</span></p><p>• 11주차 p.11, 12주차 p.5, 13주차 p.5에 공통 수록된 <code>怠惰嗜臥者 脾胃有濕也 宜平胃散(태타기와자 비위유습야 의평위산)</code> 및 습병 신중(身重) 원문에 해당한다. 신체개중(身體皆重)은 족양명(足陽明)이 아니라 <strong>족태음(足太陰) 지맥병</strong>이다.</p><p>• ① (O) 간목(肝木)이 허하면 비토(脾土)가 두려워할 바가 없어져 체중(體重)이 된다.<br>• ② (O) 신수(腎水)가 허하면 비토(脾土)가 이겨 체중이 된다.<br>• ③ (O) <code>脾病者身重(비병자신중)</code> 원문 그대로다.<br>• ④ (X) 족양명(足陽明)이 아니라 <strong>족태음(足太陰)</strong>의 병에 신체개중(身體皆重)이 나타난다.<br>• ⑤ (O) 11주차 p.11·13주차 p.5에 직접 수록된 평위산(平胃散)의 대표 조문이다.</p>
+<p><strong>정답: ④</strong> <span style="opacity:0.8;font-size:0.88em;">(11주차 p.11 · 12주차 p.5 · 13주차 p.5)</span></p><p>• 11주차 p.11, 12주차 p.5, 13주차 p.5에 공통 수록된 <code>怠惰嗜臥者 脾胃有濕也 宜平胃散(태타기와자 비위유습야 의평위산)</code> 및 습병 신중(身重) 원문에 해당한다. 신체개중(身體皆重)은 족양명(足陽明)이 아니라 <strong>족태음(足太陰) 지맥병</strong>이다.</p><p>• ① (O) 간목(肝木)이 허하면 비토(脾土)가 두려워할 바가 없어져 체중(體重)이 된다.<br>• ② (O) 신수(腎水)가 허하면 비토(脾土)가 이겨 체중이 된다.<br>• ③ (O) <code>脾病者身重(비병자신중)</code> 원문 그대로다.<br>• ④ (X) 족양명(足陽明)이 아니라 <strong>족태음(足太陰)</strong>의 병에 신체개중(身體皆重)이 나타난다.<br>• ⑤ (O) 11주차 p.11·13주차 p.5에 직접 수록된 평위산(平胃散(평위산))의 대표 조문이다.</p>
 </div>
 </div><div class="quiz-card" data-answer="4" data-max="1" data-qid="exam_45" data-type="mcq" id="quiz-exam_45">
 <div class="quiz-head">
@@ -3004,8 +3136,8 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 </div>
 <a class="exam-q-jump" href="#sec-g2">11주차 ↗</a>
 </div>
-<div class="quiz-stem">濕病에 대해 옳지 않은 것은?</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_46" type="button">① 濕病은 흔히 몸이 아프다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_46" type="button">② 濕이 관절에 들어가면 온몸이 아프다.</button><button class="quiz-opt" data-idx="2" data-qid="exam_46" type="button">③ 濕으로 관절이 상하면 구부리고 펴는 게 힘들다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_46" type="button">④ 형체(形體)를 상하게 하고 그로 인해 통증이 생긴다.</button><button class="quiz-opt" data-idx="4" data-qid="exam_46" type="button">⑤ 濕과 담연(痰涎)이 합해지면 실신할 수 있다.</button></div>
+<div class="quiz-stem">濕病(습병)에 대해 옳지 않은 것은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_46" type="button">① 濕病(습병)은 흔히 몸이 아프다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_46" type="button">② 濕이 관절에 들어가면 온몸이 아프다.</button><button class="quiz-opt" data-idx="2" data-qid="exam_46" type="button">③ 濕으로 관절이 상하면 구부리고 펴는 게 힘들다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_46" type="button">④ 형체(形體)를 상하게 하고 그로 인해 통증이 생긴다.</button><button class="quiz-opt" data-idx="4" data-qid="exam_46" type="button">⑤ 濕과 담연(痰涎)이 합해지면 실신할 수 있다.</button></div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-grade-one" data-qid="exam_46" type="button">✅ 채점하기</button>
 <button class="quiz-btn btn-exp-one" data-qid="exam_46" type="button">📖 정답·해설</button>
@@ -3031,7 +3163,7 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 <button class="quiz-btn btn-reset-one" data-qid="exam_47" type="button">↺ 다시 풀기</button>
 </div>
 <div class="quiz-feedback" data-exp="1" id="fb-exam_47" style="display:none;">
-<p><strong>정답: ①, ② (또는 ①만 오답; 구루병이 아니라 <code>구루(佝僂)</code> 또는 하초/다리가 먼저 받음 <code>下先受之(하선수지)</code>)</strong> <span style="opacity:0.8;font-size:0.88em;">(11주차 p.3~4, p.8~9, p.12, p.19)</span></p><p>• 11주차 p.8~9 <code>下先受之(하선수지)</code>(외습은 아래에서 위로 올라옴), p.10 <code>生冷酒麵滯(생랭주면체)</code>, p.12 내습 주증 <code>浮腫 鼓脹(부종 고창)</code>, p.14 표 태양분 <code>구미강활탕·곽향정기산</code>, p.19 <code>微微發汗(미미발한)</code>에 근거한다. ① 지대가 낮고 안개가 많을 때 상초가 아니라 <strong>하초(다리·허리)</strong>가 먼저 받는다(<code>下先受之</code>, 단 안개·장독은 <code>從口鼻入(종구비입)</code>으로 상초 침범 → 구루병은 비타민D 결핍/구루와 다름). ② 외습이라 해도 <code>대발한(大發汗)</code>은 금기이고 <code>미발한(微發汗)</code>해야 한다.</p><p>• ① (X) <code>傷於濕者 下先受之(상어습자 하선수지)</code>로 아래부터 먼저 받는다(구루병 설명도 틀림).<br>• ② (X/주의) 습병은 크게 땀을 내면 안 되며(<code>大發汗</code> 금기), 표증에서도 <strong>미발한(微發汗)</strong>만 허용된다.<br>• ③ (O) 생랭·술·기름진 음식은 내습의 원인이다.<br>• ④ (O) 11주차 p.10·p.12에서 내습의 주증으로 부종·창만·고창을 제시한다.<br>• ⑤ (O) 11주차 p.14에서 표 태양분 습에 구미강활탕·곽향정기산을 제시한다.</p>
+<p><strong>정답: ①, ② (또는 ①만 오답; 구루병이 아니라 <code>구루(佝僂)</code> 또는 하초/다리가 먼저 받음 <code>下先受之(하선수지)</code>)</strong> <span style="opacity:0.8;font-size:0.88em;">(11주차 p.3~4, p.8~9, p.12, p.19)</span></p><p>• 11주차 p.8~9 <code>下先受之(하선수지)</code>(외습은 아래에서 위로 올라옴), p.10 <code>生冷酒麵滯(생랭주면체)</code>, p.12 내습 주증 <code>浮腫 鼓脹(부종 고창)</code>, p.14 표 태양분 <code>구미강활탕·곽향정기산</code>, p.19 <code>微微發汗(미미발한)</code>에 근거한다. ① 지대가 낮고 안개가 많을 때 상초가 아니라 <strong>하초(다리·허리)</strong>가 먼저 받는다(<code>下先受之</code>, 단 안개·장독은 <code>從口鼻入(종구비입)</code>으로 상초 침범 → 구루병은 비타민D 결핍/구루와 다름). ② 외습이라 해도 <code>대발한(大發汗(대발한))</code>은 금기이고 <code>미발한(微發汗)</code>해야 한다.</p><p>• ① (X) <code>傷於濕者 下先受之(상어습자 하선수지)</code>로 아래부터 먼저 받는다(구루병 설명도 틀림).<br>• ② (X/주의) 습병은 크게 땀을 내면 안 되며(<code>大發汗(대발한)</code> 금기), 표증에서도 <strong>미발한(微發汗)</strong>만 허용된다.<br>• ③ (O) 생랭·술·기름진 음식은 내습의 원인이다.<br>• ④ (O) 11주차 p.10·p.12에서 내습의 주증으로 부종·창만·고창을 제시한다.<br>• ⑤ (O) 11주차 p.14에서 표 태양분 습에 구미강활탕·곽향정기산을 제시한다.</p>
 </div>
 </div><div class="quiz-card" data-answer="1" data-max="1" data-qid="exam_48" data-type="mcq" id="quiz-exam_48">
 <div class="quiz-head">
@@ -3062,14 +3194,14 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 <a class="exam-q-jump" href="#sec-g2">11주차 ↗</a>
 </div>
 <div class="quiz-stem">습(濕)의 발생과 관련된 설명으로 옳지 않은 것은?</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_49" type="button">① 화열(火熱)은 습(濕)을 생한다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_49" type="button">② 습병(濕病)은 열(熱)로부터 생기며, 열(熱)이 많으면 치료하기 쉽다.</button><button class="quiz-opt" data-idx="2" data-qid="exam_49" type="button">③ 청조탕(淸燥湯)은 폐금(肺金)이 습열(濕熱)의 사기를 받아 한수(寒水)가 작용할 근원이 끊어져 위궐(痿厥)이 발생할 때 사용한다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_49" type="button">④ 습(濕)이 안에서 생기면 대소변을 통하게 해줘야 한다.</button></div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_49" type="button">① 화열(火熱)은 습(濕)을 생한다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_49" type="button">② 습병(濕病(습병))은 열(熱)로부터 생기며, 열(熱)이 많으면 치료하기 쉽다.</button><button class="quiz-opt" data-idx="2" data-qid="exam_49" type="button">③ 청조탕(淸燥湯)은 폐금(肺金)이 습열(濕熱)의 사기를 받아 한수(寒水)가 작용할 근원이 끊어져 위궐(痿厥)이 발생할 때 사용한다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_49" type="button">④ 습(濕)이 안에서 생기면 대소변을 통하게 해줘야 한다.</button></div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-grade-one" data-qid="exam_49" type="button">✅ 채점하기</button>
 <button class="quiz-btn btn-exp-one" data-qid="exam_49" type="button">📖 정답·해설</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_49" type="button">↺ 다시 풀기</button>
 </div>
 <div class="quiz-feedback" data-exp="1" id="fb-exam_49" style="display:none;">
-<p><strong>정답: ②</strong> <span style="opacity:0.8;font-size:0.88em;">(11주차 p.12, p.15 · 12주차 p.32, p.35)</span></p><p>• 11주차 p.12 <code>濕病本不自生 因於火熱怫鬱 水液不能宣通 停滯而生水濕也(습병본부자생 인어화열불울 수액부능선통 정체이생수습야)</code> 및 12주차 p.32·p.35 청조탕(淸燥湯) 원문에 근거한다. 습병은 열(화열)로부터 생기지만, <strong>열이 많으면(또는 습열이 성하면) 치료하기 어렵다</strong>(원문: 습이 열을 만나 훈증되면 난치이며, 열이 적으면 치료하기 쉬움).</p><p>• ① (O) <code>火熱生濕(화열생습)</code>으로 화열이 물길을 막아 습이 생긴다.<br>• ② (X) 습열은 끈적하고 얽혀 있어 열이 많을수록 치료가 어렵다.<br>• ③ (O) 12주차 p.32·p.35에서 청조탕(淸燥湯)이 습열이 폐금을 상해 위궐이 온 데 쓴다고 명시한다.<br>• ④ (O) 11주차 p.12 <code>治宜通利二便(치의통리이변)</code>으로 내습은 대소변을 통리한다.</p>
+<p><strong>정답: ②</strong> <span style="opacity:0.8;font-size:0.88em;">(11주차 p.12, p.15 · 12주차 p.32, p.35)</span></p><p>• 11주차 p.12 <code>濕病(습병)本不自生 因於火熱怫鬱 水液不能宣通 停滯而生水濕也(습병본부자생 인어화열불울 수액부능선통 정체이생수습야)</code> 및 12주차 p.32·p.35 청조탕(淸燥湯) 원문에 근거한다. 습병은 열(화열)로부터 생기지만, <strong>열이 많으면(또는 습열이 성하면) 치료하기 어렵다</strong>(원문: 습이 열을 만나 훈증되면 난치이며, 열이 적으면 치료하기 쉬움).</p><p>• ① (O) <code>火熱生濕(화열생습)</code>으로 화열이 물길을 막아 습이 생긴다.<br>• ② (X) 습열은 끈적하고 얽혀 있어 열이 많을수록 치료가 어렵다.<br>• ③ (O) 12주차 p.32·p.35에서 청조탕(淸燥湯)이 습열이 폐금을 상해 위궐이 온 데 쓴다고 명시한다.<br>• ④ (O) 11주차 p.12 <code>治宜通利二便(치의통리이변)</code>으로 내습은 대소변을 통리한다.</p>
 </div>
 </div><div class="quiz-card" data-answer="1,2,3,4" data-max="4" data-qid="exam_50" data-type="mcq" id="quiz-exam_50">
 <div class="quiz-head">
@@ -3118,15 +3250,15 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 </div>
 <a class="exam-q-jump" href="#sec-g2">11주차 ↗</a>
 </div>
-<div class="quiz-stem">濕病의 치료에 대한 설명으로 옳지 않은 것은?</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_52" type="button">① 약간 땀을 내고 소변을 잘 나가게 한다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_52" type="button">② 痰飲 치료에 順氣가 먼저이고, 그 다음 나누어 보내야 한다. (+ 다른 복기: 益脾順氣한다)</button><button class="quiz-opt" data-idx="2" data-qid="exam_52" type="button">③ 습(濕)이 中, 下焦에 있으면 소변을 잘 나가게 한다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_52" type="button">④ 七情氣滯로 대소변이 막힌 증상에는 七氣湯을 쓴다. (+ 다른 복기: 습이 上焦에 있으면 약간 땀을 낸다)</button><button class="quiz-opt" data-idx="4" data-qid="exam_52" type="button">⑤ 下焦濕病에는 저령(猪苓) 복령(茯苓) 택사(澤瀉)를 더 넣는다.</button></div>
+<div class="quiz-stem">濕病(습병)의 치료에 대한 설명으로 옳지 않은 것은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_52" type="button">① 약간 땀을 내고 소변을 잘 나가게 한다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_52" type="button">② 痰飲 치료에 順氣가 먼저이고, 그 다음 나누어 보내야 한다. (+ 다른 복기: 益脾順氣한다)</button><button class="quiz-opt" data-idx="2" data-qid="exam_52" type="button">③ 습(濕)이 中, 下焦에 있으면 소변을 잘 나가게 한다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_52" type="button">④ 七情氣滯로 대소변이 막힌 증상에는 七氣湯을 쓴다. (+ 다른 복기: 습이 上焦에 있으면 약간 땀을 낸다)</button><button class="quiz-opt" data-idx="4" data-qid="exam_52" type="button">⑤ 下焦濕病(습병)에는 저령(猪苓) 복령(茯苓) 택사(澤瀉)를 더 넣는다.</button></div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-grade-one" data-qid="exam_52" type="button">✅ 채점하기</button>
 <button class="quiz-btn btn-exp-one" data-qid="exam_52" type="button">📖 정답·해설</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_52" type="button">↺ 다시 풀기</button>
 </div>
 <div class="quiz-feedback" data-exp="1" id="fb-exam_52" style="display:none;">
-<p><strong>정답: ⑤</strong> <span style="opacity:0.8;font-size:0.88em;">(11주차 p.18~20 · 12주차 p.1~3)</span></p><p>• 11주차 p.18 치법 지도표에 정확히 나온다:<br>• 상초(上焦): 미발한(微發汗) — 가감: 강활·천궁·창출<br>• 중초(中焦): 익비순기(益脾順氣) — 가감: <strong>저령·복령·택사</strong><br>• 하초(下焦): 이소변(利小便) — 가감: <strong>방기·목통·활석</strong><br>  따라서 저령·복령·택사는 하초가 아니라 <strong>중초(中焦)</strong> 가감 약재이다!</p><p>• ① (O) 상하분소(上下分消) 원칙으로 위는 미발한, 아래는 이소변한다.<br>• ② (O) 근본은 익비순기(益脾順氣)이며, 담음 치료 역시 순기 후 분도한다.<br>• ③ (O) 11주차 p.21 <code>利小便(이소변)은 중·하초습의 원칙</code>이다.<br>• ④ (O) 칠정기체 대소변 불통에 칠기탕을 쓰며, 상초 습에는 미발한한다.<br>• ⑤ (X) 저령·복령·택사는 <strong>중초(中焦)</strong> 가감 약재이며, 하초습병에는 <strong>방기(防己)·목통(木通)·활석(滑石)</strong>을 더 넣는다.</p>
+<p><strong>정답: ⑤</strong> <span style="opacity:0.8;font-size:0.88em;">(11주차 p.18~20 · 12주차 p.1~3)</span></p><p>• 11주차 p.18 치법 지도표에 정확히 나온다:<br>• 상초(上焦): 미발한(微發汗) — 가감: 강활·천궁·창출<br>• 중초(中焦): 익비순기(益脾順氣) — 가감: <strong>저령·복령·택사</strong><br>• 하초(下焦): 이소변(利小便) — 가감: <strong>방기·목통·활석</strong><br>  따라서 저령·복령·택사는 하초가 아니라 <strong>중초(中焦)</strong> 가감 약재이다!</p><p>• ① (O) 상하분소(上下分消(상하분소)) 원칙으로 위는 미발한, 아래는 이소변한다.<br>• ② (O) 근본은 익비순기(益脾順氣)이며, 담음 치료 역시 순기 후 분도한다.<br>• ③ (O) 11주차 p.21 <code>利小便(이소변)은 중·하초습의 원칙</code>이다.<br>• ④ (O) 칠정기체 대소변 불통에 칠기탕을 쓰며, 상초 습에는 미발한한다.<br>• ⑤ (X) 저령·복령·택사는 <strong>중초(中焦)</strong> 가감 약재이며, 하초습병에는 <strong>방기(防己)·목통(木通)·활석(滑石)</strong>을 더 넣는다.</p>
 </div>
 </div></div></div>
 </div>
@@ -3144,7 +3276,7 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 <a class="exam-q-jump" href="#sec-g3">12주차 ↗</a>
 </div>
 <div class="quiz-stem">흉비(胸痞)의 원인으로 옳지 않은 것을 고르시오.</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_53" type="button">① 태음습토(太陰濕土)의 옹색으로 인해 발생한다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_53" type="button">② 영혈(營血)에 열사(熱邪)가 침입하면 발생한다.</button><button class="quiz-opt" data-idx="2" data-qid="exam_53" type="button">③ 상한(傷寒)에 하법(下法)을 이르게 시행하면 발생한다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_53" type="button">④ 주적잡병(酒積雜病)에 설사를 많이 하면 발생한다.</button><button class="quiz-opt" data-idx="4" data-qid="exam_53" type="button">⑤ 흉비(胸痞)가 오래되면 창만(脹滿)이 발생한다.</button></div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_53" type="button">① 태음습토(太陰濕土)의 옹색으로 인해 발생한다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_53" type="button">② 영혈(營血)에 열사(熱邪)가 침입하면 발생한다.</button><button class="quiz-opt" data-idx="2" data-qid="exam_53" type="button">③ 상한(傷寒)에 하법(下法(하법))을 이르게 시행하면 발생한다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_53" type="button">④ 주적잡병(酒積雜病)에 설사를 많이 하면 발생한다.</button><button class="quiz-opt" data-idx="4" data-qid="exam_53" type="button">⑤ 흉비(胸痞)가 오래되면 창만(脹滿)이 발생한다.</button></div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-grade-one" data-qid="exam_53" type="button">✅ 채점하기</button>
 <button class="quiz-btn btn-exp-one" data-qid="exam_53" type="button">📖 정답·해설</button>
@@ -3162,7 +3294,7 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 </div>
 <a class="exam-q-jump" href="#sec-g3">12주차 ↗</a>
 </div>
-<div class="quiz-stem">주적잡병(酒積雜病)에 下法을 사용했을 때 생길 수 있는 병증은?<div style="margin-top:8px;padding:8px 10px;background:var(--surface-alt);border-radius:6px;border:1px solid var(--border);">주관식 (선지 없음)</div></div>
+<div class="quiz-stem">주적잡병(酒積雜病)에 下法(하법)을 사용했을 때 생길 수 있는 병증은?<div style="margin-top:8px;padding:8px 10px;background:var(--surface-alt);border-radius:6px;border:1px solid var(--border);">주관식 (선지 없음)</div></div>
 
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_54" type="button">📖 모범답안·해설</button>
@@ -3209,14 +3341,14 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 <a class="exam-q-jump" href="#sec-g4">경계 (참고 문항) ↗</a>
 </div>
 <div class="quiz-stem">음식상(飮食傷)에 대한 설명으로 옳지 않은 것을 고르시오.</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_56" type="button">① 음식에 상하면 반드시 음식을 싫어한다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_56" type="button">② 음식을 먹을 때 가슴에서 걸리는 증상이 생기면 습병(濕病)이다.</button><button class="quiz-opt" data-idx="2" data-qid="exam_56" type="button">③ 음식에 상하면 두통(頭痛) 신열(身熱)이 나타난다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_56" type="button">④ 음식상(飮食傷)과 상한증(傷寒證)의 차이는 기침의 유무이다.</button><button class="quiz-opt" data-idx="4" data-qid="exam_56" type="button">⑤ 소화불량증의 기질적 원인에는 식도염, 위궤양, 십이지장 궤양, 담도폐색 등이 있다.</button></div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_56" type="button">① 음식에 상하면 반드시 음식을 싫어한다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_56" type="button">② 음식을 먹을 때 가슴에서 걸리는 증상이 생기면 습병(濕病(습병))이다.</button><button class="quiz-opt" data-idx="2" data-qid="exam_56" type="button">③ 음식에 상하면 두통(頭痛) 신열(身熱)이 나타난다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_56" type="button">④ 음식상(飮食傷)과 상한증(傷寒證)의 차이는 기침의 유무이다.</button><button class="quiz-opt" data-idx="4" data-qid="exam_56" type="button">⑤ 소화불량증의 기질적 원인에는 식도염, 위궤양, 십이지장 궤양, 담도폐색 등이 있다.</button></div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-grade-one" data-qid="exam_56" type="button">✅ 채점하기</button>
 <button class="quiz-btn btn-exp-one" data-qid="exam_56" type="button">📖 정답·해설</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_56" type="button">↺ 다시 풀기</button>
 </div>
 <div class="quiz-feedback" data-exp="1" id="fb-exam_56" style="display:none;">
-<p><strong>정답: ④</strong> <span style="opacity:0.8;font-size:0.88em;">(9주차 p.2, p.16 · 13주차 p.12)</span></p><p>• 9주차 p.2·p.16에서 <code>傷食則惡食(상식칙악식)</code>이라 하여 음식상(飮食傷)의 핵심 감별 소견으로 오식(惡食)을 제시하고 있으며, 13주차 p.12에서도 경고 증상 및 기질적 질환 감별을 다룬다. 다만 ④의 음식상(飮食傷)과 상한증(傷寒證)의 감별점(기침 유무가 아니라 오한·발열의 성질, 맥상, 오식(惡食) 여부, 수족심열(手足心熱) vs 수족배열(手足背熱) 등)은 3-1 음식상 총론 범위와 겹쳐 경계 문항으로 분류한다.</p><p>• ① (O) 음식상(飮食傷)은 음식을 싫어하는 오식(惡食)이 특징이다(<code>傷食則惡食(상식칙악식)</code>).<br>• ② (O) 음식을 먹을 때 가슴에서 걸리는 듯한 증상은 담음(痰飲)·습병(濕病)과 관련된다.<br>• ③ (O) 음식상(飮食傷)도 삼초(三焦)가 막혀 두통(頭痛)·신열(身熱)이 나타나 상한(傷寒)과 유사할 수 있다.<br>• ④ (X) 음식상(飮食傷)과 상한(傷寒)의 차이는 기침 유무가 아니라 오식(惡食) 여부, 신통(身痛) 유무, 맥상(기구맥(氣口脈) vs 인영맥(人迎脈)), 손바닥 열 vs 손등 열 등으로 감별한다.<br>• ⑤ (O) 식도염, 위·십이지장 궤양, 담도폐색 등은 기질적 소화불량의 주요 원인이다.</p>
+<p><strong>정답: ④</strong> <span style="opacity:0.8;font-size:0.88em;">(9주차 p.2, p.16 · 13주차 p.12)</span></p><p>• 9주차 p.2·p.16에서 <code>傷食則惡食(상식칙악식)</code>이라 하여 음식상(飮食傷)의 핵심 감별 소견으로 오식(惡食)을 제시하고 있으며, 13주차 p.12에서도 경고 증상 및 기질적 질환 감별을 다룬다. 다만 ④의 음식상(飮食傷)과 상한증(傷寒證)의 감별점(기침 유무가 아니라 오한·발열의 성질, 맥상, 오식(惡食) 여부, 수족심열(手足心熱) vs 수족배열(手足背熱) 등)은 3-1 음식상 총론 범위와 겹쳐 경계 문항으로 분류한다.</p><p>• ① (O) 음식상(飮食傷)은 음식을 싫어하는 오식(惡食)이 특징이다(<code>傷食則惡食(상식칙악식)</code>).<br>• ② (O) 음식을 먹을 때 가슴에서 걸리는 듯한 증상은 담음(痰飲)·습병(濕病(습병))과 관련된다.<br>• ③ (O) 음식상(飮食傷)도 삼초(三焦)가 막혀 두통(頭痛)·신열(身熱)이 나타나 상한(傷寒)과 유사할 수 있다.<br>• ④ (X) 음식상(飮食傷)과 상한(傷寒)의 차이는 기침 유무가 아니라 오식(惡食) 여부, 신통(身痛) 유무, 맥상(기구맥(氣口脈) vs 인영맥(人迎脈)), 손바닥 열 vs 손등 열 등으로 감별한다.<br>• ⑤ (O) 식도염, 위·십이지장 궤양, 담도폐색 등은 기질적 소화불량의 주요 원인이다.</p>
 </div>
 </div><div class="quiz-card" data-answer="0" data-max="1" data-qid="exam_57" data-type="mcq" id="quiz-exam_57">
 <div class="quiz-head">
@@ -3539,7 +3671,7 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 <button class="quiz-btn btn-reset-one" data-qid="exam_73" type="button">↺ 다시 풀기</button>
 </div>
 <div class="quiz-feedback" data-exp="1" id="fb-exam_73" style="display:none;">
-<p><strong>정답: ③ (참고: 20학번 3-2 기말 15번에서는 비(脾)가 선지에 있었으나, 본 문항에는 비(脾)가 없고 심(心)이 있어 심(心)을 정답으로 선택)</strong> <span style="opacity:0.8;font-size:0.88em;">(9주차 p.2~3)</span></p><p>• 9주차 p.2~3에서 사려과도(思慮過度)는 비(脾)에서 발하여 <strong>심(心)</strong>에서 이루어지며 심비울결(心脾鬱結)을 일으킨다고 설명한다. 다만 <code>思結不睡(사결불수)</code> 원문 자체는 구 3-2 신문 내용이어서 경계로 분류한다.</p><p>• ③ (O) 선지 중 비(脾)가 없으므로 사려가 이루어지고 혈을 주관하는 <strong>심(心)</strong>이 정답이 된다.<br>• ①, ②, ④, ⑤ (X) 사결불수의 직접 원문 장부가 아니다.</p>
+<p><strong>정답: ③ (참고: 20학번 3-2 기말 15번에서는 비(脾)가 선지에 있었으나, 본 문항에는 비(脾)가 없고 심(心)이 있어 심(心)을 정답으로 선택)</strong> <span style="opacity:0.8;font-size:0.88em;">(9주차 p.2~3)</span></p><p>• 9주차 p.2~3에서 사려과도(思慮過度)는 비(脾)에서 발하여 <strong>심(心)</strong>에서 이루어지며 심비울결(心脾鬱結(심비울결))을 일으킨다고 설명한다. 다만 <code>思結不睡(사결불수)</code> 원문 자체는 구 3-2 신문 내용이어서 경계로 분류한다.</p><p>• ③ (O) 선지 중 비(脾)가 없으므로 사려가 이루어지고 혈을 주관하는 <strong>심(心)</strong>이 정답이 된다.<br>• ①, ②, ④, ⑤ (X) 사결불수의 직접 원문 장부가 아니다.</p>
 </div>
 </div><div class="quiz-card" data-qid="exam_74" data-type="short" id="quiz-exam_74">
 <div class="quiz-head">
@@ -3603,6 +3735,40 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 <p><strong>정답: 기실(氣實)·습열(濕熱) 또는 위중 식적(食積)·숙식(宿食) 정체로 인한 실증 애기(噫氣) (<code>氣實噫者 食罷噫轉腐氣 甚則物亦噫 乃濕熱所致(기실희자 식파희전부기 심칙물역희 내습열소치)</code>).</strong> <span style="opacity:0.8;font-size:0.88em;">(10주차 p.20~21 · 13주차 p.18)</span></p><p>• 10주차 p.20~21 애기(噫氣)의 실증(소도)·허증(보중) 감별 및 13주차 p.18 <code>噫氣如敗卵(희기여패란)</code>과 직접 연결되며, 3-1 성음문 조문과 겹쳐 경계로 분류한다.</p><p>• 핵심 채점 포인트: 실증 애기(氣實噫(기실희)), 음식물 정체(식적(食積)) 및 습열(濕熱) 소치.</p>
 </div>
 </div></div></div>
+</div>
+</section>
+
+<section class="section-block" id="sec-g5">
+<div class="section-header" onclick="toggleSection(this)"><span class="sec-num">05</span><h2>13주차 · 비계 질적 평가 퀴즈 (3문항)</h2></div>
+<div class="section-body">
+<div class="card chapter-quiz-card" data-exam="true" id="subquiz-g5"><div class="card-header"><span>📝 13주차 비계 질적 평가 퀴즈 (3문항)</span><div class="tag-group"><span class="tag tag-exam">13주차 질적평가</span></div></div>
+<div class="card-body">
+
+<div class="quiz-card" data-answer="3" data-max="1" data-qid="exam_77" data-type="mcq" id="quiz-exam_77">
+<div class="quiz-head"><div class="quiz-badges"><span class="exam-q-badge">13주차 질적평가 1번</span><span class="quiz-type-badge">객관식</span><span class="quiz-status-pill" id="status-exam_77">미채점</span></div><a class="exam-q-jump" href="#c5-pyeongwi">5-1. 평위산 ↗</a></div>
+<div class="quiz-stem">內傷(내상)에 대한 조문으로, 「傷寒挾內傷者十居八九(상한협내상자십거팔구)」일 때 기본으로 삼아 가감하는 처방은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_77" type="button">① 麻黃湯(마황탕)</button><button class="quiz-opt" data-idx="1" data-qid="exam_77" type="button">② 桂枝湯(계지탕)</button><button class="quiz-opt" data-idx="2" data-qid="exam_77" type="button">③ 補中益氣湯(보중익기탕)</button><button class="quiz-opt" data-idx="3" data-qid="exam_77" type="button">④ 平胃散(평위산)</button><button class="quiz-opt" data-idx="4" data-qid="exam_77" type="button">⑤ 十全大補湯(십전대보탕)</button></div>
+<div class="quiz-actions"><button class="quiz-btn primary" onclick="gradeQuiz('exam_77')" type="button">✓ 채점하기</button><button class="quiz-btn" onclick="revealQuiz('exam_77')" type="button">📖 정답·해설</button><button class="quiz-btn" onclick="resetQuiz('exam_77')" type="button">↺ 다시 풀기</button></div>
+<div class="quiz-feedback" id="fb-exam_77"><p><strong>정답: ④ 平胃散(평위산)</strong><br>• 상한에 내상을 겸한 경우(열 중 여덟아홉) 기본으로 삼아 가감하는 대표 처방은 平胃散(평위산)이다.</p></div>
+</div>
+
+<div class="quiz-card" data-answer="4" data-max="1" data-qid="exam_78" data-type="mcq" id="quiz-exam_78">
+<div class="quiz-head"><div class="quiz-badges"><span class="exam-q-badge">13주차 질적평가 2번</span><span class="quiz-type-badge">객관식</span><span class="quiz-status-pill" id="status-exam_78">미채점</span></div><a class="exam-q-jump" href="#c5-pyeongwi">5-1. 삼초병치법 ↗</a></div>
+<div class="quiz-stem">三焦病治法(삼초병치법)에 대한 설명으로 옳지 않은 것은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_78" type="button">① 三焦者(삼초자) 決瀆之官(결독지관) 水道出焉(수도출언)</button><button class="quiz-opt" data-idx="1" data-qid="exam_78" type="button">② 삼초에 병이 있으면 대소변을 통하게 한다</button><button class="quiz-opt" data-idx="2" data-qid="exam_78" type="button">③ 통리대소변으로 없애려는 사기는 주로 濕熱(습열)이다</button><button class="quiz-opt" data-idx="3" data-qid="exam_78" type="button">④ 삼초에 사기가 들면 대소변불리 증상이 있어야 한다</button><button class="quiz-opt" data-idx="4" data-qid="exam_78" type="button">⑤ 이뇨를 많이 시킬수록 양기가 보충된다</button></div>
+<div class="quiz-actions"><button class="quiz-btn primary" onclick="gradeQuiz('exam_78')" type="button">✓ 채점하기</button><button class="quiz-btn" onclick="revealQuiz('exam_78')" type="button">📖 정답·해설</button><button class="quiz-btn" onclick="resetQuiz('exam_78')" type="button">↺ 다시 풀기</button></div>
+<div class="quiz-feedback" id="fb-exam_78"><p><strong>정답: ⑤ 이뇨를 많이 시킬수록 양기가 보충된다</strong><br>• 인위적으로 이뇨시켜 소변량이 과도하게 많아지면 오히려 양기가 타격을 받는다.</p></div>
+</div>
+
+<div class="quiz-card" data-answer="2" data-max="1" data-qid="exam_79" data-type="mcq" id="quiz-exam_79">
+<div class="quiz-head"><div class="quiz-badges"><span class="exam-q-badge">13주차 질적평가 3번</span><span class="quiz-type-badge">객관식</span><span class="quiz-status-pill" id="status-exam_79">미채점</span></div><a class="exam-q-jump" href="#c5-pyeongwi">5-1. 식적복통 ↗</a></div>
+<div class="quiz-stem">食積腹痛(식적복통)에 대한 설명으로 옳지 않은 것은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_79" type="button">① 사기를 寒邪(한사)로 보고 溫散(온산)한다</button><button class="quiz-opt" data-idx="1" data-qid="exam_79" type="button">② 痛甚欲大便(통심욕대변) 利後痛減者(이후통감자) 是食積也(시식적야)</button><button class="quiz-opt" data-idx="2" data-qid="exam_79" type="button">③ 峻利藥(준리약)으로 공하는 것을 주된 치법으로 삼는다</button><button class="quiz-opt" data-idx="3" data-qid="exam_79" type="button">④ 건강, 창출, 천궁, 백지, 향부자 같은 약을 쓴다</button><button class="quiz-opt" data-idx="4" data-qid="exam_79" type="button">⑤ 식적이 흉격에 막혀 있으면 吐法(토법)을 쓸 수 있다</button></div>
+<div class="quiz-actions"><button class="quiz-btn primary" onclick="gradeQuiz('exam_79')" type="button">✓ 채점하기</button><button class="quiz-btn" onclick="revealQuiz('exam_79')" type="button">📖 정답·해설</button><button class="quiz-btn" onclick="resetQuiz('exam_79')" type="button">↺ 다시 풀기</button></div>
+<div class="quiz-feedback" id="fb-exam_79"><p><strong>정답: ③ 峻利藥(준리약)으로 공하는 것을 주된 치법으로 삼는다</strong><br>• 溫散(온산)을 위해 건강·창출·천궁·백지·향부자·생강즙을 쓰며, 공하법(준리약)을 함부로 사용하지 말라고 하였다.</p></div>
+</div>
+
+</div></div>
 </div>
 </section>
 </main>
@@ -4262,11 +4428,11 @@ const FIG_DATA = {};
 
     const body = document.createElement("div");
     body.className = "sm-note-body";
-    body.contentEditable = "true";
+    body.contentEditable = "true"; body.setAttribute("spellcheck", "false");
     body.style.color = nt.color || "#dc2626";
-    body.textContent = nt.text || "";
+    body.innerText = nt.text || "";
     body.addEventListener("input", () => {
-      nt.text = body.textContent;
+      nt.text = body.innerText;
       saveState();
     });
 
@@ -4667,5 +4833,111 @@ const FIG_DATA = {};
   }
 })();
 </script>
+
+<script>
+(function () {
+  var SUBJ_KEY = "study_markup_v1_spleen_subj_ans";
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(SUBJ_KEY) || "{}") || {}; } catch (e) { saved = {}; }
+  function persist() {
+    try { localStorage.setItem(SUBJ_KEY, JSON.stringify(saved)); } catch (e) {}
+  }
+  function autoSize(ta) {
+    ta.style.height = "auto";
+    ta.style.height = Math.max(62, ta.scrollHeight) + "px";
+  }
+  var cards = document.querySelectorAll('.quiz-card[data-type="short"], .quiz-card[data-type="essay"]');
+  if (!cards.length) return;
+  cards.forEach(function (card) {
+    if (card.querySelector(".subj-answer-wrap")) return;
+    var qid = card.getAttribute("data-qid") || card.id || "";
+    var actions = card.querySelector(".quiz-actions");
+    if (!actions) return;
+
+    var wrap = document.createElement("div");
+    wrap.className = "subj-answer-wrap";
+
+    var bar = document.createElement("div");
+    bar.className = "subj-answer-bar";
+    var lbl = document.createElement("span");
+    lbl.className = "subj-answer-label";
+    lbl.textContent = "✏️ 내 답안 작성 (자동 저장)";
+    var clr = document.createElement("button");
+    clr.type = "button";
+    clr.className = "subj-answer-clear";
+    clr.textContent = "✕ 지우기";
+    bar.appendChild(lbl);
+    bar.appendChild(clr);
+
+    var ta = document.createElement("textarea");
+    ta.className = "subj-answer-input";
+    ta.setAttribute("spellcheck", "false");
+    ta.setAttribute("rows", "2");
+    ta.setAttribute("placeholder", "모범답안을 보기 전에 핵심 키워드나 답안을 직접 적어보세요...");
+    if (qid && saved[qid]) {
+      ta.value = saved[qid];
+    }
+
+    ta.addEventListener("input", function () {
+      autoSize(ta);
+      if (qid) {
+        if (ta.value) saved[qid] = ta.value;
+        else delete saved[qid];
+        persist();
+      }
+    });
+
+    clr.addEventListener("click", function () {
+      ta.value = "";
+      autoSize(ta);
+      if (qid && saved[qid]) {
+        delete saved[qid];
+        persist();
+      }
+      ta.focus();
+    });
+
+    wrap.appendChild(bar);
+    wrap.appendChild(ta);
+    card.insertBefore(wrap, actions);
+    if (ta.value) setTimeout(function () { autoSize(ta); }, 0);
+
+    var resetBtn = card.querySelector(".btn-reset-one");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        ta.value = "";
+        autoSize(ta);
+        if (qid && saved[qid]) {
+          delete saved[qid];
+          persist();
+        }
+      });
+    }
+  });
+
+  var origResetOne = window.resetQuiz;
+  if (typeof origResetOne === "function") {
+    window.resetQuiz = function (qid) {
+      origResetOne.apply(this, arguments);
+      var c = document.getElementById("quiz-" + qid) || document.querySelector('.quiz-card[data-qid="' + qid + '"]');
+      if (c) {
+        var ta = c.querySelector(".subj-answer-input");
+        if (ta) { ta.value = ""; autoSize(ta); }
+      }
+      if (qid && saved[qid]) { delete saved[qid]; persist(); }
+    };
+  }
+  var origResetAll = window.resetAllQuizzes;
+  if (typeof origResetAll === "function") {
+    window.resetAllQuizzes = function () {
+      origResetAll.apply(this, arguments);
+      document.querySelectorAll(".subj-answer-input").forEach(function (ta) { ta.value = ""; autoSize(ta); });
+      saved = {};
+      persist();
+    };
+  }
+})();
+</script>
+
 </body>
 </html>

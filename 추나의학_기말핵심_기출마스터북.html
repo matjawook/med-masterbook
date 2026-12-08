@@ -1244,6 +1244,18 @@ body.hdr-collapsed #hdr-collapse-fab {
 /* readability-tuning */
 .quiz-stem, .quiz-opt, .quiz-feedback { line-height: 1.72; letter-spacing: 0.004em; word-break: keep-all; }
 body { letter-spacing: 0.003em; word-break: keep-all; }
+
+/* Subjective / Essay Answer Input Box */
+.subj-answer-wrap { margin: 10px 0 12px; }
+.subj-answer-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; font-size: 0.78rem; color: var(--muted, #6b655c); }
+.subj-answer-label { font-weight: 600; letter-spacing: -0.01em; }
+.subj-answer-clear { border: none; background: transparent; color: var(--muted, #8a8175); font-size: 0.76rem; cursor: pointer; padding: 2px 6px; border-radius: 4px; font-family: inherit; }
+.subj-answer-clear:hover { background: rgba(185, 28, 28, 0.08); color: #b91c1c; }
+.subj-answer-input { width: 100%; box-sizing: border-box; min-height: 62px; padding: 10px 12px; border: 1.5px solid var(--line, #d8d1c5); border-radius: 8px; background: var(--paper, #fffdf9); color: var(--ink, #1f1b16); font-family: inherit; font-size: 0.92rem; line-height: 1.55; resize: vertical; transition: border-color 0.15s, box-shadow 0.15s; }
+.subj-answer-input:focus { outline: none; border-color: var(--accent, #c2410c); box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.12); }
+.subj-answer-input::placeholder { color: var(--muted, #9a9286); opacity: 0.85; font-size: 0.86rem; }
+[data-theme="dark"] .subj-answer-input { background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.16); color: var(--ink, #ece7df); }
+
 </style>
 <style id="araseo-editorial-theme">
 /* === araseo.xyz Warm-Paper Neo-Editorial Swiss Terminal Override === */
@@ -6037,5 +6049,111 @@ body.sm-mode-text {
   }
 })();
 </script>
+
+<script>
+(function () {
+  var SUBJ_KEY = "study_markup_v1_chuna_subj_ans";
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(SUBJ_KEY) || "{}") || {}; } catch (e) { saved = {}; }
+  function persist() {
+    try { localStorage.setItem(SUBJ_KEY, JSON.stringify(saved)); } catch (e) {}
+  }
+  function autoSize(ta) {
+    ta.style.height = "auto";
+    ta.style.height = Math.max(62, ta.scrollHeight) + "px";
+  }
+  var cards = document.querySelectorAll('.quiz-card[data-type="short"], .quiz-card[data-type="essay"]');
+  if (!cards.length) return;
+  cards.forEach(function (card) {
+    if (card.querySelector(".subj-answer-wrap")) return;
+    var qid = card.getAttribute("data-qid") || card.id || "";
+    var actions = card.querySelector(".quiz-actions");
+    if (!actions) return;
+
+    var wrap = document.createElement("div");
+    wrap.className = "subj-answer-wrap";
+
+    var bar = document.createElement("div");
+    bar.className = "subj-answer-bar";
+    var lbl = document.createElement("span");
+    lbl.className = "subj-answer-label";
+    lbl.textContent = "✏️ 내 답안 작성 (자동 저장)";
+    var clr = document.createElement("button");
+    clr.type = "button";
+    clr.className = "subj-answer-clear";
+    clr.textContent = "✕ 지우기";
+    bar.appendChild(lbl);
+    bar.appendChild(clr);
+
+    var ta = document.createElement("textarea");
+    ta.className = "subj-answer-input";
+    ta.setAttribute("spellcheck", "false");
+    ta.setAttribute("rows", "2");
+    ta.setAttribute("placeholder", "모범답안을 보기 전에 핵심 키워드나 답안을 직접 적어보세요...");
+    if (qid && saved[qid]) {
+      ta.value = saved[qid];
+    }
+
+    ta.addEventListener("input", function () {
+      autoSize(ta);
+      if (qid) {
+        if (ta.value) saved[qid] = ta.value;
+        else delete saved[qid];
+        persist();
+      }
+    });
+
+    clr.addEventListener("click", function () {
+      ta.value = "";
+      autoSize(ta);
+      if (qid && saved[qid]) {
+        delete saved[qid];
+        persist();
+      }
+      ta.focus();
+    });
+
+    wrap.appendChild(bar);
+    wrap.appendChild(ta);
+    card.insertBefore(wrap, actions);
+    if (ta.value) setTimeout(function () { autoSize(ta); }, 0);
+
+    var resetBtn = card.querySelector(".btn-reset-one");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        ta.value = "";
+        autoSize(ta);
+        if (qid && saved[qid]) {
+          delete saved[qid];
+          persist();
+        }
+      });
+    }
+  });
+
+  var origResetOne = window.resetQuiz;
+  if (typeof origResetOne === "function") {
+    window.resetQuiz = function (qid) {
+      origResetOne.apply(this, arguments);
+      var c = document.getElementById("quiz-" + qid) || document.querySelector('.quiz-card[data-qid="' + qid + '"]');
+      if (c) {
+        var ta = c.querySelector(".subj-answer-input");
+        if (ta) { ta.value = ""; autoSize(ta); }
+      }
+      if (qid && saved[qid]) { delete saved[qid]; persist(); }
+    };
+  }
+  var origResetAll = window.resetAllQuizzes;
+  if (typeof origResetAll === "function") {
+    window.resetAllQuizzes = function () {
+      origResetAll.apply(this, arguments);
+      document.querySelectorAll(".subj-answer-input").forEach(function (ta) { ta.value = ""; autoSize(ta); });
+      saved = {};
+      persist();
+    };
+  }
+})();
+</script>
+
 </body>
 </html>
