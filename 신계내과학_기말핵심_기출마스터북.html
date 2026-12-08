@@ -1,0 +1,4029 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>신계내과학 기말 정리본 (10~14주차)</title>
+<!-- araseo-fonts-start -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link id="araseo-fonts" rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.min.css"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap"/>
+<!-- araseo-fonts-end -->
+<style>
+
+  :root {
+    --bg: #f4f6fa;
+    --surface: #ffffff;
+    --surface-alt: #f8fafd;
+    --surface-hover: #f0f4fa;
+    --text: #18202c;
+    --text-muted: #526075;
+    --border: #dde3ee;
+    --primary: #1e3a8a;
+    --primary-light: #eff6ff;
+    --accent: #0f766e;
+    --accent-light: #f0fdfa;
+    --danger: #be123c;
+    --danger-bg: #fff1f2;
+    --danger-border: #fecdd3;
+    --warn: #b45309;
+    --warn-bg: #fffbeb;
+    --warn-border: #fde68a;
+    --purple: #6d28d9;
+    --purple-bg: #f5f3ff;
+    --green: #15803d;
+    --green-bg: #f0fdf4;
+    --highlight: #fef08a;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    --radius: 10px;
+    --font-size: 14.5px;
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #151f32;
+    --surface-alt: #1e293b;
+    --surface-hover: #26354d;
+    --text: #e2e8f0;
+    --text-muted: #94a3b8;
+    --border: #2e3d52;
+    --primary: #60a5fa;
+    --primary-light: #172554;
+    --accent: #2dd4bf;
+    --accent-light: #112e2b;
+    --danger: #fb7185;
+    --danger-bg: #3b121d;
+    --danger-border: #881337;
+    --warn: #fbbf24;
+    --warn-bg: #332407;
+    --warn-border: #78350f;
+    --purple: #c084fc;
+    --purple-bg: #271745;
+    --green: #4ade80;
+    --green-bg: #0f2e1c;
+    --highlight: #854d0e;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: var(--font-size); }
+  body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.68;
+    letter-spacing: -0.015em;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  /* Top Sticky Header */
+  .top-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 58%, #0f766e 100%);
+    color: #fff;
+    padding: 0.7rem 1.25rem;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.18);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .header-title { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
+  .header-title h1 { font-size: 1.12rem; font-weight: 800; letter-spacing: -0.02em; }
+  .badge-scope {
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.28);
+    padding: 0.14rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .badge-heart { background: #e11d48; color: #fff; border-color: #fb7185; }
+  .badge-teal { background: #0d9488; color: #fff; border-color: #5eead4; }
+  .header-controls { display: flex; align-items: center; gap: 0.42rem; flex-wrap: wrap; }
+  .search-wrap { position: relative; display: flex; align-items: center; }
+  .search-input {
+    width: 230px;
+    padding: 0.36rem 0.7rem 0.36rem 1.85rem;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.13);
+    color: #fff;
+    font-size: 0.83rem;
+    outline: none;
+    transition: all 0.2s;
+  }
+  .search-input::placeholder { color: rgba(255,255,255,0.72); }
+  .search-input:focus {
+    background: #fff;
+    color: #111827;
+    width: 290px;
+    box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.4);
+  }
+  .search-icon { position: absolute; left: 0.55rem; font-size: 0.85rem; pointer-events: none; opacity: 0.85; }
+  .btn-ctrl {
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 0.34rem 0.62rem;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+    white-space: nowrap;
+  }
+  .btn-ctrl:hover { background: rgba(255,255,255,0.26); }
+  .btn-ctrl.active { background: #fbbf24; color: #111827; border-color: #fbbf24; font-weight: 800; }
+
+  /* Sticky Quick Jump Navigation Bar */
+  .quick-nav-bar {
+    position: sticky;
+    top: var(--study-header-height, 3.4rem);
+    z-index: 990;
+    background: var(--surface);
+    border-bottom: 2px solid var(--border);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    padding: 0.45rem 1.25rem;
+  }
+  .quick-nav-inner {
+    max-width: 1380px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: thin;
+  }
+  .quick-nav-inner::-webkit-scrollbar { height: 4px; }
+  .quick-nav-inner::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  .qnav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.26rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text);
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    text-decoration: none;
+    transition: all 0.14s;
+  }
+  .qnav-link:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: var(--primary-light);
+  }
+  .qnav-link.qnav-ex {
+    background: #fff1f2;
+    color: #be123c;
+    border-color: #fda4af;
+    font-weight: 800;
+  }
+  [data-theme="dark"] .qnav-link.qnav-ex {
+    background: #3b121d;
+    color: #fb7185;
+    border-color: #881337;
+  }
+
+  /* Source Mode Filter Bar */
+  .mode-bar {
+    max-width: 1380px;
+    margin: 0.85rem auto 0;
+    padding: 0 1.25rem;
+  }
+  .mode-bar-inner {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 0.65rem 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    box-shadow: var(--shadow);
+  }
+  .mode-btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .mode-label {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin-right: 0.25rem;
+  }
+  .mode-btn {
+    padding: 0.32rem 0.72rem;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--text);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .mode-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .mode-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .mode-stat {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-weight: 700;
+  }
+
+  /* TOC Drawer */
+  .toc-drawer {
+    max-width: 1380px;
+    margin: 0.45rem auto 0;
+    padding: 0.75rem 0.9rem;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: none;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 0.75rem;
+  }
+  .toc-drawer.open { display: grid; }
+  .toc-group { margin-bottom: 0.25rem; }
+  .toc-group-label {
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: var(--primary);
+    padding: 0.22rem 0.45rem;
+    background: var(--primary-light);
+    border-radius: 5px;
+    margin-bottom: 0.25rem;
+    display: block;
+  }
+  .toc-list { list-style: none; }
+  .toc-list li a {
+    display: block;
+    padding: 0.2rem 0.45rem;
+    font-size: 0.79rem;
+    color: var(--text);
+    text-decoration: none;
+    border-radius: 5px;
+    transition: all 0.12s;
+    line-height: 1.38;
+  }
+  .toc-list li a:hover { background: var(--surface-hover); color: var(--primary); font-weight: 600; }
+
+  /* Main Container */
+  .container {
+    display: block;
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 1rem 1.25rem 2.5rem;
+  }
+  @media (max-width: 768px) {
+    .container { padding: 0.75rem; }
+    .mode-bar { padding: 0 0.75rem; }
+  }
+  .main-content { min-width: 0; display: flex; flex-direction: column; gap: 1.35rem; }
+
+  /* Section Block */
+  .section-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    scroll-margin-top: calc(var(--study-header-height, 4rem) + var(--study-nav-height, 3rem) + 12px);
+  }
+  .section-block.collapsed .section-body { display: none; }
+  .section-header {
+    background: linear-gradient(90deg, var(--primary-light) 0%, var(--surface) 100%);
+    border-bottom: 2px solid var(--primary);
+    padding: 0.9rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    cursor: pointer;
+  }
+  .section-header h2 {
+    font-size: 1.14rem;
+    font-weight: 800;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .sec-num {
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.76rem;
+    padding: 0.16rem 0.52rem;
+    border-radius: 6px;
+    font-weight: 800;
+  }
+  .section-meta { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
+  .section-body { padding: 1.15rem 1.25rem; display: flex; flex-direction: column; gap: 1.15rem; }
+
+  /* Cards */
+  .card {
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface);
+    overflow: hidden;
+    scroll-margin-top: calc(var(--study-header-height, 4rem) + var(--study-nav-height, 3rem) + 14px);
+  }
+  .card-header {
+    background: var(--surface-alt);
+    padding: 0.7rem 1.1rem;
+    border-bottom: 1px solid var(--border);
+    font-weight: 800;
+    font-size: 1rem;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .card-body { padding: 1rem 1.15rem; display: flex; flex-direction: column; gap: 0.85rem; }
+
+  /* Visual Split & Figure Gallery */
+  .visual-split {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.95rem;
+    align-items: start;
+    background: var(--surface-alt);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.1rem;
+    margin: 0.35rem 0;
+  }
+  .fig-col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.8rem;
+    align-items: stretch;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 0.75rem;
+  }
+  .fig-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.5rem;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+  }
+  [data-theme="dark"] .fig-box { background: #0f172a; }
+  .fig-box:hover {
+    border-color: var(--primary);
+    box-shadow: 0 4px 14px rgba(30, 58, 138, 0.15);
+  }
+  .fig-box img.zoomable-fig {
+    max-width: 100%;
+    height: auto;
+    max-height: 270px;
+    object-fit: contain;
+    border-radius: 5px;
+    cursor: zoom-in;
+    display: block;
+    margin: 0 auto;
+  }
+  .fig-box.compact img.zoomable-fig { max-height: 215px; }
+  .fig-box.tall img.zoomable-fig { max-height: 360px; }
+  .fig-cap {
+    margin-top: 0.42rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--primary);
+    line-height: 1.36;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    flex-wrap: wrap;
+  }
+  .zoom-hint {
+    font-size: 0.66rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    padding: 0.06rem 0.35rem;
+    border-radius: 4px;
+  }
+  .text-col {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 0.9rem 1.1rem;
+  }
+  .text-col h4, h4.sub-h {
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: var(--primary);
+    border-left: 4px solid var(--primary);
+    padding-left: 0.55rem;
+    margin: 0.35rem 0 0.2rem 0;
+  }
+
+  /* Callout Boxes */
+  .exam-box {
+    background: var(--danger-bg);
+    border: 1.5px solid var(--danger-border);
+    border-left: 5px solid var(--danger);
+    border-radius: 8px;
+    padding: 0.75rem 0.95rem;
+    margin: 0.35rem 0;
+  }
+  .exam-box-title {
+    font-weight: 800;
+    color: var(--danger);
+    font-size: 0.88rem;
+    margin-bottom: 0.3rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .warn-box {
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-border);
+    border-left: 5px solid var(--warn);
+    border-radius: 8px;
+    padding: 0.72rem 0.95rem;
+    margin: 0.35rem 0;
+  }
+  .warn-box-title { font-weight: 800; color: var(--warn); font-size: 0.88rem; margin-bottom: 0.28rem; }
+  .note-box {
+    background: var(--accent-light);
+    border: 1px solid rgba(15, 118, 110, 0.25);
+    border-left: 5px solid var(--accent);
+    border-radius: 8px;
+    padding: 0.72rem 0.95rem;
+    margin: 0.35rem 0;
+  }
+  .note-box-title { font-weight: 800; color: var(--accent); font-size: 0.88rem; margin-bottom: 0.28rem; }
+  .purple-box {
+    background: var(--purple-bg);
+    border: 1px solid rgba(109, 40, 217, 0.25);
+    border-left: 5px solid var(--purple);
+    border-radius: 8px;
+    padding: 0.72rem 0.95rem;
+    margin: 0.35rem 0;
+  }
+  .purple-box-title { font-weight: 800; color: var(--purple); font-size: 0.88rem; margin-bottom: 0.28rem; }
+
+  /* Tags & Highlights */
+  .tag-group { display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; }
+  .tag {
+    display: inline-block;
+    padding: 0.1rem 0.48rem;
+    border-radius: 4px;
+    font-size: 0.73rem;
+    font-weight: 700;
+    line-height: 1.4;
+    vertical-align: middle;
+  }
+  .tag-ex { background: var(--danger); color: #fff; }
+  .tag-sum { background: var(--primary); color: #fff; }
+  .tag-both { background: var(--accent); color: #fff; }
+  .tag-star { background: #f59e0b; color: #111827; }
+  .hl { background: var(--highlight); padding: 0.04rem 0.26rem; border-radius: 3px; font-weight: 700; }
+  .red { color: var(--danger); font-weight: 700; }
+  .blue { color: var(--primary); font-weight: 700; }
+  .teal { color: var(--accent); font-weight: 700; }
+  .purple { color: var(--purple); font-weight: 700; }
+/* Lists & Tables */
+  ul.bullet, ol.bullet { padding-left: 1.25rem; margin: 0.25rem 0; }
+  ul.bullet li, ol.bullet li { margin-bottom: 0.26rem; }
+  .table-wrap { overflow-x: auto; margin: 0.4rem 0; border-radius: 7px; border: 1px solid var(--border); }
+  table.tbl { width: 100%; border-collapse: collapse; font-size: 0.85rem; text-align: left; }
+  table.tbl th {
+    background: var(--surface-alt);
+    color: var(--primary);
+    font-weight: 800;
+    padding: 0.55rem 0.72rem;
+    border-bottom: 2px solid var(--border);
+    border-right: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  table.tbl td {
+    padding: 0.5rem 0.72rem;
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table.tbl tr:last-child td { border-bottom: none; }
+  table.tbl th:last-child, table.tbl td:last-child { border-right: none; }
+  table.tbl tbody tr:hover { background: var(--surface-hover); }
+
+  /* Lightbox Modal */
+  #fig-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(10, 15, 28, 0.88);
+    backdrop-filter: blur(5px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+  }
+  #fig-lightbox.open { display: flex; }
+  .lightbox-inner {
+    max-width: 94vw;
+    max-height: 92vh;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 0.9rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    position: relative;
+  }
+  .lightbox-inner img {
+    max-width: 88vw;
+    max-height: 78vh;
+    object-fit: contain;
+    border-radius: 6px;
+    background: #fff;
+  }
+  .lightbox-caption {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: var(--text);
+    text-align: center;
+  }
+  .lightbox-close {
+    position: absolute;
+    top: -12px;
+    right: -12px;
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    border: none;
+    background: #e11d48;
+    color: #fff;
+    font-weight: 900;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
+
+  /* Filter Modes */
+  body[data-view-mode="ex"] .card[data-source="sum"] { display: none !important; }
+  body[data-view-mode="sum"] .card[data-source="ex"] { display: none !important; }
+  body[data-view-mode="fig"] .card:not([data-has-fig="1"]) { display: none !important; }
+
+  @media print {
+    .top-header, .quick-nav-bar, .mode-bar, #fig-lightbox { display: none !important; }
+    .container { padding: 0; }
+    .section-block, .card { break-inside: avoid; box-shadow: none; }
+  }
+
+
+/* === Subject Accent & Interactive Quiz Styles (Harmonized with ref_style.css) === */
+:root {
+  --sub-accent: #7e22ce;
+  --sub-accent-dark: #6b21a8;
+  --sub-accent-soft: #faf5ff;
+  --sub-accent-border: #d8b4fe;
+}
+[data-theme="dark"] {
+  --sub-accent: #c084fc;
+  --sub-accent-dark: #a855f7;
+  --sub-accent-soft: #2e1065;
+  --sub-accent-border: #7e22ce;
+}
+.badge-sub { background: var(--sub-accent) !important; color: #fff !important; }
+.badge-exam { background: #b45309 !important; color: #fff !important; }
+.tag-exam { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; font-weight: 700; }
+[data-theme="dark"] .tag-exam { background: #450a0a; color: #fca5a5; border-color: #991b1b; }
+.tag-rx { background: #ede9fe; color: #5b21b6; border: 1px solid #c4b5fd; font-weight: 700; }
+[data-theme="dark"] .tag-rx { background: #2e1065; color: #ddd6fe; border-color: #6d28d9; }
+.tag-prof { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; font-weight: 700; }
+[data-theme="dark"] .tag-prof { background: #451a03; color: #fde68a; border-color: #b45309; }
+
+/* Interactive Quiz */
+.quiz-toolbar {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 10px;
+  padding: 12px 16px; border-radius: 10px;
+  background: var(--sub-accent-soft);
+  border: 1.5px solid var(--sub-accent-border);
+  margin-bottom: 14px;
+}
+.quiz-score-box { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-weight: 700; font-size: 0.92rem; }
+.quiz-score-num {
+  display: inline-block; padding: 3px 11px; border-radius: 999px;
+  background: var(--sub-accent); color: #fff; font-size: 0.88rem;
+}
+.quiz-toolbar-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.exam-q-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 14px; }
+.quiz-card {
+  border: 1.5px solid var(--border-color, #e2e8f0);
+  border-radius: 10px; padding: 14px 16px;
+  background: var(--card-bg, #ffffff);
+  display: flex; flex-direction: column; gap: 10px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.quiz-card.graded-correct { border-color: #10b981; box-shadow: 0 0 0 2px rgba(16,185,129,0.14); }
+.quiz-card.graded-wrong { border-color: #f43f5e; box-shadow: 0 0 0 2px rgba(244,63,94,0.14); }
+
+.quiz-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.quiz-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.exam-q-badge {
+  display: inline-block; padding: 2px 9px; border-radius: 999px;
+  font-size: 0.76rem; font-weight: 700; background: var(--sub-accent); color: #fff;
+}
+.quiz-type-badge {
+  display: inline-block; padding: 2px 8px; border-radius: 999px;
+  font-size: 0.74rem; font-weight: 600;
+  background: var(--sub-accent-soft); color: var(--sub-accent);
+  border: 1px solid var(--sub-accent-border);
+}
+.quiz-status-pill {
+  display: inline-block; padding: 2px 8px; border-radius: 999px;
+  font-size: 0.73rem; font-weight: 700;
+  background: #f1f5f9; color: #64748b;
+}
+[data-theme="dark"] .quiz-status-pill { background: #334155; color: #cbd5e1; }
+.quiz-status-pill.ok { background: #d1fae5; color: #065f46; }
+.quiz-status-pill.no { background: #ffe4e6; color: #9f1239; }
+[data-theme="dark"] .quiz-status-pill.ok { background: #064e3b; color: #6ee7b7; }
+[data-theme="dark"] .quiz-status-pill.no { background: #4c0519; color: #fda4af; }
+
+.exam-q-jump { font-size: 0.78rem; color: var(--sub-accent); text-decoration: none; font-weight: 700; }
+.exam-q-jump:hover { text-decoration: underline; }
+.quiz-stem { font-weight: 600; font-size: 0.91rem; line-height: 1.58; }
+.q-subbox {
+  margin-top: 6px; padding: 8px 11px; border-radius: 7px;
+  background: var(--bg-subtle, #f8fafc); border-left: 3px solid var(--sub-accent);
+  font-weight: 400; font-size: 0.85rem; line-height: 1.55;
+}
+.quiz-options { display: flex; flex-direction: column; gap: 6px; }
+.quiz-opt {
+  text-align: left; width: 100%; padding: 8px 11px; border-radius: 8px;
+  border: 1.5px solid var(--border-color, #cbd5e1);
+  background: var(--bg-subtle, #f8fafc); color: inherit;
+  font-size: 0.86rem; line-height: 1.48; cursor: pointer;
+  transition: all 0.15s ease; font-family: inherit;
+}
+.quiz-opt:hover { border-color: var(--sub-accent); background: var(--sub-accent-soft); }
+.quiz-opt.selected {
+  border-color: var(--sub-accent); background: var(--sub-accent-soft);
+  font-weight: 700; box-shadow: inset 3px 0 0 var(--sub-accent);
+}
+.quiz-opt.opt-correct { border-color: #10b981 !important; background: #ecfdf5 !important; color: #065f46 !important; font-weight: 700; }
+.quiz-opt.opt-wrong { border-color: #f43f5e !important; background: #fff1f2 !important; color: #9f1239 !important; font-weight: 700; }
+.quiz-opt.opt-missed { border-color: #f59e0b !important; background: #fffbeb !important; color: #92400e !important; font-weight: 700; border-style: dashed !important; }
+[data-theme="dark"] .quiz-opt.opt-correct { background: #064e3b !important; color: #a7f3d0 !important; }
+[data-theme="dark"] .quiz-opt.opt-wrong { background: #4c0519 !important; color: #fecdd3 !important; }
+[data-theme="dark"] .quiz-opt.opt-missed { background: #451a03 !important; color: #fde68a !important; }
+
+.quiz-actions { display: flex; gap: 8px; align-items: center; margin-top: 2px; }
+.quiz-btn {
+  padding: 5px 12px; border-radius: 7px; font-size: 0.81rem; font-weight: 700;
+  border: 1.5px solid var(--border-color, #cbd5e1);
+  background: var(--card-bg, #fff); color: inherit; cursor: pointer; font-family: inherit;
+}
+.quiz-btn.primary { background: var(--sub-accent); border-color: var(--sub-accent); color: #fff; }
+.quiz-btn.primary:hover { background: var(--sub-accent-dark); }
+
+.quiz-feedback {
+  display: none; padding: 9px 12px; border-radius: 8px;
+  font-size: 0.84rem; line-height: 1.58;
+  background: var(--bg-subtle, #f8fafc); border-left: 3.5px solid var(--sub-accent);
+}
+.quiz-feedback.show { display: block; }
+.quiz-feedback.ok { border-left-color: #10b981; background: #ecfdf5; }
+.quiz-feedback.no { border-left-color: #f43f5e; background: #fff1f2; }
+[data-theme="dark"] .quiz-feedback.ok { background: #052e16; }
+[data-theme="dark"] .quiz-feedback.no { background: #450a0a; }
+
+/* Body readability enhancements aligned with ref_style.css */
+.exam-box {
+  border-left: 4px solid var(--sub-accent) !important;
+  background: var(--sub-accent-soft);
+  padding: 10px 14px; border-radius: 8px; margin: 10px 0;
+}
+.exam-box-title { color: var(--sub-accent); font-weight: 800; font-size: 0.88rem; margin-bottom: 5px; }
+.note-box {
+  background: #fffbeb; border-left: 3.5px solid #d97706;
+  padding: 9px 13px; border-radius: 8px; font-size: 0.87rem; line-height: 1.62; margin: 10px 0;
+}
+[data-theme="dark"] .note-box { background: #291d06; border-left-color: #f59e0b; }
+.rx-pill {
+  display: inline-block; padding: 2px 8px; border-radius: 6px;
+  background: var(--sub-accent-soft); color: var(--sub-accent-dark);
+  border: 1px solid var(--sub-accent-border);
+  font-weight: 700; font-size: 0.83rem; margin: 2px 2px;
+}
+[data-theme="dark"] .rx-pill { color: #f8fafc; }
+.fig-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 12px 0; }
+.fig-box.compact { margin: 8px 0; }
+.fig-box.compact img { max-height: 270px; object-fit: contain; width: 100%; background: #fff; }
+.card-body p { margin: 6px 0 8px; line-height: 1.68; }
+
+
+
+.quiz-options.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 8px;
+}
+.quiz-subj-box {
+  background: var(--bg-soft, #f8fafc);
+  border: 1.5px dashed var(--border, #cbd5e1);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 10px 0 12px 0;
+  font-size: 0.94rem;
+  line-height: 1.85;
+}
+.quiz-blank {
+  display: inline-block;
+  min-width: 68px;
+  padding: 0 8px;
+  margin: 0 2px;
+  border-bottom: 2px solid var(--primary, #2563eb);
+  color: var(--primary, #2563eb);
+  font-weight: 700;
+  text-align: center;
+  background: rgba(37, 99, 235, 0.06);
+  border-radius: 4px 4px 0 0;
+}
+.quiz-btn.ok-active {
+  background: #16a34a !important;
+  border-color: #16a34a !important;
+  color: #fff !important;
+}
+.quiz-btn.no-active {
+  background: #dc2626 !important;
+  border-color: #dc2626 !important;
+  color: #fff !important;
+}
+.section-block.collapsed .section-body {
+  display: none;
+}
+.section-header {
+  cursor: pointer;
+  user-select: none;
+}
+
+/* === STUDY_MARKUP_TOOLBAR_START === */
+.main-content {
+  position: relative;
+}
+#study-markup-bar {
+  position: fixed;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10040;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: var(--surface, #ffffff);
+  color: var(--text, #0f172a);
+  border: 1.5px solid var(--border, #cbd5e1);
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.16);
+  max-width: calc(100vw - 24px);
+  font-size: 0.82rem;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: box-shadow 0.15s ease;
+}
+#study-markup-bar.dock-right {
+  bottom: auto;
+  left: auto;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  flex-direction: column;
+  align-items: stretch;
+  width: 78px;
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
+  padding: 8px 6px;
+  gap: 5px;
+}
+#study-markup-bar.dock-right .sm-tools-body {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+}
+#study-markup-bar.dock-right .sm-sep {
+  width: 100%;
+  height: 1px;
+  margin: 2px 0;
+}
+#study-markup-bar.dock-right .sm-btn {
+  justify-content: center;
+  padding: 5px 4px;
+  font-size: 0.74rem;
+}
+#study-markup-bar.dock-right .sm-swatch-group {
+  display: grid;
+  grid-template-columns: repeat(3, 18px);
+  justify-content: center;
+  gap: 4px;
+}
+#study-markup-bar.dock-right .sm-swatch {
+  width: 18px;
+  height: 18px;
+}
+#study-markup-bar.dock-right .sm-width-sel {
+  width: 100%;
+  font-size: 0.73rem;
+  padding: 3px 2px;
+}
+#study-markup-bar.is-floating {
+  bottom: auto;
+  right: auto;
+  transform: none;
+}
+#study-markup-bar.is-dragging {
+  box-shadow: 0 16px 38px rgba(37, 99, 235, 0.28);
+  border-color: #2563eb;
+  cursor: grabbing;
+}
+[data-theme="dark"] #study-markup-bar {
+  background: rgba(30, 41, 59, 0.96);
+  border-color: #475569;
+  color: #f1f5f9;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+#study-markup-bar.minimized .sm-tools-body {
+  display: none;
+}
+#study-markup-bar.minimized.dock-right {
+  width: auto;
+}
+#sm-toggle-min {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+#study-markup-bar.is-dragging #sm-toggle-min {
+  cursor: grabbing;
+}
+.sm-tools-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.sm-sep {
+  width: 1px;
+  height: 20px;
+  background: var(--border, #cbd5e1);
+  margin: 0 2px;
+}
+.sm-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--border, #cbd5e1);
+  background: transparent;
+  color: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.12s, border-color 0.12s, transform 0.1s;
+}
+.sm-btn:hover {
+  background: rgba(37, 99, 235, 0.08);
+}
+.sm-btn.active {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+.sm-swatch-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.sm-swatch {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  padding: 0;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.18);
+  transition: transform 0.12s, border-color 0.12s;
+}
+.sm-swatch:hover { transform: scale(1.12); }
+.sm-swatch.active {
+  border-color: var(--text, #0f172a);
+  transform: scale(1.15);
+}
+[data-theme="dark"] .sm-swatch.active {
+  border-color: #ffffff;
+}
+.sm-width-sel {
+  padding: 4px 6px;
+  border-radius: 7px;
+  border: 1px solid var(--border, #cbd5e1);
+  background: var(--surface, #ffffff);
+  color: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+[data-theme="dark"] .sm-width-sel {
+  background: #0f172a;
+  border-color: #475569;
+}
+
+/* Text Highlighter spans */
+mark.sm-hl {
+  padding: 0 2px;
+  border-radius: 3px;
+  color: inherit;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+mark.sm-hl[data-hl="yellow"] { background: rgba(254, 240, 138, 0.85); }
+mark.sm-hl[data-hl="pink"]   { background: rgba(251, 207, 232, 0.82); }
+mark.sm-hl[data-hl="mint"]   { background: rgba(167, 243, 208, 0.78); }
+mark.sm-hl[data-hl="sky"]    { background: rgba(186, 230, 253, 0.85); }
+mark.sm-hl[data-hl="redpen"] {
+  background: transparent;
+  color: #dc2626 !important;
+  text-decoration: underline;
+  text-decoration-color: #ef4444;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 2px;
+  font-weight: 700;
+}
+[data-theme="dark"] mark.sm-hl[data-hl="yellow"] { background: rgba(234, 179, 8, 0.38); }
+[data-theme="dark"] mark.sm-hl[data-hl="pink"]   { background: rgba(236, 72, 153, 0.36); }
+[data-theme="dark"] mark.sm-hl[data-hl="mint"]   { background: rgba(16, 185, 129, 0.35); }
+[data-theme="dark"] mark.sm-hl[data-hl="sky"]    { background: rgba(14, 165, 233, 0.36); }
+[data-theme="dark"] mark.sm-hl[data-hl="redpen"] { color: #f87171 !important; text-decoration-color: #f87171; }
+
+body.sm-mode-erase mark.sm-hl {
+  cursor: pointer;
+  outline: 1.5px dashed #ef4444;
+}
+
+/* Freehand SVG Drawing Layer */
+#sm-draw-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 40;
+  pointer-events: none;
+  overflow: visible;
+}
+body.sm-mode-pen #sm-draw-svg {
+  pointer-events: auto;
+  cursor: crosshair;
+  touch-action: none;
+}
+body.sm-mode-erase #sm-draw-svg path {
+  pointer-events: stroke;
+  cursor: pointer;
+}
+body.sm-mode-erase .main-content { touch-action: none; user-select: none; -webkit-user-select: none; }
+body.sm-mode-erase .sm-note { outline: 1.5px dashed #ef4444; }
+#sm-eraser-cursor {
+  position: fixed; z-index: 9999; width: 28px; height: 28px; margin: -14px 0 0 -14px;
+  border: 2px solid #ef4444; border-radius: 50%; background: rgba(239, 68, 68, 0.12);
+  pointer-events: none; display: none;
+}
+body.sm-mode-erase #sm-eraser-cursor.on { display: block; }
+body.sm-mode-erase #sm-draw-svg path:hover {
+  opacity: 0.45;
+}
+
+/* Floating Text Notes Layer */
+#sm-notes-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+}
+body.sm-mode-text .main-content {
+  cursor: text;
+}
+.sm-note {
+  position: absolute;
+  min-width: 120px;
+  max-width: 280px;
+  background: rgba(255, 251, 235, 0.96);
+  border: 1.5px solid #f59e0b;
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+  pointer-events: auto;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: #1e293b;
+}
+[data-theme="dark"] .sm-note {
+  background: rgba(30, 41, 59, 0.95);
+  color: #f8fafc;
+}
+.sm-note-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 2px 6px;
+  cursor: move;
+  user-select: none;
+  border-bottom: 1px dashed rgba(148, 163, 184, 0.4);
+  font-size: 0.72rem;
+  opacity: 0.85;
+}
+.sm-note-del {
+  border: none;
+  background: transparent;
+  color: #ef4444;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0 3px;
+  font-size: 0.85rem;
+}
+.sm-note-body {
+  padding: 6px 8px;
+  outline: none;
+  min-height: 24px;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+.sm-note-body:empty::before {
+  content: "메모 입력...";
+  opacity: 0.45;
+}
+
+@media print {
+  #study-markup-bar, .sm-note-del { display: none !important; }
+}
+/* === STUDY_MARKUP_TOOLBAR_END === */
+
+
+/* === COLLAPSIBLE_HEADER_START === */
+#hdr-collapse-fab {
+  position: fixed;
+  top: 8px;
+  right: 14px;
+  z-index: 10050;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(15, 23, 42, 0.72);
+  color: #f8fafc;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.2);
+  transition: transform 0.12s ease, background 0.15s ease, opacity 0.15s ease;
+}
+#hdr-collapse-fab:hover {
+  background: rgba(37, 99, 235, 0.92);
+  transform: translateY(-1px);
+}
+body.hdr-collapsed .top-header,
+body.hdr-collapsed .quick-nav-bar {
+  display: none !important;
+}
+body.hdr-collapsed #hdr-collapse-fab {
+  background: rgba(37, 99, 235, 0.9);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+@media print {
+  #hdr-collapse-fab { display: none !important; }
+}
+/* === COLLAPSIBLE_HEADER_END === */
+
+
+/* === CHAPTER_QUIZ_EXTRA_CSS === */
+.quiz-global-bar {
+  margin-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  border: 1.5px solid var(--exam-border, #f59e0b);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+.quiz-jump-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border, #e2e8f0);
+  font-size: 0.84rem;
+}
+.quiz-jump-label {
+  font-weight: 700;
+  color: var(--text-muted, #64748b);
+  margin-right: 2px;
+}
+.quiz-jump-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--exam-bg, #fffbeb);
+  border: 1px solid var(--exam-border, #f59e0b);
+  color: var(--exam-text, #92400e);
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 0.82rem;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+.quiz-jump-pill:hover { transform: translateY(-1px); filter: brightness(0.97); }
+.chapter-quiz-card {
+  margin-top: 12px;
+  border: 1.5px solid var(--exam-border, #f59e0b) !important;
+}
+.chapter-quiz-card > .card-header {
+  background: var(--exam-bg, #fffbeb);
+  border-bottom: 1px solid var(--exam-border, #fcd34d);
+}
+.chapter-quiz-intro {
+  font-size: 0.88rem;
+  color: var(--text-muted, #64748b);
+  margin: 0 0 12px 0;
+}
+
+
+  /* === Readability Comfort Polish (Canonical Classes Only) === */
+  :root { --font-size: 15.2px; }
+  body { line-height: 1.74; letter-spacing: -0.01em; }
+  .section-body { padding: 1.25rem 1.35rem; gap: 1.25rem; }
+  .card-header { padding: 0.82rem 1.25rem; font-size: 1.04rem; line-height: 1.45; }
+  .card-body { padding: 1.15rem 1.35rem; gap: 0.95rem; font-size: 0.97rem; line-height: 1.74; }
+  .exam-box { padding: 0.95rem 1.2rem; margin: 0.25rem 0; line-height: 1.72; font-size: 0.96rem; }
+  .exam-box-title { font-size: 0.97rem; margin-bottom: 0.42rem; }
+  .exam-box p { margin: 0; line-height: 1.72; }
+  .note-box { padding: 0.92rem 1.18rem; margin: 0.25rem 0; font-size: 0.94rem; line-height: 1.72; }
+  .note-box-title { font-size: 0.95rem; margin-bottom: 0.35rem; }
+  ul.bullet { padding-left: 1.35rem; margin: 0.2rem 0; }
+  ul.bullet li { margin-bottom: 0.46rem; line-height: 1.74; }
+  ul.bullet ul.bullet { margin-top: 0.38rem; padding-left: 1.35rem; }
+  ul.bullet ul.bullet li { margin-bottom: 0.32rem; }
+  .table-wrap { margin: 0.3rem 0; }
+  table.tbl { font-size: 0.92rem; line-height: 1.66; }
+  table.tbl th { padding: 0.68rem 0.88rem; font-size: 0.9rem; }
+  table.tbl td { padding: 0.65rem 0.88rem; }
+  .rx-pill { font-size: 0.88rem; padding: 3px 9px; margin: 2px 3px 2px 0; line-height: 1.45; }
+  .fig-col { gap: 0.95rem; padding: 0.85rem; }
+  .fig-cap { font-size: 0.84rem; line-height: 1.45; margin-top: 0.5rem; }
+  .quiz-card { padding: 16px 18px; gap: 12px; }
+  .quiz-stem { font-size: 0.98rem; line-height: 1.68; }
+  .quiz-opt { padding: 10px 13px; font-size: 0.93rem; line-height: 1.56; }
+  .quiz-opt.correct { border-color: #10b981 !important; background: #ecfdf5 !important; color: #065f46 !important; font-weight: 700; }
+  .quiz-opt.wrong { border-color: #f43f5e !important; background: #fff1f2 !important; color: #9f1239 !important; font-weight: 700; }
+  .quiz-opt.missed { border-color: #f59e0b !important; background: #fffbeb !important; color: #92400e !important; font-weight: 700; border-style: dashed !important; }
+  [data-theme="dark"] .quiz-opt.correct { background: #064e3b !important; color: #a7f3d0 !important; }
+  [data-theme="dark"] .quiz-opt.wrong { background: #4c0519 !important; color: #fecdd3 !important; }
+  [data-theme="dark"] .quiz-opt.missed { background: #451a03 !important; color: #fde68a !important; }
+  .quiz-status-pill.pass { background: #d1fae5; color: #065f46; }
+  .quiz-status-pill.fail { background: #ffe4e6; color: #9f1239; }
+  [data-theme="dark"] .quiz-status-pill.pass { background: #064e3b; color: #6ee7b7; }
+  [data-theme="dark"] .quiz-status-pill.fail { background: #4c0519; color: #fda4af; }
+  .quiz-feedback { padding: 12px 15px; font-size: 0.92rem; line-height: 1.68; }
+  .quiz-feedback.pass { border-left-color: #10b981; background: #ecfdf5; }
+  .quiz-feedback.fail { border-left-color: #f43f5e; background: #fff1f2; }
+  [data-theme="dark"] .quiz-feedback.pass { background: #052e16; }
+  [data-theme="dark"] .quiz-feedback.fail { background: #450a0a; }
+
+
+/* readability-tuning */
+.quiz-stem, .quiz-opt, .quiz-feedback { line-height: 1.72; letter-spacing: 0.004em; word-break: keep-all; }
+body { letter-spacing: 0.003em; word-break: keep-all; }
+</style>
+<style id="araseo-editorial-theme">
+/* === araseo.xyz Warm-Paper Neo-Editorial Swiss Terminal Override === */
+:root {
+  --bg: #ECE8DF;
+  --panel: #E3DED4;
+  --surface: #F3F0E9;
+  --surface-alt: #EAE5DC;
+  --surface-hover: #E7E2D8;
+  --fg: #26231E;
+  --text: #26231E;
+  --mut: #6F685E;
+  --text-muted: #6F685E;
+  --line: rgba(38, 35, 30, 0.11);
+  --line-strong: rgba(38, 35, 30, 0.22);
+  --border: rgba(38, 35, 30, 0.14);
+  --border-color: rgba(38, 35, 30, 0.14);
+  --card-bg: #F3F0E9;
+  --bg-subtle: #EAE5DC;
+  --bg-soft: #EAE5DC;
+  --acc: #E4552A;
+  --acc-soft: rgba(228, 85, 42, 0.09);
+  --blu: #2D3BFF;
+  --upc: #006A3A;
+  --dnc: #C03A2E;
+  --primary: #26231E;
+  --primary-light: #E3DED4;
+  --accent: #E4552A;
+  --accent-light: rgba(228, 85, 42, 0.09);
+  --danger: #C03A2E;
+  --danger-bg: rgba(192, 58, 46, 0.08);
+  --danger-border: rgba(192, 58, 46, 0.26);
+  --warn: #9A5B13;
+  --warn-bg: rgba(154, 91, 19, 0.08);
+  --warn-border: rgba(154, 91, 19, 0.26);
+  --purple: #5A4B3C;
+  --purple-bg: #E6E0D6;
+  --green: #006A3A;
+  --green-bg: rgba(0, 106, 58, 0.09);
+  --highlight: #FFF1A6;
+  --sub-accent: #E4552A;
+  --sub-accent-dark: #B93F1B;
+  --sub-accent-soft: rgba(228, 85, 42, 0.08);
+  --sub-accent-border: rgba(228, 85, 42, 0.28);
+  --shadow: none;
+  --radius: 2px;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --kr: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'Pretendard Variable', monospace;
+}
+
+[data-theme="dark"] {
+  --bg: #141518;
+  --panel: #1C1D21;
+  --surface: #1A1B1F;
+  --surface-alt: #202227;
+  --surface-hover: #25272D;
+  --fg: #E4E3DF;
+  --text: #D8D1C5;
+  --mut: #9B9CA2;
+  --text-muted: #9B9CA2;
+  --line: rgba(228, 227, 223, 0.11);
+  --line-strong: rgba(228, 227, 223, 0.22);
+  --border: rgba(228, 227, 223, 0.13);
+  --border-color: rgba(228, 227, 223, 0.13);
+  --card-bg: #1A1B1F;
+  --bg-subtle: #1C1D21;
+  --bg-soft: #1C1D21;
+  --acc: #F07A50;
+  --acc-soft: rgba(240, 122, 80, 0.12);
+  --blu: #8DA2F0;
+  --upc: #2EB47C;
+  --dnc: #E35D4F;
+  --primary: #E6DFD4;
+  --primary-light: #222429;
+  --accent: #F07A50;
+  --accent-light: rgba(240, 122, 80, 0.12);
+  --danger: #E35D4F;
+  --danger-bg: rgba(227, 93, 79, 0.12);
+  --danger-border: rgba(227, 93, 79, 0.32);
+  --warn: #E2A94F;
+  --warn-bg: rgba(226, 169, 79, 0.11);
+  --warn-border: rgba(226, 169, 79, 0.30);
+  --purple: #C7BBAE;
+  --purple-bg: #222328;
+  --green: #2EB47C;
+  --green-bg: rgba(46, 180, 124, 0.12);
+  --highlight: transparent;
+  --sub-accent: #F07A50;
+  --sub-accent-dark: #F69A78;
+  --sub-accent-soft: rgba(240, 122, 80, 0.12);
+  --sub-accent-border: rgba(240, 122, 80, 0.32);
+  --shadow: none;
+}
+
+html {
+  font-size: 15.5px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+body {
+  font-family: var(--kr) !important;
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  line-height: 1.76 !important;
+  letter-spacing: 0.004em !important;
+  word-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible { outline: 2px solid var(--blu); outline-offset: 2px; }
+
+/* Sticky Translucent Top Header */
+.top-header {
+  background: color-mix(in srgb, var(--bg) 88%, transparent) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  backdrop-filter: blur(12px) !important;
+  color: var(--fg) !important;
+  border-bottom: 1px solid var(--line) !important;
+  box-shadow: none !important;
+  padding: 0.72rem 1.25rem !important;
+}
+.header-title h1 {
+  color: var(--fg) !important;
+  font-size: 1.15rem !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.01em !important;
+}
+.header-title h1::after {
+  content: ".";
+  color: var(--acc);
+  margin-left: 1px;
+}
+.badge-scope,
+.badge-scope.badge-sub,
+.badge-scope.badge-exam,
+.badge-scope.badge-teal,
+.badge-scope.badge-heart {
+  background: var(--panel) !important;
+  color: var(--mut) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 2px !important;
+  font-size: 0.73rem !important;
+  font-weight: 600 !important;
+  padding: 0.14rem 0.5rem !important;
+}
+.badge-scope.badge-exam {
+  color: var(--acc) !important;
+  background: var(--acc-soft) !important;
+  border-color: var(--sub-accent-border) !important;
+  font-weight: 700 !important;
+}
+.search-input {
+  background: var(--surface) !important;
+  color: var(--fg) !important;
+  border: 1px solid var(--line-strong) !important;
+  border-radius: 2px !important;
+}
+.search-input::placeholder { color: var(--mut) !important; }
+.search-input:focus {
+  background: var(--surface) !important;
+  color: var(--fg) !important;
+  border-color: var(--fg) !important;
+  box-shadow: none !important;
+}
+.search-icon { color: var(--mut) !important; opacity: 0.85 !important; }
+.btn-ctrl {
+  background: transparent !important;
+  color: var(--fg) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 2px !important;
+  font-weight: 600 !important;
+  transition: background 0.15s var(--ease), border-color 0.15s var(--ease) !important;
+}
+.btn-ctrl:hover {
+  background: color-mix(in srgb, var(--fg) 7%, transparent) !important;
+  border-color: var(--line-strong) !important;
+}
+.btn-ctrl.active {
+  background: var(--fg) !important;
+  color: var(--bg) !important;
+  border-color: var(--fg) !important;
+}
+
+/* Quick Nav Bar & Mode Bar & TOC Drawer */
+.quick-nav-bar {
+  background: color-mix(in srgb, var(--bg) 94%, transparent) !important;
+  border-bottom: 1px solid var(--line) !important;
+  box-shadow: none !important;
+}
+.qnav-link {
+  border-radius: 2px !important;
+  background: transparent !important;
+  border: 1px solid var(--line) !important;
+  color: var(--mut) !important;
+  font-weight: 600 !important;
+}
+.qnav-link:hover {
+  background: var(--panel) !important;
+  color: var(--fg) !important;
+  border-color: var(--line-strong) !important;
+}
+.qnav-link.qnav-ex {
+  background: var(--acc-soft) !important;
+  color: var(--acc) !important;
+  border-color: var(--sub-accent-border) !important;
+}
+
+.mode-bar, .container, .quick-nav-inner, .toc-drawer {
+  max-width: 1060px !important;
+}
+.mode-bar-inner {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+.mode-label { color: var(--fg) !important; }
+.mode-btn {
+  border-radius: 2px !important;
+  background: transparent !important;
+  border: 1px solid var(--line) !important;
+  color: var(--mut) !important;
+  font-weight: 600 !important;
+}
+.mode-btn:hover { color: var(--fg) !important; border-color: var(--line-strong) !important; }
+.mode-btn.active {
+  background: var(--fg) !important;
+  color: var(--bg) !important;
+  border-color: var(--fg) !important;
+  font-weight: 700 !important;
+}
+.toc-drawer {
+  background: var(--surface) !important;
+  border: 1px solid var(--line-strong) !important;
+  border-radius: 2px !important;
+}
+.toc-group-label {
+  background: var(--panel) !important;
+  color: var(--fg) !important;
+  border-radius: 2px !important;
+}
+.toc-list li a { border-radius: 2px !important; color: var(--text) !important; line-height: 1.55 !important; padding: 0.24rem 0.45rem !important; letter-spacing: 0 !important; }
+.toc-list li a:hover { background: var(--surface-hover) !important; color: var(--acc) !important; }
+
+/* Sections & Cards */
+.section-block {
+  background: transparent !important;
+  border: none !important;
+  border-top: 1px solid var(--line-strong) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.section-header {
+  background: transparent !important;
+  border-bottom: 1px solid var(--line) !important;
+  border-left: 2px solid var(--fg) !important;
+  padding: 0.85rem 1rem !important;
+  margin-top: 0.25rem;
+}
+.section-header h2 {
+  color: var(--fg) !important;
+  font-size: 1.12rem !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.005em !important;
+  line-height: 1.48 !important;
+}
+.sec-num {
+  background: transparent !important;
+  color: var(--acc) !important;
+  font-family: var(--mono) !important;
+  font-size: 0.82rem !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+}
+.section-body { padding: 1rem 0 !important; }
+
+.card {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+.card-header {
+  background: var(--panel) !important;
+  border-bottom: 1px solid var(--line) !important;
+  color: var(--fg) !important;
+  font-weight: 800 !important;
+  letter-spacing: 0 !important;
+  line-height: 1.46 !important;
+  padding: 0.62rem 0.95rem !important;
+}
+.card-body { padding: 0.92rem 1.05rem !important; }
+.card-body p, .card-body li {
+  line-height: 1.72 !important;
+  letter-spacing: 0.004em !important;
+}
+.card-body p { margin: 0.38rem 0 0.58rem !important; }
+.card-body ul, .card-body ol {
+  margin: 0.38rem 0 0.62rem !important;
+  padding-left: 1.25rem !important;
+}
+.card-body li + li { margin-top: 0.28rem !important; }
+.text-col {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 2px !important;
+}
+.visual-split {
+  background: var(--surface-alt) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 2px !important;
+}
+.text-col h4, h4.sub-h {
+  color: var(--fg) !important;
+  border-left: 2px solid var(--fg) !important;
+  padding-left: 0.65rem !important;
+}
+
+/* Callout Boxes */
+.exam-box, .warn-box, .note-box, .purple-box {
+  border-radius: 2px !important;
+  box-shadow: none !important;
+  padding: 0.7rem 0.9rem !important;
+  margin: 0.5rem 0 0.7rem !important;
+  line-height: 1.66 !important;
+}
+.exam-box-title, .warn-box-title, .note-box-title, .purple-box-title {
+  margin-bottom: 0.45rem !important;
+  letter-spacing: 0 !important;
+}
+.exam-box .table-wrap, .warn-box .table-wrap, .note-box .table-wrap, .purple-box .table-wrap {
+  margin: 0.5rem 0 0.2rem !important;
+}
+.exam-box {
+  background: var(--acc-soft) !important;
+  border: 1px solid var(--sub-accent-border) !important;
+  border-left: 3px solid var(--acc) !important;
+}
+.exam-box-title { color: var(--acc) !important; }
+.warn-box {
+  background: var(--warn-bg) !important;
+  border: 1px solid var(--warn-border) !important;
+  border-left: 3px solid var(--warn) !important;
+}
+.warn-box-title { color: var(--warn) !important; }
+.note-box {
+  background: var(--panel) !important;
+  border: 1px solid var(--line) !important;
+  border-left: 3px solid var(--fg) !important;
+}
+.note-box-title { color: var(--fg) !important; }
+.purple-box {
+  background: var(--purple-bg) !important;
+  border: 1px solid var(--line) !important;
+  border-left: 3px solid var(--purple) !important;
+}
+.purple-box-title { color: var(--purple) !important; }
+
+/* Tables */
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+  margin: 0.5rem 0 0.7rem !important;
+  border-radius: 2px !important;
+  border: 1px solid var(--line) !important;
+}
+table.tbl {
+  width: 100%;
+  height: 1px;
+  border-collapse: collapse;
+  font-size: 0.86rem !important;
+  line-height: 1.58 !important;
+  letter-spacing: 0.004em !important;
+}
+table.tbl > tbody > tr {
+  height: 1px;
+}
+table.tbl th:not(.sub-k) {
+  background: var(--panel) !important;
+  color: var(--fg) !important;
+  border-bottom: 1px solid var(--line-strong) !important;
+  border-right: 1px solid var(--line) !important;
+  font-weight: 800 !important;
+  padding: 0.46rem 0.68rem !important;
+  white-space: normal !important;
+  word-break: keep-all;
+  line-height: 1.4 !important;
+  letter-spacing: 0 !important;
+}
+table.tbl td:not(.sub-v):not(.has-sub-tbl) {
+  padding: 0.44rem 0.68rem !important;
+  line-height: 1.58 !important;
+  border-bottom: 1px solid var(--line) !important;
+  border-right: 1px solid var(--line) !important;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+table.tbl > thead > tr > th:last-child,
+table.tbl > tbody > tr > td:last-child {
+  border-right: none !important;
+}
+table.tbl > tbody > tr:last-child > td {
+  border-bottom: none !important;
+}
+table.tbl > tbody > tr:hover { background: var(--surface-hover) !important; }
+td.tbl-group {
+  background: var(--panel) !important;
+  color: var(--fg) !important;
+  font-weight: 800 !important;
+  vertical-align: middle !important;
+  border-right: 1px solid var(--line-strong) !important;
+  min-width: 74px;
+  word-break: keep-all;
+}
+td.has-sub-tbl {
+  padding: 0 !important;
+  vertical-align: top !important;
+  height: 100%;
+}
+table.sub-tbl {
+  width: 100%;
+  height: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 0.835rem !important;
+  line-height: 1.54 !important;
+}
+table.sub-tbl th.sub-k {
+  width: 4.8rem;
+  min-width: 56px;
+  max-width: 100px;
+  background: color-mix(in srgb, var(--fg) 4.5%, transparent) !important;
+  color: var(--fg) !important;
+  font-weight: 700 !important;
+  padding: 0.34rem 0.56rem !important;
+  border-bottom: 1px solid var(--line) !important;
+  border-right: 1px solid var(--line) !important;
+  text-align: left;
+  vertical-align: top;
+  white-space: normal !important;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  line-height: 1.42 !important;
+}
+table.sub-tbl td.sub-v {
+  padding: 0.34rem 0.6rem !important;
+  border-bottom: 1px solid var(--line) !important;
+  border-right: none !important;
+  vertical-align: top;
+  line-height: 1.56 !important;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+table.sub-tbl tr:last-child th.sub-k,
+table.sub-tbl tr:last-child td.sub-v {
+  border-bottom: none !important;
+}
+table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
+
+@media (max-width: 768px) {
+  html { font-size: 14.5px; }
+  .card-body { padding: 0.82rem 0.75rem !important; }
+  .section-body { padding: 0.75rem 0 !important; }
+  table.tbl { font-size: 0.83rem !important; line-height: 1.64 !important; }
+  table.tbl th:not(.sub-k),
+  table.tbl td:not(.sub-v):not(.has-sub-tbl) { padding: 0.48rem 0.56rem !important; }
+  td.tbl-group { min-width: 56px; }
+  table.sub-tbl { font-size: 0.81rem !important; line-height: 1.6 !important; }
+  table.sub-tbl th.sub-k { width: 5.8rem; min-width: 62px; max-width: 108px; padding: 0.34rem 0.48rem !important; }
+  table.sub-tbl td.sub-v { padding: 0.34rem 0.52rem !important; }
+}
+@media (max-width: 640px) {
+  table.sub-tbl {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+  }
+  table.sub-tbl tbody {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+  }
+  table.sub-tbl tr {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+  table.sub-tbl tr:last-child {
+    flex: 1 1 auto;
+  }
+  table.sub-tbl th.sub-k,
+  table.sub-tbl td.sub-v {
+    display: block;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    box-sizing: border-box;
+  }
+  table.sub-tbl th.sub-k {
+    border-right: none !important;
+    border-bottom: 1px dashed var(--line) !important;
+    padding: 0.24rem 0.46rem !important;
+    font-size: 0.74rem !important;
+  }
+  table.sub-tbl td.sub-v {
+    padding: 0.3rem 0.46rem 0.42rem !important;
+  }
+  table.sub-tbl tr:last-child td.sub-v {
+    flex: 1 1 auto;
+    border-bottom: none !important;
+  }
+}
+
+/* Tags, Pills & Inline Highlights */
+.tag, .rx-pill { border-radius: 2px !important; }
+.tag-ex, .tag-exam {
+  background: var(--acc-soft) !important;
+  color: var(--acc) !important;
+  border: 1px solid var(--sub-accent-border) !important;
+}
+.tag-sum {
+  background: var(--panel) !important;
+  color: var(--fg) !important;
+  border: 1px solid var(--line-strong) !important;
+}
+.tag-both {
+  background: var(--upc-bg, rgba(0, 106, 58, 0.1)) !important;
+  color: var(--upc) !important;
+  border: 1px solid color-mix(in srgb, var(--upc) 28%, transparent) !important;
+}
+.tag-star, .tag-prof {
+  background: var(--warn-bg) !important;
+  color: var(--warn) !important;
+  border: 1px solid var(--warn-border) !important;
+}
+.tag-rx {
+  background: var(--panel) !important;
+  color: var(--fg) !important;
+  border: 1px solid var(--line-strong) !important;
+}
+.rx-pill {
+  display: inline-block;
+  background: var(--panel) !important;
+  color: var(--fg) !important;
+  border: 1px solid var(--line-strong) !important;
+  padding: 0.06rem 0.38rem !important;
+  margin: 0.06rem 0.1rem !important;
+  line-height: 1.38 !important;
+  font-size: 0.83rem !important;
+  white-space: normal;
+  word-break: keep-all;
+  max-width: 100%;
+}
+.hl {
+  border-radius: 2px !important;
+  text-decoration: underline;
+  text-decoration-color: var(--acc);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+[data-theme="dark"] .hl {
+  background: transparent !important;
+  color: #E6DFD4 !important;
+  font-weight: 700 !important;
+}
+
+/* Figures & Lightbox */
+.fig-col {
+  border-radius: 2px !important;
+  background: var(--surface-alt) !important;
+  border: 1px solid var(--line) !important;
+}
+.fig-box {
+  border-radius: 2px !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: none !important;
+}
+.fig-box:hover {
+  border-color: var(--fg) !important;
+  box-shadow: none !important;
+}
+.fig-cap { color: var(--fg) !important; }
+.zoom-hint { border-radius: 2px !important; border: 1px solid var(--line) !important; }
+.lightbox-inner { border-radius: 2px !important; border: 1px solid var(--line-strong) !important; }
+.lightbox-close { background: var(--acc) !important; }
+
+/* Interactive Quiz Cards */
+.quiz-toolbar {
+  border-radius: 2px !important;
+  background: var(--panel) !important;
+  border: 1px solid var(--line-strong) !important;
+}
+.quiz-score-num {
+  border-radius: 2px !important;
+  background: var(--fg) !important;
+  color: var(--bg) !important;
+}
+.quiz-card {
+  border-radius: 2px !important;
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+}
+.quiz-card.graded-correct { border-color: var(--upc) !important; box-shadow: none !important; }
+.quiz-card.graded-wrong { border-color: var(--dnc) !important; box-shadow: none !important; }
+.exam-q-badge {
+  border-radius: 2px !important;
+  background: var(--fg) !important;
+  color: var(--bg) !important;
+}
+.quiz-type-badge, .quiz-status-pill { border-radius: 2px !important; }
+.quiz-opt {
+  border-radius: 2px !important;
+  border: 1px solid var(--line) !important;
+  background: var(--surface-alt) !important;
+}
+.quiz-opt:hover {
+  border-color: var(--fg) !important;
+  background: var(--panel) !important;
+}
+.quiz-opt.selected {
+  border-color: var(--acc) !important;
+  background: var(--acc-soft) !important;
+  box-shadow: inset 2px 0 0 var(--acc) !important;
+}
+.quiz-btn {
+  border-radius: 2px !important;
+  border: 1px solid var(--line-strong) !important;
+  background: transparent !important;
+}
+.quiz-btn:hover { background: var(--panel) !important; }
+.quiz-btn.primary {
+  background: var(--acc) !important;
+  border-color: var(--acc) !important;
+  color: #FFFFFF !important;
+}
+.quiz-btn.ok-active { background: var(--upc) !important; border-color: var(--upc) !important; }
+.quiz-btn.no-active { background: var(--dnc) !important; border-color: var(--dnc) !important; }
+.quiz-feedback {
+  border-radius: 2px !important;
+  background: var(--panel) !important;
+  border-left: 3px solid var(--fg) !important;
+}
+.quiz-feedback.ok { border-left-color: var(--upc) !important; }
+.quiz-feedback.no { border-left-color: var(--dnc) !important; }
+.exam-q-jump { color: var(--acc) !important; }
+
+/* Study Markup Toolbar & Header Collapse FAB */
+#study-markup-bar {
+  background: color-mix(in srgb, var(--surface) 95%, transparent) !important;
+  border: 1px solid var(--line-strong) !important;
+  border-radius: 2px !important;
+  box-shadow: 0 12px 32px -18px rgba(20, 15, 10, 0.35) !important;
+  color: var(--fg) !important;
+}
+.sm-btn {
+  border-radius: 2px !important;
+  border: 1px solid var(--line) !important;
+}
+.sm-btn:hover {
+  background: var(--panel) !important;
+  border-color: var(--line-strong) !important;
+}
+.sm-btn.active {
+  background: var(--fg) !important;
+  color: var(--bg) !important;
+  border-color: var(--fg) !important;
+}
+#hdr-collapse-fab {
+  border-radius: 2px !important;
+  background: var(--surface) !important;
+  color: var(--fg) !important;
+  border: 1px solid var(--line-strong) !important;
+  box-shadow: none !important;
+}
+#study-markup-bar.is-dragging {
+  border-color: var(--acc) !important;
+  box-shadow: 0 14px 32px -12px rgba(228, 85, 42, 0.28) !important;
+}
+.sm-sep { background: var(--line-strong) !important; }
+.sm-swatch { border-radius: 2px !important; }
+.sm-width-sel {
+  border-radius: 2px !important;
+  border: 1px solid var(--line-strong) !important;
+  background: var(--panel) !important;
+  color: var(--fg) !important;
+  font-family: var(--mono) !important;
+}
+.sm-note {
+  min-width: 172px !important;
+  max-width: 300px !important;
+  background: var(--surface) !important;
+  color: var(--fg) !important;
+  border: 1px solid var(--line-strong) !important;
+  border-left: 3px solid var(--acc) !important;
+  border-radius: 2px !important;
+  box-shadow: 0 10px 26px -14px rgba(20, 15, 10, 0.34) !important;
+  font-family: var(--kr) !important;
+  font-size: 0.83rem !important;
+  line-height: 1.55 !important;
+}
+[data-theme="dark"] .sm-note {
+  background: var(--surface) !important;
+  color: var(--fg) !important;
+  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.6) !important;
+}
+.sm-note:focus-within {
+  border-color: var(--fg) !important;
+  border-left-color: var(--acc) !important;
+}
+.sm-note-head {
+  background: var(--panel) !important;
+  border-bottom: 1px solid var(--line) !important;
+  padding: 4px 8px !important;
+  font-family: var(--mono) !important;
+  font-size: 0.7rem !important;
+  letter-spacing: 0.02em;
+  color: var(--mut) !important;
+  opacity: 1 !important;
+}
+.sm-note-head > span:first-child { color: var(--fg) !important; font-weight: 700 !important; }
+.sm-note-del {
+  color: var(--mut) !important;
+  border-radius: 2px !important;
+  padding: 1px 5px !important;
+  line-height: 1 !important;
+}
+.sm-note-del:hover {
+  color: var(--dnc) !important;
+  background: var(--danger-bg) !important;
+}
+.sm-note-body {
+  padding: 8px 10px !important;
+  min-height: 36px !important;
+  color: var(--text) !important;
+}
+.sm-note-body:empty::before { color: var(--mut) !important; opacity: 0.65 !important; }
+.quiz-global-bar {
+  border: 1px solid var(--line-strong) !important;
+  border-left: 3px solid var(--acc) !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+.quiz-jump-pill {
+  border-radius: 2px !important;
+  background: var(--surface) !important;
+  border: 1px solid var(--line-strong) !important;
+  color: var(--fg) !important;
+}
+.quiz-jump-pill:hover {
+  border-color: var(--acc) !important;
+  color: var(--acc) !important;
+  transform: none !important;
+}
+.chapter-quiz-card {
+  border: 1px solid var(--line-strong) !important;
+  border-top: 2px solid var(--acc) !important;
+}
+.chapter-quiz-card > .card-header {
+  background: var(--panel) !important;
+  border-bottom: 1px solid var(--line) !important;
+}
+
+/* Acupuncture Kim Flashcard Overrides (#sec-fc) */
+.fc-card, .fc-filter-chip, .fc-week-btn, .fc-btn, .fc-nav-btn, .fc-list-item, .fc-memo-box textarea, .fc-memo textarea, .fc-lt textarea {
+  border-radius: 2px !important;
+}
+.fc-memo textarea, .fc-lt textarea {
+  border: 1px solid var(--line-strong) !important;
+  background: var(--surface) !important;
+  color: var(--fg) !important;
+}
+.fc-memo textarea:focus, .fc-lt textarea:focus {
+  outline: none;
+  border-color: var(--acc) !important;
+}
+.fc-memo textarea.fc-fz:not(:focus), .fc-lt textarea.fc-fz:not(:focus) {
+  color: transparent !important;
+  text-shadow: 0 0 7px var(--muted) !important;
+}
+.fc-card {
+  border: 1px solid var(--line-strong) !important;
+  background: var(--surface) !important;
+  box-shadow: none !important;
+}
+.fc-filter-chip.active, .fc-week-btn.active {
+  background: var(--fg) !important;
+  color: var(--bg) !important;
+  border-color: var(--fg) !important;
+}
+.fc-btn.primary {
+  background: var(--acc) !important;
+  border-color: var(--acc) !important;
+  color: #FFFFFF !important;
+}
+.fc-badge-hot {
+  background: var(--acc-soft) !important;
+  color: var(--acc) !important;
+  border: 1px solid var(--sub-accent-border) !important;
+}
+
+/* ui-v3 font-unify: 표 본문과 같은 크기로 통일 */
+ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height: 1.62; }
+.exam-box .table-wrap { margin-top: 6px; }
+
+/* === Readability & Context-Aware Sub-Table Polish === */
+.tbl td:not(.sub-v):not(.has-sub-tbl) {
+  line-height: 1.72 !important;
+  padding: 0.5rem 0.72rem !important;
+}
+.sub-tbl th.sub-k {
+  width: 8.6rem !important;
+  min-width: 108px !important;
+  max-width: 165px !important;
+  padding: 0.42rem 0.62rem !important;
+  line-height: 1.52 !important;
+}
+table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
+  width: 4.8rem !important;
+  min-width: 56px !important;
+  max-width: 88px !important;
+  padding: 0.36rem 0.52rem !important;
+}
+.sub-tbl td.sub-v {
+  padding: 0.42rem 0.68rem !important;
+  line-height: 1.7 !important;
+}
+.rx-pill {
+  margin: 1.5px 2px !important;
+  line-height: 1.45 !important;
+}
+</style>
+</head>
+<body>
+<!-- Lightbox Modal for Click-to-Zoom Figures -->
+<div id="fig-lightbox" onclick="closeLightbox()">
+<div class="lightbox-inner" onclick="event.stopPropagation()">
+<button class="lightbox-close" onclick="closeLightbox()" title="닫기 (ESC)" type="button">✕</button>
+<img alt="확대 도식" id="lightbox-img"/>
+<div class="lightbox-caption" id="lightbox-cap"></div>
+</div>
+</div>
+<!-- Top Sticky Header -->
+<header class="top-header">
+<div class="header-title">
+<h1>신계내과학 기말 정리본</h1>
+<span class="badge-scope badge-sub">10~14주차 전 범위 (9주차 우담남성 시험 제외)</span>
+</div>
+<div class="header-controls">
+<a class="btn-ctrl" href="./index.html" style="text-decoration:none;" title="전체 과목 시간표 포털로 이동">🏠 홈</a>
+<div class="search-wrap">
+<span class="search-icon">🔍</span>
+<input class="search-input" id="searchInput" oninput="handleSearch(this.value)" placeholder="Sheehan·치자청간탕·아급성갑상선염·하시모토·청화보음탕·제천전·골위·당뇨·소갈·쿠싱·애디슨·통풍·청열사습탕 검색 (Ctrl+K)" type="text"/>
+</div>
+<button class="btn-ctrl" onclick="toggleTocDrawer()" type="button">📑 세부목차</button>
+<button class="btn-ctrl" onclick="toggleAllSections(true)" type="button">📂 전체 펼치기</button>
+<button class="btn-ctrl" onclick="toggleAllSections(false)" type="button">📁 전체 접기</button>
+<button class="btn-ctrl" onclick="adjustFont(1)" type="button">가+</button>
+<button class="btn-ctrl" onclick="adjustFont(-1)" type="button">가-</button>
+<button class="btn-ctrl" onclick="toggleTheme()" type="button">🌙 다크모드</button>
+<button class="btn-ctrl" onclick="window.print()" type="button">🖨️ 인쇄/PDF</button>
+</div>
+</header>
+<!-- Sticky Quick-Jump Bar -->
+<nav aria-label="빠른 이동 바" class="quick-nav-bar">
+<div class="quick-nav-inner">
+<a class="qnav-link qnav-ex" href="#quiz-summary-bar">🏆 확인문제 채점바</a>
+<a class="qnav-link qnav-ex" href="#sec-s1">01. 10주 내분비생리</a>
+<a class="qnav-link qnav-ex" href="#sec-s2">02. 11주 뇌하수체·DI</a>
+<a class="qnav-link qnav-ex" href="#sec-s3">03. 12주 항진·저하·아급성염</a>
+<a class="qnav-link qnav-ex" href="#sec-s4">04. 13주 하시모토·암·골위</a>
+<a class="qnav-link qnav-ex" href="#sec-s5">05. 14주 당뇨·부신·통풍</a>
+<a class="qnav-link qnav-ex" href="#sec-quiz">📝 핵심 확인문제(25)</a>
+</div>
+<div class="toc-drawer" id="tocDrawer">
+<div class="toc-group"><span class="toc-group-label">🧬 01. 10주차: 내분비계 해부생리학</span><ul class="toc-list">
+<li><a href="#s1-endo-basic" onclick="toggleTocDrawer(false)">1-1. 호르몬 분류·되먹임·뇌하수체·부신·생식선</a></li>
+<li><a href="#s1-thyroid-ca" onclick="toggleTocDrawer(false)">🔥 1-2. 갑상선(HPT)·칼슘대사(PTH/Vit D)·췌장</a></li>
+</ul></div>
+<div class="toc-group"><span class="toc-group-label">💧 02. 11주차: 뇌하수체 질환 · 단순갑상선종</span><ul class="toc-list">
+<li><a href="#s2-pituitary" onclick="toggleTocDrawer(false)">🔥 2-1. 뇌하수체 선종·Sheehan·전생활혈탕·당귀보혈탕★3</a></li>
+<li><a href="#s2-di-goiter" onclick="toggleTocDrawer(false)">2-2. 요붕증(DI) 3종 감별 · 단순갑상선종</a></li>
+</ul></div>
+<div class="toc-group"><span class="toc-group-label">🦋 03. 12주차: 갑상선 항진·저하·아급성염</span><ul class="toc-list">
+<li><a href="#s3-hyper-hypo" onclick="toggleTocDrawer(false)">🔥 3-1. 그레이브스병★(치자청간탕★4) · 기능저하증</a></li>
+<li><a href="#s3-thyroiditis" onclick="toggleTocDrawer(false)">🔥 3-2. 갑상선염 분류 · 아급성 갑상선염★★★(3단계·4변증)</a></li>
+</ul></div>
+<div class="toc-group"><span class="toc-group-label">🦴 04. 13주차: 하시모토·결절/암·부갑상선·골위</span><ul class="toc-list">
+<li><a href="#s4-hashi-cancer" onclick="toggleTocDrawer(false)">🔥 4-1. 하시모토★★★·산후염(청화보음탕★★★)·결절/암·영류</a></li>
+<li><a href="#s4-para-bone" onclick="toggleTocDrawer(false)">🔥 4-2. 부갑상선·뼈 대사질환(제천전★★★)·골위(骨痿)</a></li>
+</ul></div>
+<div class="toc-group"><span class="toc-group-label">⚡ 05. 14주차: 당뇨/소갈·부신·대사질환·통풍</span><ul class="toc-list">
+<li><a href="#s5-dm-sogal" onclick="toggleTocDrawer(false)">🔥 5-1. 당뇨병(진단/약제/DKA·HHS/신증4기)·소갈(천화분)</a></li>
+<li><a href="#s5-adrenal-meta" onclick="toggleTocDrawer(false)">🔥 5-2. 부신(쿠싱·애디슨·Conn·크롬)·비만·대사·통풍(청열사습탕★5)</a></li>
+</ul></div>
+<div class="toc-group"><span class="toc-group-label">📝 핵심 자가점검 확인문제 (25문항)</span><ul class="toc-list">
+<li><a href="#subquiz-shin-1" onclick="toggleTocDrawer(false)">핵심 확인문제 1~13 (내분비·뇌하수체·갑상선·골위) ↓</a></li>
+<li><a href="#subquiz-shin-2" onclick="toggleTocDrawer(false)">핵심 확인문제 14~25 (당뇨·소갈·부신·대사·통풍) ↓</a></li>
+</ul></div>
+</div>
+</nav>
+
+<main class="main-content">
+<!-- Quiz Summary Bar -->
+<div class="quiz-toolbar quiz-global-bar" id="quiz-summary-bar">
+<div class="quiz-score-box">
+<span>현재 점수</span>
+<span class="quiz-score-num" id="quizScoreBadge">0 / 25</span>
+<span id="quizSolvedBadge" style="font-size:0.86rem;opacity:0.85;">채점 완료: 0 / 25</span>
+</div>
+<div class="quiz-toolbar-btns">
+<button class="quiz-btn primary" onclick="gradeAllQuizzes()" type="button">🎯 전체 채점하기</button>
+<button class="quiz-btn" onclick="revealAllQuizExplanations()" type="button">📖 전체 정답·해설 보기</button>
+<button class="quiz-btn" onclick="resetAllQuizzes()" type="button">🔄 전체 초기화</button>
+</div>
+<div class="quiz-jump-row"><span class="quiz-jump-label">📍 핵심 확인문제 바로가기:</span><a class="quiz-jump-pill" href="#subquiz-shin-1">10~13주차 내분비·갑상선·골위 (13) ↓</a><a class="quiz-jump-pill" href="#subquiz-shin-2">14주차 당뇨·부신·대사·통풍 (12) ↓</a></div>
+</div>
+
+<!-- ==================== SECTION 01: 10주차 ==================== -->
+<section class="section-block" id="sec-s1">
+<div class="section-header" onclick="toggleSection(this)"><span class="sec-num">01</span><h2>10주차 · 내분비계 해부생리학</h2></div>
+<div class="section-body">
+<div class="note-box" style="margin-bottom:10px;"><strong>📌 핵심 범위:</strong> 호르몬 분비유형·수용체·되먹임 · 시상하부·뇌하수체·갑상선·부갑상선·췌장·부신·생식선 (p.6~27)</div>
+
+<div class="card" id="s1-endo-basic">
+<div class="card-header">
+<span>🧬 1-1. 호르몬 분류 · 되먹임 · 시상하부 · 뇌하수체 · 부신 · 생식선</span>
+<div class="tag-group"><span class="tag tag-star">10주차 핵심</span><span class="tag tag-exam">독립분비 3기관</span></div>
+</div>
+<div class="card-body">
+<div class="note-box" style="margin:10px 0 6px;"><strong>📌 호르몬 분비유형 5종 · 화학구조 · 수용체 &amp; 되먹임</strong></div>
+<table class="tbl">
+<thead><tr><th style="width:20%">구분</th><th style="width:26%">분류 / 세부 항목</th><th style="width:54%">핵심 기전 및 특징</th></tr></thead>
+<tbody>
+<tr><td><strong>분비유형 5종</strong></td><td>내분비 · 측분비 · 자가분비 · 신경내분비 · 외분비</td><td>혈류 이동(내분비), 인접 세포(측분비), 자기 자신(자가분비), 신경세포 분비(신경내분비). <strong>프로스타글란딘(PG)</strong>은 대부분 조직에서 합성되는 아라키돈산 유도체 생리활성물질.</td></tr>
+<tr><td><strong>화학구조 3종</strong></td><td>① 펩타이드·단백질<br>② 스테로이드(지용성)<br>③ 아미노산(티로신) 유도체</td><td>① 수용성(세포막 수용체 결합·2차 전령) / ② 콜레스테롤 유래·지용성(세포내·핵 수용체 결합 → 유전자 활성화) / ③ 갑상선호르몬(T4·T3)·카테콜아민(부신수질).</td></tr>
+<tr><td><strong>표적 작용</strong></td><td>전신 작용 vs 특정 기관</td><td><strong>GH · T4</strong>는 신체 전반 거의 모든 세포에 작용. 수용체 활성화 → 막투과성 변화 / 세포내 효소 활성화 / 유전자 활성화.</td></tr>
+<tr><td><strong>되먹임 조절</strong></td><td>음성 되먹임(대부분) vs 양성 되먹임</td><td><strong>음성 되먹임(Negative feedback)</strong>: 결과(말초 호르몬)가 원인(시상하부·뇌하수체)을 억제하여 항상성 유지. <strong>독립 분비 3기관</strong>(뇌하수체 지배 X): <strong>부갑상선 · 부신수질 · 췌장</strong> ★.</td></tr>
+</tbody>
+</table>
+
+<div class="note-box" style="margin:10px 0 6px;"><strong>🧠 뇌하수체 전엽 vs 후엽 · 부신피질 3층 vs 수질 · 생식선</strong></div>
+<table class="tbl">
+<thead><tr><th style="width:20%">기관 / 부위</th><th style="width:28%">주요 호르몬</th><th style="width:52%">핵심 작용 및 임상 포인트</th></tr></thead>
+<tbody>
+<tr><td><strong>뇌하수체 전엽</strong></td><td>GH · TSH · ACTH · FSH · LH · PRL(6종)</td><td>시상하부 방출/억제호르몬 지배. TSH(갑상선), ACTH(부신피질), FSH(난포/정자 성숙), LH(배란/황체·고환 간질세포 테스토스테론 생성), PRL(유즙 생성).</td></tr>
+<tr><td><strong>뇌하수체 후엽</strong></td><td>ADH(바소프레신) · 옥시토신(Oxytocin)</td><td><strong>생산은 시상하부 신경세포, 저장·분비는 뇌하수체 후엽</strong> ★. ADH(신장 수분 재흡수), 옥시토신(자궁수축·유즙사출·혈관수축·모성애/유대감).</td></tr>
+<tr><td><strong>부신피질 (3층)</strong><br><span style="font-size:0.85em;opacity:0.8;">외배엽성·ACTH 지배</span></td><td>① 사구대: 알도스테론<br>② 속상대: 코티솔(당질코르티코이드)<br>③ 망상대: 부신 안드로겐</td><td>코티솔은 스트레스 대응(혈당·혈압·심박수·콜레스테롤↑, 면역계 림프구·항체 억제, 신장 P 재흡수 억제 → 저인산혈증·골결핍). 만성 스트레스 반복 시 심장병·당뇨·고혈압·우울증 유발(여성이 스트레스에 더 취약).</td></tr>
+<tr><td><strong>부신수질</strong><br><span style="font-size:0.85em;opacity:0.8;">중배엽성·교감신경 지배</span></td><td>에피네프린 · 노르에피네프린</td><td><strong>구급설(救急說)</strong>: 응급상황 즉각 대처(신경성 빠른 반응 vs 피질의 느린 지속 반응).</td></tr>
+<tr><td><strong>생식선 (정소 vs 난소)</strong></td><td>정소: 안드로겐·에스트로겐·인히빈(제3호르몬)<br>난소: 에스트로겐·프로게스테론</td><td>정자 생산: 평생 15조 개(70여 세까지, 3억 개/일). 난자 생산: 평생 300~400개(13~50세, 30~40년간).</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="card" id="s1-thyroid-ca">
+<div class="card-header">
+<span>🔥 1-2. 갑상선(HPT축) · 부갑상선·칼슘대사(PTH/Vit D) · 췌장</span>
+<div class="tag-group"><span class="tag tag-star">★ 비교표 필수</span><span class="tag tag-exam">10주차 핵심</span></div>
+</div>
+<div class="card-body">
+<div class="note-box" style="margin:10px 0 6px;"><strong>🦋 갑상선 구조 · 기능 · 검사 지표</strong></div>
+<table class="tbl">
+<thead><tr><th style="width:22%">항목</th><th style="width:78%">핵심 내용</th></tr></thead>
+<tbody>
+<tr><td><strong>감염 저항성 강함(强)</strong></td><td>풍부한 혈액공급 + 고농도 요오드·과산화수소(H2O2) + 피막 형성 → 일차성 세균 감염 극히 드물며 <strong>대부분 자가면역성 질환</strong>.</td></tr>
+<tr><td><strong>HPT 축 &amp; 작용</strong></td><td>시상하부(TRH) → 뇌하수체(TSH) → 갑상선(T4·T3). <strong>열 발생·대사촉진</strong>(전신 거의 모든 조직, <strong>뇌·비장·고환 제외</strong>) → 산소소모량↑·열 발생, 성장발육·심박수·지방대사. 말초에서 T4 → T3 전환.</td></tr>
+<tr><td><strong>검사 지표</strong></td><td><strong>총 T4</strong>(갑상선 생산능력 반영) / <strong>유리 T4(Free T4)</strong>(실제 활성, 0.74~1.80 ng/dL) / <strong>TSH</strong>(가장 민감한 선별검사) / <strong>TPO(갑상선과산화효소)</strong>(호르몬 합성 필수) / <strong>RAIU</strong>(방사성요오드 섭취율).</td></tr>
+</tbody>
+</table>
+
+<div class="note-box" style="margin:10px 0 6px;"><strong>🦴 칼슘(Ca) 대사 3대 조절인자 비교 (PTH vs 칼시토닌 vs 활성형 비타민 D)</strong></div>
+<table class="tbl">
+<thead><tr><th style="width:18%">구분</th><th style="width:28%">부갑상선호르몬 (PTH)</th><th style="width:26%">칼시토닌 (Calcitonin)</th><th style="width:28%">활성형 비타민 D</th></tr></thead>
+<tbody>
+<tr><td><strong>분비 / 합성</strong></td><td>부갑상선 주세포 (혈중 Ca↓ 자극)</td><td>갑상선 부여포세포(C세포, 혈중 Ca↑)</td><td>피부(자외선) → 간 → <strong>신장 근위세뇨관(PTH 자극으로 활성화)</strong> ★</td></tr>
+<tr><td><strong>혈중 Ca / P</strong></td><td><strong>혈중 Ca ↑ / 혈중 P ↓</strong></td><td><strong>혈중 Ca ↓ / 혈중 P ↓</strong></td><td><strong>혈중 Ca ↑ / 혈중 P ↑</strong></td></tr>
+<tr><td><strong>뼈 · 신장 · 장</strong></td><td>골흡수↑ · 신장 Ca 재흡수↑ / P 배설↑ · Vit D 활성화</td><td>파골세포 억제(골흡수↓) · 신장 Ca·P 배설↑</td><td>소장 Ca·P 흡수↑ · 골 무기질화. <strong>만성 신질환 → 신성 골이영양증</strong>의 핵심 원인.</td></tr>
+<tr><td><strong>뼈 구성 참고</strong></td><td colspan="3">유기질 1/3(교원섬유 90~95%) + 무기질 2/3(인체 Ca 99%, P 90%). 뼈·치아가 인체 최대 Ca 저장고(99.5%), 혈중 Ca은 극소량이나 대사의 바로미터.</td></tr>
+</tbody>
+</table>
+
+<div class="note-box" style="margin:10px 0 6px;"><strong>🩸 췌장 랑게르한스섬 (α · β · δ 세포) — 인슐린 vs 글루카곤</strong></div>
+<table class="tbl">
+<thead><tr><th style="width:20%">세포 / 호르몬</th><th style="width:25%">자극 인자</th><th style="width:55%">주요 대사 작용</th></tr></thead>
+<tbody>
+<tr><td><strong>β세포 · 인슐린</strong></td><td>혈당 상승 · 아미노산 · 부교감신경</td><td>탄수화물 대사 핵심. 간 포도당 생성 억제, 근육·지방세포 포도당 유입·글리코겐/지방/단백질 합성 촉진 → <strong>혈당 강하(유일)</strong>.</td></tr>
+<tr><td><strong>α세포 · 글루카곤</strong></td><td>저혈당 · 아미노산 · 교감신경</td><td>간 글리코겐 분해·당신생 촉진, 지방분해 촉진 → <strong>혈당 상승</strong>.</td></tr>
+<tr><td><strong>δ세포 · 소마토스타틴</strong></td><td>고혈당·위장관 호르몬</td><td>인슐린·글루카곤·GH 분비 억제(국소 측분비 조절).</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ==================== SECTION 02: 11주차 ==================== -->
+<section class="section-block" id="sec-s2">
+<div class="section-header" onclick="toggleSection(this)"><span class="sec-num">02</span><h2>11주차 · 뇌하수체 질환 &amp; 단순갑상선종</h2></div>
+<div class="section-body">
+<div class="note-box" style="margin-bottom:10px;"><strong>📌 핵심 범위:</strong> 뇌하수체 전엽 선종·기능저하증(Sheehan)·후엽 요붕증(DI) 감별·단순갑상선종 (p.28~35)</div>
+
+<div class="card" id="s2-pituitary">
+<div class="card-header">
+<span>🔥 2-1. 뇌하수체 전엽 선종 · 기능저하증(Sheehan) · 한방 처방</span>
+<div class="tag-group"><span class="tag tag-star">당귀보혈탕 ★3</span><span class="tag tag-exam">결핍 순서 필수</span></div>
+</div>
+<div class="card-body">
+<table class="tbl">
+<thead><tr><th style="width:22%">질환 / 항목</th><th style="width:78%">병태생리 · 임상양상 · 치료 핵심</th></tr></thead>
+<tbody>
+<tr><td><strong>뇌하수체 선종 특징</strong></td><td>터어키안(sella turcica) 확장, 시야장애(양측두 반맹), 호르몬 과다/결핍. 대부분 <strong>호르몬 분비 능력은 있으나 되먹임 억제조절은 받지 않음</strong>.</td></tr>
+<tr><td><strong>전엽 기능항진증</strong></td><td>① <strong>GH 과다</strong>: 소아 <strong>거인증</strong> / 성인(30~40대 남녀 동일) <strong>말단비대증</strong>(뼈·연조직 과성장).<br>② <strong>ACTH 과다</strong>: <strong>쿠싱병</strong>(각종 대사질환 동반). 양측 부신절제술 후 15~25%에서 <strong>넬슨(Nelson) 증후군</strong> 발생.<br>③ <strong>PRL 분비종양(최다)</strong>: 시상하부-뇌하수체 질환 중 가장 흔한 내분비 이상. 미세선종은 증상 경미 시 주기적 경과관찰(접형골 경유 수술은 재발률 25% 이상으로 근래 잘 안 씀).</td></tr>
+<tr><td><strong>뇌하수체 기능저하증</strong></td><td><strong>결핍 순서</strong>: <strong>GH → Gn(LH/FSH) → TSH → ACTH → PRL</strong> ★.<br>· ACTH 부족: 허약·탈수·기립성저혈압·오심구토·저체온·피부탈색·음모/액모 소실.<br>· Gn 부족: 남성 고환위축·성욕감퇴·근력저하 / 여성 무월경.<br>· GH 부족: 소아 발육장애 / 성인 무증상 많음.</td></tr>
+<tr><td><strong>Sheehan 증후군 ★</strong><br><span style="font-size:0.85em;opacity:0.8;">산후 허혈성 뇌하수체 괴사</span></td><td>출산 시 심한 대량 출혈·저혈압 → 뇌하수체 전엽 허혈 괴사(PRL·ACTH·TSH 등 결핍 → <strong>2차성 갑상선기능저하증</strong>·수유 불가·무월경). 우리나라 뇌하수체 기능저하증 최다 원인(산후 대량 출혈 여성의 2/3에서 가능성 염두).</td></tr>
+<tr><td><strong>산후 뇌하수체 저하<br>한방 처방 ★</strong></td><td>· <strong>전생활혈탕 · 당귀보혈탕(★3)</strong>: 산후 혈허·어혈·기혈대허.<br>· <strong>형개산(荊芥散)</strong>: 치혈훈여신(治血暈如神) — 산후 혈허 현훈(사물탕 등 보혈·활혈방에 가미).<br>· <strong>유풍산(愈風散)</strong>: 치산후중풍(治産後中風).</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="card" id="s2-di-goiter">
+<div class="card-header">
+<span>💧 2-2. 뇌하수체 후엽 질환(요붕증 3종 감별) · 단순갑상선종</span>
+<div class="tag-group"><span class="tag tag-star">삼투압 감별표</span><span class="tag tag-exam">11주차</span></div>
+</div>
+<div class="card-body">
+<div class="note-box" style="margin:10px 0 6px;"><strong>🧪 다뇨 감별 표 (중추성·신성 요붕증 vs 원발성 번갈다음증 vs 삼투성 이뇨)</strong></div>
+<table class="tbl">
+<thead><tr><th style="width:22%">구분</th><th style="width:26%">기전</th><th style="width:26%">소변 / 혈장 삼투압</th><th style="width:26%">검사 · 한의 변증</th></tr></thead>
+<tbody>
+<tr><td><strong>요붕증 (DI)</strong><br><span style="font-size:0.85em;opacity:0.8;">중추성 / 신성</span></td><td>ADH 분비 결핍(중추성) 또는 신장 반응 저하(신성) → 요농축 장애·탈수</td><td><strong>소변 삼투압 ↓↓ &lt; 혈장 삼투압 ↑</strong><br>(저비중뇨 ≤1.005, ≤200 mOsm/kg)</td><td>소변·혈장 삼투압 동시 측정 + <strong>탈수검사</strong>.<br>한의 변증: 음허조열(陰虛燥熱)·기음양허(氣陰兩虛)·음양구허(陰陽俱虛).</td></tr>
+<tr><td><strong>원발성 번갈다음증</strong></td><td>수분 과다섭취 → 체내 수분 과다 → ADH 분비 억제</td><td><strong>소변·혈장 삼투압 모두 ↓</strong><br>(대개 소변 &lt; 혈장)</td><td>탈수검사 시 요농축 가능.</td></tr>
+<tr><td><strong>삼투성 이뇨</strong><br><span style="font-size:0.85em;opacity:0.8;">예: 고혈당</span></td><td>세뇨관 내 고삼투압 용질(포도당 등)에 의한 수분 배출</td><td><strong>소변 삼투압 ≒ 혈장 삼투압</strong></td><td>혈당·요당 확인.</td></tr>
+</tbody>
+</table>
+
+<div class="note-box" style="margin:10px 0 6px;"><strong>🌿 단순갑상선종 (Simple Goiter)</strong></div>
+<table class="tbl">
+<thead><tr><th style="width:22%">항목</th><th style="width:78%">핵심 내용</th></tr></thead>
+<tbody>
+<tr><td><strong>원인 · 역학 · 진단</strong></td><td>① 요오드 결핍(산간 풍토병·부복수토(不伏水土)), ② 요오드 과잉(원료 과잉공급으로 생산 중단). <strong>여성·청소년·임산부</strong> 호발. 진단: <strong>갑상선 기능 정상</strong> + 갑상선 종대 + 자가항체 음성.</td></tr>
+<tr><td><strong>한의 약재 · 처방</strong></td><td>요오드 풍부 해조류 약재: <strong>해조(海藻) · 곤포(昆布) · 해대(海帶)</strong>. 처방 비교: <strong>온담탕(溫膽湯)</strong>(담음·심담허겁) vs <strong>시호용골모려탕(柴胡龍骨牡蠣湯)</strong>(간울·흉협고만·진정연견).</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ==================== SECTION 03: 12주차 ==================== -->
+<section class="section-block" id="sec-s3">
+<div class="section-header" onclick="toggleSection(this)"><span class="sec-num">03</span><h2>12주차 · 갑상선 기능항진증 · 기능저하증 · 갑상선염</h2></div>
+<div class="section-body">
+<div class="note-box" style="margin-bottom:10px;"><strong>📌 핵심 범위:</strong> 그레이브스병★(치자청간탕★4) · 1/2/3차 기능저하증 · 아급성 갑상선염★★★ 3단계·4변증 (p.36~45)</div>
+
+<div class="card" id="s3-hyper-hypo">
+<div class="card-header">
+<span>🔥 3-1. 갑상선 기능항진증(그레이브스병★) vs 갑상선 기능저하증</span>
+<div class="tag-group"><span class="tag tag-star">치자청간탕 ★4</span><span class="tag tag-exam">인삼 금기</span></div>
+</div>
+<div class="card-body">
+<table class="tbl">
+<thead><tr><th style="width:20%">구분</th><th style="width:40%">갑상선 기능항진증 (그레이브스병 ★)</th><th style="width:40%">갑상선 기능저하증</th></tr></thead>
+<tbody>
+<tr><td><strong>병인 · 분류</strong></td><td>자가면역성 <strong>TSH 수용체 자극항체(TRAb)</strong> 유발. 가족력 15%(친척 50% 자가항체 보유).</td><td><strong>1차성(갑상선성, 최다)</strong>: <strong>하시모토 갑상선염(1위)</strong>, 방사선요오드·수술 조직파괴(2위).<br><strong>2차성(뇌하수체성)</strong>: Sheehan 증후군 등 / <strong>3차성(시상하부성)</strong>.</td></tr>
+<tr><td><strong>임상 · 검사</strong></td><td>전반적 갑상선 종대 + <strong>청진 시 잡음(bruit)</strong> + 안구병증 + 점액수종(non-pitting edema) + 식욕↑ 체중↓. <strong>TSH↓(&lt;0.01), FT4↑, T3↑</strong>.</td><td>증상 비특이적(노인·산후와 혼동 주의). <strong>1차성: FT4↓ + TSH↑</strong> / 2·3차성: FT4↓ + TSH↓(TRH 자극검사로 감별). <strong>불현성 저하증</strong>(TSH↑, FT4 정상): 치료 논란, 임상 따라 대처.</td></tr>
+<tr><td><strong>양방 치료</strong></td><td>항갑상선제(<strong>PTU</strong>: 말초 T4→T3 전환 억제; 기능저하 위험↓, 재발률 50%↑ 단점), 방사선요오드, 수술.</td><td>갑상선호르몬 보충제(<strong>신지로이드 · Levothyroxine</strong>).</td></tr>
+<tr><td><strong>한의 변증 · 처방</strong></td><td><strong>양적·실증(음허위본·화왕위표)</strong>: 간울비허·음허화왕·기음양허.<br>· 초기 실증: <strong>치자청간탕(梔子淸肝湯 ★4) 합 하고초산(夏枯草散) 합 양격산(涼膈散)</strong> (치자 주약 + 하고초산).<br>· 후기 허증: 양격산 + 보익지제.<br>· <strong>⚠️ 인삼 사용 절대 금기</strong> ★.</td><td><strong>음적·허증(음허·양허)</strong>: 치자 등 청간약 소량 + 간음을 보하는 백작약 및 보혈·보음·온양약 위주 배합.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="card" id="s3-thyroiditis">
+<div class="card-header">
+<span>🔥 3-2. 갑상선염 분류 &amp; 아급성 갑상선염★★★ (3단계 · 감별 · 변증 4형)</span>
+<div class="tag-group"><span class="tag tag-star">아급성염 ★★★</span><span class="tag tag-exam">그레이브스 감별</span></div>
+</div>
+<div class="card-body">
+<div class="note-box" style="margin:10px 0 6px;"><strong>📋 갑상선염 분류 (유통성 vs 무통성)</strong></div>
+<table class="tbl">
+<thead><tr><th style="width:20%">분류</th><th style="width:28%">질환명</th><th style="width:52%">핵심 원인 · 특징</th></tr></thead>
+<tbody>
+<tr><td rowspan="3"><strong>유통성 (통증 O)</strong></td><td>급성 화농성 갑상선염</td><td>세균·진균·항산균·기생충 감염(드묾).</td></tr>
+<tr><td><strong>아급성 갑상선염 ★★★</strong><br><span style="font-size:0.85em;opacity:0.8;">육아종성·거대세포·비화농성</span></td><td><strong>바이러스 감염(상기도 감염 1~3주 후) · 갑상선 통증 최다 원인</strong>. 여성(3배)&gt;남성, 40~50대 호발. 턱밑·귀밑·흉부로 방사되는 경부동통·압통.</td></tr>
+<tr><td>방사선성 / 외상성</td><td>방사선요오드 시술 환자 약 1%에서 시술 후 수일 내 발생.</td></tr>
+<tr><td rowspan="2"><strong>무통성 (통증 X)</strong></td><td><strong>하시모토 갑상선염 ★★★</strong></td><td>만성 자가면역성 림프구성 갑상선염(기능저하증 최다 원인, 13주차 상술).</td></tr>
+<tr><td>아급성 림프구성 갑상선염</td><td><strong>산후 갑상선염(임신성)</strong> &amp; <strong>산발성 무통성 갑상선염(비임신성)</strong> — 병리 동일, 통증·전구증상 없음.</td></tr>
+</tbody>
+</table>
+
+<div class="note-box" style="margin:10px 0 6px;"><strong>⚖️ 아급성 갑상선염 ★★★ — 3단계 경과 · 그레이브스병 감별 · 한의 변증 4형</strong></div>
+<table class="tbl">
+<thead><tr><th style="width:22%">구분</th><th style="width:78%">핵심 내용</th></tr></thead>
+<tbody>
+<tr><td><strong>질환경과 3단계</strong></td><td>① <strong>갑상선 중독기(항진기, 환자 50% 발현)</strong>: 파괴된 여포에서 저장 T4·T3 유리 → ② <strong>갑상선 기능저하기</strong>(호르몬 고갈) → ③ <strong>회복기</strong>(정상 회복).</td></tr>
+<tr><td><strong>그레이브스병 감별</strong></td><td>· <strong>혈류 증가·갑상선 떨림·잡음(bruit)</strong>: 그레이브스병 <strong>O</strong> vs 아급성 갑상선염 <strong>X</strong> ★.<br>· <strong>갑상선 압통·상기도 감염력</strong>: 그레이브스병 <strong>X</strong> vs 아급성 갑상선염 <strong>O</strong>.</td></tr>
+<tr><td><strong>한의 변증 4형 ★</strong><br><span style="font-size:0.85em;opacity:0.8;">간경 군약: 별갑·하고초·용골·모려·목단피</span></td><td>① <strong>외감풍열(外感風熱)</strong> → <strong>연교패독산(連翹敗毒散)</strong><br>② <strong>간울위열(肝鬱胃熱)</strong> → <strong>시호소간산(柴胡疏肝散)</strong><br>③ <strong>음허화왕(陰虛火旺)</strong> → <strong>기국지황탕(杞菊地黃湯)</strong><br>④ <strong>기허담응(氣虛痰凝)</strong> → <strong>황기별갑탕(黃芪鱉甲湯)</strong></td></tr>
+<tr><td><strong>귀판 vs 별갑 참고</strong></td><td>모두 자음잠양(滋陰潛陽)이나, <strong>귀판(龜板)</strong>은 신경(腎經)으로 선천품부 부족·허약 소아에 쓰고, <strong>별갑(鱉甲)</strong>은 간경(肝經)으로 궐음 혈음을 보하고 이수소종·소적(消積)한다.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ==================== SECTION 04: 13주차 ==================== -->
+<section class="section-block" id="sec-s4">
+<div class="section-header" onclick="toggleSection(this)"><span class="sec-num">04</span><h2>13주차 · 하시모토 · 산후염 · 갑상선 결절/암 · 부갑상선 · 골위</h2></div>
+<div class="section-body">
+<div class="note-box" style="margin-bottom:10px;"><strong>📌 핵심 범위:</strong> 하시모토★★★ · 청화보음탕★★★ · 결절/암 감별 · 영류 5변증 · 부갑상선 · 제천전★★★ · 골위(骨痿) (p.46~64)</div>
+
+<div class="card" id="s4-hashi-cancer">
+<div class="card-header">
+<span>🔥 4-1. 하시모토★★★ · 산후 갑상선염(청화보음탕★★★) · 결절/암 · 영류</span>
+<div class="tag-group"><span class="tag tag-star">청화보음탕 ★★★</span><span class="tag tag-exam">유두암 80%</span></div>
+</div>
+<div class="card-body">
+<table class="tbl">
+<thead><tr><th style="width:22%">질환</th><th style="width:78%">병리 · 검사 · 처방 핵심</th></tr></thead>
+<tbody>
+<tr><td><strong>하시모토 갑상선염 ★★★</strong></td><td>만성 자가면역성 림프구성 갑상선염(갑상선기능저하증 최다 원인). <strong>TPO-Ab(항갑상선과산화효소항체)</strong> 양성, 조직학적으로 <strong>허들세포(Hürthle cell)</strong> 특징. 한의 치법: 온보비신(溫補脾腎)·연견산결(軟堅散結).</td></tr>
+<tr><td><strong>아급성 림프구성 /<br>산후 갑상선염</strong></td><td>여성(4배)&gt;남성, 출산 여성의 5~7%(그중 50% 가족력), 대개 <strong>출산 후 2~6개월(특히 3개월 전후)</strong> 발병. 전구증상·압통 없음, TPO-Ab 50% 양성.<br>· 한의 임상: 산후 <strong>혈허(血虛)·음허조열(陰虛潮熱)</strong> → <strong>하고초산(夏枯草散) · 현삼(玄蔘)</strong>.<br>· <strong>청화보음탕(淸火補陰湯 ★★★)</strong>: 필용방감길탕은 외감에 제한되나, 청화보음탕(현삼이 허화 치료)은 감기 아닌데 피곤하면 목이 잠기고 아프고 붓는 증상의 최우선 명방 ★. (참고: 상화소양(相火瘙痒)은 무근지화·신경성 소양으로 양명약 승마갈근탕과 구분).</td></tr>
+<tr><td><strong>갑상선 결절 · 암</strong></td><td>일반 성인 초음파 30%(부검 50%) 발견; <strong>악성 결절은 5~7%</strong> 감별이 핵심.<br>· <strong>양성</strong>: 낭종(cyst)·결절(nodule)·선종(adenoma) / <strong>악성</strong>: <strong>유두암 80%(최다)</strong> · <strong>여포암 15%(2위)</strong> · 미분화암.<br>· <strong>악성 의심 소견</strong>: 20세 이하 또는 60세 이상, 남성, 두경부 방사선 조사력, 급격한 크기 증가, 초음파상 <strong>현저한 저음영 결절</strong>·미세석회화·주변 침범 → <strong>미세침흡인세포검사(FNA)</strong> 확진. (갑상선암 환자는 호르몬 투여 중단 시 TSH↑로 암 급증 주의).</td></tr>
+<tr><td><strong>영류(癭瘤) 5변증</strong><br><span style="font-size:0.85em;opacity:0.8;">초기 기울→화성→종국 정쇠</span></td><td>① <strong>기혈울결·기울담조</strong>(목 거칠거나 결절·이노) → 해조옥호탕·사해수영환<br>② <strong>간위화성(肝胃火盛)</strong> → 청간사화<br>③ <strong>음정휴손(陰精虧損)</strong>(파열다한·심계이경·수척·오심번열) → 육음청열: <strong>황련아교탕(黃連阿膠湯) · 조원신기환(調元腎氣丸)</strong><br>④ <strong>기혈어결(氣血瘀結)</strong>(고금의감: 기혈어체결이성지) → 활혈화어<br>⑤ <strong>양기허약(陽氣虛弱)</strong> → 온보비신.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="card" id="s4-para-bone">
+<div class="card-header">
+<span>🔥 4-2. 부갑상선 질환 · 뼈 대사질환(제천전★★★) · 골위(骨痿)</span>
+<div class="tag-group"><span class="tag tag-star">제천전 ★★★</span><span class="tag tag-exam">치위독취양명(治痿獨取陽明)</span></div>
+</div>
+<div class="card-body">
+<table class="tbl">
+<thead><tr><th style="width:22%">질환 / 항목</th><th style="width:78%">핵심 기전 · 감별 · 치방</th></tr></thead>
+<tbody>
+<tr><td><strong>부갑상선 기능항진증</strong></td><td>· 분류: 원발성(선종 등 PTH 과잉) / 가성 / 이차성(저Ca혈증 보상성 PTH 과잉, 만성신부전 등).<br>· 병태: ① <strong>고Ca혈증</strong> → 신장 요농축력 장애 → 다뇨·다음, ② <strong>대사성 산증</strong>(세뇨관 HCO3⁻ 재흡수 억제 → 유리 Ca↑ → 요중 Ca 배설↑·신결석), ③ 뼈에서 Ca·P 유출 → <strong>섬유성 골염</strong>.</td></tr>
+<tr><td><strong>부갑상선 기능저하증</strong></td><td>PTH 부족 → 저Ca혈증 → 신경·근 흥분성 항진(테타니·경련), 중추신경 흥분(초조·주의산만·히스테리).</td></tr>
+<tr><td><strong>뼈 대사질환 3종 &amp; 섭생</strong></td><td><strong>섬유성 골염</strong>(PTH 과다·섬유조직 잔존) vs <strong>골연화증</strong>(Vit D 결핍·석회화 장애) vs <strong>골다공증</strong>(골질량 감소·척추 골변화 최다).<br>· 섭생: Ca 1000~1500 mg/day(한국인 250~500으로 부족; 우유·멸치·다시마·콩·깨), 자외선(Vit D 합성), 주의 음식(흡연·음주·커피·콜라·짠 음식).</td></tr>
+<tr><td><strong>교수님 강조 변비·소화 처방 ★★★</strong></td><td>· <strong>노인성 변비(장 무력·진액 부족 장조성)</strong> → <strong>제천전(濟川煎 ★★★)</strong> (방약합편 p.208; 택사 이수 조절).<br>· <strong>젊은이 변비(기기울체성)</strong> → <strong>사마탕(四磨湯)</strong> (빈랑·지각·목향 핵심).<br>· <strong>소화불량 기본방</strong> → 평위산 대신 <strong>대화중음(大和中飮)</strong>.</td></tr>
+<tr><td><strong>골위(骨痿) · 위증(痿證)</strong></td><td>· 주증: 요배산연(腰背痠軟)·난어직립(難於直立)·하지위약무력·면색암흑·아치건고(牙齒乾枯), 골응족소음(骨應足少陰)·소음기절(少陰氣絶).<br>· 오위 중 폐(肺)만 위벽(痿躄)이라 함. <strong>치위독취양명(治痿獨取陽明)</strong> ★.<br>· 침 치료 경락 순서: <strong>수태음폐경 → 족양명위경</strong> 중요; <strong>간음허·혈불양근(血不養筋)</strong>은 각종 근육질환 병리. 병의 경(經)을 따라 취혈 — 취상(取象).</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ==================== SECTION 05: 14주차 ==================== -->
+<section class="section-block" id="sec-s5">
+<div class="section-header" onclick="toggleSection(this)"><span class="sec-num">05</span><h2>14주차 · 당뇨병/소갈 · 부신질환 · 대사질환 · 통풍</h2></div>
+<div class="section-body">
+<div class="note-box" style="margin-bottom:10px;"><strong>📌 핵심 범위:</strong> 당뇨 진단/약제/합병증 · 소갈(천화분·유백피) · 쿠싱/애디슨/Conn/크롬 · 비만/지질/대사/골다공증/통풍★5 (p.65~94)</div>
+
+<div class="card" id="s5-dm-sogal">
+<div class="card-header">
+<span>🔥 5-1. 당뇨병 (1형 vs 2형 · 진단기준 · 약제 · 합병증) &amp; 소갈(消渴)</span>
+<div class="tag-group"><span class="tag tag-star">진단기준 필수</span><span class="tag tag-exam">천화분·산약·유백피</span></div>
+</div>
+<div class="card-body">
+<div class="note-box" style="margin:10px 0 6px;"><strong>📊 당뇨병 진단 기준 표 (p.68)</strong></div>
+<table class="tbl">
+<thead><tr><th style="width:22%">분류</th><th style="width:26%">8시간 공복혈당</th><th style="width:26%">75g 경구당부하 2시간</th><th style="width:26%">당화혈색소 (HbA1c)</th></tr></thead>
+<tbody>
+<tr><td><strong>정상</strong></td><td>&lt; 100 mg/dL</td><td>&lt; 140 mg/dL</td><td>4.7 ~ 5.6% (정상 참고)</td></tr>
+<tr><td><strong>당뇨 전단계 (고위험군)</strong></td><td>100 ~ 125 mg/dL (공복혈당장애)</td><td>140 ~ 199 mg/dL (내당능장애)</td><td>5.7 ~ 6.4%</td></tr>
+<tr><td><strong>당뇨병 확진 ★</strong></td><td><strong>≥ 126 mg/dL</strong></td><td><strong>≥ 200 mg/dL</strong> (또는 증상+무작위 ≥200)</td><td><strong>≥ 6.5%</strong></td></tr>
+</tbody>
+</table>
+
+<div class="note-box" style="margin:10px 0 6px;"><strong>💊 당뇨병 분류 · 약물 · 급/만성 합병증 &amp; 소갈(消渴) 치방</strong></div>
+<table class="tbl">
+<thead><tr><th style="width:22%">구분</th><th style="width:78%">핵심 정리</th></tr></thead>
+<tbody>
+<tr><td><strong>1형 vs 2형</strong></td><td>· <strong>1형</strong>: 췌장 β세포 파괴(자가면역) · 인슐린 절대 결핍 · <strong>케톤산증(DKA) 빈발</strong>.<br>· <strong>2형</strong>: 유전 + 환경(비만·운동부족) · 인슐린 저항성 · 케톤산증 드뭄. 4대 증상: 다음·다식·다뇨·체중감소.</td></tr>
+<tr><td><strong>경구약제 · 인슐린</strong></td><td>· 초기 단독: <strong>설폰요소제</strong> 또는 <strong>메트포르민</strong>(비만·대사증후군 1차 추천, 인슐린 감수성↑·TG↓·저혈당 위험↓, <strong>유산산증 주의</strong>). GLP-1 작용제, SGLT-2 억제제.<br>· <strong>처음부터 인슐린 추천</strong>: 혈당 ≥250 mg/dL 또는 혈청 Cr ≥2.0 mg/dL.</td></tr>
+<tr><td><strong>급성 합병증 (응급 4종)</strong></td><td>① <strong>당뇨병성 케톤산증(DKA)</strong>: 산증·극심 탈수·<strong>쿠스마울(Kussmaul) 호흡</strong>·아세톤 냄새.<br>② <strong>고삼투압성 비케톤성 혼수(HHS)</strong>: 심한 탈수·고삼투압(케톤산증 없음).<br>③ <strong>유산산증</strong> / ④ <strong>저혈당</strong>.</td></tr>
+<tr><td><strong>만성 합병증</strong></td><td>· <strong>망막병증</strong>: 실명 주요 원인(이환기간이 최중요 위험인자).<br>· <strong>신증(4기)</strong>: 말기신질환 최다 원인·당뇨 최중요 사망원인(20년 이상 환자의 20~40%). <strong>2기(미세단백뇨기)</strong>는 1기 후 5년, 미세알부민뇨 발현(일반뇨검사 단백뇨 음성).<br>· <strong>신경병증·족부궤양</strong>: 자율신경병증(연하곤란·위배출지연·실신), 족부궤양 고위험(남성·10년↑·혈당불량).</td></tr>
+<tr><td><strong>소갈(消渴) 원리 · 치방</strong></td><td>소갈(병증·소모성 질환 전체: 당뇨·갑상선·결핵·소아감병 포괄) ≠ 당뇨병(질환명).<br>· <strong>상소(上消)</strong>(청열사화·생진지갈): <strong>백호가인삼탕 · 죽엽석고탕 · 생맥산</strong>(상·중소 주방; 열증 시 생맥산+가벼운 승기탕 / 더위 청열 시 생맥산+황련해독탕).<br>· <strong>중소(中消)</strong>(청위사화·양음증액): <strong>조위승기탕 · 옥녀전 · 천문동환</strong>.<br>· <strong>하소(下消)</strong>: 음허 → <strong>육미지황탕</strong> / 음양양허 → <strong>금궤신기환 · 가감팔미환 · 우귀음</strong>.<br>· <strong>기본 약물 세트 ★</strong>: <strong>천화분(소갈 신약·생진청열·종기해독) · 산약 · 유백피(만성 허증·옹저 예방)</strong>. 양비생진(養脾生津)에는 삼령백출산. 섭생: 선행120보~1000보 후 식사, 구기탕(枸杞湯).</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="card" id="s5-adrenal-meta">
+<div class="card-header">
+<span>🔥 5-2. 부신질환(쿠싱·애디슨·Conn·크롬) · 비만 · 지질 · 대사증후군 · 골다공증 · 통풍★5</span>
+<div class="tag-group"><span class="tag tag-star">청열사습탕 ★5</span><span class="tag tag-exam">향소산 ★4</span></div>
+</div>
+<div class="card-body">
+<div class="note-box" style="margin:10px 0 6px;"><strong>⚡ 부신 피질 · 수질 4대 질환 비교</strong></div>
+<table class="tbl">
+<thead><tr><th style="width:22%">질환</th><th style="width:38%">병태 · 핵심 증상 · 검사</th><th style="width:40%">치료 · 한의 변증</th></tr></thead>
+<tbody>
+<tr><td><strong>쿠싱증후군</strong></td><td>코티솔 과다(내인성 vs 외인성/의인성). 중심비만·당뇨·고혈압 + 안드로겐↑(여드름·다모증·무월경).</td><td>뇌하수체 미세선종 수술(70~80%)·약물. 한의: <strong>음허양항(陰虛陽亢)</strong>.</td></tr>
+<tr><td><strong>애디슨병</strong><br><span style="font-size:0.85em;opacity:0.8;">1차 vs 2차 감별 ★</span></td><td>부신피질기능저하(자가면역 동반·만성 진행). <strong>1차성: ACTH↑</strong>(피부 색소침착·식염갈망·저Na·고Ca) / <strong>2차성: ACTH↓</strong>. 급속 ACTH 자극시험으로 부신 예비능 평가.</td><td>Glucocorticoid 보충 + <strong>1차성은 mineralocorticoid 병용</strong>(2차성은 대개 비투여). 한의: 신장수상·명문화쇠 → <strong>비신양허·기음양허</strong>.</td></tr>
+<tr><td><strong>원발성 알도스테론증<br>(Conn 증후군)</strong></td><td>부신 자체 알도스테론 과잉(전체 고혈압 1%, 여성 2배, 30~50대). 고혈압·저칼륨혈증·요농축장애(구갈·다음·다뇨). (2차성은 RAAS 활성화).</td><td>원인 종양 절제 또는 알도스테론 길항제.</td></tr>
+<tr><td><strong>크롬친화세포종</strong><br><span style="font-size:0.85em;opacity:0.8;">부신수질 · 10% 법칙 ★</span></td><td>카테콜아민 분비 종양(발작성 고혈압·두통·심계·발한). <strong>10% 법칙</strong>: 이소성(10%) · 양측성(10%) · 악성(10%) · 가족성(10%).</td><td>수술적 절제(전처치 α차단제 우선).</td></tr>
+</tbody>
+</table>
+
+<div class="note-box" style="margin:10px 0 6px;"><strong>⚖️ 5대 대사질환 핵심 기준 &amp; 한방 처방 (비만 · 이상지질혈증 · 대사증후군 · 골다공증 · 통풍)</strong></div>
+<table class="tbl">
+<thead><tr><th style="width:20%">질환</th><th style="width:42%">양방 진단기준 · 핵심 수치</th><th style="width:38%">한의 변증 · 강조 처방</th></tr></thead>
+<tbody>
+<tr><td><strong>1. 비만</strong></td><td>한국 기준 BMI <strong>25~29.9(1단계 비만)</strong>, <strong>30~34.9(2단계 비만)</strong>.</td><td><strong>비인다습담·기허·기체(形盛氣衰)</strong>: 습담 <strong>이진탕</strong> / 기허 <strong>보중익기탕</strong> / 기울 <strong>향소산(★4)</strong>.<br><strong>수인다혈허유화</strong>: <strong>사물탕 + 청열지제</strong>. (마황은 음을 말려 다이어트 남용 주의).</td></tr>
+<tr><td><strong>2. 이상지질혈증</strong></td><td>유리지방산은 알부민 결합 이동. <strong>12시간 이상 금식</strong> 후 채혈(TG가 식사·음주 영향).<br><strong>Friedewald 공식</strong>: <strong>LDL-C = Total-C − HDL-C − TG/5</strong> ★.</td><td>습담·어혈 변증, 식이·운동 교정.</td></tr>
+<tr><td><strong>3. 대사증후군</strong></td><td>한국 성인 유병률 22.9%. <strong>IDF 2005 한국 기준</strong>: <strong>복부비만(남 ≥90 cm, 여 ≥85 cm)</strong> 필수 + (TG↑ · 저HDL · 고혈압 · 공복혈당↑ 중 2개↑).</td><td>복부비만·인슐린저항성 통합 관리.</td></tr>
+<tr><td><strong>4. 골다공증</strong></td><td><strong>T-score ≤ -2.5</strong> (젊은 성인 평균 대비 표준편차; Z-score는 동일 연령 대비). 이차성(약물·내분비·위장·신장·골수질환).</td><td>신허·골위(骨痿) 준용(보신강골·Ca·Vit D).</td></tr>
+<tr><td><strong>5. 통풍 (Gout) ★</strong></td><td>퓨린(간 대사) → 요산(신장 배설). <strong>고요산혈증 ≥7.0 mg/dL</strong>.<br>4단계: ① 무증상 고요산혈증(<strong>약물 불필요</strong>, 금주·저퓨린·기저질환 관리) → ② <strong>급성 발작</strong>(<strong>편측 급성 · 제1중족지관절 podagra</strong>; 류마티스는 대칭성) → ③ 간헐기 → ④ <strong>만성 결절성</strong>(미치료 50%, 평균 10~11.6년 후 이륜·관절주위 결절).</td><td>백호역절풍(白虎歷節風)·습열비통.<br>· <strong>청열사습탕(淸熱瀉濕湯 ★5)</strong> = <strong>이묘산(二妙散) + 빈소산(檳蘇散)</strong> ★ 최중요 처방!</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ==================== INTERACTIVE QUIZ ==================== -->
+<section class="section-block" id="sec-quiz">
+<div class="section-header" onclick="toggleSection(this)"><span class="sec-num">📝</span><h2>신계내과학 핵심 확인문제 (25문항)</h2></div>
+<div class="section-body">
+<div class="note-box" style="margin-bottom:10px;"><strong>📌 핵심 범위:</strong> 10~14주차 교수님 ★ 강조 처방 · 감별 · 진단기준 자가점검 (즉시 채점 · 해설 포함)</div>
+
+<div class="card chapter-quiz-card" data-exam="true" id="subquiz-shin-1">
+<div class="card-header"><span>📝 핵심 확인문제 1~13 · 내분비생리 · 뇌하수체 · 갑상선 · 골위 (13문항)</span><div class="tag-group"><span class="tag tag-exam">10~13주차 · 즉시 채점</span></div></div>
+<div class="card-body">
+<div class="quiz-card" data-answer="1" data-max="1" data-qid="exam_1" data-type="mcq" id="quiz-exam_1">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">야마 핵심 확인 · 10주차</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-exam_1">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s1-endo-basic">1-1. 내분비 해부생리 ↗</a>
+</div>
+<div class="quiz-stem">뇌하수체의 지배를 받지 않고 독립적으로 호르몬을 분비하는 내분비 기관으로만 짝지어진 것은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_1" type="button">① 갑상선 · 부신피질 · 난소</button><button class="quiz-opt" data-idx="1" data-qid="exam_1" type="button">② 부갑상선 · 부신수질 · 췌장</button><button class="quiz-opt" data-idx="2" data-qid="exam_1" type="button">③ 부갑상선 · 갑상선 · 췌장</button><button class="quiz-opt" data-idx="3" data-qid="exam_1" type="button">④ 부신피질 · 부신수질 · 정소</button><button class="quiz-opt" data-idx="4" data-qid="exam_1" type="button">⑤ 뇌하수체 후엽 · 갑상선 · 부갑상선</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="exam_1" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="exam_1" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="exam_1" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_1" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설</strong>: 부갑상선(혈중 Ca 농도), 부신수질(교감신경 지배), 췌장(혈중 포도당·아미노산 농도)은 뇌하수체의 지배를 받지 않는다.</p>
+</div>
+</div><div class="quiz-card" data-answer="1" data-max="1" data-qid="exam_2" data-type="mcq" id="quiz-exam_2">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">야마 핵심 확인 · 10주차</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-exam_2">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s1-endo-basic">1-1. 내분비 해부생리 ↗</a>
+</div>
+<div class="quiz-stem">뇌하수체 후엽 호르몬(ADH · 옥시토신)의 생산 부위와 저장·분비 부위가 바르게 연결된 것은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_2" type="button">① 생산: 뇌하수체 전엽 / 저장·분비: 뇌하수체 후엽</button><button class="quiz-opt" data-idx="1" data-qid="exam_2" type="button">② 생산: 시상하부 신경세포 / 저장·분비: 뇌하수체 후엽</button><button class="quiz-opt" data-idx="2" data-qid="exam_2" type="button">③ 생산: 뇌하수체 후엽 / 저장·분비: 시상하부</button><button class="quiz-opt" data-idx="3" data-qid="exam_2" type="button">④ 생산: 송과체 / 저장·분비: 뇌하수체 후엽</button><button class="quiz-opt" data-idx="4" data-qid="exam_2" type="button">⑤ 생산: 부신수질 / 저장·분비: 뇌하수체 후엽</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="exam_2" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="exam_2" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="exam_2" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_2" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설</strong>: ADH(항이뇨호르몬)와 옥시토신은 시상하부의 신경세포(neuron)에서 합성된 뒤 축삭을 통해 이동하여 뇌하수체 후엽에 저장되었다가 분비된다.</p>
+</div>
+</div><div class="quiz-card" data-answer="1" data-max="1" data-qid="exam_3" data-type="mcq" id="quiz-exam_3">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">야마 핵심 확인 · 10주차</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-exam_3">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s1-thyroid-ca">1-2. 갑상선·칼슘·췌장 ↗</a>
+</div>
+<div class="quiz-stem">칼슘(Ca) 대사 관여 호르몬 중 뼈·신장·장 모두에서 혈중 Ca 농도를 증가시키고, 신장에서 인(P)의 재흡수를 억제(배설 촉진)하는 것은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_3" type="button">① 칼시토닌(Calcitonin)</button><button class="quiz-opt" data-idx="1" data-qid="exam_3" type="button">② 부갑상선호르몬(PTH)</button><button class="quiz-opt" data-idx="2" data-qid="exam_3" type="button">③ 알도스테론(Aldosterone)</button><button class="quiz-opt" data-idx="3" data-qid="exam_3" type="button">④ 인슐린(Insulin)</button><button class="quiz-opt" data-idx="4" data-qid="exam_3" type="button">⑤ 에스트로겐(Estrogen)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="exam_3" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="exam_3" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="exam_3" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_3" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설</strong>: PTH는 골흡수 촉진, 신장 Ca 재흡수 증가 및 P 재흡수 억제, 활성형 비타민D 생성 촉진을 통해 혈중 Ca을 높이고 혈중 P를 낮춘다. 칼시토닌은 혈중 Ca을 낮춘다.</p>
+</div>
+</div><div class="quiz-card" data-answer="1" data-max="1" data-qid="exam_4" data-type="mcq" id="quiz-exam_4">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">야마 핵심 확인 · 10주차</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-exam_4">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s1-thyroid-ca">1-2. 갑상선·칼슘·췌장 ↗</a>
+</div>
+<div class="quiz-stem">갑상선이 일차성 감염에 대한 저항성이 높아 대부분 자가면역성 질환으로 나타나는 이유로 옳은 것은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_4" type="button">① 혈액공급이 적고 피막이 없기 때문이다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_4" type="button">② 풍부한 혈액공급, 고농도 요오드·과산화수소 함유 및 피막 형성 때문이다.</button><button class="quiz-opt" data-idx="2" data-qid="exam_4" type="button">③ 갑상선 여포세포가 대식세포 기능을 겸하기 때문이다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_4" type="button">④ 뇌하수체 후엽의 직접적인 면역 보호를 받기 때문이다.</button><button class="quiz-opt" data-idx="4" data-qid="exam_4" type="button">⑤ 부갑상선호르몬의 항균 작용 때문이다.</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="exam_4" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="exam_4" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="exam_4" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_4" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설</strong>: 갑상선은 풍부한 혈액공급, 고농도의 요오드 및 과산화수소(H2O2), 단단한 피막으로 덮여 있어 세균 감염 저항성이 매우 강하다.</p>
+</div>
+</div><div class="quiz-card" data-answer="2" data-max="1" data-qid="exam_5" data-type="mcq" id="quiz-exam_5">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">야마 핵심 확인 · 11주차</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-exam_5">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s2-pituitary">2-1. 뇌하수체·Sheehan ↗</a>
+</div>
+<div class="quiz-stem">뇌하수체 기능저하증에서 호르몬 결핍이 진행되는 순서로 옳은 것은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_5" type="button">① PRL > ACTH > TSH > Gn > GH</button><button class="quiz-opt" data-idx="1" data-qid="exam_5" type="button">② TSH > ACTH > GH > Gn > PRL</button><button class="quiz-opt" data-idx="2" data-qid="exam_5" type="button">③ GH > Gn(LH/FSH) > TSH > ACTH > PRL</button><button class="quiz-opt" data-idx="3" data-qid="exam_5" type="button">④ ACTH > TSH > PRL > GH > Gn</button><button class="quiz-opt" data-idx="4" data-qid="exam_5" type="button">⑤ Gn > GH > PRL > TSH > ACTH</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="exam_5" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="exam_5" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="exam_5" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_5" style="display:none;">
+<p><strong>정답: ③</strong></p><p><strong>해설</strong>: 뇌하수체 기능저하증의 전형적 결핍 순서는 <strong>GH → 성선자극호르몬(Gn) → TSH → ACTH → PRL</strong> 순이다.</p>
+</div>
+</div><div class="quiz-card" data-answer="1" data-max="1" data-qid="exam_6" data-type="mcq" id="quiz-exam_6">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">야마 핵심 확인 · 11주차</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-exam_6">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s2-pituitary">2-1. 뇌하수체·Sheehan ↗</a>
+</div>
+<div class="quiz-stem">출산 시 대량 출혈과 저혈압 이후 산후 허혈성 뇌하수체 괴사로 수유 불가 및 무월경이 나타나는 질환(Sheehan 증후군)에 교수님이 ★★★ 강조한 처방 조합은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_6" type="button">① 팔정산 · 도적산</button><button class="quiz-opt" data-idx="1" data-qid="exam_6" type="button">② 전생활혈탕 · 당귀보혈탕(★3)</button><button class="quiz-opt" data-idx="2" data-qid="exam_6" type="button">③ 용담사간탕 · 시호소간산</button><button class="quiz-opt" data-idx="3" data-qid="exam_6" type="button">④ 백호탕 · 조위승기탕</button><button class="quiz-opt" data-idx="4" data-qid="exam_6" type="button">⑤ 청열사습탕 · 이묘산</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="exam_6" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="exam_6" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="exam_6" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_6" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설</strong>: Sheehan 증후군은 우리나라 뇌하수체 기능저하증 및 2차성 갑상선기능저하증의 대표 원인으로, 산후 어혈·혈허에 <strong>전생활혈탕·당귀보혈탕(★3)</strong> 및 형개산(산후 혈훈)·유풍산(산후 중풍)을 강조하셨다.</p>
+</div>
+</div><div class="quiz-card" data-answer="1" data-max="1" data-qid="exam_7" data-type="mcq" id="quiz-exam_7">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">야마 핵심 확인 · 11주차</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-exam_7">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s2-di-goiter">2-2. 요붕증·단순갑상선종 ↗</a>
+</div>
+<div class="quiz-stem">다뇨 환자의 소변 및 혈장 삼투압 감별에서 중추성·신성 요붕증(DI)과 원발성 번갈다음증의 핵심 차이로 옳은 것은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_7" type="button">① 요붕증은 혈장 삼투압이 감소하고, 원발성 번갈다음증은 혈장 삼투압이 증가한다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_7" type="button">② 요붕증은 소변 삼투압 저하 + 혈장 삼투압 증가(탈수), 원발성 번갈다음증은 소변·혈장 삼투압이 모두 저하된다.</button><button class="quiz-opt" data-idx="2" data-qid="exam_7" type="button">③ 요붕증은 소변 삼투압과 혈장 삼투압이 거의 같다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_7" type="button">④ 원발성 번갈다음증은 소변 비중이 항상 1.030 이상이다.</button><button class="quiz-opt" data-idx="4" data-qid="exam_7" type="button">⑤ 삼투성 이뇨(고혈당)에서는 소변 삼투압이 100 mOsm/kg 이하로 떨어진다.</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="exam_7" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="exam_7" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="exam_7" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_7" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설</strong>: 요붕증(ADH 결핍·저항)은 희석뇨(소변 비중 ≤1.005, ≤200 mOsm/kg)와 함께 탈수로 혈장 삼투압이 상승한다. 원발성 번갈다음증은 수분 과다섭취로 소변·혈장 삼투압이 모두 낮다.</p>
+</div>
+</div><div class="quiz-card" data-answer="0" data-max="1" data-qid="exam_8" data-type="mcq" id="quiz-exam_8">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">야마 핵심 확인 · 12주차</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-exam_8">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s3-hyper-hypo">3-1. 그레이브스병·저하증 ↗</a>
+</div>
+<div class="quiz-stem">그레이브스병(갑상선 기능항진증) 초기 실증에 교수님이 ★★★★ 강조한 대표 처방과 절대 금기 약재의 연결로 옳은 것은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_8" type="button">① 치자청간탕(★4) 합 하고초산 합 양격산 / 금기: 인삼</button><button class="quiz-opt" data-idx="1" data-qid="exam_8" type="button">② 보중익기탕 합 팔미환 / 금기: 치자</button><button class="quiz-opt" data-idx="2" data-qid="exam_8" type="button">③ 우귀음 합 사물탕 / 금기: 하고초</button><button class="quiz-opt" data-idx="3" data-qid="exam_8" type="button">④ 청열사습탕 / 금기: 황백</button><button class="quiz-opt" data-idx="4" data-qid="exam_8" type="button">⑤ 육미지황탕 / 금기: 숙지황</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="exam_8" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="exam_8" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="exam_8" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_8" style="display:none;">
+<p><strong>정답: ①</strong></p><p><strong>해설</strong>: 그레이브스병 초기 실증(음허위본·화왕위표)에는 <strong>치자청간탕(★4) 합 하고초산 합 양격산</strong>을 쓰며, 갑상선 기능항진증 환자에게 <strong>인삼 사용 금기</strong>를 반드시 기억해야 한다.</p>
+</div>
+</div><div class="quiz-card" data-answer="1" data-max="1" data-qid="exam_9" data-type="mcq" id="quiz-exam_9">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">야마 핵심 확인 · 12주차</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-exam_9">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s3-thyroiditis">3-2. 갑상선염·아급성염 ↗</a>
+</div>
+<div class="quiz-stem">아급성 갑상선염(바이러스성 ★★★)과 그레이브스병을 감별하는 핵심 소견으로 옳은 것은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_9" type="button">① 아급성 갑상선염에서는 갑상선 청진 시 잡음(bruit)과 떨림이 뚜렷하다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_9" type="button">② 아급성 갑상선염은 턱·귀밑으로 방사되는 갑상선 압통이 특징이며, 잡음(bruit)이 없다.</button><button class="quiz-opt" data-idx="2" data-qid="exam_9" type="button">③ 아급성 갑상선염은 방사성요오드 섭취율(RAIU)이 현저히 증가한다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_9" type="button">④ 그레이브스병은 대부분 상기도 감염 1~3주 후 일과성 3단계 경과를 밟는다.</button><button class="quiz-opt" data-idx="4" data-qid="exam_9" type="button">⑤ 아급성 갑상선염은 무통성 갑상선염의 대표 질환이다.</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="exam_9" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="exam_9" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="exam_9" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_9" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설</strong>: 아급성 갑상선염은 바이러스 감염 후 1~3주 뒤 발생하는 <strong>갑상선 통증의 최다 원인</strong>으로, 그레이브스병과 달리 혈류 증가에 의한 갑상선 잡음(bruit)·떨림이 없고 3단계(항진→저하→회복) 경과를 밟는다.</p>
+</div>
+</div><div class="quiz-card" data-answer="1" data-max="1" data-qid="exam_10" data-type="mcq" id="quiz-exam_10">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">야마 핵심 확인 · 13주차</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-exam_10">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s4-hashi-cancer">4-1. 하시모토·산후염·암 ↗</a>
+</div>
+<div class="quiz-stem">감기가 아닌데 조금만 피곤하면 목이 잠기고 아프며 붓는 허화(虛火) 인후 증상 및 산후 갑상선염 임상에서 교수님이 ★★★ 명방으로 강조한 처방은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_10" type="button">① 필용방감길탕</button><button class="quiz-opt" data-idx="1" data-qid="exam_10" type="button">② 청화보음탕(清火補陰湯 ★★★)</button><button class="quiz-opt" data-idx="2" data-qid="exam_10" type="button">③ 승마갈근탕</button><button class="quiz-opt" data-idx="3" data-qid="exam_10" type="button">④ 마황탕</button><button class="quiz-opt" data-idx="4" data-qid="exam_10" type="button">⑤ 오령산</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="exam_10" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="exam_10" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="exam_10" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_10" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설</strong>: 필용방감길탕은 외감에 제한되나 <strong>청화보음탕(★★★)</strong>은 현삼으로 허화를 다스려 비외감성 만성 인후 불편감·산후 갑상선염에 최우선 기본방으로 활용된다.</p>
+</div>
+</div><div class="quiz-card" data-answer="1" data-max="1" data-qid="exam_11" data-type="mcq" id="quiz-exam_11">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">야마 핵심 확인 · 13주차</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-exam_11">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s4-hashi-cancer">4-1. 하시모토·산후염·암 ↗</a>
+</div>
+<div class="quiz-stem">갑상선 결절 중 악성(갑상선암, 5~7%)의 빈도가 가장 높은 조직형과 악성 가능성을 높이는 소견으로 옳은 것은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_11" type="button">① 여포암(80%) · 30~40대 여성 · 부드러운 낭종</button><button class="quiz-opt" data-idx="1" data-qid="exam_11" type="button">② 유두암(80%) · 20세 이하 또는 60세 이상, 남성, 두경부 방사선 조사력, 현저한 저음영 결절</button><button class="quiz-opt" data-idx="2" data-qid="exam_11" type="button">③ 수질암(80%) · 다발성 결절 · 갑상선기능항진 동반</button><button class="quiz-opt" data-idx="3" data-qid="exam_11" type="button">④ 미분화암(80%) · 천천히 커지는 가동성 결절</button><button class="quiz-opt" data-idx="4" data-qid="exam_11" type="button">⑤ 유두암(15%) · 여성 호발 · 높은 RAIU</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="exam_11" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="exam_11" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="exam_11" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_11" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설</strong>: 갑상선 분화암 중 <strong>유두암이 약 80%</strong>(최다), 여포암이 약 15%이다. 20세 이하·60세 이상, 남성, 두경부 방사선 조사력, 급격한 크기 증가, 현저한 저음영 결절은 악성 의심 소견이다.</p>
+</div>
+</div><div class="quiz-card" data-answer="1" data-max="1" data-qid="exam_12" data-type="mcq" id="quiz-exam_12">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">야마 핵심 확인 · 13주차</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-exam_12">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s4-para-bone">4-2. 부갑상선·골대사·골위 ↗</a>
+</div>
+<div class="quiz-stem">노인의 장 무력·진액 부족으로 인한 장조성 변비에 교수님이 ★★★ 강조한 처방과, 젊은이의 기기울체성 변비 처방이 바르게 짝지어진 것은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_12" type="button">① 노인: 사마탕 / 젊은이: 제천전</button><button class="quiz-opt" data-idx="1" data-qid="exam_12" type="button">② 노인: 제천전(濟川煎 ★★★) / 젊은이: 사마탕(四磨湯)</button><button class="quiz-opt" data-idx="2" data-qid="exam_12" type="button">③ 노인: 대승기탕 / 젊은이: 육미지황탕</button><button class="quiz-opt" data-idx="3" data-qid="exam_12" type="button">④ 노인: 대화중음 / 젊은이: 평위산</button><button class="quiz-opt" data-idx="4" data-qid="exam_12" type="button">⑤ 노인: 오령산 / 젊은이: 보중익기탕</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="exam_12" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="exam_12" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="exam_12" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_12" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설</strong>: 노인성 장조성 변비에는 <strong>제천전(★★★)</strong>(당귀·육종용·우슬·택사·지각·승마), 젊은이의 기기울체성 변비에는 <strong>사마탕</strong>(빈랑·지각·목향 핵심)을 쓴다.</p>
+</div>
+</div><div class="quiz-card" data-answer="1" data-max="1" data-qid="exam_13" data-type="mcq" id="quiz-exam_13">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">야마 핵심 확인 · 13주차</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-exam_13">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s4-para-bone">4-2. 부갑상선·골대사·골위 ↗</a>
+</div>
+<div class="quiz-stem">한의학의 위증(痿證) 및 골위(骨痿)의 치료 원칙과 주요 경락에 대한 설명으로 옳은 것은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_13" type="button">① 치위독취태양(治痿獨取太陽) — 방광경을 최우선으로 한다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_13" type="button">② 치위독취양명(治痿獨取陽明) — 위증 치료에 수태음폐경·족양명위경이 차례로 중요하다.</button><button class="quiz-opt" data-idx="2" data-qid="exam_13" type="button">③ 위증은 주로 실열의 표병이므로 발한해표가 원칙이다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_13" type="button">④ 골위는 족궐음간경의 단독 병변으로만 발생한다.</button><button class="quiz-opt" data-idx="4" data-qid="exam_13" type="button">⑤ 근위(筋痿)는 폐음허가 직접 원인이다.</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="exam_13" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="exam_13" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="exam_13" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_13" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설</strong>: 위증의 대법은 <strong>치위독취양명(治痿獨取陽明)</strong>이며, 침 치료에서는 수태음폐경(폐열엽초)과 족양명위경이 차례로 중요하고, 간음허·혈불양근(血不養筋)은 근위(筋痿)와 직결된다.</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="card chapter-quiz-card" data-exam="true" id="subquiz-shin-2">
+<div class="card-header"><span>📝 핵심 확인문제 14~25 · 당뇨 · 소갈 · 부신 · 대사질환 · 통풍 (12문항)</span><div class="tag-group"><span class="tag tag-exam">14주차 · 즉시 채점</span></div></div>
+<div class="card-body">
+<div class="quiz-card" data-answer="2" data-max="1" data-qid="exam_14" data-type="mcq" id="quiz-exam_14">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">야마 핵심 확인 · 14주차</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-exam_14">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-dm-sogal">5-1. 당뇨병·소갈 ↗</a>
+</div>
+<div class="quiz-stem">당뇨병의 진단 기준(공복혈당 · 경구당부하 2시간 혈당 · 당화혈색소 HbA1c)이 모두 옳게 짝지어진 것은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_14" type="button">① 공복 ≥100 mg/dL · 2시간 ≥140 mg/dL · HbA1c ≥5.7%</button><button class="quiz-opt" data-idx="1" data-qid="exam_14" type="button">② 공복 ≥110 mg/dL · 2시간 ≥180 mg/dL · HbA1c ≥6.0%</button><button class="quiz-opt" data-idx="2" data-qid="exam_14" type="button">③ 공복 ≥126 mg/dL · 2시간 ≥200 mg/dL · HbA1c ≥6.5%</button><button class="quiz-opt" data-idx="3" data-qid="exam_14" type="button">④ 공복 ≥140 mg/dL · 2시간 ≥220 mg/dL · HbA1c ≥7.0%</button><button class="quiz-opt" data-idx="4" data-qid="exam_14" type="button">⑤ 공복 ≥126 mg/dL · 2시간 ≥180 mg/dL · HbA1c ≥6.0%</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="exam_14" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="exam_14" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="exam_14" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_14" style="display:none;">
+<p><strong>정답: ③</strong></p><p><strong>해설</strong>: 당뇨병 진단 기준은 ① 전형적 증상 + 무작위 혈당 ≥200, ② 8시간 공복혈당 <strong>≥126 mg/dL</strong>, ③ 75g 경구당부하 2시간 혈당 <strong>≥200 mg/dL</strong>, ④ <strong>HbA1c ≥6.5%</strong>이다.</p>
+</div>
+</div><div class="quiz-card" data-answer="1" data-max="1" data-qid="exam_15" data-type="mcq" id="quiz-exam_15">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">야마 핵심 확인 · 14주차</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-exam_15">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-dm-sogal">5-1. 당뇨병·소갈 ↗</a>
+</div>
+<div class="quiz-stem">비만·대사증후군을 동반한 제2형 당뇨병의 1차 경구약제로 인슐린 감수성을 높이고 저혈당 위험이 적으나, 신부전 시 유산산증을 주의해야 하는 약물은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_15" type="button">① 설폰요소제(Sulfonylurea)</button><button class="quiz-opt" data-idx="1" data-qid="exam_15" type="button">② 메트포르민(Metformin)</button><button class="quiz-opt" data-idx="2" data-qid="exam_15" type="button">③ 속효성 인슐린</button><button class="quiz-opt" data-idx="3" data-qid="exam_15" type="button">④ 글루카곤</button><button class="quiz-opt" data-idx="4" data-qid="exam_15" type="button">⑤ 프로프라놀롤</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="exam_15" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="exam_15" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="exam_15" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_15" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설</strong>: <strong>메트포르민</strong>은 인슐린 감수성 개선·중성지방 감소·저혈당 위험 최소화로 비만형 2형 당뇨 1차 약제이나, 신기능 저하(Cr ≥2.0 등) 시 유산산증 주의 및 인슐린 요법을 고려한다.</p>
+</div>
+</div><div class="quiz-card" data-answer="0" data-max="1" data-qid="exam_16" data-type="mcq" id="quiz-exam_16">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">야마 핵심 확인 · 14주차</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-exam_16">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-dm-sogal">5-1. 당뇨병·소갈 ↗</a>
+</div>
+<div class="quiz-stem">당뇨병의 급성 대사성 합병증 중 쿠스마울(Kussmaul) 호흡과 아세톤 냄새가 특징이며 제1형 당뇨병에서 빈발하는 응급 질환은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_16" type="button">① 당뇨병성 케톤산증(DKA)</button><button class="quiz-opt" data-idx="1" data-qid="exam_16" type="button">② 고삼투압성 비케톤성 혼수(HHS)</button><button class="quiz-opt" data-idx="2" data-qid="exam_16" type="button">③ 단순 저혈당</button><button class="quiz-opt" data-idx="3" data-qid="exam_16" type="button">④ 당뇨병성 망막병증</button><button class="quiz-opt" data-idx="4" data-qid="exam_16" type="button">⑤ 요붕증</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="exam_16" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="exam_16" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="exam_16" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_16" style="display:none;">
+<p><strong>정답: ①</strong></p><p><strong>해설</strong>: <strong>당뇨병성 케톤산증(DKA)</strong>은 인슐린 결핍으로 지방 분해·케톤체 축적이 일어나 대사성 산증, 극심한 탈수, 쿠스마울 호흡(깊고 긴 호흡), 아세톤 구취가 나타난다.</p>
+</div>
+</div><div class="quiz-card" data-answer="0" data-max="1" data-qid="exam_17" data-type="mcq" id="quiz-exam_17">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">야마 핵심 확인 · 14주차</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-exam_17">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-dm-sogal">5-1. 당뇨병·소갈 ↗</a>
+</div>
+<div class="quiz-stem">소갈(消渴)의 기본 약물 세트로 ‘소갈 신약(神藥)’이라 불리며 청열생진·종기해독에 쓰이는 약재와 만성 허증에 종기 예방으로 배합하는 약재 조합은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_17" type="button">① 천화분(天花粉) · 산약(山藥) · 유백피(楡白皮)</button><button class="quiz-opt" data-idx="1" data-qid="exam_17" type="button">② 마황(麻黃) · 부자(附子) · 세신(細辛)</button><button class="quiz-opt" data-idx="2" data-qid="exam_17" type="button">③ 대황(大黃) · 망초(芒硝) · 감수(甘遂)</button><button class="quiz-opt" data-idx="3" data-qid="exam_17" type="button">④ 강활(羌活) · 독활(獨活) · 방풍(防風)</button><button class="quiz-opt" data-idx="4" data-qid="exam_17" type="button">⑤ 천남성(天南星) · 반하(半夏) · 백부자(白附子)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="exam_17" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="exam_17" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="exam_17" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_17" style="display:none;">
+<p><strong>정답: ①</strong></p><p><strong>해설</strong>: 교수님 강조 소갈 기본 약물 세트는 <strong>천화분(소갈 신약·생진청열) · 산약 · 유백피(종기/옹저 예방·청열이수)</strong>이다. 상소·중소 초기에는 백호가인삼탕·생맥산, 하소 음허에는 육미지황탕·신기환을 쓴다.</p>
+</div>
+</div><div class="quiz-card" data-answer="1" data-max="1" data-qid="exam_18" data-type="mcq" id="quiz-exam_18">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">야마 핵심 확인 · 14주차</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-exam_18">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-adrenal-meta">5-2. 부신·대사·통풍 ↗</a>
+</div>
+<div class="quiz-stem">애디슨병(부신피질기능저하증)에서 1차성(부신 자체 이상)과 2차성(뇌하수체 이상)을 감별하는 핵심 소견으로 옳은 것은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_18" type="button">① 1차성은 혈장 ACTH가 감소하고, 2차성은 증가한다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_18" type="button">② 1차성은 혈장 ACTH가 상승(피부 색소침착·식염갈망·저나트륨혈증)하며 mineralocorticoid 투여가 필요하다.</button><button class="quiz-opt" data-idx="2" data-qid="exam_18" type="button">③ 2차성에서만 피부 색소침착과 저나트륨혈증이 뚜렷하다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_18" type="button">④ 1차성에서는 부신피질호르몬 보충이 필요 없다.</button><button class="quiz-opt" data-idx="4" data-qid="exam_18" type="button">⑤ 1차성·2차성 모두 급속 ACTH 자극시험에서 코티솔이 정상 이상으로 상승한다.</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="exam_18" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="exam_18" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="exam_18" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_18" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설</strong>: 1차성 애디슨병은 부신 파괴로 음성 되먹임이 풀려 <strong>혈장 ACTH↑</strong>(색소침착 유발) 및 알도스테론 결핍(식염갈망·저Na·고K)이 나타나므로 glucocorticoid + mineralocorticoid를 함께 투여한다.</p>
+</div>
+</div><div class="quiz-card" data-answer="4" data-max="1" data-qid="exam_19" data-type="mcq" id="quiz-exam_19">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">야마 핵심 확인 · 14주차</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-exam_19">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-adrenal-meta">5-2. 부신·대사·통풍 ↗</a>
+</div>
+<div class="quiz-stem">크롬친화세포종(Pheochromocytoma)의 ‘10% 법칙’에 해당하지 않는 설명은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_19" type="button">① 약 10%가 부신 이외(이소성)에서 발생한다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_19" type="button">② 약 10%가 양측성으로 발생한다.</button><button class="quiz-opt" data-idx="2" data-qid="exam_19" type="button">③ 약 10%가 악성이다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_19" type="button">④ 약 10%가 가족성(유전성)이다.</button><button class="quiz-opt" data-idx="4" data-qid="exam_19" type="button">⑤ 약 10%만 카테콜아민을 분비하고 90%는 알도스테론을 분비한다.</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="exam_19" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="exam_19" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="exam_19" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_19" style="display:none;">
+<p><strong>정답: ⑤</strong></p><p><strong>해설</strong>: 크롬친화세포종은 교감신경절 기원의 <strong>카테콜아민 분비 종양</strong>이며, 이소성·양측성·악성·가족성이 각각 약 10%를 차지하는 ‘10% 법칙’이 특징이다.</p>
+</div>
+</div><div class="quiz-card" data-answer="1" data-max="1" data-qid="exam_20" data-type="mcq" id="quiz-exam_20">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">야마 핵심 확인 · 14주차</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-exam_20">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-adrenal-meta">5-2. 부신·대사·통풍 ↗</a>
+</div>
+<div class="quiz-stem">비만(肥人)과 수인(瘦人)의 한의학적 병리 및 교수님이 판서로 강조한 기본 처방 연결로 옳은 것은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_20" type="button">① 비인다혈허유화(사물탕) / 수인다습담(이진탕)</button><button class="quiz-opt" data-idx="1" data-qid="exam_20" type="button">② 비인다습담·기허·기체(습담 이진탕·기허 보중익기탕·기울 향소산★4) / 수인다혈허유화(사물탕+청열지제)</button><button class="quiz-opt" data-idx="2" data-qid="exam_20" type="button">③ 비인·수인 모두 마황 단독 고용량이 원칙이다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_20" type="button">④ 비인은 형쇠기성(形衰氣盛)이 핵심 병리이다.</button><button class="quiz-opt" data-idx="4" data-qid="exam_20" type="button">⑤ 수인은 비아환을 기본방으로 한다.</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="exam_20" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="exam_20" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="exam_20" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_20" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설</strong>: <strong>비인다습담·기허·기체(形盛氣衰)</strong>에는 습담-이진탕, 기허-보중익기탕, 기울-<strong>향소산(★4)</strong>을 쓰며, <strong>수인다혈허유화</strong>에는 사물탕+청열지제를 기본방으로 한다. 마황은 음을 말려 다이어트 남용에 주의한다.</p>
+</div>
+</div><div class="quiz-card" data-answer="1" data-max="1" data-qid="exam_21" data-type="mcq" id="quiz-exam_21">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">야마 핵심 확인 · 14주차</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-exam_21">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-adrenal-meta">5-2. 부신·대사·통풍 ↗</a>
+</div>
+<div class="quiz-stem">이상지질혈증 검사 시 12시간 이상 금식이 필요한 이유와 Friedewald 공식으로 추정 계산하는 지표로 옳은 것은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_21" type="button">① HDL-C가 식사에 직접 영향을 받음 / HDL-C = Total-C - LDL-C - TG/5</button><button class="quiz-opt" data-idx="1" data-qid="exam_21" type="button">② 중성지방(TG)이 식사·음주에 직접 영향을 받음 / LDL-C = Total-C - HDL-C - TG/5</button><button class="quiz-opt" data-idx="2" data-qid="exam_21" type="button">③ 총콜레스테롤만 식사에 영향을 받음 / VLDL-C = Total-C + HDL-C</button><button class="quiz-opt" data-idx="3" data-qid="exam_21" type="button">④ 요산과 무관하므로 비금식 검사 가능 / LDL-C = Total-C - TG</button><button class="quiz-opt" data-idx="4" data-qid="exam_21" type="button">⑤ 킬로미크론은 공복 시 가장 많이 증가함 / TG = Total-C - HDL-C</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="exam_21" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="exam_21" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="exam_21" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_21" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설</strong>: 외인성 킬로미크론의 주성분인 <strong>중성지방(TG)</strong>은 식사·음주에 민감하므로 12시간 이상 금식 후 채혈하며, <strong>LDL-C = Total-C − HDL-C − TG/5</strong>(Friedewald 공식)로 산출한다.</p>
+</div>
+</div><div class="quiz-card" data-answer="2" data-max="1" data-qid="exam_22" data-type="mcq" id="quiz-exam_22">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">야마 핵심 확인 · 14주차</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-exam_22">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-adrenal-meta">5-2. 부신·대사·통풍 ↗</a>
+</div>
+<div class="quiz-stem">대사증후군(IDF 2005 한국인 기준)에서 필수 항목인 복부비만(허리둘레) 기준치로 옳은 것은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_22" type="button">① 남성 ≥102 cm, 여성 ≥88 cm</button><button class="quiz-opt" data-idx="1" data-qid="exam_22" type="button">② 남성 ≥95 cm, 여성 ≥90 cm</button><button class="quiz-opt" data-idx="2" data-qid="exam_22" type="button">③ 남성 ≥90 cm, 여성 ≥85 cm</button><button class="quiz-opt" data-idx="3" data-qid="exam_22" type="button">④ 남성 ≥85 cm, 여성 ≥80 cm</button><button class="quiz-opt" data-idx="4" data-qid="exam_22" type="button">⑤ 남성 ≥80 cm, 여성 ≥75 cm</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="exam_22" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="exam_22" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="exam_22" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_22" style="display:none;">
+<p><strong>정답: ③</strong></p><p><strong>해설</strong>: 한국인 복부비만 기준은 <strong>남성 ≥90 cm, 여성 ≥85 cm</strong>이며, 여기에 TG ≥150, 저HDL(남<40/여<50), 혈압 ≥130/85, 공복혈당 ≥100 중 2개 이상 동반 시 대사증후군으로 진단한다.</p>
+</div>
+</div><div class="quiz-card" data-answer="3" data-max="1" data-qid="exam_23" data-type="mcq" id="quiz-exam_23">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">야마 핵심 확인 · 14주차</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-exam_23">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-adrenal-meta">5-2. 부신·대사·통풍 ↗</a>
+</div>
+<div class="quiz-stem">WHO 골다공증 진단 기준에서 정상·골감소증·골다공증을 가르는 T-score 기준치로 옳은 것은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_23" type="button">① T-score ≤ -1.0 이면 골다공증</button><button class="quiz-opt" data-idx="1" data-qid="exam_23" type="button">② T-score ≤ -1.5 이면 골다공증</button><button class="quiz-opt" data-idx="2" data-qid="exam_23" type="button">③ T-score ≤ -2.0 이면 골다공증</button><button class="quiz-opt" data-idx="3" data-qid="exam_23" type="button">④ T-score ≤ -2.5 이면 골다공증</button><button class="quiz-opt" data-idx="4" data-qid="exam_23" type="button">⑤ Z-score ≤ -2.5 만으로 노인 골다공증을 진단</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="exam_23" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="exam_23" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="exam_23" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_23" style="display:none;">
+<p><strong>정답: ④</strong></p><p><strong>해설</strong>: T-score는 젊은 성인 평균 골밀도 대비 표준편차로, ≥ -1.0 정상, -1.0 ~ -2.5 골감소증, <strong>≤ -2.5 골다공증</strong>으로 진단한다.</p>
+</div>
+</div><div class="quiz-card" data-answer="3" data-max="1" data-qid="exam_24" data-type="mcq" id="quiz-exam_24">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">야마 핵심 확인 · 14주차</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-exam_24">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-adrenal-meta">5-2. 부신·대사·통풍 ↗</a>
+</div>
+<div class="quiz-stem">통풍(Gout)의 혈중 요산 기준과 급성 통풍 발작의 특징에 대한 설명으로 옳지 않은 것은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_24" type="button">① 만성 고요산혈증은 혈중 요산 농도 7.0 mg/dL 이상을 기준으로 한다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_24" type="button">② 무증상 고요산혈증 단독 상태에서는 원칙적으로 요산강하 약물치료가 불필요하다.</button><button class="quiz-opt" data-idx="2" data-qid="exam_24" type="button">③ 급성 통풍 발작은 주로 제1중족지관절(엄지발가락, podagra)에 편측성으로 급성 발생한다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_24" type="button">④ 류마티스 관절염과 달리 양측 대칭성 소관절 침범이 가장 특징적이다.</button><button class="quiz-opt" data-idx="4" data-qid="exam_24" type="button">⑤ 미치료 시 평균 10년(약 11.6년) 경과 후 이륜·관절주위 등에 통풍 결절(tophus)이 형성된다.</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="exam_24" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="exam_24" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="exam_24" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_24" style="display:none;">
+<p><strong>정답: ④</strong></p><p><strong>해설</strong>: 류마티스 관절염이 대칭성으로 오는 반면, <strong>통풍은 한쪽(편측성)으로 급성 발작</strong>하며 제1중족지관절(podagra)이 가장 흔하다.</p>
+</div>
+</div><div class="quiz-card" data-answer="0" data-max="1" data-qid="exam_25" data-type="mcq" id="quiz-exam_25">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">야마 핵심 확인 · 14주차</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-exam_25">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-adrenal-meta">5-2. 부신·대사·통풍 ↗</a>
+</div>
+<div class="quiz-stem">통풍(습열비통) 치료에서 교수님이 ★★★★★(별 5개)로 최중요 강조한 처방과 그 합방 구성으로 옳은 것은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_25" type="button">① 청열사습탕(淸熱瀉濕湯 ★5) = 이묘산(二妙散) + 빈소산(檳蘇散)</button><button class="quiz-opt" data-idx="1" data-qid="exam_25" type="button">② 치자청간탕(★4) = 소요산 + 사물탕</button><button class="quiz-opt" data-idx="2" data-qid="exam_25" type="button">③ 청화보음탕(★3) = 육미지황탕 + 생맥산</button><button class="quiz-opt" data-idx="3" data-qid="exam_25" type="button">④ 제천전(★3) = 사군자탕 + 평위산</button><button class="quiz-opt" data-idx="4" data-qid="exam_25" type="button">⑤ 당귀보혈탕(★3) = 황기 + 인삼</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="exam_25" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="exam_25" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="exam_25" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_25" style="display:none;">
+<p><strong>정답: ①</strong></p><p><strong>해설</strong>: 통풍(습열) 최중요 처방은 <strong>청열사습탕(★5)</strong>이며, 하초 습열을 제거하는 <strong>이묘산(창출·황백) + 빈소산</strong> 계열의 구성을 반드시 암기해야 한다.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+<script>
+const FIG_DATA = {};
+
+(function () {
+  // 1. Hydrate images + Lightbox
+  const lb = document.getElementById("fig-lightbox");
+  const lbImg = document.getElementById("lightbox-img");
+  const lbCap = document.getElementById("lightbox-cap");
+
+  window.closeLightbox = function () {
+    if (lb) lb.classList.remove("open");
+  };
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") window.closeLightbox();
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      const s = document.getElementById("searchInput");
+      if (s) { s.focus(); s.select(); }
+    }
+  });
+
+  document.querySelectorAll("img[data-fig]").forEach((img) => {
+    const key = img.getAttribute("data-fig");
+    if (FIG_DATA[key]) img.src = FIG_DATA[key];
+    const box = img.closest(".fig-box") || img;
+    box.addEventListener("click", () => {
+      if (!lb || !lbImg) return;
+      lbImg.src = img.src;
+      if (lbCap) lbCap.textContent = img.alt || "";
+      lb.classList.add("open");
+    });
+  });
+
+  // 2. Theme, Font size, TOC Drawer, Section collapse
+  const root = document.documentElement;
+  let fontScale = 1.0;
+  try {
+    if (localStorage.getItem("psy_theme") === "dark") root.setAttribute("data-theme", "dark");
+    const savedFs = parseFloat(localStorage.getItem("psy_fs"));
+    if (!isNaN(savedFs) && savedFs >= 0.85 && savedFs <= 1.25) {
+      fontScale = savedFs;
+      root.style.fontSize = (fontScale * 16) + "px";
+    }
+  } catch (e) {}
+
+  window.toggleTheme = function () {
+    const dark = root.getAttribute("data-theme") === "dark";
+    if (dark) root.removeAttribute("data-theme");
+    else root.setAttribute("data-theme", "dark");
+    try { localStorage.setItem("psy_theme", dark ? "light" : "dark"); } catch (e) {}
+  };
+
+  window.adjustFont = function (delta) {
+    fontScale = Math.min(1.25, Math.max(0.85, Math.round((fontScale + delta * 0.05) * 20) / 20));
+    root.style.fontSize = (fontScale * 16) + "px";
+    try { localStorage.setItem("psy_fs", String(fontScale)); } catch (e) {}
+  };
+
+  window.toggleTocDrawer = function (force) {
+    const d = document.getElementById("tocDrawer");
+    if (!d) return;
+    if (typeof force === "boolean") d.classList.toggle("open", force);
+    else d.classList.toggle("open");
+  };
+
+  window.toggleSection = function (hdrEl) {
+    const sec = hdrEl.closest(".section-block");
+    if (sec) sec.classList.toggle("collapsed");
+  };
+
+  window.toggleAllSections = function (expand) {
+    document.querySelectorAll(".section-block").forEach((s) => s.classList.toggle("collapsed", !expand));
+  };
+
+  // 3. Search & View Mode filter
+  window.handleSearch = function (q) {
+    const term = (q || "").trim().toLowerCase();
+    document.querySelectorAll(".card").forEach((c) => {
+      if (!term) { c.style.display = ""; return; }
+      const hit = c.textContent.toLowerCase().includes(term);
+      c.style.display = hit ? "" : "none";
+    });
+  };
+
+  window.setViewMode = function (mode, btn) {
+    document.querySelectorAll(".mode-btn").forEach((b) => b.classList.remove("active"));
+    if (btn) btn.classList.add("active");
+    const stat = document.getElementById("modeStatText");
+    const labels = {
+      all: "현재 표시: 전체 통합 마스터 뷰 (도식 클릭 시 확대 · 핵심 확인 즉시채점)",
+      exam: "현재 표시: 🔥 교수님 출제예고·강조 카드 집중 모드",
+      rx: "현재 표시: 💊 한방 처방·약물·변증 핵심 카드만",
+      fig: "현재 표시: 🖼️ 임상·도식·X-ray 도판 포함 카드만",
+      quiz: "현재 표시: 📝 핵심 확인문제 16문항 모아풀기"
+    };
+    if (stat) stat.textContent = labels[mode] || labels.all;
+    document.querySelectorAll(".card").forEach((card) => {
+      if (mode === "all") card.style.display = "";
+      else if (mode === "exam") card.style.display = card.getAttribute("data-exam") === "true" ? "" : "none";
+      else if (mode === "rx") card.style.display = card.getAttribute("data-rx") === "true" ? "" : "none";
+      else if (mode === "fig") card.style.display = card.getAttribute("data-fig-card") === "true" ? "" : "none";
+      else if (mode === "quiz") card.style.display = card.classList.contains("chapter-quiz-card") ? "" : "none";
+    });
+  };
+
+  // 4. Interactive Quiz Grading
+  const cards = Array.from(document.querySelectorAll(".quiz-card"));
+  const scoreBadge = document.getElementById("quizScoreBadge");
+  const solvedBadge = document.getElementById("quizSolvedBadge");
+
+  function updateGlobalScore() {
+    let ok = 0, solved = 0;
+    cards.forEach((c) => {
+      if (c.dataset.graded) solved++;
+      if (c.dataset.graded === "correct") ok++;
+    });
+    if (scoreBadge) scoreBadge.textContent = ok + " / " + cards.length;
+    if (solvedBadge) solvedBadge.textContent = "채점 완료: " + solved + " / " + cards.length;
+  }
+
+  function setPill(qid, text, cls) {
+    const pill = document.getElementById("status-" + qid);
+    if (!pill) return;
+    pill.textContent = text;
+    pill.className = "quiz-status-pill" + (cls ? " " + cls : "");
+  }
+
+  function gradeOne(card) {
+    const qid = card.dataset.qid;
+    const type = card.dataset.type;
+    const fb = document.getElementById("fb-" + qid);
+    if (type !== "mcq") {
+      if (fb) { fb.style.display = "block"; fb.classList.add("show"); }
+      return;
+    }
+    const ans = card.dataset.answer.split(",").map(Number).sort((a, b) => a - b);
+    const opts = Array.from(card.querySelectorAll(".quiz-opt"));
+    const sel = opts.filter((o) => o.classList.contains("selected")).map((o) => Number(o.dataset.idx)).sort((a, b) => a - b);
+    if (sel.length === 0) {
+      setPill(qid, "보기 선택 필요", "");
+      return;
+    }
+    opts.forEach((o) => {
+      const idx = Number(o.dataset.idx);
+      o.classList.remove("correct", "wrong", "missed");
+      if (ans.includes(idx)) {
+        o.classList.add(o.classList.contains("selected") ? "correct" : "missed");
+      } else if (o.classList.contains("selected")) {
+        o.classList.add("wrong");
+      }
+    });
+    const isRight = sel.length === ans.length && sel.every((v, i) => v === ans[i]);
+    card.dataset.graded = isRight ? "correct" : "wrong";
+    setPill(qid, isRight ? "정답 ✓" : "오답 ✗", isRight ? "pass" : "fail");
+    if (fb) {
+      fb.style.display = "block";
+      fb.classList.add("show");
+      fb.classList.toggle("pass", isRight);
+      fb.classList.toggle("fail", !isRight);
+    }
+    updateGlobalScore();
+  }
+
+  function resetOne(card) {
+    const qid = card.dataset.qid;
+    delete card.dataset.graded;
+    card.querySelectorAll(".quiz-opt").forEach((o) => o.classList.remove("selected", "correct", "wrong", "missed"));
+    card.querySelectorAll(".btn-self-grade").forEach((b) => b.classList.remove("ok-active", "no-active"));
+    setPill(qid, "미채점", "");
+    const fb = document.getElementById("fb-" + qid);
+    if (fb) { fb.style.display = "none"; fb.classList.remove("show", "pass", "fail"); }
+    updateGlobalScore();
+  }
+
+  cards.forEach((card) => {
+    const qid = card.dataset.qid;
+    const maxN = Number(card.dataset.max || "1");
+    const opts = Array.from(card.querySelectorAll(".quiz-opt"));
+    opts.forEach((opt) => {
+      opt.addEventListener("click", () => {
+        if (maxN === 1) {
+          opts.forEach((o) => o.classList.remove("selected"));
+          opt.classList.add("selected");
+        } else {
+          opt.classList.toggle("selected");
+        }
+      });
+    });
+
+    const btnG = card.querySelector(".btn-grade-one");
+    if (btnG) btnG.addEventListener("click", () => gradeOne(card));
+
+    const btnE = card.querySelector(".btn-exp-one");
+    if (btnE) btnE.addEventListener("click", () => {
+      const fb = document.getElementById("fb-" + qid);
+      if (!fb) return;
+      const open = fb.style.display === "block";
+      fb.style.display = open ? "none" : "block";
+      fb.classList.toggle("show", !open);
+    });
+
+    const btnR = card.querySelector(".btn-reset-one");
+    if (btnR) btnR.addEventListener("click", () => resetOne(card));
+
+    card.querySelectorAll(".btn-self-grade").forEach((b) => {
+      b.addEventListener("click", () => {
+        const v = b.dataset.self;
+        card.dataset.graded = v;
+        card.querySelectorAll(".btn-self-grade").forEach((x) => x.classList.remove("ok-active", "no-active"));
+        b.classList.add(v === "correct" ? "ok-active" : "no-active");
+        setPill(qid, v === "correct" ? "정답 ✓" : "오답 ✗", v === "correct" ? "pass" : "fail");
+        const fb = document.getElementById("fb-" + qid);
+        if (fb) { fb.style.display = "block"; fb.classList.add("show"); }
+        updateGlobalScore();
+      });
+    });
+  });
+
+  window.gradeAllQuizzes = function () { cards.forEach(gradeOne); };
+  window.revealAllQuizExplanations = function () {
+    cards.forEach((c) => {
+      const fb = document.getElementById("fb-" + c.dataset.qid);
+      if (fb) { fb.style.display = "block"; fb.classList.add("show"); }
+    });
+  };
+  window.resetAllQuizzes = function () { cards.forEach(resetOne); };
+})();
+</script>
+<!-- STUDY_MARKUP_BAR_START -->
+<div aria-label="필기·형광펜·텍스트 툴바" id="study-markup-bar" role="toolbar">
+<button class="sm-btn" id="sm-toggle-min" title="클릭: 접기/펼치기 · 꾹 눌러 드래그: 위치 자유 이동" type="button">✥ 필기툴</button>
+<div class="sm-tools-body">
+<button class="sm-btn" id="sm-toggle-dock" title="하단 가로 배치 ↔ 오른쪽 세로 배치 전환" type="button">↔ 오른쪽</button>
+<span class="sm-sep"></span>
+<button class="sm-btn active" data-sm-mode="read" title="일반 읽기·퀴즈 클릭" type="button">👆 읽기</button>
+<button class="sm-btn" data-sm-mode="hl" title="글자 드래그 형광펜/빨간펜 밑줄" type="button">🖍️ 형광펜</button>
+<div class="sm-swatch-group" id="sm-hl-colors" title="형광펜 색상 선택">
+<button class="sm-swatch active" data-hl-color="yellow" style="background:#fef08a;" title="노랑 형광펜" type="button"></button>
+<button class="sm-swatch" data-hl-color="pink" style="background:#fbcfe8;" title="분홍 형광펜" type="button"></button>
+<button class="sm-swatch" data-hl-color="mint" style="background:#a7f3d0;" title="민트 형광펜" type="button"></button>
+<button class="sm-swatch" data-hl-color="sky" style="background:#bae6fd;" title="하늘 형광펜" type="button"></button>
+<button class="sm-swatch" data-hl-color="redpen" style="background:#ef4444;" title="빨간펜 밑줄·강조" type="button"></button>
+</div>
+<span class="sm-sep"></span>
+<button class="sm-btn" data-sm-mode="pen" title="화면 위 자유 펜 필기" type="button">🖊️ 펜</button>
+<div class="sm-swatch-group" id="sm-pen-colors" title="펜·텍스트 색상 5종">
+<button class="sm-swatch active" data-pen-color="#dc2626" style="background:#dc2626;" title="빨간펜" type="button"></button>
+<button class="sm-swatch" data-pen-color="#2563eb" style="background:#2563eb;" title="파란펜" type="button"></button>
+<button class="sm-swatch" data-pen-color="#111827" style="background:#111827;" title="검정펜" type="button"></button>
+<button class="sm-swatch" data-pen-color="#16a34a" style="background:#16a34a;" title="초록펜" type="button"></button>
+<button class="sm-swatch" data-pen-color="#9333ea" style="background:#9333ea;" title="보라펜" type="button"></button>
+</div>
+<select class="sm-width-sel" id="sm-pen-width" title="펜 굵기">
+<option value="2">얇게</option>
+<option selected="" value="3.5">보통</option>
+<option value="6">굵게</option>
+</select>
+<span class="sm-sep"></span>
+<button class="sm-btn" data-sm-mode="text" title="원하는 곳 클릭해 텍스트 메모 추가" type="button">🔤 텍스트</button>
+<button class="sm-btn" data-sm-mode="erase" title="문지르거나 클릭해서 형광펜·선·메모 지우기 (↩️로 되돌리기)" type="button">🧹 지우개</button>
+<button class="sm-btn" id="sm-undo" title="마지막 선 또는 지우개 실행취소" type="button">↩️</button>
+<button class="sm-btn" id="sm-clear-all" title="이 과목 필기 전체 지우기" type="button">🗑️</button>
+<button class="sm-btn" id="sm-export" title="필기 JSON 백업" type="button">💾</button>
+<button class="sm-btn" id="sm-import" title="필기 JSON 불러오기" type="button">📂</button>
+<input accept=".json" id="sm-import-file" style="display:none;" type="file"/>
+</div>
+</div>
+<!-- STUDY_MARKUP_BAR_END -->
+<!-- STUDY_MARKUP_JS_START -->
+<script>
+(function () {
+  const STORE_KEY = "study_markup_v1_shin";
+  const POS_KEY = "study_markup_pos_v1";
+  const main = document.querySelector(".main-content");
+  const bar = document.getElementById("study-markup-bar");
+  const handleBtn = document.getElementById("sm-toggle-min");
+  const dockBtn = document.getElementById("sm-toggle-dock");
+  if (!main || !bar) return;
+
+  // Create SVG drawing overlay + Notes layer inside .main-content
+  const svgNS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(svgNS, "svg");
+  svg.setAttribute("id", "sm-draw-svg");
+  main.appendChild(svg);
+
+  const notesLayer = document.createElement("div");
+  notesLayer.id = "sm-notes-layer";
+  main.appendChild(notesLayer);
+
+  let mode = "read"; // read | hl | pen | text | erase
+  let hlColor = "yellow";
+  let penColor = "#dc2626";
+  let penWidth = 3.5;
+
+  let state = { strokes: [], notes: [], highlights: [] };
+
+  function saveState() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  // Dock & Floating Position Persistence
+  function savePos(posObj) {
+    try { localStorage.setItem(POS_KEY, JSON.stringify(posObj)); } catch (e) {}
+  }
+
+  function applyDock(dock) {
+    bar.classList.remove("is-floating", "dock-right");
+    bar.style.left = "";
+    bar.style.top = "";
+    if (dock === "right") {
+      bar.classList.add("dock-right");
+      if (dockBtn) dockBtn.textContent = "↕ 아래로";
+    } else {
+      if (dockBtn) dockBtn.textContent = "↔ 오른쪽";
+    }
+    savePos({ dock: dock });
+  }
+
+  function applyFloating(x, y, keepRightLayout) {
+    const bw = bar.offsetWidth || 120;
+    const bh = bar.offsetHeight || 44;
+    const cx = Math.min(Math.max(8, x), Math.max(8, window.innerWidth - bw - 8));
+    const cy = Math.min(Math.max(8, y), Math.max(8, window.innerHeight - bh - 8));
+    bar.classList.add("is-floating");
+    bar.classList.toggle("dock-right", !!keepRightLayout);
+    bar.style.left = cx + "px";
+    bar.style.top = cy + "px";
+    savePos({ dock: keepRightLayout ? "right" : "bottom", floating: true, x: cx, y: cy });
+  }
+
+  // Restore saved dock/position
+  try {
+    const rawPos = localStorage.getItem(POS_KEY);
+    if (rawPos) {
+      const p = JSON.parse(rawPos);
+      if (p.floating && typeof p.x === "number" && typeof p.y === "number") {
+        applyDock(p.dock || "bottom");
+        applyFloating(p.x, p.y, p.dock === "right");
+      } else if (p.dock === "right") {
+        applyDock("right");
+      }
+    }
+  } catch (e) {}
+
+  if (dockBtn) {
+    dockBtn.addEventListener("click", () => {
+      const isRight = bar.classList.contains("dock-right");
+      applyDock(isRight ? "bottom" : "right");
+    });
+  }
+
+  // Press-and-drag on ✥ 필기툴 button to move toolbar freely; quick click toggles minimize
+  if (handleBtn) {
+    let pDown = false, didDrag = false, startX = 0, startY = 0, barStartX = 0, barStartY = 0, holdTimer = null;
+
+    handleBtn.addEventListener("pointerdown", (e) => {
+      pDown = true;
+      didDrag = false;
+      startX = e.clientX;
+      startY = e.clientY;
+      const rect = bar.getBoundingClientRect();
+      barStartX = rect.left;
+      barStartY = rect.top;
+      handleBtn.setPointerCapture(e.pointerId);
+      holdTimer = setTimeout(() => {
+        if (pDown) {
+          didDrag = true;
+          bar.classList.add("is-dragging");
+        }
+      }, 180);
+    });
+
+    handleBtn.addEventListener("pointermove", (e) => {
+      if (!pDown) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      if (!didDrag && Math.hypot(dx, dy) > 6) {
+        didDrag = true;
+        bar.classList.add("is-dragging");
+      }
+      if (didDrag) {
+        const keepRight = bar.classList.contains("dock-right");
+        applyFloating(barStartX + dx, barStartY + dy, keepRight);
+      }
+    });
+
+    function finishDrag() {
+      if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+      if (!pDown) return;
+      pDown = false;
+      bar.classList.remove("is-dragging");
+      if (!didDrag) {
+        bar.classList.toggle("minimized");
+      }
+    }
+    handleBtn.addEventListener("pointerup", finishDrag);
+    handleBtn.addEventListener("pointercancel", finishDrag);
+  }
+
+  function setMode(nextMode) {
+    mode = nextMode;
+    document.body.classList.remove("sm-mode-hl", "sm-mode-pen", "sm-mode-text", "sm-mode-erase");
+    if (mode !== "read") document.body.classList.add("sm-mode-" + mode);
+    document.querySelectorAll("#study-markup-bar [data-sm-mode]").forEach((b) => {
+      b.classList.toggle("active", b.getAttribute("data-sm-mode") === mode);
+    });
+  }
+
+  // Toolbar controls
+  document.querySelectorAll("#study-markup-bar [data-sm-mode]").forEach((b) => {
+    b.addEventListener("click", () => setMode(b.getAttribute("data-sm-mode")));
+  });
+  document.querySelectorAll("#sm-hl-colors .sm-swatch").forEach((s) => {
+    s.addEventListener("click", () => {
+      hlColor = s.getAttribute("data-hl-color");
+      document.querySelectorAll("#sm-hl-colors .sm-swatch").forEach((x) => x.classList.remove("active"));
+      s.classList.add("active");
+      setMode("hl");
+    });
+  });
+  document.querySelectorAll("#sm-pen-colors .sm-swatch").forEach((s) => {
+    s.addEventListener("click", () => {
+      penColor = s.getAttribute("data-pen-color");
+      document.querySelectorAll("#sm-pen-colors .sm-swatch").forEach((x) => x.classList.remove("active"));
+      s.classList.add("active");
+      if (mode !== "text") setMode("pen");
+    });
+  });
+  document.getElementById("sm-pen-width").addEventListener("change", (e) => {
+    penWidth = parseFloat(e.target.value) || 3.5;
+  });
+
+  // 1. Highlighter & Red-pen underline (text drag)
+  function getCardId(node) {
+    const el = node.nodeType === 1 ? node : node.parentElement;
+    const card = el && el.closest ? el.closest(".card") : null;
+    return card ? card.id : "";
+  }
+
+  function applyHighlightFromSelection() {
+    if (mode !== "hl") return;
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || !sel.rangeCount) return;
+    const range = sel.getRangeAt(0);
+    if (!main.contains(range.commonAncestorContainer)) return;
+    const txt = sel.toString();
+    if (!txt || !txt.trim()) return;
+
+    const hid = "h" + Date.now() + Math.floor(Math.random() * 999);
+    const nodes = hlTextNodes(range);
+    const marks = [];
+    nodes.forEach((n) => {
+      const s0 = n === range.startContainer ? range.startOffset : 0;
+      const e0 = n === range.endContainer ? range.endOffset : n.nodeValue.length;
+      if (e0 <= s0) return;
+      let t = n;
+      if (s0 > 0) t = t.splitText(s0);
+      if (e0 - s0 < t.nodeValue.length) t.splitText(e0 - s0);
+      if (!t.nodeValue.trim()) return;
+      const mk = document.createElement("mark");
+      mk.className = "sm-hl";
+      mk.setAttribute("data-hl", hlColor);
+      mk.setAttribute("data-hid", hid);
+      t.parentNode.insertBefore(mk, t);
+      mk.appendChild(t);
+      marks.push(mk);
+    });
+    sel.removeAllRanges();
+    if (!marks.length) return;
+
+    const cid = getCardId(marks[0]);
+    if (cid) {
+      state.highlights.push({ id: hid, cardId: cid, color: hlColor, text: txt.trim().slice(0, 120), segs: marks.map((m) => m.textContent).slice(0, 60) });
+      saveState();
+    }
+  }
+
+  // hl-safe v1: highlight only text nodes, never move elements
+  function hlTextNodes(range) {
+    let root = range.commonAncestorContainer;
+    if (root.nodeType === 3) root = root.parentNode;
+    const out = [];
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let n;
+    while ((n = w.nextNode())) {
+      if (!range.intersectsNode(n) || !n.nodeValue.trim()) continue;
+      const p = n.parentElement;
+      if (!p || !main.contains(p)) continue;
+      if (p.closest("mark.sm-hl, #study-markup-bar, .sm-note, button, select, textarea, script, style")) continue;
+      if (/^(TABLE|TBODY|THEAD|TFOOT|TR|UL|OL|DL)$/.test(p.tagName)) continue;
+      out.push(n);
+    }
+    return out;
+  }
+
+  function unwrapHid(hid) {
+    main.querySelectorAll('mark.sm-hl[data-hid="' + hid + '"]').forEach((mk) => {
+      const p = mk.parentNode;
+      if (!p) return;
+      while (mk.firstChild) p.insertBefore(mk.firstChild, mk);
+      p.removeChild(mk);
+      p.normalize();
+    });
+  }
+
+  main.addEventListener("mouseup", () => {
+    if (mode === "hl") setTimeout(applyHighlightFromSelection, 10);
+  });
+  main.addEventListener("touchend", () => {
+    if (mode === "hl") setTimeout(applyHighlightFromSelection, 180);
+  });
+
+  main.addEventListener("click", (e) => {
+    if (mode === "erase") {
+      const mk = e.target.closest && e.target.closest("mark.sm-hl");
+      if (mk) {
+        e.preventDefault();
+        e.stopPropagation();
+        const hid = mk.getAttribute("data-hid");
+        unwrapHid(hid);
+        state.highlights = state.highlights.filter((h) => h.id !== hid);
+        saveState();
+        return;
+      }
+    }
+  });
+
+  function restoreHighlights() {
+    (state.highlights || []).forEach((h) => {
+      const card = h.cardId ? document.getElementById(h.cardId) : null;
+      if (!card) return;
+      const segs = h.segs && h.segs.length ? h.segs : (h.text ? [h.text] : []);
+      segs.forEach((seg) => {
+        if (!seg || !seg.trim()) return;
+        const walker = document.createTreeWalker(card, NodeFilter.SHOW_TEXT);
+        let node;
+        while ((node = walker.nextNode())) {
+          if (node.parentElement && node.parentElement.closest("mark.sm-hl, .quiz-card, button")) continue;
+          const idx = node.nodeValue.indexOf(seg);
+          if (idx === -1) continue;
+          let t = node;
+          if (idx > 0) t = t.splitText(idx);
+          if (seg.length < t.nodeValue.length) t.splitText(seg.length);
+          const mk = document.createElement("mark");
+          mk.className = "sm-hl";
+          mk.setAttribute("data-hl", h.color);
+          mk.setAttribute("data-hid", h.id);
+          t.parentNode.insertBefore(mk, t);
+          mk.appendChild(t);
+          break;
+        }
+      });
+    });
+  }
+
+  // 2. Freehand SVG Pen Drawing
+  let drawing = false;
+  let curPts = [];
+  let curPathEl = null;
+
+  function relCoords(e) {
+    const rect = main.getBoundingClientRect();
+    return [Math.round((e.clientX - rect.left) * 10) / 10, Math.round((e.clientY - rect.top) * 10) / 10];
+  }
+
+  function ptsToD(pts) {
+    if (!pts.length) return "";
+    let d = "M " + pts[0][0] + " " + pts[0][1];
+    for (let i = 1; i < pts.length; i++) d += " L " + pts[i][0] + " " + pts[i][1];
+    return d;
+  }
+
+  function renderStroke(st) {
+    const path = document.createElementNS(svgNS, "path");
+    path.setAttribute("d", ptsToD(st.pts));
+    path.setAttribute("stroke", st.color);
+    path.setAttribute("stroke-width", String(st.width));
+    path.setAttribute("fill", "none");
+    path.setAttribute("stroke-linecap", "round");
+    path.setAttribute("stroke-linejoin", "round");
+    path.setAttribute("data-sid", st.id);
+    path.addEventListener("click", (e) => {
+      if (mode !== "erase") return;
+      e.stopPropagation();
+      path.remove();
+      state.strokes = state.strokes.filter((s) => s.id !== st.id);
+      saveState();
+    });
+    svg.appendChild(path);
+    return path;
+  }
+
+  svg.addEventListener("pointerdown", (e) => {
+    if (mode !== "pen") return;
+    e.preventDefault();
+    svg.setPointerCapture(e.pointerId);
+    drawing = true;
+    curPts = [relCoords(e)];
+    const st = { id: "s" + Date.now() + Math.floor(Math.random() * 999), color: penColor, width: penWidth, pts: curPts };
+    curPathEl = renderStroke(st);
+    curPathEl._strokeObj = st;
+  });
+
+  svg.addEventListener("pointermove", (e) => {
+    if (!drawing || !curPathEl) return;
+    const pt = relCoords(e);
+    const last = curPts[curPts.length - 1];
+    if (Math.hypot(pt[0] - last[0], pt[1] - last[1]) < 2.2) return;
+    curPts.push(pt);
+    curPathEl.setAttribute("d", ptsToD(curPts));
+  });
+
+  function endDraw() {
+    if (!drawing || !curPathEl) return;
+    drawing = false;
+    if (curPts.length >= 2) {
+      state.strokes.push(curPathEl._strokeObj);
+      saveState();
+    } else {
+      curPathEl.remove();
+    }
+    curPathEl = null;
+    curPts = [];
+  }
+  svg.addEventListener("pointerup", endDraw);
+  svg.addEventListener("pointercancel", endDraw);
+
+  // 3. Text Note Inserter
+  function renderNote(nt, focusBody) {
+    const box = document.createElement("div");
+    box.className = "sm-note";
+    box.style.left = nt.x + "px";
+    box.style.top = nt.y + "px";
+    box.style.borderColor = nt.color || "#dc2626";
+    box.setAttribute("data-nid", nt.id);
+
+    const head = document.createElement("div");
+    head.className = "sm-note-head";
+    head.innerHTML = '<span style="color:' + (nt.color || "#dc2626") + ';font-weight:700;">● 메모 (드래그 이동)</span>';
+
+    const delBtn = document.createElement("button");
+    delBtn.type = "button";
+    delBtn.className = "sm-note-del";
+    delBtn.textContent = "×";
+    delBtn.title = "메모 삭제";
+    delBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      box.remove();
+      state.notes = state.notes.filter((n) => n.id !== nt.id);
+      saveState();
+    });
+    head.appendChild(delBtn);
+
+    const body = document.createElement("div");
+    body.className = "sm-note-body";
+    body.contentEditable = "true";
+    body.style.color = nt.color || "#dc2626";
+    body.textContent = nt.text || "";
+    body.addEventListener("input", () => {
+      nt.text = body.textContent;
+      saveState();
+    });
+
+    let dragging = false, sx = 0, sy = 0, ox = nt.x, oy = nt.y;
+    head.addEventListener("pointerdown", (e) => {
+      if (e.target === delBtn) return;
+      dragging = true;
+      sx = e.clientX; sy = e.clientY;
+      ox = nt.x; oy = nt.y;
+      head.setPointerCapture(e.pointerId);
+    });
+    head.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      nt.x = Math.max(0, Math.round(ox + (e.clientX - sx)));
+      nt.y = Math.max(0, Math.round(oy + (e.clientY - sy)));
+      box.style.left = nt.x + "px";
+      box.style.top = nt.y + "px";
+    });
+    head.addEventListener("pointerup", () => {
+      if (dragging) { dragging = false; saveState(); }
+    });
+
+    box.appendChild(head);
+    box.appendChild(body);
+    notesLayer.appendChild(box);
+    if (focusBody) setTimeout(() => body.focus(), 10);
+  }
+
+  main.addEventListener("click", (e) => {
+    if (mode !== "text") return;
+    if (e.target.closest && e.target.closest(".sm-note, #study-markup-bar")) return;
+    const [x, y] = relCoords(e);
+    const nt = { id: "n" + Date.now() + Math.floor(Math.random() * 999), x: Math.max(8, x - 40), y: Math.max(8, y - 12), color: penColor, text: "" };
+    state.notes.push(nt);
+    renderNote(nt, true);
+    saveState();
+  });
+
+  // 3-b. Rub eraser: drag over pen strokes, highlights and text notes to erase; undo restores
+  const ERASE_R = 14;
+  const eraseStack = [];
+  let lastPenAt = 0;
+  let erasing = false;
+  let eraseBatch = null;
+  const eraserCursor = document.createElement("div");
+  eraserCursor.id = "sm-eraser-cursor";
+  document.body.appendChild(eraserCursor);
+
+  svg.addEventListener("pointerup", () => { if (mode === "pen") lastPenAt = Date.now(); });
+
+  function segDist(px, py, ax, ay, bx, by) {
+    const dx = bx - ax, dy = by - ay;
+    const L = dx * dx + dy * dy;
+    let t = L ? ((px - ax) * dx + (py - ay) * dy) / L : 0;
+    t = Math.max(0, Math.min(1, t));
+    return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
+  }
+
+  function eraseAt(e) {
+    const [px, py] = relCoords(e);
+    state.strokes.slice().forEach((st) => {
+      const pts = st.pts || [];
+      const lim = ERASE_R + (st.width || 3) / 2;
+      let hit = false;
+      if (pts.length === 1) hit = Math.hypot(px - pts[0][0], py - pts[0][1]) <= lim;
+      for (let i = 1; i < pts.length && !hit; i++) {
+        if (segDist(px, py, pts[i - 1][0], pts[i - 1][1], pts[i][0], pts[i][1]) <= lim) hit = true;
+      }
+      if (!hit) return;
+      const el = svg.querySelector('path[data-sid="' + st.id + '"]');
+      if (el) el.remove();
+      state.strokes = state.strokes.filter((s) => s.id !== st.id);
+      eraseBatch.strokes.push(st);
+    });
+    const seen = new Set();
+    [[0, 0], [ERASE_R, 0], [-ERASE_R, 0], [0, ERASE_R], [0, -ERASE_R]].forEach(([ox, oy]) => {
+      (document.elementsFromPoint(e.clientX + ox, e.clientY + oy) || []).forEach((el) => {
+        if (seen.has(el)) return;
+        seen.add(el);
+        const note = el.closest && el.closest(".sm-note");
+        if (note && note.parentNode) {
+          const nid = note.getAttribute("data-nid");
+          const nt = state.notes.find((n) => n.id === nid);
+          note.remove();
+          if (nt) {
+            state.notes = state.notes.filter((n) => n.id !== nid);
+            eraseBatch.notes.push(nt);
+          }
+          return;
+        }
+        const mk = el.closest && el.closest("mark.sm-hl");
+        if (mk && mk.parentNode && main.contains(mk)) {
+          const hid = mk.getAttribute("data-hid");
+          const h = state.highlights.find((x) => x.id === hid);
+          unwrapHid(hid);
+          if (h) {
+            state.highlights = state.highlights.filter((x) => x.id !== hid);
+            eraseBatch.highlights.push(h);
+          }
+        }
+      });
+    });
+  }
+
+  function moveEraserCursor(e) {
+    eraserCursor.style.left = e.clientX + "px";
+    eraserCursor.style.top = e.clientY + "px";
+  }
+
+  main.addEventListener("pointerdown", (e) => {
+    if (mode !== "erase") return;
+    if (e.target.closest && e.target.closest("#study-markup-bar, .sm-note-del")) return;
+    e.preventDefault();
+    erasing = true;
+    eraseBatch = { t: 0, strokes: [], notes: [], highlights: [] };
+    try { main.setPointerCapture(e.pointerId); } catch (err) {}
+    moveEraserCursor(e);
+    eraserCursor.classList.add("on");
+    eraseAt(e);
+  });
+  main.addEventListener("pointermove", (e) => {
+    if (mode !== "erase") { eraserCursor.classList.remove("on"); return; }
+    moveEraserCursor(e);
+    if (e.pointerType === "mouse") eraserCursor.classList.add("on");
+    if (erasing) eraseAt(e);
+  });
+  main.addEventListener("pointerleave", () => { if (!erasing) eraserCursor.classList.remove("on"); });
+  function endErase(e) {
+    if (!erasing) return;
+    erasing = false;
+    if (!e || e.pointerType !== "mouse") eraserCursor.classList.remove("on");
+    const b = eraseBatch;
+    eraseBatch = null;
+    if (b && (b.strokes.length || b.notes.length || b.highlights.length)) {
+      b.t = Date.now();
+      eraseStack.push(b);
+      if (eraseStack.length > 30) eraseStack.shift();
+      saveState();
+    }
+  }
+  main.addEventListener("pointerup", endErase);
+  main.addEventListener("pointercancel", endErase);
+
+  function restoreEraseBatch(b) {
+    b.strokes.forEach((st) => { state.strokes.push(st); renderStroke(st); });
+    b.notes.forEach((nt) => { state.notes.push(nt); renderNote(nt, false); });
+    if (b.highlights.length) {
+      const keep = state.highlights;
+      state.highlights = b.highlights.slice();
+      restoreHighlights();
+      state.highlights = keep.concat(b.highlights);
+    }
+    saveState();
+  }
+
+  document.getElementById("sm-undo").addEventListener("click", (e) => {
+    const last = eraseStack[eraseStack.length - 1];
+    if (!last || last.t < lastPenAt) return;
+    e.stopImmediatePropagation();
+    eraseStack.pop();
+    restoreEraseBatch(last);
+  }, true);
+
+  // 4. Undo, Clear, Export, Import
+  document.getElementById("sm-undo").addEventListener("click", () => {
+    if (!state.strokes.length) return;
+    const last = state.strokes.pop();
+    const el = svg.querySelector('path[data-sid="' + last.id + '"]');
+    if (el) el.remove();
+    saveState();
+  });
+
+  let clearArm = false;
+  const btnClear = document.getElementById("sm-clear-all");
+  btnClear.addEventListener("click", () => {
+    if (!clearArm) {
+      clearArm = true;
+      btnClear.textContent = "확인!";
+      btnClear.style.background = "#dc2626";
+      btnClear.style.color = "#fff";
+      setTimeout(() => {
+        clearArm = false;
+        btnClear.textContent = "🗑️";
+        btnClear.style.background = "";
+        btnClear.style.color = "";
+      }, 2600);
+      return;
+    }
+    clearArm = false;
+    btnClear.textContent = "🗑️";
+    btnClear.style.background = "";
+    btnClear.style.color = "";
+    svg.innerHTML = "";
+    notesLayer.innerHTML = "";
+    main.querySelectorAll("mark.sm-hl").forEach((mk) => {
+      const p = mk.parentNode;
+      while (mk.firstChild) p.insertBefore(mk.firstChild, mk);
+      p.removeChild(mk);
+      p.normalize();
+    });
+    state = { strokes: [], notes: [], highlights: [] };
+    saveState();
+  });
+
+  document.getElementById("sm-export").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "study_markup_sim.json";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+
+  const impInput = document.getElementById("sm-import-file");
+  document.getElementById("sm-import").addEventListener("click", () => impInput.click());
+  impInput.addEventListener("change", (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result || "{}"));
+        svg.innerHTML = "";
+        notesLayer.innerHTML = "";
+        state = {
+          strokes: Array.isArray(parsed.strokes) ? parsed.strokes : [],
+          notes: Array.isArray(parsed.notes) ? parsed.notes : [],
+          highlights: Array.isArray(parsed.highlights) ? parsed.highlights : []
+        };
+        state.strokes.forEach(renderStroke);
+        state.notes.forEach((n) => renderNote(n, false));
+        restoreHighlights();
+        saveState();
+      } catch (err) {}
+    };
+    reader.readAsText(f);
+    impInput.value = "";
+  });
+
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      state = {
+        strokes: Array.isArray(parsed.strokes) ? parsed.strokes : [],
+        notes: Array.isArray(parsed.notes) ? parsed.notes : [],
+        highlights: Array.isArray(parsed.highlights) ? parsed.highlights : []
+      };
+      state.strokes.forEach(renderStroke);
+      state.notes.forEach((n) => renderNote(n, false));
+      restoreHighlights();
+    }
+  } catch (e) {}
+})();
+</script>
+<!-- STUDY_MARKUP_JS_END -->
+<!-- COLLAPSIBLE_HEADER_BLOCK_START -->
+<button id="hdr-collapse-fab" title="상단 메뉴바 접기/펼치기 (단축키: H)" type="button">▲ 상단바 접기</button>
+<script>
+(function () {
+  const KEY = "study_hdr_collapsed_v1";
+  const btn = document.getElementById("hdr-collapse-fab");
+  if (!btn) return;
+  function setCollapsed(val) {
+    document.body.classList.toggle("hdr-collapsed", !!val);
+    btn.textContent = val ? "▼ 상단바 열기" : "▲ 상단바 접기";
+    try { localStorage.setItem(KEY, val ? "1" : "0"); } catch (e) {}
+  }
+  btn.addEventListener("click", () => {
+    setCollapsed(!document.body.classList.contains("hdr-collapsed"));
+  });
+  try {
+    if (localStorage.getItem(KEY) === "1") setCollapsed(true);
+  } catch (e) {}
+})();
+</script>
+<!-- COLLAPSIBLE_HEADER_BLOCK_END -->
+<script>
+/* nav-history-fix v1 */
+(function () {
+  if (!window.history || !history.pushState) return;
+  try { history.scrollRestoration = "manual"; } catch (e) {}
+  function saveY() {
+    try {
+      var st = Object.assign({}, history.state || {}, { __y: window.scrollY });
+      history.replaceState(st, "", location.href);
+    } catch (e) {}
+  }
+  var t = null;
+  window.addEventListener("scroll", function () { clearTimeout(t); t = setTimeout(saveY, 150); }, { passive: true });
+  document.addEventListener("click", function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var raw = a.getAttribute("href").slice(1);
+    if (!raw) return;
+    var id; try { id = decodeURIComponent(raw); } catch (err) { id = raw; }
+    var el = document.getElementById(id);
+    if (!el) return;
+    e.preventDefault();
+    saveY();
+    history.pushState({ __y: null }, "", "#" + raw);
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  window.addEventListener("popstate", function (e) {
+    var y = e.state && typeof e.state.__y === "number" ? e.state.__y : null;
+    if (y !== null) { window.scrollTo({ top: y, behavior: "instant" }); return; }
+    var raw = location.hash.slice(1);
+    if (!raw) { window.scrollTo({ top: 0, behavior: "instant" }); return; }
+    var id; try { id = decodeURIComponent(raw); } catch (err) { id = raw; }
+    var el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: "instant", block: "start" });
+  });
+  window.addEventListener("load", function () {
+    var y = history.state && typeof history.state.__y === "number" ? history.state.__y : null;
+    if (y !== null) window.scrollTo({ top: y, behavior: "instant" });
+  });
+})();
+</script>
+<style>
+/* ui-v2 */
+.uiv2-pop { display: none; position: fixed; top: calc(var(--study-header-height, 3.4rem) + 6px); right: 12px; z-index: 1200;
+  width: min(560px, 94vw); max-height: 72vh; overflow: auto; background: var(--surface, #fff); color: var(--text, #0f172a);
+  border: 1.5px solid var(--border, #cbd5e1); border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.18); padding: 10px 12px; }
+.uiv2-pop.open { display: block; }
+.uiv2-pop .mode-bar-inner { border: 0; box-shadow: none; padding: 0; background: transparent; display: block; }
+.uiv2-pop .mode-btn-group { flex-direction: column; align-items: stretch; }
+.uiv2-pop .mode-btn { text-align: left; }
+.uiv2-pop .quiz-jump-row { display: flex; flex-wrap: wrap; gap: 5px; margin: 0; }
+.uiv2-toc-exam { display: block; width: 100%; margin: 0 0 8px; padding: 6px 10px; border-radius: 8px; font: inherit; font-size: 0.85rem;
+  font-weight: 700; cursor: pointer; border: 1.5px solid var(--sub-accent, #2563eb); background: var(--sub-accent-soft, #eff6ff); color: inherit; }
+.uiv2-toc-exam.on { background: var(--sub-accent, #2563eb); color: #fff; }
+.quiz-options { flex-direction: row !important; flex-wrap: wrap; gap: 5px !important; }
+.quiz-opt { width: auto !important; max-width: 100%; padding: 4px 10px !important; font-size: 0.84rem !important; line-height: 1.4 !important; border-radius: 6px !important; }
+.quiz-opt img { max-height: 150px; max-width: 100%; height: auto; }
+.quiz-stem { font-size: 0.9rem; }
+.main-content h3, .main-content h4, .card-body h3, .card-body h4 { font-size: 1rem !important; line-height: 1.4; margin: 0.7rem 0 0.35rem; }
+.card-body h5, .card-body h6 { font-size: 0.92rem !important; }
+.card-body big { font-size: inherit; }
+</style>
+<script>
+/* ui-v2 */
+(function () {
+  var ctr = document.querySelector(".header-controls");
+  if (!ctr) return;
+  var anchor = ctr.querySelector('button[onclick^="toggleTocDrawer"]');
+  function closeAll() { document.querySelectorAll(".uiv2-pop.open").forEach(function (p) { p.classList.remove("open"); }); }
+  function mk(label, node) {
+    if (!node) return;
+    var pop = document.createElement("div");
+    pop.className = "uiv2-pop";
+    pop.appendChild(node);
+    document.body.appendChild(pop);
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "btn-ctrl";
+    b.textContent = label;
+    b.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var o = pop.classList.contains("open");
+      closeAll();
+      if (!o) pop.classList.add("open");
+    });
+    pop.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (e.target.closest && e.target.closest("a, .mode-btn")) setTimeout(closeAll, 0);
+    });
+    ctr.insertBefore(b, anchor ? anchor.nextSibling : ctr.firstChild);
+  }
+  document.addEventListener("click", closeAll);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeAll(); });
+  var mb = document.querySelector(".mode-bar");
+  var inner = mb && mb.querySelector(".mode-bar-inner");
+  var L = { all: "📚 전체 보기", exam: "🔥 기출·강조 카드만", rx: "💊 처방·약물 핵심만", fig: "🖼️ 도판 포함 카드만", quiz: "📝 기출 문제만" };
+  if (inner) {
+    inner.querySelectorAll(".mode-btn").forEach(function (b) { var m = b.getAttribute("data-mode"); if (L[m]) b.textContent = L[m]; });
+    var lab = inner.querySelector(".mode-label"); if (lab) lab.textContent = "📌 학습 필터";
+    var st = inner.querySelector(".mode-stat"); if (st) st.style.display = "none";
+    mb.style.display = "none";
+  }
+  mk("🧭 기출 바로가기 ▾", document.querySelector(".quiz-jump-row"));
+  mk("📌 학습 필터 ▾", inner);
+  var td = document.getElementById("tocDrawer");
+  if (td) {
+    var qb = document.createElement("button");
+    qb.type = "button";
+    qb.className = "uiv2-toc-exam";
+    qb.textContent = "📝 기출만 보기";
+    qb.addEventListener("click", function () {
+      var on = qb.classList.toggle("on");
+      var m = on ? "quiz" : "all";
+      if (window.setViewMode) window.setViewMode(m, document.querySelector('.mode-btn[data-mode="' + m + '"]'));
+      qb.textContent = on ? "📚 전체 보기로 돌아가기" : "📝 기출만 보기";
+      if (window.toggleTocDrawer) window.toggleTocDrawer(false);
+      window.scrollTo({ top: 0 });
+    });
+    td.insertBefore(qb, td.firstChild);
+  }
+})();
+</script>
+</body>
+</html>
