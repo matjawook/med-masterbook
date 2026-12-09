@@ -1204,7 +1204,7 @@ body.hdr-collapsed #hdr-collapse-fab {
 body { letter-spacing: 0.003em; word-break: keep-all; }
 
 .rc-h {
-  color: #c0392b;
+  color: var(--fg, #1f1b16);
   font-weight: 800;
   letter-spacing: -0.06em;
   margin-right: 2px;
@@ -1216,12 +1216,16 @@ body { letter-spacing: 0.003em; word-break: keep-all; }
   gap: 6px;
   font-size: 0.82rem;
   color: var(--muted, #5c5346);
-  background: color-mix(in srgb, #c0392b 7%, transparent);
-  border: 1px solid color-mix(in srgb, #c0392b 24%, transparent);
+  background: color-mix(in srgb, var(--fg) 5%, transparent);
+  border: 1px solid color-mix(in srgb, var(--fg) 22%, transparent);
   border-radius: 6px;
   padding: 2px 9px;
   margin-left: 6px;
 }
+
+
+.card-title { font-weight: 800; font-size: 0.98rem; color: var(--fg, #1f1b16); }
+.card-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 
 </style>
 <style id="araseo-editorial-theme">
@@ -2233,7 +2237,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <div class="toc-group"><span class="toc-group-label">📝 핵심 자가점검 확인문제 (25문항)</span><ul class="toc-list">
 <li><a href="#subquiz-shin-1" onclick="toggleTocDrawer(false)">핵심 확인문제 1~13 (내분비·뇌하수체·갑상선·골위) ↓</a></li>
 <li><a href="#subquiz-shin-2" onclick="toggleTocDrawer(false)">핵심 확인문제 14~25 (당뇨·소갈·부신·대사·통풍) ↓</a></li>
-</ul></div>
+<li><a href="#subquiz-shin-19" onclick="toggleTocDrawer(false)">📝 19학번 실제 기출 (26문항)</a></li><li><a href="#subquiz-shin-20" onclick="toggleTocDrawer(false)">📝 20학번 실제 기출 (40문항)</a></li><li><a href="#subquiz-shin-21" onclick="toggleTocDrawer(false)">📝 21학번 실제 기출 (40문항)</a></li></ul></div>
 </div>
 </nav>
 <div class="container">
@@ -2241,15 +2245,15 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <div class="quiz-toolbar quiz-global-bar" id="quiz-summary-bar">
 <div class="quiz-score-box">
 <span>현재 점수</span>
-<span class="quiz-score-num" id="quizScoreBadge">0 / 25</span>
-<span id="quizSolvedBadge" style="font-size:0.86rem;opacity:0.85;">채점 완료: 0 / 25</span>
+<span class="quiz-score-num" id="quizScoreBadge">0 / 131</span>
+<span id="quizSolvedBadge" style="font-size:0.86rem;opacity:0.85;">채점 완료: 0 / 131</span>
 </div>
 <div class="quiz-toolbar-btns">
 <button class="quiz-btn primary" onclick="gradeAllQuizzes()" type="button">🎯 전체 채점하기</button>
 <button class="quiz-btn" onclick="revealAllQuizExplanations()" type="button">📖 전체 정답·해설 보기</button>
 <button class="quiz-btn" onclick="resetAllQuizzes()" type="button">🔄 전체 초기화</button>
 </div>
-<div class="quiz-jump-row"><span class="quiz-jump-label">📍 핵심 확인문제 바로가기:</span><a class="quiz-jump-pill" href="#subquiz-shin-1">10~13주차 내분비·갑상선·골위 (13) ↓</a><a class="quiz-jump-pill" href="#subquiz-shin-2">14주차 당뇨·부신·대사·통풍 (12) ↓</a></div>
+<div class="quiz-jump-row"><span class="quiz-jump-label">📍 핵심 확인문제 바로가기:</span><a class="quiz-jump-pill" href="#subquiz-shin-1">10~13주차 내분비·갑상선·골위 (13) ↓</a><a class="quiz-jump-pill" href="#subquiz-shin-2">14주차 당뇨·부신·대사·통풍 (12) ↓</a><a class="quiz-jump-pill" href="#subquiz-shin-19">19학번 기말 (26)</a><a class="quiz-jump-pill" href="#subquiz-shin-20">20학번 기출 (40)</a><a class="quiz-jump-pill" href="#subquiz-shin-21">21학번 기출 (40)</a></div>
 </div>
 <!-- ==================== 01. 10주차 ==================== -->
 <section class="section-block" id="sec-s1">
@@ -2266,7 +2270,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <tr><td><strong>분비유형 5종</strong></td><td>내분비(혈류 이동) · 측분비(인접 세포) · 자가분비(자기 자신) · 신경내분비(신경세포) · 외분비. <strong>프로스타글란딘(PG)</strong>은 대부분 조직에서 합성되는 아라키돈산 유도체 생리활성물질.</td></tr>
 <tr><td><strong>화학구조 3종</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k"><span class="rc-h">♥</span>펩타이드·단백질</th><td class="sub-v"><span class="rc-h">♥</span>수용성 → <span class="rc-h">♥♥♥</span>호르몬 작용 첫 단계: 표적세포 특이 수용체 결합 · 2차 전령 · 2차 전령(막투과성 변화·효소 활성화)</td></tr><tr><th class="sub-k"><span class="rc-h">♥</span>스테로이드</th><td class="sub-v">콜레스테롤 유래·지용성 → 세포내·핵 수용체 결합 → <strong>유전자 활성화</strong></td></tr><tr><th class="sub-k">티로신 유도체</th><td class="sub-v">갑상선호르몬(T4·T3) · 카테콜아민(부신수질)</td></tr></tbody></table></td></tr>
 <tr><td><strong>표적 작용 &amp; 되먹임</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">전신 vs 특정 표적</th><td class="sub-v"><strong>GH · T4</strong>는 신체 전반 거의 모든 세포에 작용</td></tr><tr><th class="sub-k">음성 되먹임</th><td class="sub-v">결과(말초 호르몬)가 원인(시상하부·뇌하수체)을 억제하여 항상성 유지</td></tr><tr><th class="sub-k"><span class="rc-h">♥</span>독립 분비 3기관</th><td class="sub-v"><span class="rc-h">♥</span>뇌하수체 지배 X: <strong>부갑상선</strong>(혈중 Ca) · <strong>부신수질</strong>(교감신경) · <strong>췌장</strong>(혈당)</td></tr></tbody></table></td></tr>
-<tr><td><strong><span class="rc-h">♥</span>뇌하수체<br/>전엽 vs 후엽</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k"><span class="rc-h">♥</span>전엽 (80% · 선하수체)</th><td class="sub-v">GH · <span class="rc-h">♥</span>TSH(갑상선호르몬 합성·분비) · <span class="rc-h">♥</span>ACTH(부신피질 H) · <span class="rc-h">♥</span>FSH·LH(성호르몬·성기능)(배란·고환 간질세포 테스토스테론) · PRL(<span class="rc-h">♥</span>유선 발육·성선 억제)(유즙 생성)</td></tr><tr><th class="sub-k"><span class="rc-h">♥</span>후엽 (20% · 신경하수체)</th><td class="sub-v"><strong>생산: 시상하부 신경세포 / 저장·분비: 뇌하수체 후엽</strong>. ADH(수분 재흡수) · 옥시토신(자궁수축·유즙사출·혈관수축·유대감)</td></tr></tbody></table></td></tr>
+<tr><td><strong><span class="rc-h">♥</span>뇌하수체<br/>전엽 vs 후엽</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k"><span class="rc-h">♥</span>전엽 (80% · 선하수체)</th><td class="sub-v">GH · <span class="rc-h">♥</span>TSH(갑상선호르몬 합성·분비) · <span class="rc-h">♥</span>ACTH(부신피질 H) · <span class="rc-h">♥</span>FSH·LH(성호르몬·성기능 · 배란·고환 간질세포 테스토스테론) · PRL(<span class="rc-h">♥</span>유선 발육·성선 억제 · 유즙 생성)</td></tr><tr><th class="sub-k"><span class="rc-h">♥</span>후엽 (20% · 신경하수체)</th><td class="sub-v"><strong>생산: 시상하부 신경세포 / 저장·분비: 뇌하수체 후엽</strong>. ADH(수분 재흡수) · 옥시토신(자궁수축·유즙사출·혈관수축·유대감)</td></tr></tbody></table></td></tr>
 <tr><td><strong><span class="rc-h">♥</span>부신피질(3층) vs<br/>부신수질</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k"><span class="rc-h">♥</span>부신피질 (90% · 중배엽)</th><td class="sub-v"><span class="rc-h">♥</span>생명유지 필수 조직(3층, ACTH 지배). <span class="rc-h">♥</span>수분·전해질(알도스테론) · <span class="rc-h">♥</span>탄수화물/당신생(코티솔) · 스트레스 저항. ① <strong>사구대</strong>: 알도스테론 / ② <strong>속상대</strong>: 코티솔(혈당·혈압·콜레스테롤↑, 림프구·항체 억제, 신장 P 재흡수 억제→골결핍) / ③ <strong>망상대</strong>: 안드로겐. 만성 스트레스 시 대사·심혈관 질환 유발(여성 취약)</td></tr><tr><th class="sub-k"><span class="rc-h">♥</span>부신수질 (10% · 외배엽)</th><td class="sub-v">교감신경 지배, <strong>구급설(救急說)</strong> — 에피네프린·노르에피네프린(응급 즉각 반응)</td></tr></tbody></table></td></tr>
 <tr><td><strong>정소(고환) vs 난소</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">정소 (고환)</th><td class="sub-v">안드로겐 · 에스트로겐 · <strong>인히빈(제3호르몬)</strong>. 정자 생산: 평생 <strong>15조 개</strong>(~70여 세, 3억 개/일)</td></tr><tr><th class="sub-k">난소</th><td class="sub-v">에스트로겐 · 프로게스테론. 난자 생산: 평생 <strong>300~400개</strong>(13~50세, 30~40년간)</td></tr></tbody></table></td></tr>
 </tbody></table></div>
@@ -2445,7 +2449,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <tr><td><strong><span class="rc-h">♥♥♥</span>크롬친화세포종<br/>(10% 법칙)</strong></td><td><span class="rc-h">♥♥</span>부신수질(<span class="rc-h">♥</span>교감신경절 기원) <span class="rc-h">♥♥♥</span>카테콜아민 종양 → 최다 증상 <span class="rc-h">♥♥♥</span>고혈압(발작성·두통·심계·발한). <strong>10% 법칙</strong>: 이소성(10%) · 양측성(10%) · 악성(10%) · 가족성(10%).</td></tr>
 <tr><td><strong>비만<br/>(비인 vs 수인 ★)</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">BMI 기준 (한국)</th><td class="sub-v"><strong>1단계 비만 25~29.9</strong> · <strong>2단계 비만 30~34.9</strong></td></tr><tr><th class="sub-k">비인(肥人) ★4</th><td class="sub-v"><strong>비인다습담·기허·기체(形盛氣衰)</strong>: 습담 <strong>이진탕</strong> / 기허 <strong>보중익기탕</strong> / 기울 <strong>향소산(★4)</strong>. 마황은 음을 말려 남용 주의</td></tr><tr><th class="sub-k">수인(瘦人)</th><td class="sub-v"><strong>수인다혈허유화</strong> → <strong>사물탕 + 청열지제</strong></td></tr></tbody></table></td></tr>
 <tr><td><strong>이상지질혈증 ·<br/>대사증후군 · 골다공증</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">이상지질혈증</th><td class="sub-v"><strong><span class="rc-h">♥</span>이상지질혈증 기준(총콜 ≥240·LDL 160~189·TG 200~499·HDL &lt;40/≥60) · <span class="rc-h">♥</span>TG 12시간 이상 금식</strong>(TG 식사·음주 영향). <strong>Friedewald 공식</strong>: <strong>LDL-C = Total-C − HDL-C − TG/5</strong> ★</td></tr><tr><th class="sub-k">대사증후군</th><td class="sub-v">유병률 22.9%. <strong><span class="rc-h">♥</span>IDF 2005 한국 기준</strong>: <strong><span class="rc-h">♥♥</span>복부비만 필수(<span class="rc-h">♥</span>남 ≥90cm, 여 ≥85cm)</strong> + (<span class="rc-h">♥</span>고혈압·<span class="rc-h">♥</span>고공복혈당·<span class="rc-h">♥</span>저HDL·고TG 중 2개↑)</td></tr><tr><th class="sub-k">골다공증</th><td class="sub-v"><span class="rc-h">♥</span>BMD 측정: WHO <strong><span class="rc-h">♥</span>T-score ≤ -2.5</strong> (<span class="rc-h">♥</span>젊은 연령 대비) · <span class="rc-h">♥</span>Z-score(<span class="rc-h">♥</span>동일 연령 대비) · <span class="rc-h">♥</span>폐경 후 에스트로겐 결핍→소주골 부족</td></tr></tbody></table></td></tr>
-<tr><td><strong><span class="rc-h">♥</span>통풍 (Gout) ★5<br/>(vs 류마티스)</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">기전 · 기준</th><td class="sub-v">퓨린(간 대사) → 요산(신장 배설). <strong><span class="rc-h">♥</span>고요산혈증 ≥7.0 mg/dL · <span class="rc-h">♥</span>배설장애 주원인(일반인 40%) · <span class="rc-h">♥</span>이뇨제·아스피린(배설억제) · <span class="rc-h">♥</span>알코올(생성↑·배설↓) · <span class="rc-h">♥</span>육류내장·생선</strong></td></tr><tr><th class="sub-k">통풍 vs 류마티스</th><td class="sub-v"><strong>통풍</strong>: 한쪽 <strong>편측 급성 발작 · <span class="rc-h">♥</span>제1중족지관절(podagra)·수일~1~2주 완전호전 · <span class="rc-h">♥</span>얼음찜질 요산결정화 유발 X</strong> vs <strong>류마티스</strong>: 양측 대칭성</td></tr><tr><th class="sub-k">4단계 경과</th><td class="sub-v">① 무증상(<strong>약물 불필요</strong>, 금주·저퓨린) → ② 급성 발작 → ③ 간헐기 → ④ 만성 결절성(<span class="rc-h">♥</span>발병 후 평균 10년 소요)(미치료 50%, 평균 10~11.6년 후 이륜·관절주위 결절)</td></tr><tr><th class="sub-k">최중요 처방 ★5</th><td class="sub-v"><strong>청열사습탕(淸熱瀉濕湯 ★5) = 이묘산(二妙散) + 빈소산(檳蘇散)</strong> ★</td></tr></tbody></table></td></tr>
+<tr><td><strong><span class="rc-h">♥</span>통풍 (Gout) ★5<br/>(vs 류마티스)</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">기전 · 기준</th><td class="sub-v">퓨린(간 대사) → 요산(신장 배설). <strong><span class="rc-h">♥</span>고요산혈증 ≥7.0 mg/dL · <span class="rc-h">♥</span>배설장애 주원인(일반인 40%) · <span class="rc-h">♥</span>이뇨제·아스피린(배설억제) · <span class="rc-h">♥</span>알코올(생성↑·배설↓) · <span class="rc-h">♥</span>육류내장·생선</strong></td></tr><tr><th class="sub-k">통풍 vs 류마티스</th><td class="sub-v"><strong>통풍</strong>: 한쪽 <strong>편측 급성 발작 · <span class="rc-h">♥</span>제1중족지관절(podagra)·수일~1~2주 완전호전 · <span class="rc-h">♥</span>얼음찜질 요산결정화 유발 X</strong> vs <strong>류마티스</strong>: 양측 대칭성</td></tr><tr><th class="sub-k">4단계 경과</th><td class="sub-v">① 무증상(<strong>약물 불필요</strong>, 금주·저퓨린) → ② 급성 발작 → ③ 간헐기 → ④ 만성 결절성(<span class="rc-h">♥</span>발병 후 평균 10년 소요; 미치료 50%, 평균 10~11.6년 후 이륜·관절주위 결절)</td></tr><tr><th class="sub-k">최중요 처방 ★5</th><td class="sub-v"><strong>청열사습탕(淸熱瀉濕湯 ★5) = 이묘산(二妙散) + 빈소산(檳蘇散)</strong> ★</td></tr></tbody></table></td></tr>
 </tbody></table></div>
 </div>
 </div>
@@ -2941,11 +2945,2151 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 </div>
 </div>
 </div>
+<div class="card" data-source="ex" id="subquiz-shin-19">
+<div class="card-header">
+<div class="card-title">📝 실제 기출 · 신계 19학번 3-2 기말 (내분비·대사·통풍 26문항)</div>
+<div class="card-badges"><span class="badge-scope badge-exam">19학번 기말 · 즉시 채점</span></div>
 </div>
+<div class="card-body">
+<div class="quiz-card" data-answer="0" data-max="1" data-qid="p19_1" data-type="mcq" id="quiz-p19_1">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 19학번 3-2 기말 1번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p19_1">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-adrenal-meta">5-2. 대사증후군 ↗</a>
+</div>
+<div class="quiz-stem">2005년 IDF에서 정의한 대사증후군에서 복부 비만을 최우선 순위로 지정하였다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p19_1" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p19_1" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p19_1" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p19_1" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p19_1" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p19_1" style="display:none;">
+<p><strong>정답: ①</strong></p><p><strong>해설:</strong> IDF(2005)는 복부비만(한국 남 ≥90cm, 여 ≥85cm)을 최우선 필수항목으로 지정했습니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="0" data-max="1" data-qid="p19_2" data-type="mcq" id="quiz-p19_2">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 19학번 3-2 기말 2번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p19_2">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s3-hyper-hypo">3-1. 갑상선 저하 ↗</a>
+</div>
+<div class="quiz-stem">TSH는 모든 1차성 갑상선기능저하증 환자에서 증가하므로 중요하다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p19_2" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p19_2" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p19_2" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p19_2" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p19_2" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p19_2" style="display:none;">
+<p><strong>정답: ①</strong></p><p><strong>해설:</strong> TSH는 모든 1차성(갑상선성) 기능저하증에서 항진되며 가장 민감한 선별검사입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="1" data-max="1" data-qid="p19_3" data-type="mcq" id="quiz-p19_3">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 19학번 3-2 기말 3번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p19_3">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-adrenal-meta">5-2. 비만 ↗</a>
+</div>
+<div class="quiz-stem">비만 환자에서 당대사 이상의 특징은 인슐린 저항성과 저인슐린혈증이다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p19_3" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p19_3" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p19_3" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p19_3" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p19_3" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p19_3" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설:</strong> 비만의 당대사 이상 특징은 인슐린 저항성과 <strong>고인슐린혈증</strong>입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="0" data-max="1" data-qid="p19_4" data-type="mcq" id="quiz-p19_4">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 19학번 3-2 기말 4번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p19_4">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-dm-sogal">5-1. 2형 당뇨 ↗</a>
+</div>
+<div class="quiz-stem">유리지방산은 지방, 근육 등의 말초에서의 포도당 이용률을 감소시켜 인슐린 저항성을 유발시킨다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p19_4" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p19_4" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p19_4" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p19_4" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p19_4" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p19_4" style="display:none;">
+<p><strong>정답: ①</strong></p><p><strong>해설:</strong> 유리지방산은 말초조직의 포도당 이용률을 낮추어 인슐린 저항성을 높입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="1" data-max="1" data-qid="p19_5" data-type="mcq" id="quiz-p19_5">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 19학번 3-2 기말 5번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p19_5">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s2-di-goiter">2-2. 요붕증 ↗</a>
+</div>
+<div class="quiz-stem">요비중이 1.005 이하(몰랄삼투압 농도 200 mOsm/L 이하)이면 일반적으로 신성 요붕증에 의한 다뇨증을 배제할 수 있다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p19_5" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p19_5" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p19_5" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p19_5" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p19_5" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p19_5" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설:</strong> 요비중 ≤1.005(희석뇨)이면 <strong>삼투성 이뇨</strong>에 의한 다뇨증을 배제할 수 있습니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="0" data-max="1" data-qid="p19_6" data-type="mcq" id="quiz-p19_6">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 19학번 3-2 기말 6번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p19_6">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s2-pituitary">2-1. 뇌하수체 선종 ↗</a>
+</div>
+<div class="quiz-stem">성인에서 나타나는 뇌하수체-시상하부 기능이상의 가장 흔한 원인은 뇌하수체 선종이며, 이 중 대부분은 뇌하수체 기능항진증의 형태로 나타난다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p19_6" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p19_6" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p19_6" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p19_6" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p19_6" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p19_6" style="display:none;">
+<p><strong>정답: ①</strong></p><p><strong>해설:</strong> 성인 뇌하수체-시상하부 기능이상 최다 원인은 뇌하수체 선종(대부분 호르몬 과분비)입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="1" data-max="1" data-qid="p19_7" data-type="mcq" id="quiz-p19_7">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 19학번 3-2 기말 7번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p19_7">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-adrenal-meta">5-2. 통풍 ↗</a>
+</div>
+<div class="quiz-stem">통풍은 요산결정이 관절·조직에 침착되는 임상증후군으로 발병의 필수조건은 만성적인 고요산혈증(혈중농도 8.5 mg/dL 이상)이다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p19_7" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p19_7" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p19_7" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p19_7" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p19_7" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p19_7" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설:</strong> 고요산혈증 기준은 8.5가 아니라 <strong>7.0 mg/dL 이상</strong>입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="0" data-max="1" data-qid="p19_8" data-type="mcq" id="quiz-p19_8">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 19학번 3-2 기말 8번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p19_8">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s2-pituitary">2-1. 뇌하수체 선종 ↗</a>
+</div>
+<div class="quiz-stem">대부분의 뇌하수체 선종은 호르몬 분비능력을 가지고 있으면서 되먹임 기전의 지배를 받지 않는다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p19_8" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p19_8" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p19_8" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p19_8" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p19_8" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p19_8" style="display:none;">
+<p><strong>정답: ①</strong></p><p><strong>해설:</strong> 뇌하수체 선종은 호르몬 분비 O, 음성 되먹임 억제조절 X가 특징입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="1" data-max="1" data-qid="p19_9" data-type="mcq" id="quiz-p19_9">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 19학번 3-2 기말 9번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p19_9">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-adrenal-meta">5-2. 통풍 ↗</a>
+</div>
+<div class="quiz-stem">대부분의 고요산혈증 환자는 요산배출에는 문제가 없다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p19_9" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p19_9" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p19_9" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p19_9" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p19_9" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p19_9" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설:</strong> 대부분의 고요산혈증 원인은 <strong>요산배설 장애</strong>(일반인의 약 40% 수준)입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="0" data-max="1" data-qid="p19_10" data-type="mcq" id="quiz-p19_10">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 19학번 3-2 기말 10번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p19_10">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-adrenal-meta">5-2. 통풍 ↗</a>
+</div>
+<div class="quiz-stem">통풍발작은 제1중족지관절에서 급성 단관절염으로 발생하고 고요산혈증일 때, 통풍으로 진단한다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p19_10" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p19_10" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p19_10" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p19_10" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p19_10" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p19_10" style="display:none;">
+<p><strong>정답: ①</strong></p><p><strong>해설:</strong> 제1중족지관절 급성 단관절염 + 고요산혈증 시 통풍 가능성이 높습니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="1" data-max="1" data-qid="p19_11" data-type="mcq" id="quiz-p19_11">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 19학번 3-2 기말 11번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p19_11">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-adrenal-meta">5-2. 통풍 ↗</a>
+</div>
+<div class="quiz-stem">통풍 발작이 있을 때는 안정을 취하고, 환측 관절을 거상하는 게 통증 완화에 도움이 되지만, 얼음찜질은 하면 안 된다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p19_11" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p19_11" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p19_11" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p19_11" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p19_11" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p19_11" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설:</strong> 얼음찜질은 요산 결정화를 유발하지 않으므로 통증 완화에 활용할 수 있습니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="1" data-max="1" data-qid="p19_12" data-type="mcq" id="quiz-p19_12">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 19학번 3-2 기말 12번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p19_12">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s1-endo-basic">1-1. 호르몬 분류 ↗</a>
+</div>
+<div class="quiz-stem">신체에 있는 대부분의 호르몬은 스테로이드호르몬이다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p19_12" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p19_12" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p19_12" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p19_12" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p19_12" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p19_12" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설:</strong> 대부분의 호르몬은 수용성인 <strong>단백질·폴리펩티드 호르몬</strong>입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="0" data-max="1" data-qid="p19_13" data-type="mcq" id="quiz-p19_13">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 19학번 3-2 기말 13번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p19_13">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s1-thyroid-ca">1-2. 갑상선 ↗</a>
+</div>
+<div class="quiz-stem">갑상선 호르몬은 인체 내 거의 대부분의 장기가 표적대상이다. 그 영향은 인체의 전신적인 부분에서 나타나고 대부분은 열발생과 대사 촉진이다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p19_13" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p19_13" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p19_13" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p19_13" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p19_13" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p19_13" style="display:none;">
+<p><strong>정답: ①</strong></p><p><strong>해설:</strong> 뇌·비장·고환을 제외한 전신 거의 모든 조직에 작용해 열발생·대사촉진을 일으킵니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="0" data-max="1" data-qid="p19_23" data-type="mcq" id="quiz-p19_23">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 19학번 3-2 기말 23번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p19_23">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s1-thyroid-ca">1-2. PTH ↗</a>
+</div>
+<div class="quiz-stem">PTH의 작용은 크게 세 부분으로 나눌 수 있는데, 뼈·신장·비타민 D에 대한 작용이다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p19_23" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p19_23" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p19_23" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p19_23" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p19_23" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p19_23" style="display:none;">
+<p><strong>정답: ①</strong></p><p><strong>해설:</strong> PTH 주작용 3부위는 ① 뼈(골흡수↑) ② 콩팥(Ca 배설 억제) ③ 근위세뇨관 비타민 D 활성화입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="0" data-max="1" data-qid="p19_24" data-type="mcq" id="quiz-p19_24">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 19학번 3-2 기말 24번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p19_24">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s1-thyroid-ca">1-2. 글루카곤 ↗</a>
+</div>
+<div class="quiz-stem">글루카곤은 식사와 식사 사이에 저장된 에너지를 조직에 공급하여 이용할 수 있게 하며, 저혈당으로부터 인체를 보호한다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p19_24" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p19_24" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p19_24" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p19_24" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p19_24" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p19_24" style="display:none;">
+<p><strong>정답: ①</strong></p><p><strong>해설:</strong> 글루카곤은 공복 시 간에 작용해 에너지를 공급하고 저혈당을 방어합니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="1" data-max="1" data-qid="p19_27" data-type="mcq" id="quiz-p19_27">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 19학번 3-2 기말 27번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p19_27">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-adrenal-meta">5-2. 크롬친화세포종 ↗</a>
+</div>
+<div class="quiz-stem">크롬친화세포종의 임상양상은 주로 코티솔에 의해 나타나며, 주 증상은 고혈압이다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p19_27" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p19_27" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p19_27" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p19_27" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p19_27" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p19_27" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설:</strong> 코티솔이 아니라 <strong>카테콜아민</strong>에 의해 발현됩니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="0" data-max="1" data-qid="p19_28" data-type="mcq" id="quiz-p19_28">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 19학번 3-2 기말 28번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p19_28">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-adrenal-meta">5-2. 쿠싱증후군 ↗</a>
+</div>
+<div class="quiz-stem">쿠싱증상과 더불어 피부착색이 동반되면 반드시 부신외 종양을 고려해야 한다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p19_28" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p19_28" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p19_28" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p19_28" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p19_28" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p19_28" style="display:none;">
+<p><strong>정답: ①</strong></p><p><strong>해설:</strong> 쿠싱증후군 + 피부 색소침착은 이소성 ACTH 분비(부신외 종양)의 핵심 단서입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="0" data-max="1" data-qid="p19_29" data-type="mcq" id="quiz-p19_29">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 19학번 3-2 기말 29번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p19_29">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s1-endo-basic">1-1. 부신 기원 ↗</a>
+</div>
+<div class="quiz-stem">부신은 발생학적으로 전혀 다른 2개의 계통인 피질(90%)과 수질(10%)로 구성된다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p19_29" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p19_29" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p19_29" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p19_29" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p19_29" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p19_29" style="display:none;">
+<p><strong>정답: ①</strong></p><p><strong>해설:</strong> 부신피질(90%)은 중배엽, 부신수질(10%)은 신경계통 외배엽 유래입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="1" data-max="1" data-qid="p19_30" data-type="mcq" id="quiz-p19_30">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 19학번 3-2 기말 30번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p19_30">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-dm-sogal">5-1. 1형 당뇨 ↗</a>
+</div>
+<div class="quiz-stem">1형 당뇨병 환자는 주사 치료를 하지 않으면 단기간 내에 유산산증이 나타나는 환자군이다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p19_30" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p19_30" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p19_30" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p19_30" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p19_30" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p19_30" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설:</strong> 유산산증이 아니라 <strong>케톤산혈증(DKA)</strong>이 단기간 내 발현됩니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="2" data-max="1" data-qid="p19_35" data-type="mcq" id="quiz-p19_35">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 19학번 3-2 기말 35번</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-p19_35">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s3-thyroiditis">3-2. 갑상선염 ↗</a>
+</div>
+<div class="quiz-stem">자가면역성으로 인한 갑상선 질환이 아닌 것은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p19_35" type="button">① 산후갑상선염</button><button class="quiz-opt" data-idx="1" data-qid="p19_35" type="button">② 산발성 갑상선염</button><button class="quiz-opt" data-idx="2" data-qid="p19_35" type="button">③ 아급성 갑상선염</button><button class="quiz-opt" data-idx="3" data-qid="p19_35" type="button">④ 하시모토 갑상선염</button><button class="quiz-opt" data-idx="4" data-qid="p19_35" type="button">⑤ 아급성 림프구성 갑상선염</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p19_35" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p19_35" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p19_35" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p19_35" style="display:none;">
+<p><strong>정답: ③</strong></p><p><strong>해설:</strong> 아급성 갑상선염은 <strong>바이러스 감염</strong>에 의한 유통성 갑상선염입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="1" data-max="1" data-qid="p19_36" data-type="mcq" id="quiz-p19_36">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 19학번 3-2 기말 36번</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-p19_36">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-adrenal-meta">5-2. 알도스테론증 ↗</a>
+</div>
+<div class="quiz-stem">원발성 알도스테론증에 해당하는 것이 아닌 것은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p19_36" type="button">① 대사성 알칼리증</button><button class="quiz-opt" data-idx="1" data-qid="p19_36" type="button">② 고칼슘혈증</button><button class="quiz-opt" data-idx="2" data-qid="p19_36" type="button">③ 고혈압</button><button class="quiz-opt" data-idx="3" data-qid="p19_36" type="button">④ 고알도스테론증</button><button class="quiz-opt" data-idx="4" data-qid="p19_36" type="button">⑤ 저칼륨혈증</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p19_36" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p19_36" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p19_36" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p19_36" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설:</strong> 원발성 알도스테론증은 Na⁺ 재흡수↑, K⁺·H⁺ 배설↑ → 고혈압·저칼륨혈증·대사성 알칼리증을 보입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="1" data-max="1" data-qid="p19_37" data-type="mcq" id="quiz-p19_37">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 19학번 3-2 기말 37번</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-p19_37">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s3-hyper-hypo">3-1. 그레이브스병 ↗</a>
+</div>
+<div class="quiz-stem">그레이브스병의 특징으로 보기 어려운 것은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p19_37" type="button">① 갑상선종대</button><button class="quiz-opt" data-idx="1" data-qid="p19_37" type="button">② RAIU 감소</button><button class="quiz-opt" data-idx="2" data-qid="p19_37" type="button">③ 안구돌출</button><button class="quiz-opt" data-idx="3" data-qid="p19_37" type="button">④ 갑상선 잡음</button><button class="quiz-opt" data-idx="4" data-qid="p19_37" type="button">⑤ 점액수종</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p19_37" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p19_37" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p19_37" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p19_37" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설:</strong> 그레이브스병은 24시간 방사성요오드 섭취율(RAIU)이 <strong>상승</strong>합니다(아급성 갑상선염에서 감소).</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="0" data-max="1" data-qid="p19_38" data-type="mcq" id="quiz-p19_38">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 19학번 3-2 기말 38번</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-p19_38">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s2-di-goiter">2-2. 요붕증 ↗</a>
+</div>
+<div class="quiz-stem">삼투성 이뇨에 해당하는 것은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p19_38" type="button">① 당뇨병성 케톤산증</button><button class="quiz-opt" data-idx="1" data-qid="p19_38" type="button">② 신성요붕증</button><button class="quiz-opt" data-idx="2" data-qid="p19_38" type="button">③ 요비중 1.005 이하</button><button class="quiz-opt" data-idx="3" data-qid="p19_38" type="button">④ 원발성 번갈다음증</button><button class="quiz-opt" data-idx="4" data-qid="p19_38" type="button">⑤ 중추성요붕증</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p19_38" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p19_38" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p19_38" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p19_38" style="display:none;">
+<p><strong>정답: ①</strong></p><p><strong>해설:</strong> 당뇨병성 케톤산증은 고혈당에 의한 삼투성 이뇨를 유발합니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="4" data-max="1" data-qid="p19_39" data-type="mcq" id="quiz-p19_39">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 19학번 3-2 기말 39번</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-p19_39">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s4-hashi-cancer">4-1. 하시모토 ↗</a>
+</div>
+<div class="quiz-stem">하시모토 갑상선염의 특징이 아닌 것은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p19_39" type="button">① 만성 자가면역성 림프구성 갑상선염</button><button class="quiz-opt" data-idx="1" data-qid="p19_39" type="button">② 항갑상선과산화효소항체(TPO-Ab)</button><button class="quiz-opt" data-idx="2" data-qid="p19_39" type="button">③ 허들세포(Hürthle cell)</button><button class="quiz-opt" data-idx="3" data-qid="p19_39" type="button">④ 갑상선기능저하증의 가장 흔한 원인</button><button class="quiz-opt" data-idx="4" data-qid="p19_39" type="button">⑤ 갑상선 압통</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p19_39" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p19_39" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p19_39" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p19_39" style="display:none;">
+<p><strong>정답: ⑤</strong></p><p><strong>해설:</strong> 하시모토 갑상선염은 <strong>무통성</strong>이 특징입니다(갑상선 압통은 아급성 갑상선염).</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="1" data-max="1" data-qid="p19_40" data-type="mcq" id="quiz-p19_40">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 19학번 3-2 기말 40번</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-p19_40">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-dm-sogal">5-1. 망막병증 ↗</a>
+</div>
+<div class="quiz-stem">실명의 가장 중요한 원인 중 하나는 당뇨병성 망막증이다. 당뇨병성 망막증 발생의 가장 중요한 위험인자는?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p19_40" type="button">① 고혈당</button><button class="quiz-opt" data-idx="1" data-qid="p19_40" type="button">② 당뇨병 이환기간</button><button class="quiz-opt" data-idx="2" data-qid="p19_40" type="button">③ 인슐린 투여 여부</button><button class="quiz-opt" data-idx="3" data-qid="p19_40" type="button">④ 탈수</button><button class="quiz-opt" data-idx="4" data-qid="p19_40" type="button">⑤ 고혈압</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p19_40" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p19_40" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p19_40" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p19_40" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설:</strong> 당뇨병성 망막증의 가장 중요한 위험인자는 <strong>당뇨병 이환기간</strong>입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="1" data-max="1" data-qid="p19_54" data-type="mcq" id="quiz-p19_54">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 19학번 3-2 기말 54번</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-p19_54">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s2-pituitary">2-1. 쿠싱증후군 ↗</a>
+</div>
+<div class="quiz-stem">35세 여자가 최근 몸에 멍이 자주 생기고 여드름이 많아지며 얼굴이 달덩이 같다. 사지보다 체간이 비대하고 고혈압, ACTH·코티솔 과잉이 있을 때 진단은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p19_54" type="button">① 요붕증</button><button class="quiz-opt" data-idx="1" data-qid="p19_54" type="button">② 쿠싱 증후군</button><button class="quiz-opt" data-idx="2" data-qid="p19_54" type="button">③ 에디슨병</button><button class="quiz-opt" data-idx="3" data-qid="p19_54" type="button">④ 시한 증후군</button><button class="quiz-opt" data-idx="4" data-qid="p19_54" type="button">⑤ 원발성 알도스테론증</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p19_54" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p19_54" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p19_54" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p19_54" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설:</strong> 월상안·중심성 비만·쉽게 멍듦·여드름·고혈압·코티솔 과잉은 전형적인 쿠싱 증후군입니다.</p>
+</div>
+</div>
+</div>
+</div><div class="card" data-source="ex" id="subquiz-shin-20">
+<div class="card-header">
+<div class="card-title">📝 실제 기출 · 신계 20학번 3-2 중간 (내분비·골위·소갈 40문항)</div>
+<div class="card-badges"><span class="badge-scope badge-exam">20학번 기출 · 즉시 채점</span></div>
+</div>
+<div class="card-body">
+<div class="quiz-card" data-answer="1" data-max="1" data-qid="p20_1" data-type="mcq" id="quiz-p20_1">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 20학번 3-2 중간 1번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p20_1">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s4-hashi-cancer">4-1. 영류 ↗</a>
+</div>
+<div class="quiz-stem">영류(癭瘤)는 기증개례오장 기원개유간심화(其症皆隸五臟 其原皆由肝心火)이다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p20_1" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p20_1" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p20_1" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p20_1" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p20_1" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p20_1" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설:</strong> 원문은 간심화가 아니라 <strong>기원개유간화(其原皆由肝火)</strong>입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="0" data-max="1" data-qid="p20_2" data-type="mcq" id="quiz-p20_2">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 20학번 3-2 중간 2번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p20_2">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-adrenal-meta">5-2. 크롬친화세포종 ↗</a>
+</div>
+<div class="quiz-stem">크롬친화세포종은 카테콜아민을 과다분비하는 교감신경절 기원 종양으로 부신수질에서 발생한다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p20_2" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p20_2" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p20_2" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p20_2" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p20_2" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p20_2" style="display:none;">
+<p><strong>정답: ①</strong></p><p><strong>해설:</strong> 주로 부신수질에서 발생하는 교감신경절 기원의 카테콜아민 분비 종양입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="1" data-max="1" data-qid="p20_3" data-type="mcq" id="quiz-p20_3">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 20학번 3-2 중간 3번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p20_3">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-adrenal-meta">5-2. 애디슨병 ↗</a>
+</div>
+<div class="quiz-stem">2차성 부신피질기능저하증의 가장 흔한 원인은 자가면역성 부신염이며 뇌하수체·시상하부 종양 등에 의해서도 발생한다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p20_3" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p20_3" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p20_3" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p20_3" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p20_3" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p20_3" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설:</strong> 자가면역성 부신염은 1차성 원인이며, 2차성 최다 원인은 <strong>스테로이드 장기 투여</strong>입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="1" data-max="1" data-qid="p20_4" data-type="mcq" id="quiz-p20_4">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 20학번 3-2 중간 4번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p20_4">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s2-pituitary">2-1. 쿠싱병 ↗</a>
+</div>
+<div class="quiz-stem">ACTH 분비종양(쿠싱병)의 치료법은 주로 양측 부신절제술이 사용된다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p20_4" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p20_4" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p20_4" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p20_4" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p20_4" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p20_4" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설:</strong> 주로 <strong>선택적 접형골 경유 선종 절제술</strong>을 시행합니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="0" data-max="1" data-qid="p20_5" data-type="mcq" id="quiz-p20_5">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 20학번 3-2 중간 5번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p20_5">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-adrenal-meta">5-2. 쿠싱증후군 ↗</a>
+</div>
+<div class="quiz-stem">쿠싱증후군의 증상과 더불어 색소침착이 동반될 경우에는 반드시 부신외 종양을 고려해야 한다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p20_5" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p20_5" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p20_5" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p20_5" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p20_5" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p20_5" style="display:none;">
+<p><strong>정답: ①</strong></p><p><strong>해설:</strong> 이소성 ACTH 분비(부신외 종양)에서 색소침착이 동반됩니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="1" data-max="1" data-qid="p20_6" data-type="mcq" id="quiz-p20_6">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 20학번 3-2 중간 6번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p20_6">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s2-pituitary">2-1. 쿠싱병 ↗</a>
+</div>
+<div class="quiz-stem">뇌하수체 과잉생성에 의한 쿠싱증후군은 여성보다 남성에서 많고, 30~40대에 호발한다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p20_6" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p20_6" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p20_6" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p20_6" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p20_6" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p20_6" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설:</strong> 남성보다 <strong>여성에서 많고</strong> 30~40대에 호발합니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="0" data-max="1" data-qid="p20_7" data-type="mcq" id="quiz-p20_7">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 20학번 3-2 중간 7번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p20_7">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s1-endo-basic">1-1. 부신피질 ↗</a>
+</div>
+<div class="quiz-stem">부신피질은 생명유지에 필수적이며 전해질균형을 맞추고 탄수화물 균형을 조절하며 외력으로부터 저항성을 가진다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p20_7" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p20_7" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p20_7" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p20_7" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p20_7" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p20_7" style="display:none;">
+<p><strong>정답: ①</strong></p><p><strong>해설:</strong> 부신피질은 생명유지 필수 조직으로 수분·전해질, 탄수화물 대사, 스트레스 저항을 담당합니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="1" data-max="1" data-qid="p20_8" data-type="mcq" id="quiz-p20_8">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 20학번 3-2 중간 8번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p20_8">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-dm-sogal">5-1. 당뇨병성 신증 ↗</a>
+</div>
+<div class="quiz-stem">당뇨병성 신증의 진단으로 대개 신생검으로 확진하며, 단백뇨·정상 또는 비대 신장·증식성 망막증 등이 단서이다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p20_8" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p20_8" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p20_8" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p20_8" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p20_8" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p20_8" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설:</strong> 신생검이 아니라 <strong>임상소견으로 진단</strong>합니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="1" data-max="1" data-qid="p20_9" data-type="mcq" id="quiz-p20_9">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 20학번 3-2 중간 9번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p20_9">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-dm-sogal">5-1. 망막병증 ↗</a>
+</div>
+<div class="quiz-stem">당뇨병성 망막증 발생의 가장 중요한 위험인자는 평소 당뇨병의 관리상태이다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p20_9" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p20_9" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p20_9" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p20_9" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p20_9" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p20_9" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설:</strong> 가장 중요한 위험인자는 <strong>당뇨병 이환기간</strong>입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="1" data-max="1" data-qid="p20_10" data-type="mcq" id="quiz-p20_10">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 20학번 3-2 중간 10번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p20_10">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-dm-sogal">5-1. 신경병증 ↗</a>
+</div>
+<div class="quiz-stem">당뇨병성 신경병증의 가장 흔한 형태는 단일 신경병증으로 주로 양측성 하지감각장애를 호소한다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p20_10" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p20_10" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p20_10" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p20_10" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p20_10" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p20_10" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설:</strong> 가장 흔한 형태는 <strong>다발성 말초신경병증</strong>입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="1" data-max="1" data-qid="p20_11" data-type="mcq" id="quiz-p20_11">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 20학번 3-2 중간 11번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p20_11">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-dm-sogal">5-1. 메트포르민 ↗</a>
+</div>
+<div class="quiz-stem">조직 관류 저하와 산소부족에 기인하는 고삼투압성 비케톤성 혼수는 경구혈당강하제 메트포르민의 가장 큰 부작용이다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p20_11" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p20_11" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p20_11" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p20_11" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p20_11" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p20_11" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설:</strong> 고삼투압성 혼수가 아니라 <strong>유산산증(lactic acidosis)</strong>입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="0" data-max="1" data-qid="p20_12" data-type="mcq" id="quiz-p20_12">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 20학번 3-2 중간 12번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p20_12">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-dm-sogal">5-1. 인슐린 저항성 ↗</a>
+</div>
+<div class="quiz-stem">인슐린 저항성이 생긴 경우 에너지를 얻기 위해 지방·근육 조직의 포도당 이용을 촉진하지 못하며 간과 근육에 부담을 준다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p20_12" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p20_12" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p20_12" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p20_12" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p20_12" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p20_12" style="display:none;">
+<p><strong>정답: ①</strong></p><p><strong>해설:</strong> 혈중에 인슐린이 있어도 말초 포도당 이용 촉진이 불가해 당 평형이 깨집니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="0" data-max="1" data-qid="p20_13" data-type="mcq" id="quiz-p20_13">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 20학번 3-2 중간 13번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p20_13">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-dm-sogal">5-1. 인슐린 저항성 ↗</a>
+</div>
+<div class="quiz-stem">인슐린 저항성 발생의 정확한 기전은 밝혀지지 않았지만 비만과 지방조직이 연관이 있는 것으로 보인다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p20_13" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p20_13" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p20_13" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p20_13" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p20_13" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p20_13" style="display:none;">
+<p><strong>정답: ①</strong></p><p><strong>해설:</strong> 기전은 불확실하나 비만·지방조직이 중요한 원인으로 생각됩니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="1" data-max="1" data-qid="p20_14" data-type="mcq" id="quiz-p20_14">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 20학번 3-2 중간 14번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p20_14">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-dm-sogal">5-1. 당뇨병 ↗</a>
+</div>
+<div class="quiz-stem">1형 당뇨병에서 나타나는 공통 현상은 공복시 저혈당과 경구·정맥 포도당 부하시 혈당의 급상승이다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p20_14" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p20_14" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p20_14" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p20_14" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p20_14" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p20_14" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설:</strong> 공복시 저혈당이 아니라 <strong>공복시 고혈당</strong>입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="1" data-max="1" data-qid="p20_15" data-type="mcq" id="quiz-p20_15">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 20학번 3-2 중간 15번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p20_15">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s1-thyroid-ca">1-2. 글루카곤 ↗</a>
+</div>
+<div class="quiz-stem">글루카곤은 주 표적기관인 췌장에 작용해서 저장 당원의 분해, 당신생, 케톤 생성 촉진 등의 역할을 한다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p20_15" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p20_15" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p20_15" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p20_15" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p20_15" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p20_15" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설:</strong> 글루카곤의 주 표적기관은 췌장이 아니라 <strong>간</strong>입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="0" data-max="1" data-qid="p20_16" data-type="mcq" id="quiz-p20_16">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 20학번 3-2 중간 16번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p20_16">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-dm-sogal">5-1. 인슐린 ↗</a>
+</div>
+<div class="quiz-stem">정상적인 인슐린은 간을 자극하여 포도당 생산량을 감소시키고, 지방·근육 조직의 포도당 이용을 촉진한다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p20_16" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p20_16" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p20_16" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p20_16" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p20_16" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p20_16" style="display:none;">
+<p><strong>정답: ①</strong></p><p><strong>해설:</strong> 정상 인슐린의 핵심 작용 설명입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="0" data-max="1" data-qid="p20_17" data-type="mcq" id="quiz-p20_17">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 20학번 3-2 중간 17번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p20_17">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s1-thyroid-ca">1-2. PTH ↗</a>
+</div>
+<div class="quiz-stem">PTH의 작용은 크게 세 부분으로 나눌 수 있는데, 뼈·신장·비타민 D에 대한 작용이다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p20_17" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p20_17" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p20_17" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p20_17" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p20_17" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p20_17" style="display:none;">
+<p><strong>정답: ①</strong></p><p><strong>해설:</strong> 뼈(골흡수↑)·신장(Ca 재흡수↑)·근위세뇨관 비타민 D 활성화 3부위입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="1" data-max="1" data-qid="p20_18" data-type="mcq" id="quiz-p20_18">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 20학번 3-2 중간 18번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p20_18">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s4-hashi-cancer">4-1. 갑상선 결절 ↗</a>
+</div>
+<div class="quiz-stem">갑상선결절의 양성과 악성을 구별하는 가장 편리한 방법은 초음파검사이다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p20_18" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p20_18" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p20_18" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p20_18" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p20_18" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p20_18" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설:</strong> 가장 간편하고 정확한 감별법은 <strong>미세침 흡인검사(FNA)</strong>입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="0" data-max="1" data-qid="p20_19" data-type="mcq" id="quiz-p20_19">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 20학번 3-2 중간 19번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p20_19">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s1-thyroid-ca">1-2. 갑상선 ↗</a>
+</div>
+<div class="quiz-stem">갑상샘은 풍부한 혈액공급으로 감염방지에 강하여 화농성 갑상선염의 발생이 드물다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p20_19" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p20_19" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p20_19" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p20_19" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p20_19" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p20_19" style="display:none;">
+<p><strong>정답: ①</strong></p><p><strong>해설:</strong> 풍부한 혈액공급·고농도 요오드·과산화수소·피막으로 감염 저항성이 강합니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="1" data-max="1" data-qid="p20_20" data-type="mcq" id="quiz-p20_20">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 20학번 3-2 중간 20번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p20_20">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s1-endo-basic">1-1. 호르몬 작용 ↗</a>
+</div>
+<div class="quiz-stem">호르몬 작용의 첫 번째 단계는 표적세포 내 효소 활성화이다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p20_20" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p20_20" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p20_20" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p20_20" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p20_20" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p20_20" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설:</strong> 첫 단계는 <strong>표적세포의 호르몬 특이 수용체와 결합</strong>하는 것입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="0" data-max="1" data-qid="p20_21" data-type="mcq" id="quiz-p20_21">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 20학번 3-2 중간 21번</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-p20_21">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s4-para-bone">4-2. 골위 ↗</a>
+</div>
+<div class="quiz-stem">시즉( )이후사장지위소유성(始則( )而後四臟之痿所由成)의 빈칸에 알맞은 장부는?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p20_21" type="button">① 폐(肺)</button><button class="quiz-opt" data-idx="1" data-qid="p20_21" type="button">② 간(肝)</button><button class="quiz-opt" data-idx="2" data-qid="p20_21" type="button">③ 위(胃)</button><button class="quiz-opt" data-idx="3" data-qid="p20_21" type="button">④ 비(脾)</button><button class="quiz-opt" data-idx="4" data-qid="p20_21" type="button">⑤ 신(腎)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p20_21" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p20_21" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p20_21" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p20_21" style="display:none;">
+<p><strong>정답: ①</strong></p><p><strong>해설:</strong> 시즉폐이후사장(始則肺而後四臟) — 폐열엽초에서 시작해 사장의 위로 이어집니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="2" data-max="1" data-qid="p20_22" data-type="mcq" id="quiz-p20_22">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 20학번 3-2 중간 22번</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-p20_22">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s4-para-bone">4-2. 골위 ↗</a>
+</div>
+<div class="quiz-stem">( )가무병 수유폐열 유병폐이불병위야 시지병위자 ( )가필유고야(( )家無病 雖有肺熱 惟病肺而不病痿也 是知病痿者 ( )家必有故也)의 빈칸은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p20_22" type="button">① 신(腎)</button><button class="quiz-opt" data-idx="1" data-qid="p20_22" type="button">② 간(肝)</button><button class="quiz-opt" data-idx="2" data-qid="p20_22" type="button">③ 위(胃)</button><button class="quiz-opt" data-idx="3" data-qid="p20_22" type="button">④ 소장(小腸)</button><button class="quiz-opt" data-idx="4" data-qid="p20_22" type="button">⑤ 심(心)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p20_22" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p20_22" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p20_22" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p20_22" style="display:none;">
+<p><strong>정답: ③</strong></p><p><strong>해설:</strong> 위가무병(胃家無病) ... 위가필유고야(胃家必有故也) — 양명 위가 핵심입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="4" data-max="1" data-qid="p20_23" data-type="mcq" id="quiz-p20_23">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 20학번 3-2 중간 23번</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-p20_23">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s4-para-bone">4-2. 골위 ↗</a>
+</div>
+<div class="quiz-stem">치위독취(治痿獨取) ( )의 빈칸에 알맞은 것은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p20_23" type="button">① 궐음</button><button class="quiz-opt" data-idx="1" data-qid="p20_23" type="button">② 태양</button><button class="quiz-opt" data-idx="2" data-qid="p20_23" type="button">③ 소음</button><button class="quiz-opt" data-idx="3" data-qid="p20_23" type="button">④ 소양</button><button class="quiz-opt" data-idx="4" data-qid="p20_23" type="button">⑤ 양명</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p20_23" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p20_23" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p20_23" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p20_23" style="display:none;">
+<p><strong>정답: ⑤</strong></p><p><strong>해설:</strong> 치위독취양명(治痿獨取陽明)입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="3" data-max="1" data-qid="p20_24" data-type="mcq" id="quiz-p20_24">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 20학번 3-2 중간 24번</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-p20_24">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s4-para-bone">4-2. 골위 ↗</a>
+</div>
+<div class="quiz-stem">제위천구 개속어(諸痿喘嘔 皆屬於) ( )의 빈칸은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p20_24" type="button">① 중(中)</button><button class="quiz-opt" data-idx="1" data-qid="p20_24" type="button">② 비위</button><button class="quiz-opt" data-idx="2" data-qid="p20_24" type="button">③ 담</button><button class="quiz-opt" data-idx="3" data-qid="p20_24" type="button">④ 상(上)</button><button class="quiz-opt" data-idx="4" data-qid="p20_24" type="button">⑤ 폐</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p20_24" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p20_24" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p20_24" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p20_24" style="display:none;">
+<p><strong>정답: ④</strong></p><p><strong>해설:</strong> 제기분울 개속어폐, 제위천구 개속어상(皆屬於上)입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="1" data-max="1" data-qid="p20_25" data-type="mcq" id="quiz-p20_25">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 20학번 3-2 중간 25번</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-p20_25">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-dm-sogal">5-1. 소갈 ↗</a>
+</div>
+<div class="quiz-stem">소갈지병 즉독책(消渴之病 則獨責) ( ) 이불책폐금(而不責肺金)의 빈칸은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p20_25" type="button">① 심화</button><button class="quiz-opt" data-idx="1" data-qid="p20_25" type="button">② 간목</button><button class="quiz-opt" data-idx="2" data-qid="p20_25" type="button">③ 신수</button><button class="quiz-opt" data-idx="3" data-qid="p20_25" type="button">④ 위담</button><button class="quiz-opt" data-idx="4" data-qid="p20_25" type="button">⑤ 비토</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p20_25" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p20_25" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p20_25" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p20_25" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설:</strong> 독책간목 이불책폐금(獨責肝木 而不責肺金)입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="1" data-max="1" data-qid="p20_26" data-type="mcq" id="quiz-p20_26">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 20학번 3-2 중간 26번</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-p20_26">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-dm-sogal">5-1. 소갈 ↗</a>
+</div>
+<div class="quiz-stem">( )결 위지소(( )結 謂之消)의 빈칸에 알맞은 것은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p20_26" type="button">① 폐(肺)</button><button class="quiz-opt" data-idx="1" data-qid="p20_26" type="button">② 이양(二陽)</button><button class="quiz-opt" data-idx="2" data-qid="p20_26" type="button">③ 삼양(三陽)</button><button class="quiz-opt" data-idx="3" data-qid="p20_26" type="button">④ 궐음(厥陰)</button><button class="quiz-opt" data-idx="4" data-qid="p20_26" type="button">⑤ 삼음(三陰)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p20_26" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p20_26" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p20_26" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p20_26" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설:</strong> 이양결 위지소(二陽結 謂之消, 이양=양명경)입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="0" data-max="1" data-qid="p20_27" data-type="mcq" id="quiz-p20_27">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 20학번 3-2 중간 27번</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-p20_27">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-dm-sogal">5-1. 소갈 ↗</a>
+</div>
+<div class="quiz-stem">( )이열어위 선식이수 위지식역(( )移熱於胃 善食而瘦 謂之食亦)의 빈칸은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p20_27" type="button">① 대장</button><button class="quiz-opt" data-idx="1" data-qid="p20_27" type="button">② 간</button><button class="quiz-opt" data-idx="2" data-qid="p20_27" type="button">③ 담</button><button class="quiz-opt" data-idx="3" data-qid="p20_27" type="button">④ 비</button><button class="quiz-opt" data-idx="4" data-qid="p20_27" type="button">⑤ 소장</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p20_27" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p20_27" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p20_27" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p20_27" style="display:none;">
+<p><strong>정답: ①</strong></p><p><strong>해설:</strong> 대장이열어위 선식이수 위지식역(大腸移熱於胃 善食而瘦 謂之食亦)입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="3" data-max="1" data-qid="p20_28" data-type="mcq" id="quiz-p20_28">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 20학번 3-2 중간 28번</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-p20_28">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s1-thyroid-ca">1-2. 비타민 D ↗</a>
+</div>
+<div class="quiz-stem">피부에서 합성된 비타민 D는 ( )에서 PTH의 자극을 받아 활성화된다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p20_28" type="button">① 소장(小腸)</button><button class="quiz-opt" data-idx="1" data-qid="p20_28" type="button">② 간(肝)</button><button class="quiz-opt" data-idx="2" data-qid="p20_28" type="button">③ 췌장</button><button class="quiz-opt" data-idx="3" data-qid="p20_28" type="button">④ 신(腎)</button><button class="quiz-opt" data-idx="4" data-qid="p20_28" type="button">⑤ 폐(肺)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p20_28" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p20_28" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p20_28" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p20_28" style="display:none;">
+<p><strong>정답: ④</strong></p><p><strong>해설:</strong> 콩팥(신) 근위세뇨관에서 PTH 자극을 받아 활성형 비타민 D로 전환됩니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="4" data-max="1" data-qid="p20_29" data-type="mcq" id="quiz-p20_29">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 20학번 3-2 중간 29번</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-p20_29">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-adrenal-meta">5-2. 크롬친화세포종 ↗</a>
+</div>
+<div class="quiz-stem">크롬친화세포종의 가장 흔한 증상인 ( )은 변동성이 심하거나 발작성의 특징이 있다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p20_29" type="button">① 경련</button><button class="quiz-opt" data-idx="1" data-qid="p20_29" type="button">② 대사성 알칼리증</button><button class="quiz-opt" data-idx="2" data-qid="p20_29" type="button">③ 복통</button><button class="quiz-opt" data-idx="3" data-qid="p20_29" type="button">④ 현훈</button><button class="quiz-opt" data-idx="4" data-qid="p20_29" type="button">⑤ 고혈압</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p20_29" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p20_29" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p20_29" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p20_29" style="display:none;">
+<p><strong>정답: ⑤</strong></p><p><strong>해설:</strong> 카테콜아민 과분비로 인한 발작성 고혈압이 가장 흔한 증상입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="2" data-max="1" data-qid="p20_30" data-type="mcq" id="quiz-p20_30">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 20학번 3-2 중간 30번</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-p20_30">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-dm-sogal">5-1. 1형 당뇨 ↗</a>
+</div>
+<div class="quiz-stem">1형 당뇨병은 인슐린 주사치료를 중단했을 때 단기간에 ( )이 나타나는 환자군이다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p20_30" type="button">① 유산산증</button><button class="quiz-opt" data-idx="1" data-qid="p20_30" type="button">② 저혈당</button><button class="quiz-opt" data-idx="2" data-qid="p20_30" type="button">③ 케톤산혈증</button><button class="quiz-opt" data-idx="3" data-qid="p20_30" type="button">④ 고질소혈증</button><button class="quiz-opt" data-idx="4" data-qid="p20_30" type="button">⑤ 고칼륨혈증</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p20_30" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p20_30" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p20_30" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p20_30" style="display:none;">
+<p><strong>정답: ③</strong></p><p><strong>해설:</strong> 인슐린 절대 부족으로 단기간 내 케톤산혈증(DKA)이 발현됩니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="0" data-max="1" data-qid="p20_31" data-type="mcq" id="quiz-p20_31">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 20학번 3-2 중간 31번</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-p20_31">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s2-di-goiter">2-2. 요붕증 ↗</a>
+</div>
+<div class="quiz-stem">삼투성 이뇨에 대한 설명으로 옳은 것은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p20_31" type="button">① 당뇨병성 케톤산증</button><button class="quiz-opt" data-idx="1" data-qid="p20_31" type="button">② 신성요붕증</button><button class="quiz-opt" data-idx="2" data-qid="p20_31" type="button">③ 요비중 1.005 이하</button><button class="quiz-opt" data-idx="3" data-qid="p20_31" type="button">④ 원발성 번갈다음증</button><button class="quiz-opt" data-idx="4" data-qid="p20_31" type="button">⑤ 중추성 요붕증</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p20_31" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p20_31" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p20_31" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p20_31" style="display:none;">
+<p><strong>정답: ①</strong></p><p><strong>해설:</strong> 당뇨병성 케톤산증은 고혈당 용질에 의한 삼투성 이뇨의 대표 원인입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="4" data-max="1" data-qid="p20_32" data-type="mcq" id="quiz-p20_32">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 20학번 3-2 중간 32번</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-p20_32">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s3-hyper-hypo">3-1. 그레이브스병 ↗</a>
+</div>
+<div class="quiz-stem">그레이브스병의 일반적 임상증상이 아닌 것은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p20_32" type="button">① 빈맥</button><button class="quiz-opt" data-idx="1" data-qid="p20_32" type="button">② 색소침착</button><button class="quiz-opt" data-idx="2" data-qid="p20_32" type="button">③ 심계항진</button><button class="quiz-opt" data-idx="3" data-qid="p20_32" type="button">④ RAIU 상승</button><button class="quiz-opt" data-idx="4" data-qid="p20_32" type="button">⑤ 변비</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p20_32" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p20_32" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p20_32" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p20_32" style="display:none;">
+<p><strong>정답: ⑤</strong></p><p><strong>해설:</strong> 갑상선항진증은 위장관 운동이 증가해 <strong>설사·대변빈삭</strong>이 나타납니다(변비는 저하증).</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="2" data-max="1" data-qid="p20_33" data-type="mcq" id="quiz-p20_33">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 20학번 3-2 중간 33번</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-p20_33">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s3-thyroiditis">3-2. 갑상선염 ↗</a>
+</div>
+<div class="quiz-stem">자가면역성으로 인한 갑상선 질환이 아닌 것은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p20_33" type="button">① 산후갑상선염</button><button class="quiz-opt" data-idx="1" data-qid="p20_33" type="button">② 그레이브스병</button><button class="quiz-opt" data-idx="2" data-qid="p20_33" type="button">③ 아급성 갑상선염</button><button class="quiz-opt" data-idx="3" data-qid="p20_33" type="button">④ 하시모토 갑상선염</button><button class="quiz-opt" data-idx="4" data-qid="p20_33" type="button">⑤ 아급성 림프구성 갑상선염</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p20_33" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p20_33" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p20_33" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p20_33" style="display:none;">
+<p><strong>정답: ③</strong></p><p><strong>해설:</strong> 아급성 갑상선염은 바이러스성 질환입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="0" data-max="1" data-qid="p20_34" data-type="mcq" id="quiz-p20_34">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 20학번 3-2 중간 34번</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-p20_34">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s4-para-bone">4-2. 부갑상선 ↗</a>
+</div>
+<div class="quiz-stem">원발성 부갑상샘기능항진증의 증상이 아닌 것은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p20_34" type="button">① 핍뇨</button><button class="quiz-opt" data-idx="1" data-qid="p20_34" type="button">② 피로감</button><button class="quiz-opt" data-idx="2" data-qid="p20_34" type="button">③ 대사성 산증(Metabolic acidosis)</button><button class="quiz-opt" data-idx="3" data-qid="p20_34" type="button">④ 섬유성 골염</button><button class="quiz-opt" data-idx="4" data-qid="p20_34" type="button">⑤ 고칼슘혈증(Hypercalcemia)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p20_34" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p20_34" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p20_34" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p20_34" style="display:none;">
+<p><strong>정답: ①</strong></p><p><strong>해설:</strong> 고칼슘혈증으로 신장 요농축력 장애가 생겨 핍뇨가 아니라 <strong>다뇨·다음</strong>이 나타납니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="0" data-max="1" data-qid="p20_35" data-type="mcq" id="quiz-p20_35">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 20학번 3-2 중간 35번</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-p20_35">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-adrenal-meta">5-2. 애디슨병 ↗</a>
+</div>
+<div class="quiz-stem">1차성 부신피질기능저하증에 대한 설명이 아닌 것은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p20_35" type="button">① 싱겁게 먹는다</button><button class="quiz-opt" data-idx="1" data-qid="p20_35" type="button">② 뇌하수체에서 ACTH의 분비가 증가한다</button><button class="quiz-opt" data-idx="2" data-qid="p20_35" type="button">③ 저혈압, 저혈당</button><button class="quiz-opt" data-idx="3" data-qid="p20_35" type="button">④ 자가면역</button><button class="quiz-opt" data-idx="4" data-qid="p20_35" type="button">⑤ 색소침착</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p20_35" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p20_35" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p20_35" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p20_35" style="display:none;">
+<p><strong>정답: ①</strong></p><p><strong>해설:</strong> 식염갈망으로 인해 <strong>짜게 먹습니다</strong>.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="1" data-max="1" data-qid="p20_36" data-type="mcq" id="quiz-p20_36">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 20학번 3-2 중간 36번</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-p20_36">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s4-hashi-cancer">4-1. 하시모토 ↗</a>
+</div>
+<div class="quiz-stem">50세 여성이 추위를 못 견디고 체중이 증가했다. 미만성 갑상선 종대와 림프구 침윤, TSH 8.4↑ · Free T4 0.1↓일 때 진단은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p20_36" type="button">① 아급성 갑상선염</button><button class="quiz-opt" data-idx="1" data-qid="p20_36" type="button">② 하시모토 갑상선염</button><button class="quiz-opt" data-idx="2" data-qid="p20_36" type="button">③ 산후갑상선염</button><button class="quiz-opt" data-idx="3" data-qid="p20_36" type="button">④ 그레이브스병</button><button class="quiz-opt" data-idx="4" data-qid="p20_36" type="button">⑤ 단순갑상선종</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p20_36" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p20_36" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p20_36" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p20_36" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설:</strong> 림프구 침윤 + 미만성 종대 + 1차성 갑상선기능저하증은 하시모토 갑상선염입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="2" data-max="1" data-qid="p20_37" data-type="mcq" id="quiz-p20_37">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 20학번 3-2 중간 37번</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-p20_37">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-dm-sogal">5-1. 당뇨 진단 ↗</a>
+</div>
+<div class="quiz-stem">당뇨병의 진단 기준으로 옳은 것은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p20_37" type="button">① 혈압 130/85 이상</button><button class="quiz-opt" data-idx="1" data-qid="p20_37" type="button">② HbA1c 5.6% 이상</button><button class="quiz-opt" data-idx="2" data-qid="p20_37" type="button">③ 8시간 이상 금식 후 공복 혈장 포도당 126 mg/dL 이상</button><button class="quiz-opt" data-idx="3" data-qid="p20_37" type="button">④ 75g 경구당부하 2시간 혈당 126 mg/dL 이상</button><button class="quiz-opt" data-idx="4" data-qid="p20_37" type="button">⑤ 무작위 혈장 포도당 126 mg/dL 이상</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p20_37" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p20_37" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p20_37" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p20_37" style="display:none;">
+<p><strong>정답: ③</strong></p><p><strong>해설:</strong> 공복혈당 ≥126, 2시간 당부하 ≥200, HbA1c ≥6.5%, 전형증상+무작위 ≥200 mg/dL입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="3" data-max="1" data-qid="p20_38" data-type="mcq" id="quiz-p20_38">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 20학번 3-2 중간 38번</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-p20_38">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s2-di-goiter">2-2. 요붕증 ↗</a>
+</div>
+<div class="quiz-stem">51세 여자가 다뇨로 내원했다. 뇨비중 1.003, 혈중 삼투압 285, 소변 삼투압 73, 혈중 ADH 0.59(참고 0.6~1.5)일 때 진단은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p20_38" type="button">① 시한 증후군</button><button class="quiz-opt" data-idx="1" data-qid="p20_38" type="button">② 하시모토 갑상샘염</button><button class="quiz-opt" data-idx="2" data-qid="p20_38" type="button">③ 수신증</button><button class="quiz-opt" data-idx="3" data-qid="p20_38" type="button">④ 요붕증</button><button class="quiz-opt" data-idx="4" data-qid="p20_38" type="button">⑤ 사구체신염</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p20_38" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p20_38" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p20_38" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p20_38" style="display:none;">
+<p><strong>정답: ④</strong></p><p><strong>해설:</strong> 저비중뇨(≤1.005) + 소변삼투압 ↓↓ + ADH 저하 → 중추성 요붕증입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="0" data-max="1" data-qid="p20_39" data-type="mcq" id="quiz-p20_39">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 20학번 3-2 중간 39번</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-p20_39">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-adrenal-meta">5-2. 애디슨병 ↗</a>
+</div>
+<div class="quiz-stem">25세 여자가 피로·식욕부진·체중감소·피부/점막 색소침착·혈압 100/55·공복혈당 65·코티솔 감소로 내원했다. 진단은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p20_39" type="button">① 에디슨병</button><button class="quiz-opt" data-idx="1" data-qid="p20_39" type="button">② 크롬친화세포종</button><button class="quiz-opt" data-idx="2" data-qid="p20_39" type="button">③ 그레이브스병</button><button class="quiz-opt" data-idx="3" data-qid="p20_39" type="button">④ 쿠싱 증후군</button><button class="quiz-opt" data-idx="4" data-qid="p20_39" type="button">⑤ 하시모토 갑상선염</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p20_39" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p20_39" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p20_39" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p20_39" style="display:none;">
+<p><strong>정답: ①</strong></p><p><strong>해설:</strong> 피로·체중감소·색소침착·저혈압·저혈당·코티솔 감소는 전형적인 에디슨병입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="4" data-max="1" data-qid="p20_40" data-type="mcq" id="quiz-p20_40">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 20학번 3-2 중간 40번</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-p20_40">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s3-hyper-hypo">3-1. 갑상선항진증 ↗</a>
+</div>
+<div class="quiz-stem">32세 여성이 갑상선종으로 내원해 뇌하수체 MRI 종괴가 발견되었고 TSH 7.8↑ · Free T4 5.4↑ · T3 250↑일 때 옳은 내용은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p20_40" type="button">① 체중이 증가한다</button><button class="quiz-opt" data-idx="1" data-qid="p20_40" type="button">② 거칠고 찬 피부를 띈다</button><button class="quiz-opt" data-idx="2" data-qid="p20_40" type="button">③ 그레이브스병이 원인이 된다</button><button class="quiz-opt" data-idx="3" data-qid="p20_40" type="button">④ 위장관 운동 저하로 변비가 생긴다</button><button class="quiz-opt" data-idx="4" data-qid="p20_40" type="button">⑤ 월경이 줄어들거나 무월경이 된다</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p20_40" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p20_40" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p20_40" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p20_40" style="display:none;">
+<p><strong>정답: ⑤</strong></p><p><strong>해설:</strong> 뇌하수체 선종에 의한 2차성 갑상선기능항진증으로, 여성에서 월경감소·무월경이 나타납니다.</p>
+</div>
+</div>
+</div>
+</div><div class="card" data-source="ex" id="subquiz-shin-21">
+<div class="card-header">
+<div class="card-title">📝 실제 기출 · 신계 21학번 3-2 중간 (내분비·지질·통풍 40문항)</div>
+<div class="card-badges"><span class="badge-scope badge-exam">21학번 기출 · 즉시 채점</span></div>
+</div>
+<div class="card-body">
+<div class="quiz-card" data-answer="1" data-max="1" data-qid="p21_1" data-type="mcq" id="quiz-p21_1">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 21학번 3-2 중간 1번</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-p21_1">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s3-hyper-hypo">3-1. 불현성 저하증 ↗</a>
+</div>
+<div class="quiz-stem">36세 여성이 목 통증 없이 TSH 10(↑), Free T4 0.9(정상), T3 105(정상), TPO Ab(+)를 보일 때 올바른 병명은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p21_1" type="button">① 그레이브스병</button><button class="quiz-opt" data-idx="1" data-qid="p21_1" type="button">② 불현성 갑상선 기능저하증</button><button class="quiz-opt" data-idx="2" data-qid="p21_1" type="button">③ 외인성 갑상선 기능과다증</button><button class="quiz-opt" data-idx="3" data-qid="p21_1" type="button">④ 뇌하수체 갑상선 기능저하증</button><button class="quiz-opt" data-idx="4" data-qid="p21_1" type="button">⑤ 시상하부 갑상선 기능저하증</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p21_1" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p21_1" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p21_1" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p21_1" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설:</strong> TSH 증가 + Free T4·T3 정상은 불현성 갑상선기능저하증(subclinical hypothyroidism)입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="4" data-max="1" data-qid="p21_2" data-type="mcq" id="quiz-p21_2">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 21학번 3-2 중간 2번</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-p21_2">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-dm-sogal">5-1. 소갈 상소 ↗</a>
+</div>
+<div class="quiz-stem">52세 남성. 공복혈당 180, HbA1c 9.8. 목이 말라 물을 많이 마시고 소변 10회 이상, 대변 정상, 설변첨홍·맥홍삭일 때 처방은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p21_2" type="button">① 금궤신기환</button><button class="quiz-opt" data-idx="1" data-qid="p21_2" type="button">② 육미지황탕</button><button class="quiz-opt" data-idx="2" data-qid="p21_2" type="button">③ 조위승기탕</button><button class="quiz-opt" data-idx="3" data-qid="p21_2" type="button">④ 황련청심음</button><button class="quiz-opt" data-idx="4" data-qid="p21_2" type="button">⑤ 백호가인삼탕</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p21_2" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p21_2" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p21_2" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p21_2" style="display:none;">
+<p><strong>정답: ⑤</strong></p><p><strong>해설:</strong> 구갈·다음 위주 상소(上消)에는 청열사화·생진지갈하는 백호가인삼탕을 씁니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="2" data-max="1" data-qid="p21_3" data-type="mcq" id="quiz-p21_3">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 21학번 3-2 중간 3번</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-p21_3">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s2-di-goiter">2-2. 요붕증 ↗</a>
+</div>
+<div class="quiz-stem">하루 5L 이상 다뇨 환자에게 물 섭취를 제한하고 매시간 소변량·요비중·요삼투압을 측정(탈수검사)해 확인하는 호르몬은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p21_3" type="button">① 옥시토신</button><button class="quiz-opt" data-idx="1" data-qid="p21_3" type="button">② 프로락틴</button><button class="quiz-opt" data-idx="2" data-qid="p21_3" type="button">③ 바소프레신(ADH)</button><button class="quiz-opt" data-idx="3" data-qid="p21_3" type="button">④ 갑상선자극호르몬</button><button class="quiz-opt" data-idx="4" data-qid="p21_3" type="button">⑤ 부신피질자극호르몬</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p21_3" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p21_3" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p21_3" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p21_3" style="display:none;">
+<p><strong>정답: ③</strong></p><p><strong>해설:</strong> 탈수검사는 항이뇨호르몬(ADH = 바소프레신) 분비·작용 여부를 평가합니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="3" data-max="1" data-qid="p21_4" data-type="mcq" id="quiz-p21_4">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 21학번 3-2 중간 4번</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-p21_4">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s4-hashi-cancer">4-1. 영류 ↗</a>
+</div>
+<div class="quiz-stem">48세 여자 목 덩이, 6개월 전부터 체중 증가·피로·식욕저하·수족냉·창백·설담태백·맥세약일 때 적절한 처방은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p21_4" type="button">① 시호청간산</button><button class="quiz-opt" data-idx="1" data-qid="p21_4" type="button">② 십전유기음</button><button class="quiz-opt" data-idx="2" data-qid="p21_4" type="button">③ 자음강화탕</button><button class="quiz-opt" data-idx="3" data-qid="p21_4" type="button">④ 익기양영탕</button><button class="quiz-opt" data-idx="4" data-qid="p21_4" type="button">⑤ 황련아교탕</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p21_4" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p21_4" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p21_4" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p21_4" style="display:none;">
+<p><strong>정답: ④</strong></p><p><strong>해설:</strong> 비신허약·기혈양허 양상의 영류/갑상선저하증에는 익기양영탕 계열로 보익합니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="4" data-max="1" data-qid="p21_5" data-type="mcq" id="quiz-p21_5">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 21학번 3-2 중간 5번</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-p21_5">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s4-para-bone">4-2. 골다공증 ↗</a>
+</div>
+<div class="quiz-stem">72세 골다공증 환자. 요슬산연·안구건조·오심번열·오후 도한·설홍소태·맥세삭일 때 적절한 처방은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p21_5" type="button">① 난간전(煖肝煎)</button><button class="quiz-opt" data-idx="1" data-qid="p21_5" type="button">② 도홍사물탕(桃紅四物湯)</button><button class="quiz-opt" data-idx="2" data-qid="p21_5" type="button">③ 우귀환(右歸丸)</button><button class="quiz-opt" data-idx="3" data-qid="p21_5" type="button">④ 백합고금탕(百合固金湯)</button><button class="quiz-opt" data-idx="4" data-qid="p21_5" type="button">⑤ 육미지황탕(六味地黃湯)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p21_5" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p21_5" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p21_5" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p21_5" style="display:none;">
+<p><strong>정답: ⑤</strong></p><p><strong>해설:</strong> 간신음허(오심번열·도한·설홍소태·맥세삭)의 대표 처방은 육미지황탕입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="3" data-max="1" data-qid="p21_6" data-type="mcq" id="quiz-p21_6">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 21학번 3-2 중간 6번</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-p21_6">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s3-thyroiditis">3-2. 아급성 갑상선염 ↗</a>
+</div>
+<div class="quiz-stem">46세 여자 10일 전 감기 후 좌측 갑상선 심한 자발통·귀 뒤 방사통. TSH 0.1↓, Free T4 2.8↑, TSHR Ab 0.5일 때 진단은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p21_6" type="button">① 리델 갑상선염</button><button class="quiz-opt" data-idx="1" data-qid="p21_6" type="button">② 하시모토 갑상선염</button><button class="quiz-opt" data-idx="2" data-qid="p21_6" type="button">③ 화농성 갑상선염</button><button class="quiz-opt" data-idx="3" data-qid="p21_6" type="button">④ 아급성 갑상선염</button><button class="quiz-opt" data-idx="4" data-qid="p21_6" type="button">⑤ 아급성 림프구성 갑상선염</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p21_6" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p21_6" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p21_6" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p21_6" style="display:none;">
+<p><strong>정답: ④</strong></p><p><strong>해설:</strong> 상기도 감염 후 귀까지 방사되는 갑상선 압통 + 1기 중독기는 아급성 갑상선염입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="3" data-max="1" data-qid="p21_7" data-type="mcq" id="quiz-p21_7">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 21학번 3-2 중간 7번</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-p21_7">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s4-para-bone">4-2. 골위 ↗</a>
+</div>
+<div class="quiz-stem">대저위지위병 개인객열이성 … 총인( )수화열 엽초지고 상전어사장 위병성의(總因( )受火熱 葉焦之故 相傳於四臟 痿病成矣)의 빈칸은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p21_7" type="button">① 간(肝)</button><button class="quiz-opt" data-idx="1" data-qid="p21_7" type="button">② 심(心)</button><button class="quiz-opt" data-idx="2" data-qid="p21_7" type="button">③ 비(脾)</button><button class="quiz-opt" data-idx="3" data-qid="p21_7" type="button">④ 폐(肺)</button><button class="quiz-opt" data-idx="4" data-qid="p21_7" type="button">⑤ 신(腎)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p21_7" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p21_7" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p21_7" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p21_7" style="display:none;">
+<p><strong>정답: ④</strong></p><p><strong>해설:</strong> 총인폐수화열 엽초지고(總因肺受火熱 葉焦之故)입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="2" data-max="1" data-qid="p21_8" data-type="mcq" id="quiz-p21_8">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 21학번 3-2 중간 8번</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-p21_8">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-dm-sogal">5-1. 소갈 ↗</a>
+</div>
+<div class="quiz-stem">소갈자 원기발동차즉( )소치(消渴者 原其發動此則( )所致)의 빈칸은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p21_8" type="button">① 심허(心虛)</button><button class="quiz-opt" data-idx="1" data-qid="p21_8" type="button">② 간허(肝虛)</button><button class="quiz-opt" data-idx="2" data-qid="p21_8" type="button">③ 신허(腎虛)</button><button class="quiz-opt" data-idx="3" data-qid="p21_8" type="button">④ 폐허(肺虛)</button><button class="quiz-opt" data-idx="4" data-qid="p21_8" type="button">⑤ 비허(脾虛)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p21_8" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p21_8" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p21_8" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p21_8" style="display:none;">
+<p><strong>정답: ③</strong></p><p><strong>해설:</strong> 원기발동차즉신허소치(原其發動此則腎虛所致)입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="3" data-max="1" data-qid="p21_9" data-type="mcq" id="quiz-p21_9">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 21학번 3-2 중간 9번</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-p21_9">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-dm-sogal">5-1. 소갈 ↗</a>
+</div>
+<div class="quiz-stem">소갈지병 즉독책( )이불책폐금(消渴之病 則獨責( )而不責肺金)의 빈칸은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p21_9" type="button">① 위토(胃土)</button><button class="quiz-opt" data-idx="1" data-qid="p21_9" type="button">② 심화(心火)</button><button class="quiz-opt" data-idx="2" data-qid="p21_9" type="button">③ 신수(腎水)</button><button class="quiz-opt" data-idx="3" data-qid="p21_9" type="button">④ 간목(肝木)</button><button class="quiz-opt" data-idx="4" data-qid="p21_9" type="button">⑤ 비토(脾土)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p21_9" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p21_9" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p21_9" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p21_9" style="display:none;">
+<p><strong>정답: ④</strong></p><p><strong>해설:</strong> 독책간목 이불책폐금(獨責肝木 而不責肺金)입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="2" data-max="1" data-qid="p21_10" data-type="mcq" id="quiz-p21_10">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 21학번 3-2 중간 10번</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-p21_10">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-adrenal-meta">5-2. 이상지질혈증 ↗</a>
+</div>
+<div class="quiz-stem">이상지질혈증 수치 기준으로 옳은 것을 고르시오.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p21_10" type="button">① LDL High: 140~189 mg/dL</button><button class="quiz-opt" data-idx="1" data-qid="p21_10" type="button">② 중성지방(TG) High: 180~499 mg/dL</button><button class="quiz-opt" data-idx="2" data-qid="p21_10" type="button">③ HDL Low: &lt;40 mg/dL</button><button class="quiz-opt" data-idx="3" data-qid="p21_10" type="button">④ 총콜레스테롤 High: ≥200 mg/dL</button><button class="quiz-opt" data-idx="4" data-qid="p21_10" type="button">⑤ HDL High: ≥80 mg/dL</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p21_10" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p21_10" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p21_10" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p21_10" style="display:none;">
+<p><strong>정답: ③</strong></p><p><strong>해설:</strong> LDL High 160~189, TG High 200~499, 총콜 High ≥240, HDL High ≥60, HDL Low &lt;40 mg/dL입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="1" data-max="1" data-qid="p21_11" data-type="mcq" id="quiz-p21_11">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 21학번 3-2 중간 11번</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-p21_11">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s1-endo-basic">1-1. 독립 분비 ↗</a>
+</div>
+<div class="quiz-stem">뇌하수체에서 분비되는 호르몬에 의해 자극받는 장기가 아닌 것은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p21_11" type="button">① 갑상선</button><button class="quiz-opt" data-idx="1" data-qid="p21_11" type="button">② 부갑상선</button><button class="quiz-opt" data-idx="2" data-qid="p21_11" type="button">③ 유선</button><button class="quiz-opt" data-idx="3" data-qid="p21_11" type="button">④ 부신피질</button><button class="quiz-opt" data-idx="4" data-qid="p21_11" type="button">⑤ 성선</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p21_11" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p21_11" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p21_11" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p21_11" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설:</strong> 부갑상선·부신수질·췌장은 뇌하수체의 지배를 받지 않습니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="0" data-max="1" data-qid="p21_12" data-type="mcq" id="quiz-p21_12">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 21학번 3-2 중간 12번</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-p21_12">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s2-pituitary">2-1. 시한증후군 ↗</a>
+</div>
+<div class="quiz-stem">산후 허혈성 뇌하수체괴사라고도 하며 출산 시 심한 출혈과 저혈압으로 수유 불가·무월경을 보이는 질환은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p21_12" type="button">① 시한 증후군</button><button class="quiz-opt" data-idx="1" data-qid="p21_12" type="button">② Conn 증후군</button><button class="quiz-opt" data-idx="2" data-qid="p21_12" type="button">③ 쿠싱증후군</button><button class="quiz-opt" data-idx="3" data-qid="p21_12" type="button">④ 에디슨병</button><button class="quiz-opt" data-idx="4" data-qid="p21_12" type="button">⑤ 넬슨증후군</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p21_12" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p21_12" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p21_12" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p21_12" style="display:none;">
+<p><strong>정답: ①</strong></p><p><strong>해설:</strong> Sheehan(시한) 증후군입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="3" data-max="1" data-qid="p21_13" data-type="mcq" id="quiz-p21_13">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 21학번 3-2 중간 13번</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-p21_13">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s3-hyper-hypo">3-1. 갑상선 저하 ↗</a>
+</div>
+<div class="quiz-stem">임상에서 갑상선기능저하증을 진단하는 가장 예민한 방법으로 감별진단에도 사용되는 것은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p21_13" type="button">① T4</button><button class="quiz-opt" data-idx="1" data-qid="p21_13" type="button">② T3</button><button class="quiz-opt" data-idx="2" data-qid="p21_13" type="button">③ RAIU</button><button class="quiz-opt" data-idx="3" data-qid="p21_13" type="button">④ TSH</button><button class="quiz-opt" data-idx="4" data-qid="p21_13" type="button">⑤ Free T4</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p21_13" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p21_13" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p21_13" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p21_13" style="display:none;">
+<p><strong>정답: ④</strong></p><p><strong>해설:</strong> TSH가 가장 민감한 선별 및 1차/2·3차 감별 검사입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="4" data-max="1" data-qid="p21_14" data-type="mcq" id="quiz-p21_14">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 21학번 3-2 중간 14번</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-p21_14">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s3-thyroiditis">3-2. 아급성 갑상선염 ↗</a>
+</div>
+<div class="quiz-stem">아급성 갑상선염의 특징으로 옳은 것은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p21_14" type="button">① 안구돌출</button><button class="quiz-opt" data-idx="1" data-qid="p21_14" type="button">② 점액수종</button><button class="quiz-opt" data-idx="2" data-qid="p21_14" type="button">③ 갑상선 잡음(bruit)</button><button class="quiz-opt" data-idx="3" data-qid="p21_14" type="button">④ RAIU 증가</button><button class="quiz-opt" data-idx="4" data-qid="p21_14" type="button">⑤ 갑상선 압통</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p21_14" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p21_14" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p21_14" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p21_14" style="display:none;">
+<p><strong>정답: ⑤</strong></p><p><strong>해설:</strong> 갑상선 압통이 특징이며, 안구돌출·점액수종·잡음·RAIU 증가는 그레이브스병 특징입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="0" data-max="1" data-qid="p21_15" data-type="mcq" id="quiz-p21_15">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 21학번 3-2 중간 15번</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-p21_15">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-dm-sogal">5-1. 2형 당뇨 ↗</a>
+</div>
+<div class="quiz-stem">2형 당뇨병(NIDDM)과 가장 관련이 없는 것은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p21_15" type="button">① 심한 체중감소</button><button class="quiz-opt" data-idx="1" data-qid="p21_15" type="button">② 당부하시 과다한 고혈당</button><button class="quiz-opt" data-idx="2" data-qid="p21_15" type="button">③ 말초 인슐린 저항성 및 췌장 베타세포 기능부전</button><button class="quiz-opt" data-idx="3" data-qid="p21_15" type="button">④ 공복시 고혈당</button><button class="quiz-opt" data-idx="4" data-qid="p21_15" type="button">⑤ 전체 당뇨병의 90% 이상</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p21_15" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p21_15" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p21_15" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p21_15" style="display:none;">
+<p><strong>정답: ①</strong></p><p><strong>해설:</strong> 인슐린 절대 부족으로 인한 심한 체중감소는 1형 당뇨병의 특징입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="0" data-max="1" data-qid="p21_16" data-type="mcq" id="quiz-p21_16">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 21학번 3-2 중간 16번</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-p21_16">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-dm-sogal">5-1. 신경병증 ↗</a>
+</div>
+<div class="quiz-stem">당뇨병성 신경병증 중 가장 흔하게 발생하는 것은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p21_16" type="button">① 다발성 말초신경병증</button><button class="quiz-opt" data-idx="1" data-qid="p21_16" type="button">② 단일 신경병증</button><button class="quiz-opt" data-idx="2" data-qid="p21_16" type="button">③ 자율신경병증</button><button class="quiz-opt" data-idx="3" data-qid="p21_16" type="button">④ 단일 신경염</button><button class="quiz-opt" data-idx="4" data-qid="p21_16" type="button">⑤ 다발성 신경염</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p21_16" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p21_16" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p21_16" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p21_16" style="display:none;">
+<p><strong>정답: ①</strong></p><p><strong>해설:</strong> 다발성 말초신경병증이 가장 흔합니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="1" data-max="1" data-qid="p21_17" data-type="mcq" id="quiz-p21_17">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 21학번 3-2 중간 17번</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-p21_17">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s2-pituitary">2-1. 쿠싱증후군 ↗</a>
+</div>
+<div class="quiz-stem">다음 중 쿠싱증후군의 증상으로 옳지 않은 것은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p21_17" type="button">① 중심성 비만</button><button class="quiz-opt" data-idx="1" data-qid="p21_17" type="button">② 열불내성</button><button class="quiz-opt" data-idx="2" data-qid="p21_17" type="button">③ 월상안(Moon face)</button><button class="quiz-opt" data-idx="3" data-qid="p21_17" type="button">④ 안면다혈증</button><button class="quiz-opt" data-idx="4" data-qid="p21_17" type="button">⑤ 물소혹(Buffalo hump)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p21_17" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p21_17" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p21_17" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p21_17" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설:</strong> 열불내성은 갑상선기능항진증(그레이브스병)의 증상입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="2" data-max="1" data-qid="p21_18" data-type="mcq" id="quiz-p21_18">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 21학번 3-2 중간 18번</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-p21_18">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-dm-sogal">5-1. 메트포르민 ↗</a>
+</div>
+<div class="quiz-stem">경구혈당강하제 메트포르민에 대한 설명으로 틀린 것은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p21_18" type="button">① 비만이나 대사증후군 동반자에게 추천된다</button><button class="quiz-opt" data-idx="1" data-qid="p21_18" type="button">② 가장 중요한 금기증은 신기능부전이다</button><button class="quiz-opt" data-idx="2" data-qid="p21_18" type="button">③ 가장 심각한 부작용은 저혈당이다</button><button class="quiz-opt" data-idx="3" data-qid="p21_18" type="button">④ 가장 흔한 부작용은 오심·구토·설사 등 위장관 증상이다</button><button class="quiz-opt" data-idx="4" data-qid="p21_18" type="button">⑤ 인슐린 감수성을 높인다</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p21_18" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p21_18" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p21_18" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p21_18" style="display:none;">
+<p><strong>정답: ③</strong></p><p><strong>해설:</strong> 메트포르민은 저혈당 위험이 적고, 가장 심각한 부작용은 <strong>유산산증</strong>입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="0" data-max="1" data-qid="p21_19" data-type="mcq" id="quiz-p21_19">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 21학번 3-2 중간 19번</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-p21_19">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-adrenal-meta">5-2. 대사증후군 ↗</a>
+</div>
+<div class="quiz-stem">2005년 IDF에서 정의한 대사증후군 구성항목으로 옳지 않은 것은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p21_19" type="button">① 고LDL혈증</button><button class="quiz-opt" data-idx="1" data-qid="p21_19" type="button">② 복부비만</button><button class="quiz-opt" data-idx="2" data-qid="p21_19" type="button">③ 고혈압</button><button class="quiz-opt" data-idx="3" data-qid="p21_19" type="button">④ 고공복혈당</button><button class="quiz-opt" data-idx="4" data-qid="p21_19" type="button">⑤ 저HDL혈증</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p21_19" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p21_19" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p21_19" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p21_19" style="display:none;">
+<p><strong>정답: ①</strong></p><p><strong>해설:</strong> IDF 2005 항목은 복부비만(필수) + 고TG·저HDL·고혈압·고공복혈당이며 고LDL은 해당하지 않습니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="1" data-max="1" data-qid="p21_20" data-type="mcq" id="quiz-p21_20">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 21학번 3-2 중간 20번</span>
+<span class="quiz-type-badge">객관식</span>
+<span class="quiz-status-pill" id="status-p21_20">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-adrenal-meta">5-2. 통풍 ↗</a>
+</div>
+<div class="quiz-stem">통풍(gout) 유발과 가장 관련이 적은 것은?</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p21_20" type="button">① 동물 내장(간·췌장 등)</button><button class="quiz-opt" data-idx="1" data-qid="p21_20" type="button">② 계란</button><button class="quiz-opt" data-idx="2" data-qid="p21_20" type="button">③ 알코올</button><button class="quiz-opt" data-idx="3" data-qid="p21_20" type="button">④ 이뇨제</button><button class="quiz-opt" data-idx="4" data-qid="p21_20" type="button">⑤ 생선(정어리·청어 등)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p21_20" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p21_20" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p21_20" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p21_20" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설:</strong> 육류내장·생선은 고퓨린 식품, 알코올·이뇨제는 요산 배설 억제 유발인자입니다. 계란은 저퓨린 식품입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="1" data-max="1" data-qid="p21_21" data-type="mcq" id="quiz-p21_21">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 21학번 3-2 중간 21번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p21_21">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-adrenal-meta">5-2. 비만 지질 ↗</a>
+</div>
+<div class="quiz-stem">비만이 지질대사에 미치는 영향은 주로 콜레스테롤 대사이상에 의한 초저비중 지단백(VLDL)의 증가이다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p21_21" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p21_21" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p21_21" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p21_21" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p21_21" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p21_21" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설:</strong> 콜레스테롤이 아니라 주로 <strong>중성지방 대사이상</strong>에 의한 VLDL 증가입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="1" data-max="1" data-qid="p21_22" data-type="mcq" id="quiz-p21_22">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 21학번 3-2 중간 22번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p21_22">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-dm-sogal">5-1. 유리지방산 ↗</a>
+</div>
+<div class="quiz-stem">유리지방산은 근육과 지방 등 말초에서의 포도당 사용률을 높여 인슐린 저항성을 개선한다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p21_22" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p21_22" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p21_22" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p21_22" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p21_22" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p21_22" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설:</strong> 포도당 이용률을 <strong>낮추어 인슐린 저항성을 높입니다</strong>.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="0" data-max="1" data-qid="p21_23" data-type="mcq" id="quiz-p21_23">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 21학번 3-2 중간 23번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p21_23">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-adrenal-meta">5-2. 중성지방 ↗</a>
+</div>
+<div class="quiz-stem">이상지질혈증 혈액검사에서 중성지방(TG)은 외인성 지방인 킬로미크론(CM)의 주성분으로 식사에 직접 영향을 받으므로 12시간 이상 금식 후 검사한다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p21_23" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p21_23" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p21_23" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p21_23" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p21_23" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p21_23" style="display:none;">
+<p><strong>정답: ①</strong></p><p><strong>해설:</strong> TG는 식사·음주에 직접 영향을 받아 12시간 이상 금식 후 검사합니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="1" data-max="1" data-qid="p21_24" data-type="mcq" id="quiz-p21_24">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 21학번 3-2 중간 24번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p21_24">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-adrenal-meta">5-2. 이상지질혈증 ↗</a>
+</div>
+<div class="quiz-stem">저HDL-콜레스테롤 혈증(&lt;40 mg/dL)의 경우 체중증가·음주·탄수화물 섭취 증가 등 생활습관 요인 관리가 우선되어야 한다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p21_24" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p21_24" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p21_24" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p21_24" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p21_24" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p21_24" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설:</strong> 이는 저HDL이 아니라 <strong>고중성지방혈증(TG ≥200 mg/dL)</strong>에 대한 설명입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="0" data-max="1" data-qid="p21_25" data-type="mcq" id="quiz-p21_25">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 21학번 3-2 중간 25번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p21_25">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-adrenal-meta">5-2. 대사증후군 ↗</a>
+</div>
+<div class="quiz-stem">대사증후군에서 우리나라 복부비만 기준치(허리둘레)는 남성 90cm, 여성 85cm 이상이다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p21_25" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p21_25" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p21_25" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p21_25" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p21_25" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p21_25" style="display:none;">
+<p><strong>정답: ①</strong></p><p><strong>해설:</strong> 한국 복부비만 기준: 남 ≥90cm, 여 ≥85cm입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="1" data-max="1" data-qid="p21_26" data-type="mcq" id="quiz-p21_26">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 21학번 3-2 중간 26번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p21_26">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-adrenal-meta">5-2. 골다공증 ↗</a>
+</div>
+<div class="quiz-stem">골다공증은 골밀도(BMD)를 측정해 동일 연령대 기준 표준편차 -2.5 이하를 T-score로 표현한다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p21_26" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p21_26" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p21_26" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p21_26" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p21_26" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p21_26" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설:</strong> T-score는 <strong>젊은 연령 평균값</strong> 기준이며, 동일 연령대 기준은 Z-score입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="0" data-max="1" data-qid="p21_27" data-type="mcq" id="quiz-p21_27">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 21학번 3-2 중간 27번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p21_27">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s4-para-bone">4-2. 골다공증 ↗</a>
+</div>
+<div class="quiz-stem">골다공증에 의해 골절이 다발하는 부위는 척추 및 대퇴골 부위이며, 척추에서는 압박골절이 다발한다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p21_27" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p21_27" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p21_27" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p21_27" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p21_27" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p21_27" style="display:none;">
+<p><strong>정답: ①</strong></p><p><strong>해설:</strong> 척추압박골절·대퇴골절이 대표 호발 부위입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="1" data-max="1" data-qid="p21_28" data-type="mcq" id="quiz-p21_28">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 21학번 3-2 중간 28번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p21_28">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-adrenal-meta">5-2. 골다공증 ↗</a>
+</div>
+<div class="quiz-stem">폐경 이후 여성에게 많이 발생하는 골다공증은 에스트로겐 결핍으로 피질골의 골량이 줄어들어 유발된다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p21_28" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p21_28" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p21_28" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p21_28" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p21_28" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p21_28" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설:</strong> 피질골이 아니라 <strong>소주골</strong> 골량 부족으로 유발됩니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="1" data-max="1" data-qid="p21_29" data-type="mcq" id="quiz-p21_29">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 21학번 3-2 중간 29번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p21_29">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-adrenal-meta">5-2. 통풍 ↗</a>
+</div>
+<div class="quiz-stem">급성 통풍발작은 며칠에서 1~2개월까지 지속되다가 서서히 회복되는 양상을 보인다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p21_29" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p21_29" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p21_29" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p21_29" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p21_29" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p21_29" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설:</strong> 1~2개월이 아니라 <strong>수일~1~2주</strong> 지속 후 서서히 완전 호전됩니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="0" data-max="1" data-qid="p21_30" data-type="mcq" id="quiz-p21_30">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 21학번 3-2 중간 30번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p21_30">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-adrenal-meta">5-2. 통풍 ↗</a>
+</div>
+<div class="quiz-stem">만성 결절성 통풍이 되기까지는 급성 통풍성관절염 시작 후 평균 11.6년(3~24년)이 걸린다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p21_30" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p21_30" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p21_30" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p21_30" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p21_30" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p21_30" style="display:none;">
+<p><strong>정답: ①</strong></p><p><strong>해설:</strong> 발병 후 평균 약 10년(11.6년) 경과 후 결절이 발생합니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="0" data-max="1" data-qid="p21_31" data-type="mcq" id="quiz-p21_31">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 21학번 3-2 중간 31번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p21_31">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s1-endo-basic">1-1. 호르몬 작용 ↗</a>
+</div>
+<div class="quiz-stem">호르몬 작용의 첫 번째 단계는 표적 세포의 호르몬 특이 수용체에 결합하는 것이다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p21_31" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p21_31" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p21_31" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p21_31" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p21_31" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p21_31" style="display:none;">
+<p><strong>정답: ①</strong></p><p><strong>해설:</strong> 호르몬 작용의 첫 단계는 특이 수용체 결합입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="1" data-max="1" data-qid="p21_32" data-type="mcq" id="quiz-p21_32">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 21학번 3-2 중간 32번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p21_32">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s2-pituitary">2-1. 뇌하수체 전엽 ↗</a>
+</div>
+<div class="quiz-stem">뇌하수체 전엽 질환의 특징은 터어키안 확장, 후각 장애, 뇌하수체 기능항진증, 기능저하증 4가지 증상이다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p21_32" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p21_32" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p21_32" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p21_32" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p21_32" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p21_32" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설:</strong> 후각 장애가 아니라 시신경교차 압박에 의한 <strong>시야 장애</strong>입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="1" data-max="1" data-qid="p21_33" data-type="mcq" id="quiz-p21_33">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 21학번 3-2 중간 33번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p21_33">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-adrenal-meta">5-2. 크롬친화세포종 ↗</a>
+</div>
+<div class="quiz-stem">크롬친화세포종은 부신피질에서 카테콜아민을 분비해 고혈압 발작을 일으킨다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p21_33" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p21_33" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p21_33" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p21_33" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p21_33" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p21_33" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설:</strong> 부신피질이 아니라 <strong>부신수질</strong>에서 발생합니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="1" data-max="1" data-qid="p21_34" data-type="mcq" id="quiz-p21_34">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 21학번 3-2 중간 34번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p21_34">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s2-di-goiter">2-2. 단순갑상선종 ↗</a>
+</div>
+<div class="quiz-stem">갑상선호르몬의 합성을 위해서는 TRH와 TSH가 정상적으로 작용해야 한다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p21_34" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p21_34" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p21_34" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p21_34" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p21_34" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p21_34" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설:</strong> 갑상선호르몬 합성을 위해서는 <strong>TSH와 TPO</strong>가 정상적으로 작동해야 합니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="1" data-max="1" data-qid="p21_35" data-type="mcq" id="quiz-p21_35">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 21학번 3-2 중간 35번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p21_35">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s3-hyper-hypo">3-1. 그레이브스병 ↗</a>
+</div>
+<div class="quiz-stem">그레이브스병의 치료에서 방사선동위원소 요법의 가장 큰 부작용은 높은 재발률이다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p21_35" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p21_35" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p21_35" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p21_35" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p21_35" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p21_35" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설:</strong> 최대 부작용은 <strong>영구적인 갑상선기능저하증</strong>입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="0" data-max="1" data-qid="p21_36" data-type="mcq" id="quiz-p21_36">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 21학번 3-2 중간 36번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p21_36">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s4-hashi-cancer">4-1. 하시모토 ↗</a>
+</div>
+<div class="quiz-stem">하시모토 갑상선염은 특징적으로 갑상선에 림프구가 침윤되고 허들(Hürthle) 세포가 생성되는 자가면역질환이다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p21_36" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p21_36" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p21_36" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p21_36" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p21_36" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p21_36" style="display:none;">
+<p><strong>정답: ①</strong></p><p><strong>해설:</strong> 림프구 침윤과 허들세포 생성이 조직학적 특징입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="1" data-max="1" data-qid="p21_37" data-type="mcq" id="quiz-p21_37">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 21학번 3-2 중간 37번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p21_37">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s4-para-bone">4-2. 부갑상선 ↗</a>
+</div>
+<div class="quiz-stem">부갑상선항진증은 PTH 분비가 조절되지 않아 PTH 작용 부족으로 저칼슘혈증이 원인으로 나타난다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p21_37" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p21_37" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p21_37" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p21_37" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p21_37" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p21_37" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설:</strong> PTH 과다로 <strong>고칼슘혈증(hypercalcemia)</strong>이 나타납니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="1" data-max="1" data-qid="p21_38" data-type="mcq" id="quiz-p21_38">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 21학번 3-2 중간 38번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p21_38">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-dm-sogal">5-1. 2형 당뇨 ↗</a>
+</div>
+<div class="quiz-stem">인슐린 저항성은 자가면역이 주된 원인이고 비만·운동부족 등 환경적 요인이 결합하여 발생한다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p21_38" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p21_38" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p21_38" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p21_38" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p21_38" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p21_38" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설:</strong> 자가면역(1형)이 아니라 <strong>유전적 요인</strong>이 주된 원인입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="0" data-max="1" data-qid="p21_39" data-type="mcq" id="quiz-p21_39">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 21학번 3-2 중간 39번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p21_39">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-adrenal-meta">5-2. 쿠싱증후군 ↗</a>
+</div>
+<div class="quiz-stem">쿠싱증후군 환자의 약 15%는 ACTH 비의존성이며, 부신샘 신생물로 대부분 일측성이고 약 반은 악성이다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p21_39" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p21_39" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p21_39" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p21_39" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p21_39" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p21_39" style="display:none;">
+<p><strong>정답: ①</strong></p><p><strong>해설:</strong> ACTH 비의존성(15%) 부신종양의 정확한 특징입니다.</p>
+</div>
+</div>
+<div class="quiz-card" data-answer="1" data-max="1" data-qid="p21_40" data-type="mcq" id="quiz-p21_40">
+<div class="quiz-head">
+<div class="quiz-badges">
+<span class="exam-q-badge">신계 21학번 3-2 중간 40번</span>
+<span class="quiz-type-badge">OX</span>
+<span class="quiz-status-pill" id="status-p21_40">미채점</span>
+</div>
+<a class="exam-q-jump" href="#s5-adrenal-meta">5-2. 알도스테론증 ↗</a>
+</div>
+<div class="quiz-stem">원발성 알도스테론증의 가장 흔한 원인은 양측성 부신선종(약 70%)이며, 나머지는 특발성 알도스테론증이 차지한다.</div>
+<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="p21_40" type="button">① O (맞다)</button><button class="quiz-opt" data-idx="1" data-qid="p21_40" type="button">② X (틀리다)</button></div>
+<div class="quiz-actions">
+<button class="quiz-btn primary btn-grade-one" data-qid="p21_40" type="button">✅ 채점하기</button>
+<button class="quiz-btn btn-exp-one" data-qid="p21_40" type="button">📖 정답·해설</button>
+<button class="quiz-btn btn-reset-one" data-qid="p21_40" type="button">↺ 다시 풀기</button>
+</div>
+<div class="quiz-feedback" data-exp="1" id="fb-p21_40" style="display:none;">
+<p><strong>정답: ②</strong></p><p><strong>해설:</strong> 양측성이 아니라 <strong>일측성 부신피질 선종(약 70%)</strong>이 가장 흔합니다.</p>
+</div>
+</div>
+</div>
+</div></div>
 </section>
 </main>
 </div>
-
 <script>
 const FIG_DATA = {};
 

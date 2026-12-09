@@ -1246,7 +1246,7 @@ body.hdr-collapsed #hdr-collapse-fab {
 body { letter-spacing: 0.003em; word-break: keep-all; }
 
 .rc-h {
-  color: #c0392b;
+  color: var(--fg, #1f1b16);
   font-weight: 800;
   letter-spacing: -0.06em;
   margin-right: 2px;
@@ -1258,8 +1258,8 @@ body { letter-spacing: 0.003em; word-break: keep-all; }
   gap: 6px;
   font-size: 0.82rem;
   color: var(--muted, #5c5346);
-  background: color-mix(in srgb, #c0392b 7%, transparent);
-  border: 1px solid color-mix(in srgb, #c0392b 24%, transparent);
+  background: color-mix(in srgb, var(--fg) 5%, transparent);
+  border: 1px solid color-mix(in srgb, var(--fg) 22%, transparent);
   border-radius: 6px;
   padding: 2px 9px;
   margin-left: 6px;
@@ -2393,7 +2393,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <div class="card-body">
 <div class="exam-box">
 <div class="exam-box-title">🔥 교수님 강조 핵심 (흡수·수송·TIBC/UIBC · 소실 순서):</div>
-<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:21%;">구분 · 항목</th><th style="width:79%;">핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong><span class="rc-h">♥♥</span>체내 철 총량 (3~4 g)</strong></td><td>약 <strong>2/3는 혈색소(Hb)</strong>, 약 <strong>1/3(30%)은 <span class="rc-h">♥</span>저장철</strong>(<span class="rc-h">♥♥</span>페리틴+헤모시데린)(<span class="rc-h">♥</span>간 1/3·골수 1/3·비장/근육 1/3), 나머지 조직철·혈청철·미오글로빈.</td></tr><tr><td><strong>철 감소 순서</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v"><strong>① 저장철(혈청 ferritin↓) → </strong></td></tr><tr><td class="sub-v"><strong>② 혈청철·혈색소철(빈혈 발현) → </strong></td></tr><tr><td class="sub-v"><strong>③ 조직철(설염·연하장애)</strong>.</td></tr></tbody></table></td></tr><tr><td><strong>철 보충 회복 순서</strong></td><td>급한 것부터 반대 순(<strong>③ 조직철 → ② 혈색소철·혈청철 → ① 저장철</strong>). <strong>Hb 정상화(약 2개월) 후에도 저장철 충족을 위해 6개월 이상</strong> 철분제 투여 유지!</td></tr></tbody></table></div>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:21%;">구분 · 항목</th><th style="width:79%;">핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong><span class="rc-h">♥♥</span>체내 철 총량 (3~4 g)</strong></td><td>약 <strong>2/3는 혈색소(Hb)</strong>, 약 <strong>1/3(30%)은 <span class="rc-h">♥</span>저장철</strong>(<span class="rc-h">♥♥</span>페리틴+헤모시데린 · <span class="rc-h">♥</span>간 1/3·골수 1/3·비장/근육 1/3), 나머지 조직철·혈청철·미오글로빈.</td></tr><tr><td><strong>철 감소 순서</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v"><strong>① 저장철(혈청 ferritin↓) → </strong></td></tr><tr><td class="sub-v"><strong>② 혈청철·혈색소철(빈혈 발현) → </strong></td></tr><tr><td class="sub-v"><strong>③ 조직철(설염·연하장애)</strong>.</td></tr></tbody></table></td></tr><tr><td><strong>철 보충 회복 순서</strong></td><td>급한 것부터 반대 순(<strong>③ 조직철 → ② 혈색소철·혈청철 → ① 저장철</strong>). <strong>Hb 정상화(약 2개월) 후에도 저장철 충족을 위해 6개월 이상</strong> 철분제 투여 유지!</td></tr></tbody></table></div>
 </div>
 <div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:21%;">구분 · 항목</th><th style="width:79%;">핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong><span class="rc-h">♥</span>철의 흡수</strong></td><td>음식 속 <strong>Fe³⁺(3가철)</strong>이 위산에 의해 <strong><span class="rc-h">♥</span>Fe²⁺(2가철)로 환원</strong> → <strong><span class="rc-h">♥</span>십이지장·공장 상부 점막세포 흡수→즉시 Fe³⁺ 산화</strong> 점막에서 흡수(1일 섭취 ~20 mg 중 약 1 mg 흡수, 나머지 배설; 생리적 손실 ~1 mg/일과 균형) → 점막 통과 후 즉시 <strong>Fe³⁺로 산화</strong>되어 혈장으로 이동. (위산 부족·위/십이지장 절제 시 흡수장애!).</td></tr><tr><td><strong><span class="rc-h">♥</span>철의 수송</strong></td><td>혈중에서 <strong>Fe³⁺</strong> 상태로 운반단백질 <strong><span class="rc-h">♥</span>Transferrin(트랜스페린 · <span class="rc-h">♥</span>혈청철보다 다량 존재) 1분자당 Fe³⁺ 2개</strong> 결합하여 이동(<strong>Transferrin은 혈청철보다 다량 존재</strong>).</td></tr><tr><td><strong>철의 저장</strong></td><td>조직 세포 내에서 <span class="rc-h">♥</span>아포페리틴(apoferritin)과 결합 → <strong>페리틴(ferritin, <span class="rc-h">♥</span>동원 가능(ferritin) vs 고정저장철(hemosiderin) · <span class="rc-h">♥</span>혈청페리틴=조직철 지표)</strong>, 변성 형태 → <strong>헤모시데린(hemosiderin, 고정 저장철)</strong>(페리틴이 헤모시데린보다 철동원이 빠름). 이 둘을 합쳐 <strong>저장철</strong>이라 하며, 세포 내 저장철이 혈청으로 소량 용출된 <strong>혈청 ferritin</strong>이 체내 저장철의 지표가 됨(감소 시 IDA 시사).</td></tr><tr><td><strong>TIBC / UIBC 공식</strong></td><td><strong>TIBC(총철결합능, transferrin 총 운반량) = UIBC(불포화 철결합능, 빈 자리) + 혈청철</strong>. (예: transferrin 50분자면 철 최대 100개 수송 가능(TIBC=100), Fe³⁺ 30개 탑재 중이면 UIBC=70).</td></tr><tr><td><strong>철 섭취 권장량(교수님 언급)</strong></td><td>10~12세는 월경 시작 여아(18 mg) &gt; 남아(15 mg), 13~19세 남녀 모두 성장기 18 mg, 20~49세 남성 10 mg vs 여성 월경으로 <strong>18 mg 유지</strong>, 임신·수유부 20 mg.</td></tr></tbody></table></div>
 <div class="table-wrap"><table class="tbl">

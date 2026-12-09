@@ -1246,7 +1246,7 @@ body.hdr-collapsed #hdr-collapse-fab {
 body { letter-spacing: 0.003em; word-break: keep-all; }
 
 .rc-h {
-  color: #c0392b;
+  color: var(--fg, #1f1b16);
   font-weight: 800;
   letter-spacing: -0.06em;
   margin-right: 2px;
@@ -1258,8 +1258,8 @@ body { letter-spacing: 0.003em; word-break: keep-all; }
   gap: 6px;
   font-size: 0.82rem;
   color: var(--muted, #5c5346);
-  background: color-mix(in srgb, #c0392b 7%, transparent);
-  border: 1px solid color-mix(in srgb, #c0392b 24%, transparent);
+  background: color-mix(in srgb, var(--fg) 5%, transparent);
+  border: 1px solid color-mix(in srgb, var(--fg) 22%, transparent);
   border-radius: 6px;
   padding: 2px 9px;
   margin-left: 6px;
