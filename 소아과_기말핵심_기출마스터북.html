@@ -2212,6 +2212,12 @@ table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl td.su
 .rx-dis { opacity: 0.72; font-size: 0.92em; }
 .rx-note { font-size: 0.84rem; opacity: 0.85; margin: 0 0 0.3rem; }
 table.rx-index-tbl > tbody > tr > td:first-child { white-space: normal; }
+
+/* ui-v5b rx-summary: 한방 변증→처방 한눈에 정리 */
+.rxs-btn { border: 1px solid var(--line-strong, #bbb); background: var(--panel, #f3f0ea); color: inherit; border-radius: 6px; padding: 0.22rem 0.6rem; font-size: 0.8rem; cursor: pointer; }
+.rxs-hide td.rxs-rx { filter: blur(6px); cursor: pointer; user-select: none; }
+.rxs-hide td.rxs-rx.rxs-on { filter: none; }
+table.rxs-tbl > tbody > tr > td { overflow-wrap: anywhere; }
 </style>
 </head>
 <body spellcheck="false">
@@ -2249,16 +2255,18 @@ table.rx-index-tbl > tbody > tr > td:first-child { white-space: normal; }
 <div class="quick-nav-inner">
 <a class="qnav-link qnav-ex" href="#quiz-summary-bar">🏆 확인문제 채점바</a><a class="qnav-link qnav-ex" href="#sec-ch1">01. 황달·신생아황달</a><a class="qnav-link qnav-ex" href="#sec-ch2">02. 간염·Wilson·DILI</a><a class="qnav-link qnav-ex" href="#sec-ch3">03. 부종·백탁·혈뇨</a><a class="qnav-link qnav-ex" href="#sec-ch4">04. 사구체·임증·UTI</a><a class="qnav-link qnav-ex" href="#sec-ch5">05. 배뇨장애·산증</a><a class="qnav-link qnav-ex" href="#sec-ch6">06. JRA·SLE·가와사키</a><a class="qnav-link qnav-ex" href="#sec-ch7">07. 척추·고관절·골절</a><a class="qnav-link qnav-ex" href="#sec-ch8">08. DDH·위증·근육</a>
 <a class="qnav-link qnav-ex" href="#sec-ch9">09. 14주 비만·성장장애</a><a class="qnav-link qnav-ex" href="#sec-ch10">10. 14주 갑상선·성조숙·당뇨</a>
-<a class="qnav-link" href="#sec-rxindex">09. 탕별 변증 색인</a>
+<a class="qnav-link" href="#sec-rxsummary">09. 변증→처방 정리</a>
+<a class="qnav-link" href="#sec-rxindex">10. 탕별 변증 색인</a>
 </div>
 <div class="toc-drawer" id="tocDrawer">
 <div class="toc-group"><span class="toc-group-label">💛 01. 9주차: 황달 · 신생아 황달 · 담도폐쇄증</span><ul class="toc-list"><li><a href="#c1-jaundice" onclick="toggleTocDrawer(false)">🔥 1-1. 황달 개요 · 빌리루빈 대사 &amp; 4대 원인</a></li><li><a href="#c1-neo-jaundice" onclick="toggleTocDrawer(false)">🔥 1-2. 신생아 황달(胎黃(태황)) · 출현시기별 감별 ★★ · 모유황달 · 핵황달</a></li><li><a href="#c1-jaundice-km" onclick="toggleTocDrawer(false)">🔥 1-3. 황달의 한방 辨證施治(변증시치) — 陽黃(양황)·陰黃(음황)·疫黃(역황)</a></li><li><a href="#c1-hemolytic" onclick="toggleTocDrawer(false)">1-4. 신생아 용혈 질환(Rh·ABO 부적합) &amp; 선천성 담도폐쇄증</a></li></ul></div><div class="toc-group"><span class="toc-group-label">🦠 02. 9주차: 바이러스 간염 · 변증시치 · 기타 간담계</span><ul class="toc-list"><li><a href="#c2-hep-virus" onclick="toggleTocDrawer(false)">🔥 2-1. 바이러스 간염(A·B·C·D·E형) · ALP/5'NT 감별 · B형 혈청학 · 전격 간염</a></li><li><a href="#c2-hep-km" onclick="toggleTocDrawer(false)">🔥 2-2. 간염의 한의학적 辨證施治(변증시치) ★★무조건 출제★★</a></li><li><a href="#c2-etc-liver" onclick="toggleTocDrawer(false)">🔥 2-3. 신생아 담즙정체 · Wilson병 ★★ · Reye 증후군</a></li><li><a href="#c2-gb-dili" onclick="toggleTocDrawer(false)">🔥 2-4. 총담관낭 · 담석증/담낭염 · 췌장염(통증 감별) · 약인성 간손상(DILI)</a></li></ul></div><div class="toc-group"><span class="toc-group-label">💧 03. 10주차: 신장 검사 · 부종 · 백탁 · 혈뇨 · 융폐</span><ul class="toc-list"><li><a href="#c3-renal-exam" onclick="toggleTocDrawer(false)">3-1. 비뇨생식기계 개요·호르몬 조절 &amp; 신질환 진단·검사</a></li><li><a href="#c3-edema" onclick="toggleTocDrawer(false)">🔥 3-2. 浮腫(부종) 개요 · 치료원칙 ★★ · 陽水(양수) vs 陰水(음수)</a></li><li><a href="#c3-edema-type" onclick="toggleTocDrawer(false)">🔥 3-3. 浮腫(부종) 原因別 分類(원인별 분류) 6형 &amp; 서의학 원인</a></li><li><a href="#c3-urine-km" onclick="toggleTocDrawer(false)">🔥 3-4. 小便白濁(소변백탁) · 血尿(혈뇨) vs 血淋(혈림) 감별 &amp; 小便白濁(소변백탁) 변증</a></li><li><a href="#c3-hematuria" onclick="toggleTocDrawer(false)">🔥 3-5. 血尿(혈뇨) 3형 &amp; 癃閉(융폐) 辨證施治(변증시치)</a></li></ul></div><div class="toc-group"><span class="toc-group-label">🔬 04. 10주차: 사구체 병증 · 신부전 · 임증 · UTI · VUR</span><ul class="toc-list"><li><a href="#c4-glom-1" onclick="toggleTocDrawer(false)">🔥 4-1. 급성 사구체 신염(APSGN) — 임상 · 급성기/회복기 변증시치</a></li><li><a href="#c4-nephrotic" onclick="toggleTocDrawer(false)">🔥 4-2. 신증후군 (4대 증상 ★★) &amp; 5형 辨證施治(변증시치)</a></li><li><a href="#c4-glom-2" onclick="toggleTocDrawer(false)">🔥 4-3. IgA 신병증 ★★ · HS 자반병 신염 · 기타 사구체 질환(알포트 · HUS)</a></li><li><a href="#c4-rf" onclick="toggleTocDrawer(false)">🔥 4-4. 급성 신부전증(ARF) · 만성 신질환(CKD) · 신세뇨관 질환</a></li><li><a href="#c4-uti-vur" onclick="toggleTocDrawer(false)">🔥 4-5. 淋證(임증) — 五淋(오림)·八淋(팔림) ★★ &amp; 6형 辨證施治(변증시치)</a></li><li><a href="#c4-uti-stone" onclick="toggleTocDrawer(false)">🔥 4-6. 요로감염(UTI) · 방광요관역류(VUR) · 신경인성 방광 · 요석</a></li></ul></div><div class="toc-group"><span class="toc-group-label">🚽 05. 11주차: 소변빈삭 · 유뇨증 · 산증 · 외성기</span><ul class="toc-list"><li><a href="#c5-voiding" onclick="toggleTocDrawer(false)">🔥 5-1. 배뇨 발달 · 小便頻數(소변빈삭, 과민방광) 4형 변증 &amp; 힌만 증후군</a></li><li><a href="#c5-enuresis" onclick="toggleTocDrawer(false)">🔥 5-2. 유뇨증(遺尿(유뇨)) 4형 辨證施治(변증시치) ★★ &amp; 소변 경보 장치</a></li><li><a href="#c5-hernia" onclick="toggleTocDrawer(false)">🔥 5-3. 疝證(산증) 개요·감별 &amp; 6형 辨證施治(변증시치) ★★</a></li><li><a href="#c5-genital" onclick="toggleTocDrawer(false)">5-4. 남·여 외성기 질환 &amp; 선천 신장·요로 기형</a></li></ul></div><div class="toc-group"><span class="toc-group-label">🛡️ 06. 11주차: 면역 · JRA · SLE · 가와사키병 · HSP</span><ul class="toc-list"><li><a href="#c6-immune" onclick="toggleTocDrawer(false)">🔥 6-1. 면역 개요(선천 vs 후천) &amp; 자가면역질환 5가지 증거</a></li><li><a href="#c6-jra-sle" onclick="toggleTocDrawer(false)">🔥 6-2. 소아기 류마티스 관절염 (JRA — 3아형 · RF 5% 미만 주의)</a></li><li><a href="#c6-sle" onclick="toggleTocDrawer(false)">🔥 6-3. 전신 홍반 루푸스 (SLE 진단기준 🔥 · 신생아 루푸스)</a></li><li><a href="#c6-kawasaki" onclick="toggleTocDrawer(false)">🔥 6-4. 가와사키병 ★★매우 중요★★ &amp; Henoch-Schönlein 자반병(HSP)</a></li><li><a href="#c6-deficiency" onclick="toggleTocDrawer(false)">6-5. 면역결핍증 (의심 기준 5가지 · 체액/세포 면역결핍)</a></li></ul></div><div class="toc-group"><span class="toc-group-label">🦴 07. 12주차: 근골격계 특징 · 국소 통증 · 소아 골절</span><ul class="toc-list"><li><a href="#c7-bone-char" onclick="toggleTocDrawer(false)">7-1. 소아 근골격계의 특징 (성장판 · 골막 · 골절/탈구 특성)</a></li><li><a href="#c7-spine" onclick="toggleTocDrawer(false)">7-2. 척추 통증 질환 — 척추측만증 · 척추후만증 · 척추분리/전방전위증</a></li><li><a href="#c7-hip-knee" onclick="toggleTocDrawer(false)">🔥 7-3. 고관절 통증 4대 질환 (LCPD · 일과성 윤활막염 · SCFE · 화농성)</a></li><li><a href="#c7-knee" onclick="toggleTocDrawer(false)">7-4. 슬관절 통증 질환 — Osgood-Schlatter · 성장통 · 이단성 골연골염</a></li><li><a href="#c7-fracture" onclick="toggleTocDrawer(false)">🔥 7-5. 소아 골절 5대 특징 🔥 · 양상(융기/녹지) · Salter-Harris 1~5형</a></li><li><a href="#c7-elbow-sprain" onclick="toggleTocDrawer(false)">🔥 7-6. 주관절 골절 · 요골두 아탈구(Pulled elbow) · 분만골절 · 소아 염좌</a></li></ul></div><div class="toc-group"><span class="toc-group-label">🦵 08. 12주차: 유전/선천(DDH) · 위증 · DMD · MG · GBS</span><ul class="toc-list"><li><a href="#c8-genetic-ddh" onclick="toggleTocDrawer(false)">🔥 8-1. 골격계 유전·골기질 질환 (연골무형성증 vs 가성 · 불완전골형성 · 골화석증)</a></li><li><a href="#c8-ddh" onclick="toggleTocDrawer(false)">🔥 8-2. 선천 기형 (두개골유합증 vs 소두증 · 발달성 고관절 이형성증 DDH ★★ · O/X다리)</a></li><li><a href="#c8-muscle-nerve" onclick="toggleTocDrawer(false)">🔥 8-3. 痿症(위증) 감별 비교 🔥 · 4형 辨證施治(변증시치) · 근디스트로피(DMD)</a></li><li><a href="#c8-mg-nerve" onclick="toggleTocDrawer(false)">🔥 8-4. 眼瞼下垂(안검하수)·중증근무력증(MG) · Bell's palsy · 길랑-바레(GBS)</a></li></ul></div>
 <div class="toc-group"><span class="toc-group-label">📏 09. 14주차 ①: 20장 내분비 · 소아비만 · 성장장애</span><ul class="toc-list"><li><a href="#c9-obesity" onclick="toggleTocDrawer(false)">🔥 9-1. 1절 소아비만 ([R] 진단기준·한방 5형 변증·운동/지침)</a></li><li><a href="#c9-growth" onclick="toggleTocDrawer(false)">🔥 9-2. 2절 성장장애 ([R] 원인·BA/CA/HA 표·MPH·한의 7대치법)</a></li></ul></div>
 <div class="toc-group"><span class="toc-group-label">🦋 10. 14주차 ②: 갑상선·부갑상선·부신·성조숙증·당뇨</span><ul class="toc-list"><li><a href="#c10-thyroid-para-adrenal" onclick="toggleTocDrawer(false)">10-1. 갑상선(선·후천 저하증 · Graves [R] 4형) · 부갑상선 · 쿠싱 3대증상</a></li><li><a href="#c10-puberty-dm" onclick="toggleTocDrawer(false)">🔥 10-2. 조발사춘기(성조숙증) · 당뇨병(DKA · [R] 인슐린주의 · 消渴(소갈) 3형)</a></li></ul></div>
 <div class="toc-group">
-<span class="toc-group-label">🧪 탕별 변증 색인</span>
+<span class="toc-group-label">📋 변증→처방 · 🧪 탕별 색인</span>
 <ul class="toc-list">
-<li><a href="#card-rxindex">09-1. 처방별 변증 모아보기</a></li>
+<li><a href="#card-rxsummary">09-1. 변증→처방 한눈에 정리</a></li>
+<li><a href="#card-rxindex">10-1. 처방별 변증 모아보기</a></li>
 </ul>
 </div>
 </div>
@@ -4318,16 +4326,105 @@ table.rx-index-tbl > tbody > tr > td:first-child { white-space: normal; }
 
 </div>
 </section>
-<section class="section-block" id="sec-rxindex">
+<section class="section-block" id="sec-rxsummary">
 <div class="section-header" onclick="toggleSection(this)">
 <span class="sec-num">09</span>
-<h2>🧪 탕별 변증 색인 — 처방별로 쓰이는 변증 모아보기 (21개 처방)</h2>
+<h2>📋 소아과 한방 변증 → 처방 한눈에 정리 (58개 변증)</h2>
+</div>
+<div class="section-body">
+<div class="card" id="card-rxsummary">
+<div class="card-header"><span>09-1. 변증 → 처방 한눈에 정리</span><div class="tag-group"><span class="tag tag-rx">58개 변증</span><button type="button" class="rxs-btn" onclick="var c=this.closest('.card');c.classList.toggle('rxs-hide');c.querySelectorAll('.rxs-on').forEach(function(e){e.classList.remove('rxs-on')});this.textContent=c.classList.contains('rxs-hide')?'👁 처방 보이기':'🙈 처방 가리기'">🙈 처방 가리기</button></div></div>
+<div class="card-body">
+<p class="rx-note">이 과목 표·기출 해설에서 다룬 <strong>한방 변증 → 처방</strong>을 질환별로 한 장에 모았습니다. 처방 가리기를 누르면 처방 칸이 흐려지고, 칸을 누르면 하나씩 확인할 수 있어요. (본문 표·기출 해설에서 자동 취합)</p>
+<div class="table-wrap"><table class="tbl tbl-flat rxs-tbl" onclick="var c=event.target.closest('td.rxs-rx');if(c&&this.closest('.card').classList.contains('rxs-hide'))c.classList.toggle('rxs-on')">
+<thead><tr><th style="width:19%;">변증</th><th style="width:36%;">핵심 증상</th><th style="width:17%;">치법</th><th style="width:28%;">처방</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="4"><a href="#c1-jaundice-km">기타</a></td></tr>
+<tr><td><strong>陽黃(양황)</strong></td><td>陽明熱盛(양명열성)·濕熱鬱蒸(습열울증). 眼目黃染(안목황염), 皮膚黃如橘色(피부황여귤색), 身熱(신열)</td><td></td><td class="rxs-rx">茵陳麻黃湯(인진마황탕), 茵陳蒿湯(인진호탕), 茵陳五苓散(인진오령산)</td></tr>
+<tr><td><strong>陰黃(음황)</strong></td><td>脾陽衰弱(비양쇠약)·腎臟虛寒(신장허한)·寒濕阻滯(한습조체). 眼目暗黃(안목암황), 口不渴(구불갈)</td><td></td><td class="rxs-rx">茵陳理中湯(인진이중탕), 茵陳四逆湯(인진사역탕)</td></tr>
+<tr class="grp"><td colspan="4"><a href="#c2-hep-km">간염의 한의학적 辨證施治(변증시치) 무조건 출제</a></td></tr>
+<tr><td><strong>급성 황달성 간염 / 陽黃(양황) — 熱重於濕(열중어습)</strong></td><td>身目俱黃(신목구황)· 黃色鮮明(황색선명) , 發熱口渴(발열구갈), 腹脹脅痛(복창협통), 心中懊憹(심중오뇌)</td><td></td><td class="rxs-rx">茵陳蒿湯(인진호탕)</td></tr>
+<tr><td><strong>陽黃(양황) — 濕重於熱(습중어열)</strong></td><td></td><td></td><td class="rxs-rx">茵陳五苓散(인진오령산)</td></tr>
+<tr><td><strong>陰黃(음황)</strong></td><td></td><td></td><td class="rxs-rx">茵陳四逆湯(인진사역탕)</td></tr>
+<tr><td><strong>급성 무황달성 / 濕阻脾胃(습조비위)</strong></td><td>肢體困重(지체곤중), 脘腹脹滿(완복창만), 口中粘膩(구중점니), 便溏(변당), 苔白膩(태백니)</td><td></td><td class="rxs-rx">平胃散(평위산)</td></tr>
+<tr><td><strong>肝鬱氣滯(간울기체)</strong></td><td></td><td></td><td class="rxs-rx">柴胡疏肝散(시호소간산)</td></tr>
+<tr><td><strong>만성 간염 / ① 濕熱中阻(습열중조)</strong></td><td>兩脅脹痛(양협창통), 身目發黃(신목발황)·色澤不晦(색택불회), 口粘口苦(구점구고), 便稠糊狀(변조호상)</td><td></td><td class="rxs-rx">茵陳蒿湯(인진호탕)</td></tr>
+<tr><td><strong>肝鬱脾虛(간울비허)</strong></td><td></td><td></td><td class="rxs-rx">柴芍六君子湯(시작육군자탕)</td></tr>
+<tr><td><strong>肝腎陰虛(간신음허)</strong></td><td></td><td></td><td class="rxs-rx">一貫煎(일관전)</td></tr>
+<tr><td><strong>瘀血阻絡(어혈조락)</strong></td><td></td><td></td><td class="rxs-rx">復元活血湯(복원활혈탕)</td></tr>
+<tr><td><strong>脾腎陽虛(비신양허) / 만성 간염 위중·응급기</strong></td><td></td><td></td><td class="rxs-rx">朮附湯(출부탕), 四逆湯(사역탕), 茵陳朮附湯(인진출부탕), 茵陳四逆湯(인진사역탕)</td></tr>
+<tr class="grp"><td colspan="4"><a href="#c3-edema-type">기타</a></td></tr>
+<tr><td><strong>風水腫(풍수종)</strong></td><td>汗出當風(한출당풍)→肺氣不宣(폐기불선)·脾不能制水(비불능제수). 頭面腫(두면종)·腰部以上</td><td></td><td class="rxs-rx">朮湯(출탕), 越婢加朮湯(월비가출탕)</td></tr>
+<tr><td><strong>濕水腫(습수종)</strong></td><td>脾濕不運(비습불운). 腰部以下 浮腫(요부이하 부종) , 男兒 陰囊腫(남아 음낭종) , 腹滿(복만)</td><td></td><td class="rxs-rx">沈香琥珀丸(침향호박환), 補中治濕湯(보중치습탕), 加減胃苓湯(가감위령탕)</td></tr>
+<tr><td><strong>風濕腫(풍습종)</strong></td><td>痰飮內停(담음내정)+外感風邪(외감풍사). 全身 浮腫(전신 부종)</td><td></td><td class="rxs-rx">滲濕湯(삼습탕), 茯苓導水湯(복령도수탕)</td></tr>
+<tr><td><strong>脾虛水腫(비허수종)</strong></td><td>身倦(신권)·少氣懶言(소기나언), 腰以下 浮腫甚(요이하 부종심) , 腹脹(복창)·食慾不振(식욕부진)</td><td></td><td class="rxs-rx">實脾飮(실비음), 蔘苓白朮散(삼령백출산)</td></tr>
+<tr><td><strong>肺虛水腫(폐허수종)</strong></td><td>面色晄白(면색황백), 足背部 浮腫甚(족배부 부종심) , 呼吸短促(호흡단촉, 활동 시 심), 聲低(성저)</td><td></td><td class="rxs-rx">補肺湯(보폐탕)</td></tr>
+<tr><td><strong>腎虛水腫(신허수종)</strong></td><td>寒狀(한상) , 陰囊腫大(음낭종대) , 面色晄白(면색황백), 喘咳(천해)· 不能平臥(불능평와)</td><td></td><td class="rxs-rx">眞武湯(진무탕)</td></tr>
+<tr><td><strong>小便白濁(소변백탁) (無痛(무통)!) / ① 乳食積滯(유식적체)</strong></td><td>尿白如米泔樣(뇨백여미감양), 不思乳食(불사유식) , 腹部脹實(복부창실), 夜嗽不安(야수불안)</td><td></td><td class="rxs-rx">保和丸(보화환), 茯苓散(복령산)</td></tr>
+<tr><td><strong>濕熱下注(습열하주)</strong></td><td></td><td></td><td class="rxs-rx">導赤散(도적산), 萆薢分淸飮(비해분청음)</td></tr>
+<tr><td><strong>脾虛氣陷(비허기함)</strong></td><td></td><td></td><td class="rxs-rx">補中益氣湯(보중익기탕), 四君子湯(사군자탕), 五味異功散(오미이공산)</td></tr>
+<tr><td><strong>腎虛不固(신허불고)</strong></td><td></td><td></td><td class="rxs-rx">六味地黃湯(육미지황탕), 兎絲子丸(토사자환)</td></tr>
+<tr class="grp"><td colspan="4"><a href="#c3-hematuria">血尿(혈뇨) 3형</a></td></tr>
+<tr><td><strong>脾腎陽虛(비신양허)</strong></td><td></td><td></td><td class="rxs-rx">補中益氣湯(보중익기탕), 無比山藥丸(무비산약환)</td></tr>
+<tr><td><strong>癃閉(융폐)</strong></td><td></td><td></td><td class="rxs-rx">八正散(팔정산), 黃連溫膽湯(황련온담탕), 麻杏甘石湯(마행감석탕), 淸肺飮(청폐음), 導赤散(도적산), 春澤湯(춘택탕), 濟生腎氣丸(제생신기환), 知柏地黃丸(지백지황환), 王不留行散(왕불유행산), 三金湯(삼금탕)</td></tr>
+<tr class="grp"><td colspan="4"><a href="#c4-nephrotic">신증후군</a></td></tr>
+<tr><td><strong>脾虛濕困(비허습곤)</strong></td><td>面色萎黃(면색위황), 疲乏無力(피핍무력), 肢體浮腫(지체부종), 納少便溏(납소변당), 小便短少(소변단소)</td><td></td><td class="rxs-rx">防己茯苓湯(방기복령탕), 蔘苓白朮散(삼령백출산), 實脾飮(실비음)</td></tr>
+<tr><td><strong>脾腎陽虛(비신양허)</strong></td><td>形寒肢冷(형한지랭)·面色晄白(면색황백) , 水腫明顯(수종명현)·胸水腹水(흉수복수), 舌體胖齒痕(설체반치흔)</td><td></td><td class="rxs-rx">眞武湯(진무탕), 五皮飮(오피음)</td></tr>
+<tr><td><strong>肝腎陰虛(간신음허)</strong></td><td>頭痛頭暈(두통두훈), 面色潮紅(면색조홍) , 五心煩熱(오심번열), 腰痠腿軟(요산퇴연), 舌紅少苔(설홍소태)</td><td></td><td class="rxs-rx">知柏地黃丸(지백지황환), 杞菊地黃丸(기국지황환)</td></tr>
+<tr><td><strong>氣滯血瘀(기체혈어)</strong></td><td>面色晦暗/黧黑(면색회암/여흑), 脣色紫暗(순색자암) , 瘀點·瘀斑(어점·어반), 脈澁(맥삽)</td><td></td><td class="rxs-rx">桃紅四物湯(도홍사물탕)</td></tr>
+<tr class="grp"><td colspan="4"><a href="#c4-glom-2">IgA 신병증</a></td></tr>
+<tr><td><strong>氣滯血瘀(기체혈어)</strong></td><td>病程日久(병정일구), 腰部刺痛(요부자통) , 面色黧黑(면색여흑), 舌邊瘀紫(설변어자), 脈細澁(맥세삽)</td><td></td><td class="rxs-rx">補陽還五湯(보양환오탕), 桃紅四物湯(도홍사물탕)</td></tr>
+<tr class="grp"><td colspan="4"><a href="#c4-uti-vur">기타</a></td></tr>
+<tr><td><strong>熱淋(열림)</strong></td><td>濕熱蘊結下焦(습열온결하초). 小便頻數·急迫疼痛(소변빈삭·급박동통) , 尿黃赤混濁(뇨황적혼탁)</td><td></td><td class="rxs-rx">十味導赤散(십미도적산), 八正散(팔정산)</td></tr>
+<tr><td><strong>石淋(석림)</strong></td><td>小便刺痛困難(소변자통곤란), 尿路中斷(뇨로중단) , 挾有砂石(협유사석) , 腰痛腹痛(요통복통), 血尿(혈뇨)</td><td></td><td class="rxs-rx">葵子散(규자산), 益元散(익원산), 蟠蔥散(반총산)</td></tr>
+<tr><td><strong>血淋(혈림)</strong></td><td>공통: 小便熱澁刺痛(소변열삽자통) + 血尿(혈뇨)</td><td></td><td class="rxs-rx">五淋散(오림산)</td></tr>
+<tr><td><strong>膏淋(고림)</strong></td><td></td><td></td><td class="rxs-rx">萆薢分淸飮(비해분청음), 加味六味地黃丸(가미육미지황환)</td></tr>
+<tr><td><strong>勞淋(노림)</strong></td><td>諸淋日久(제림일구). 小便不甚赤澁(소변불심적삽), 時作時止·遇勞則發(시작시지·우로즉발)</td><td></td><td class="rxs-rx">補中益氣湯(보중익기탕), 無比山藥丸(무비산약환)</td></tr>
+<tr class="grp"><td colspan="4"><a href="#c5-voiding">배뇨 발달</a></td></tr>
+<tr><td><strong>氣虛證(기허증)</strong></td><td></td><td></td><td class="rxs-rx">家韭子丸(가구자환)</td></tr>
+<tr><td><strong>陰虛證(음허증)</strong></td><td></td><td></td><td class="rxs-rx">拯陰理勞湯(증음이로탕), 知柏地黃丸(지백지황환)</td></tr>
+<tr class="grp"><td colspan="4"><a href="#c5-enuresis">기타</a></td></tr>
+<tr><td><strong>유뇨증(遺尿(유뇨)) / ① 下元虛寒(하원허한)·膀胱不約(방광불약)</strong></td><td>睡中遺尿(수중유뇨)·量大次頻(양다차빈, 소변량 많고 빈번) , 智力(지력) 저하(腎虛(신허))</td><td></td><td class="rxs-rx">桑螵蛸散(상표초산), 兎絲子丸(토사자환), 加減地黃湯(가감지황탕)</td></tr>
+<tr><td><strong>脾肺氣虛(비폐기허)</strong></td><td></td><td></td><td class="rxs-rx">補中益氣湯(보중익기탕), 縮泉丸(축천환)</td></tr>
+<tr><td><strong>肝經鬱熱(간경울열)</strong></td><td></td><td></td><td class="rxs-rx">龍膽瀉肝湯(용담사간탕)</td></tr>
+<tr><td><strong>心腎不交(심신불교)</strong></td><td></td><td></td><td class="rxs-rx">旣濟丸(기제환)</td></tr>
+<tr class="grp"><td colspan="4"><a href="#c5-hernia">疝證(산증) 개요·감별</a></td></tr>
+<tr><td><strong>寒疝(한산, 痛疝(통산))</strong></td><td>生冷(생랭) 과식·冷濕(냉습). 寒則多痛(한칙다통) , 陰囊淸冷·結硬如石(음낭청랭·결경여석)</td><td></td><td class="rxs-rx">烏頭桂枝湯(오두계지탕), 金茱丸(금수환), 蟠蔥散(반총산), 五積散(오적산), 當歸四逆湯(당귀사역탕)</td></tr>
+<tr><td><strong>濕熱感寒疝(습열감한산)</strong></td><td>肥甘厚味(비감후미)→濕熱下注(습열하주) 후 다시 風寒(풍한) 침습. 陰囊(음낭) 鬆弛紅腫(송이홍종) + 간혹</td><td></td><td class="rxs-rx">烏頭梔子湯(오두치자탕), 十味蒼柏散(십미창백산)</td></tr>
+<tr><td><strong>胎疝(태산) 원인 특이!</strong></td><td></td><td></td><td class="rxs-rx">氣結不散(기결불산), 金鈴散(금령산), 川楝丸(천련환)</td></tr>
+<tr><td><strong>陰腫(음종, 水疝(수산))</strong></td><td>음낭수종·정액류. 濕熱之氣(습열지기) + 風冷之氣 相搏(풍랭지기 상박) → 少陰·厥陰 二經</td><td></td><td class="rxs-rx">疏風五苓散(소풍오령산), 加味五苓散(가미오령산), 導赤散(도적산), 加味守效丸(가미수효환)</td></tr>
+<tr><td><strong>氣疝(기산, 脫腸(탈장)·狐疝(호산))</strong></td><td></td><td></td><td class="rxs-rx">補中益氣湯(보중익기탕), 導氣湯(도기탕), 天台烏藥散(천태오약산)</td></tr>
+<tr><td><strong>小腸氣(소장기)</strong></td><td>濕邪蘊·寒冷外侵(습사온·한랭외침). 少腹發脹疼痛(소복발창동통)이 睾丸~腰脊部 牽引(고환~요척부 견인), 극렬</td><td></td><td class="rxs-rx">加味香蘇散(가미향소산), 加味失笑散(가미실소산), 胡蘆巴丸(호로파환)</td></tr>
+<tr class="grp"><td colspan="4"><a href="#c9-obesity">장 내분비 개요</a></td></tr>
+<tr><td><strong>脾虛濕阻(비허습조)</strong></td><td></td><td>健脾益氣(건비익기) 化濕消腫(화습소종)</td><td class="rxs-rx">平胃散(평위산), 胃苓湯(위령탕)</td></tr>
+<tr><td><strong>胃熱濕阻(위열습조)</strong></td><td></td><td>淸胃瀉熱(청위사열) 除濕消腫(제습소종)</td><td class="rxs-rx">瀉黃散(사황산)</td></tr>
+<tr><td><strong>脾腎陽虛(비신양허)</strong></td><td></td><td>補脾固腎(보비고신) 溫陽化濕(온양화습)</td><td class="rxs-rx">六君子湯(육군자탕), 五子衍宗丸(오자연종환), 實脾飮(실비음)</td></tr>
+<tr><td><strong>陰虛內熱(음허내열)</strong></td><td></td><td>滋陰淸熱(자음청열) 減肥降脂(감비강지)</td><td class="rxs-rx">杞菊地黃丸(기국지황환)</td></tr>
+<tr><td><strong>肝氣鬱結(간기울결)</strong></td><td></td><td>疏肝理氣(소간리기) 活血化瘀(활혈화어)</td><td class="rxs-rx">柴胡疏肝散(시호소간산)</td></tr>
+<tr class="grp"><td colspan="4"><a href="#c10-thyroid-para-adrenal">~5절 갑상선(선·후천 저하증</a></td></tr>
+<tr><td><strong>肝火亢盛(간화항성)</strong></td><td>목앞 경·중등도 종대 · 心煩易怒(심번이노)·惡熱自汗(오열자한) · 口苦口乾(구고구건) · 식욕항진·안구돌출</td><td>淸瀉肝火(청사간화)</td><td class="rxs-rx">梔子淸肝湯(치자청간탕), 逍遙散(소요산)</td></tr>
+<tr><td><strong>痰鬱化火(담울화화)</strong></td><td>목앞 腫塊(종괴) · 안구돌출·손떨림·많이 먹으나 수척·대변 잦고 양 많음 · 煩躁易怒(번조이노) · 舌紅</td><td>祛痰瀉火(거담사화)</td><td class="rxs-rx">安全白虎湯(안전백호탕)</td></tr>
+<tr><td><strong>心肝陰虛(심간음허)</strong></td><td>목앞 종괴 · 心悸不寧(심계불녕)·心煩少寐(심번소매)·目眩手顫(목현수전) · 납항소수 · 구인건조 · 舌紅</td><td>滋陰養血(자음양혈) 寧心柔肝(녕심유간)</td><td class="rxs-rx">天王補心丹(천왕보심단)</td></tr>
+<tr><td><strong>心腎陰虛(심신음허)</strong></td><td>종괴 크고 안구돌출·손떨림 · 口苦目澁(구고목삽)·心悸心慌(심계심황)·消食善飢(소식선기)</td><td>滋陰養精(자음양정) 補心益腎(보심익신)</td><td class="rxs-rx">六味地黃丸(육미지황환), 黃連阿膠湯(황련아교탕)</td></tr>
+<tr class="grp"><td colspan="4"><a href="#c10-puberty-dm">절 조발사춘기</a></td></tr>
+<tr><td><strong>上消(상소)</strong></td><td></td><td>淸熱潤肺(청열윤폐) 生津止渴(생진지갈)</td><td class="rxs-rx">玉女煎(옥녀전), 二冬湯(이동탕)</td></tr>
+<tr><td><strong>中消(중소)</strong></td><td></td><td>淸胃瀉火(청위사화) 養陰保津(양음보진)</td><td class="rxs-rx">人蔘湯(인삼탕), 七味白朮散(칠미백출산), 白虎加人蔘湯(백호가인삼탕)</td></tr>
+<tr><td><strong>下消(하소)</strong></td><td></td><td>滋陰補腎(자음보신) (益氣健脾·補攝固脫·溫陽)</td><td class="rxs-rx">小溲混濁如膏(소수혼탁여고), 六味地黃丸(육미지황환)</td></tr>
+</tbody></table></div>
+</div>
+</div>
+</div>
+</section>
+<section class="section-block" id="sec-rxindex">
+<div class="section-header" onclick="toggleSection(this)">
+<span class="sec-num">10</span>
+<h2>🧪 탕별 변증 색인 — 처방별로 쓰이는 변증 모아보기 (20개 처방)</h2>
 </div>
 <div class="section-body">
 <div class="card" id="card-rxindex">
-<div class="card-header"><span>09-1. 탕별 변증 색인</span><div class="tag-group"><span class="tag tag-rx">21개 처방</span></div></div>
+<div class="card-header"><span>10-1. 탕별 변증 색인</span><div class="tag-group"><span class="tag tag-rx">20개 처방</span></div></div>
 <div class="card-body">
-<p class="rx-note">이 과목의 표·기출 해설에서 <strong>2곳 이상(서로 다른 변증·병증)</strong>에 쓰인 처방 21개를 처방별로 모았습니다. 변증명을 누르면 해당 표로 이동합니다. (본문 표·기출 해설에서 자동 취합)</p>
+<p class="rx-note">이 과목의 표·기출 해설에서 <strong>2곳 이상(서로 다른 변증·병증)</strong>에 쓰인 처방 20개를 처방별로 모았습니다. 변증명을 누르면 해당 표로 이동합니다. (본문 표·기출 해설에서 자동 취합)</p>
 <div class="table-wrap"><table class="tbl rx-index-tbl">
 <thead><tr><th style="width:26%;">처방</th><th style="width:74%;">쓰이는 변증 (병증)</th></tr></thead>
 <tbody>
@@ -4339,7 +4436,6 @@ table.rx-index-tbl > tbody > tr > td:first-child { white-space: normal; }
 <tr><td><span class="rx-pill">茵陳蒿湯(인진호탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c1-jaundice-km">陽黃(양황)</a></li><li><a href="#c2-hep-km">급성 황달성 간염 / 陽黃(양황) — 熱重於濕(열중어습)</a> <span class="rx-dis">— 간염의 한의학적 辨證施治(변증시치) 무조건 출제</span></li><li><a href="#c2-hep-km">만성 간염 / ① 濕熱中阻(습열중조)</a> <span class="rx-dis">— 간염의 한의학적 辨證施治(변증시치) 무조건 출제</span></li></ul></td></tr>
 <tr><td><span class="rx-pill">兎絲子丸(토사자환)</span></td><td><ul class="bullet rx-ul"><li><a href="#c3-urine-km">腎虛不固(신허불고)</a></li><li><a href="#c5-enuresis">유뇨증(遺尿(유뇨)) / ① 下元虛寒(하원허한)·膀胱不約(방광불약)</a></li></ul></td></tr>
 <tr><td><span class="rx-pill">八正散(팔정산)</span></td><td><ul class="bullet rx-ul"><li><a href="#c3-hematuria">癃閉(융폐)</a> <span class="rx-dis">— 血尿(혈뇨) 3형</span></li><li><a href="#c4-uti-vur">熱淋(열림)</a></li></ul></td></tr>
-<tr><td><span class="rx-pill">口渴多飮(구갈다음)</span></td><td><ul class="bullet rx-ul"><li><a href="#c9-obesity">胃熱濕阻(위열습조)</a> <span class="rx-dis">— 장 내분비 개요</span></li><li><a href="#c10-puberty-dm">中消(중소)</a> <span class="rx-dis">— 절 조발사춘기</span></li></ul></td></tr>
 <tr><td><span class="rx-pill">四君子湯(사군자탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c3-urine-km">脾虛氣陷(비허기함)</a></li><li><a href="#c9-growth">益氣補脾(익기보비)</a> <span class="rx-dis">— 절 성장장애</span></li></ul></td></tr>
 <tr><td><span class="rx-pill">平胃散(평위산)</span></td><td><ul class="bullet rx-ul"><li><a href="#c2-hep-km">급성 무황달성 / 濕阻脾胃(습조비위)</a> <span class="rx-dis">— 간염의 한의학적 辨證施治(변증시치) 무조건 출제</span></li><li><a href="#c9-obesity">脾虛濕阻(비허습조)</a> <span class="rx-dis">— 장 내분비 개요</span></li></ul></td></tr>
 <tr><td><span class="rx-pill">杞菊地黃丸(기국지황환)</span></td><td><ul class="bullet rx-ul"><li><a href="#c4-nephrotic">肝腎陰虛(간신음허)</a> <span class="rx-dis">— 신증후군</span></li><li><a href="#c9-obesity">陰虛內熱(음허내열)</a> <span class="rx-dis">— 장 내분비 개요</span></li></ul></td></tr>
@@ -4357,6 +4453,7 @@ table.rx-index-tbl > tbody > tr > td:first-child { white-space: normal; }
 </div>
 </div>
 </section>
+
 
 <!-- W14_PED_END -->
 </main>

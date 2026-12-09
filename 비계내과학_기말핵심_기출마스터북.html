@@ -2090,6 +2090,19 @@ table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl td.su
 .rx-dis { opacity: 0.72; font-size: 0.92em; }
 .rx-note { font-size: 0.84rem; opacity: 0.85; margin: 0 0 0.3rem; }
 table.rx-index-tbl > tbody > tr > td:first-child { white-space: normal; }
+
+/* ui-v5b rx-summary: 한방 변증→처방 한눈에 정리 */
+.rxs-btn { border: 1px solid var(--line-strong, #bbb); background: var(--panel, #f3f0ea); color: inherit; border-radius: 6px; padding: 0.22rem 0.6rem; font-size: 0.8rem; cursor: pointer; }
+.rxs-hide td.rxs-rx { filter: blur(6px); cursor: pointer; user-select: none; }
+.rxs-hide td.rxs-rx.rxs-on { filter: none; }
+table.rxs-tbl > tbody > tr > td { overflow-wrap: anywhere; }
+
+/* ui-v4 flat-table: 중첩 세부표 → 소제목 행 + 항목|내용 2열 */
+table.tbl-flat { table-layout: fixed; }
+table.tbl-flat > tbody > tr.grp > td { background: var(--panel) !important; color: var(--fg) !important; font-weight: 800 !important; padding: 0.4rem 0.68rem !important; border-bottom: 1px solid var(--line-strong) !important; border-top: 1px solid var(--line-strong) !important; }
+table.tbl-flat > tbody > tr > td.kc { font-weight: 700; background: color-mix(in srgb, var(--fg) 3.5%, transparent); }
+table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
+@media (max-width: 640px) { table.tbl-flat > tbody > tr > td { font-size: 0.82rem; } }
 </style>
 </head>
 <body>
@@ -2141,7 +2154,7 @@ table.rx-index-tbl > tbody > tr > td:first-child { white-space: normal; }
 <div class="toc-group"><span class="toc-group-label">04. 경계 (참고 문항) (21문항)</span><ul class="toc-list"><li><a href="#subquiz-g4" onclick="toggleTocDrawer(false)">📝 경계 (참고 문항) 기출 21문항</a></li></ul></div>
 <div class="toc-group"><span class="toc-group-label">05. 13주차 · 질적 평가 퀴즈 (3문항)</span><ul class="toc-list"><li><a href="#subquiz-g5" onclick="toggleTocDrawer(false)">📝 비계 질적 평가 퀴즈 3문항</a></li></ul></div>
 <div class="toc-group">
-<span class="toc-group-label">🧪 탕별 변증 색인</span>
+<span class="toc-group-label">📋 변증→처방 · 🧪 탕별 색인</span>
 <ul class="toc-list">
 <li><a href="#card-rxindex">06-1. 처방별 변증 모아보기</a></li>
 </ul>
@@ -3821,6 +3834,7 @@ table.rx-index-tbl > tbody > tr > td:first-child { white-space: normal; }
 </div>
 </div>
 </section>
+
 
 </main>
 </div>

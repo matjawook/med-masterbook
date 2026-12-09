@@ -2224,6 +2224,12 @@ table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl td.su
 .rx-dis { opacity: 0.72; font-size: 0.92em; }
 .rx-note { font-size: 0.84rem; opacity: 0.85; margin: 0 0 0.3rem; }
 table.rx-index-tbl > tbody > tr > td:first-child { white-space: normal; }
+
+/* ui-v5b rx-summary: 한방 변증→처방 한눈에 정리 */
+.rxs-btn { border: 1px solid var(--line-strong, #bbb); background: var(--panel, #f3f0ea); color: inherit; border-radius: 6px; padding: 0.22rem 0.6rem; font-size: 0.8rem; cursor: pointer; }
+.rxs-hide td.rxs-rx { filter: blur(6px); cursor: pointer; user-select: none; }
+.rxs-hide td.rxs-rx.rxs-on { filter: none; }
+table.rxs-tbl > tbody > tr > td { overflow-wrap: anywhere; }
 </style>
 </head>
 <body spellcheck="false">
@@ -2265,7 +2271,7 @@ table.rx-index-tbl > tbody > tr > td:first-child { white-space: normal; }
 <div class="toc-drawer" id="tocDrawer">
 <div class="toc-group"><span class="toc-group-label">🧍 01. 10주차 전반: 제7장 체형교정</span><ul class="toc-list"><li><a href="#c1-fat" onclick="toggleTocDrawer(false)">1-1. 비만 사회적비용 · 백/갈/베이지 지방 · PMAT/IMAT · 국소치료 6종</a></li><li><a href="#c1-posture" onclick="toggleTocDrawer(false)">🔥 1-2. Sheldon 체형 · 자세/교차증후군 · 복부비만(WC·WHR·WHtR)</a></li></ul></div><div class="toc-group"><span class="toc-group-label">⚖️ 02. 10주 후반~11주 전반: 제7장 비만 · 대사증후군 ★★ · 목표심박수 ★★</span><ul class="toc-list"><li><a href="#c2-metabolic" onclick="toggleTocDrawer(false)">🔥 2-1. BMI·BIA/DXA·TEE · ★★ 대사증후군 진단기준 5항목</a></li><li><a href="#c2-kmed" onclick="toggleTocDrawer(false)">🔥 2-2. 한의 비만 6대 변증시치 · 사상체질 · 산후 마황 금기</a></li><li><a href="#c2-tx" onclick="toggleTocDrawer(false)">🔥 2-3. 식이요법 · ★★ 목표심박수 계산 · 이침/체침 · 위고비/마운자로</a></li></ul></div><div class="toc-group"><span class="toc-group-label">⚡ 03. 11주차 후반: 제9장 물리요법 총론 · 통증이론 · 수치료 온도분류</span><ul class="toc-list"><li><a href="#c3-pain" onclick="toggleTocDrawer(false)">🔥 3-1. 한방물리 3대 분류 &amp; 서양 5대 통증이론(관문조절설·PAG)</a></li><li><a href="#c3-hydrotemp" onclick="toggleTocDrawer(false)">🔥 3-2. 광선스펙트럼 · 피부 7기능 · 수치료 온도 6단계(통일기준 ★)</a></li></ul></div><div class="toc-group"><span class="toc-group-label">🔌 04. 12주차: 제9장 경락 소통치료 8종</span><ul class="toc-list"><li><a href="#c4-electro" onclick="toggleTocDrawer(false)">🔥 4-1. EST(정상 vs 변성근) · TENS · ICT · SSP · MET · FES · ESWT · 견인</a></li></ul></div><div class="toc-group"><span class="toc-group-label">🔥 05. 12주 후반~13주 전반: 온냉자극 · 조정치료 · 부항</span><ul class="toc-list"><li><a href="#c5-thermal" onclick="toggleTocDrawer(false)">🔥 5-1. 온냉 10종(핫팩·파라핀·IR·아이스·급냉·초음파[척추궁금기]·극초단파 ★)</a></li><li><a href="#c5-adjust" onclick="toggleTocDrawer(false)">🔥 5-2. 조정 11종(통전·가시광·UV·레이저·TDP·교대욕·좌욕 vs 반신욕)·부항</a></li></ul></div><div class="toc-group"><span class="toc-group-label">☯️ 06. 13주차 후반: 도인/기공 &amp; 제10장 양생 · 보완대체의학(CAM)</span><ul class="toc-list"><li><a href="#c6-doin" onclick="toggleTocDrawer(false)">🔥 6-1. 도인(동적)·기공(정적)·오금희/팔단금 · 동작침법 vs 동기침 ★</a></li><li><a href="#c6-cam" onclick="toggleTocDrawer(false)">🔥 6-2. CAM 7대 영역(동종·AK · 절식 4기 · 아로마 · 기능의학 ★)</a></li></ul></div>
 <div class="toc-group">
-<span class="toc-group-label">🧪 탕별 변증 색인</span>
+<span class="toc-group-label">📋 변증→처방 · 🧪 탕별 색인</span>
 <ul class="toc-list">
 <li><a href="#card-rxindex">07-1. 처방별 변증 모아보기</a></li>
 </ul>
@@ -5356,6 +5362,7 @@ table.rx-index-tbl > tbody > tr > td:first-child { white-space: normal; }
 </div>
 </div>
 </section>
+
 
 </main>
 </div>

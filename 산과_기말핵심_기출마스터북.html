@@ -2176,6 +2176,12 @@ table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl td.su
 .rx-dis { opacity: 0.72; font-size: 0.92em; }
 .rx-note { font-size: 0.84rem; opacity: 0.85; margin: 0 0 0.3rem; }
 table.rx-index-tbl > tbody > tr > td:first-child { white-space: normal; }
+
+/* ui-v5b rx-summary: 한방 변증→처방 한눈에 정리 */
+.rxs-btn { border: 1px solid var(--line-strong, #bbb); background: var(--panel, #f3f0ea); color: inherit; border-radius: 6px; padding: 0.22rem 0.6rem; font-size: 0.8rem; cursor: pointer; }
+.rxs-hide td.rxs-rx { filter: blur(6px); cursor: pointer; user-select: none; }
+.rxs-hide td.rxs-rx.rxs-on { filter: none; }
+table.rxs-tbl > tbody > tr > td { overflow-wrap: anywhere; }
 </style>
 </head>
 <body spellcheck="false" data-view-mode="all">
@@ -2221,21 +2227,7 @@ table.rx-index-tbl > tbody > tr > td:first-child { white-space: normal; }
 <a class="qnav-link" href="#sec-rxindex">07. 탕별 변증 색인</a>
 </div>
 <div class="toc-drawer" id="tocDrawer">
-<div class="toc-group">
-<span class="toc-group-label">🏆 산과 서포트 기출 10선</span>
-<ul class="toc-list">
-<li><a href="#quiz-sup_ob1_6">1차 Q6 · 9주차 골반 입구 협착</a></li>
-<li><a href="#quiz-sup_ob1_7">1차 Q7 · 9주차 중간골반 협착</a></li>
-<li><a href="#quiz-sup_ob1_8">1차 Q8 · 9주차 胞衣不下(포의불하)</a></li>
-<li><a href="#quiz-sup_ob1_9">1차 Q9 · 9주차 산후병 개술</a></li>
-<li><a href="#quiz-sup_ob1_10">1차 Q10 · 9주차 産後三審(산후삼심)</a></li>
-<li><a href="#quiz-sup_ob2_6">2차 Q6 · 10주차 산후 오로부절</a></li>
-<li><a href="#quiz-sup_ob2_7">2차 Q7 · 10주차 산후 오로불하</a></li>
-<li><a href="#quiz-sup_ob2_8">2차 Q8 · 10주차 아침통·산후복통</a></li>
-<li><a href="#quiz-sup_ob2_9">2차 Q9 · 10주차 산욕기 감염</a></li>
-<li><a href="#quiz-sup_ob2_10">2차 Q10 · 10주차 산후발열</a></li>
-</ul>
-</div>
+
 <div class="toc-group">
 <span class="toc-group-label">🤰 9주차: 난산 · 胞衣不下(포의불하) · 산후총론</span>
 <ul class="toc-list">
@@ -2285,7 +2277,7 @@ table.rx-index-tbl > tbody > tr > td:first-child { white-space: normal; }
 </ul>
 </div>
 <div class="toc-group">
-<span class="toc-group-label">🧪 탕별 변증 색인</span>
+<span class="toc-group-label">📋 변증→처방 · 🧪 탕별 색인</span>
 <ul class="toc-list">
 <li><a href="#card-rxindex">07-1. 처방별 변증 모아보기</a></li>
 </ul>
@@ -6159,6 +6151,7 @@ table.rx-index-tbl > tbody > tr > td:first-child { white-space: normal; }
 </div>
 </div>
 </section>
+
 
 </main>
 </div>

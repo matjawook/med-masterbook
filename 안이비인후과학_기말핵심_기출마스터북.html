@@ -2212,6 +2212,12 @@ table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl td.su
 .rx-dis { opacity: 0.72; font-size: 0.92em; }
 .rx-note { font-size: 0.84rem; opacity: 0.85; margin: 0 0 0.3rem; }
 table.rx-index-tbl > tbody > tr > td:first-child { white-space: normal; }
+
+/* ui-v5b rx-summary: 한방 변증→처방 한눈에 정리 */
+.rxs-btn { border: 1px solid var(--line-strong, #bbb); background: var(--panel, #f3f0ea); color: inherit; border-radius: 6px; padding: 0.22rem 0.6rem; font-size: 0.8rem; cursor: pointer; }
+.rxs-hide td.rxs-rx { filter: blur(6px); cursor: pointer; user-select: none; }
+.rxs-hide td.rxs-rx.rxs-on { filter: none; }
+table.rxs-tbl > tbody > tr > td { overflow-wrap: anywhere; }
 </style>
 </head>
 <body spellcheck="false">
@@ -2248,14 +2254,16 @@ table.rx-index-tbl > tbody > tr > td:first-child { white-space: normal; }
 <nav aria-label="빠른 이동 바" class="quick-nav-bar">
 <div class="quick-nav-inner">
 <a class="qnav-link qnav-ex" href="#quiz-summary-bar">🏆 확인문제 채점바</a><a class="qnav-link qnav-ex" href="#sec-ch1">01. 9주 평형·안면마비</a><a class="qnav-link qnav-ex" href="#sec-ch2">02. 10주 비과총론</a><a class="qnav-link qnav-ex" href="#sec-ch3">03. 11주 증상·비중격</a><a class="qnav-link qnav-ex" href="#sec-ch4">04. 11주 비출혈·비염</a><a class="qnav-link qnav-ex" href="#sec-ch5">05. 12주 만성·부비동</a><a class="qnav-link qnav-ex" href="#sec-ch6">06. 12주 인후과총론</a>
-<a class="qnav-link" href="#sec-rxindex">07. 탕별 변증 색인</a>
+<a class="qnav-link" href="#sec-rxsummary">07. 변증→처방 정리</a>
+<a class="qnav-link" href="#sec-rxindex">08. 탕별 변증 색인</a>
 </div>
 <div class="toc-drawer" id="tocDrawer">
 <div class="toc-group"><span class="toc-group-label">👂 01. 9주차: 평형장애 · 기타 이질환 · 안면신경마비</span><ul class="toc-list"><li><a href="#c1-vertigo" onclick="toggleTocDrawer(false)">🔥 1-1. 메니에르병 · 전정신경염 · BPPV &amp; 변증시치</a></li><li><a href="#c1-other-ear" onclick="toggleTocDrawer(false)">1-2. 이경화증(Carhart notch) &amp; 미로염 · 미로누공</a></li><li><a href="#c1-facial" onclick="toggleTocDrawer(false)">🔥 1-3. 안면신경마비(중추 vs 말초 · H-B · 람세이헌트 · 변증)</a></li></ul></div><div class="toc-group"><span class="toc-group-label">👃 02. 10주차: 제3장 비과 총론 (해부 · 생리 · 진단검사)</span><ul class="toc-list"><li><a href="#c2-anatomy" onclick="toggleTocDrawer(false)">🔥 2-1. 외비·비강(비판막·비갑개/비도)·4대 부비동·비주기</a></li><li><a href="#c2-zangfu" onclick="toggleTocDrawer(false)">2-2. 鼻(비)와 7경맥 · 장부변증 · 5대 병인병리</a></li><li><a href="#c2-diag" onclick="toggleTocDrawer(false)">🔥 2-3. 4診(망진·맥진·직업문진) &amp; X-ray(Water's/Caldwell's)·내시경</a></li></ul></div><div class="toc-group"><span class="toc-group-label">🤧 03. 11주차 전반: 비질환 일반증상 · 치법 · 외비 · 비중격</span><ul class="toc-list"><li><a href="#c3-symptoms" onclick="toggleTocDrawer(false)">🔥 3-1. 비질환 8대 일반증상 &amp; 부비동별 두통/안면통</a></li><li><a href="#c3-tx" onclick="toggleTocDrawer(false)">3-2. 내치 9대 치법 &amp; 외치 5법(적비·증기·취약·새비·외부)</a></li><li><a href="#c3-septum" onclick="toggleTocDrawer(false)">3-3. 외비(비전정염·주사비) &amp; 비중격 6대 질환(건성전비염·농양·만곡)</a></li></ul></div><div class="toc-group"><span class="toc-group-label">🩸 04. 11주차 후반: 비강질환 (비절/비정 · 비출혈 · 알레르기/급성비염)</span><ul class="toc-list"><li><a href="#c4-furuncle" onclick="toggleTocDrawer(false)">🔥 4-1. 비절·비정(위험삼각)·비용종·비강이물·비출혈 6대 변증</a></li><li><a href="#c4-allergy" onclick="toggleTocDrawer(false)">🔥 4-2. 알레르기 비염(ARIA·감별5종·변증) &amp; 급성비염 4기</a></li></ul></div><div class="toc-group"><span class="toc-group-label">🌬️ 05. 12주차 전반: 만성비염 · 부비동질환 · 증후성 비질환</span><ul class="toc-list"><li><a href="#c5-chronic" onclick="toggleTocDrawer(false)">🔥 5-1. 만성 비후성 vs 위축성 비염 vs 빈코증후군(ENS)</a></li><li><a href="#c5-sinus" onclick="toggleTocDrawer(false)">🔥 5-2. 비부비동염(鼻淵)·종양 &amp; 증후성 비질환 11종 ★</a></li></ul></div><div class="toc-group"><span class="toc-group-label">🗣️ 06. 12주차 후반: 제1장 인후과 총론</span><ul class="toc-list"><li><a href="#c6-anatomy" onclick="toggleTocDrawer(false)">🔥 6-1. 인두(상/중/하)·편도(Waldeyer)·후두(9연골)·성음 7기관 ★★</a></li><li><a href="#c6-exam" onclick="toggleTocDrawer(false)">🔥 6-2. 인후 4진(診)·인두성 vs 후두성 호흡곤란·형태감별 11종</a></li></ul></div>
 <div class="toc-group">
-<span class="toc-group-label">🧪 탕별 변증 색인</span>
+<span class="toc-group-label">📋 변증→처방 · 🧪 탕별 색인</span>
 <ul class="toc-list">
-<li><a href="#card-rxindex">07-1. 처방별 변증 모아보기</a></li>
+<li><a href="#card-rxsummary">07-1. 변증→처방 한눈에 정리</a></li>
+<li><a href="#card-rxindex">08-1. 처방별 변증 모아보기</a></li>
 </ul>
 </div>
 </div>
@@ -5943,14 +5951,77 @@ table.rx-index-tbl > tbody > tr > td:first-child { white-space: normal; }
 
 
 </div></section>
-<section class="section-block" id="sec-rxindex">
+<section class="section-block" id="sec-rxsummary">
 <div class="section-header" onclick="toggleSection(this)">
 <span class="sec-num">07</span>
+<h2>📋 안이비인후과학 한방 변증 → 처방 한눈에 정리 (37개 변증)</h2>
+</div>
+<div class="section-body">
+<div class="card" id="card-rxsummary">
+<div class="card-header"><span>07-1. 변증 → 처방 한눈에 정리</span><div class="tag-group"><span class="tag tag-rx">37개 변증</span><button type="button" class="rxs-btn" onclick="var c=this.closest('.card');c.classList.toggle('rxs-hide');c.querySelectorAll('.rxs-on').forEach(function(e){e.classList.remove('rxs-on')});this.textContent=c.classList.contains('rxs-hide')?'👁 처방 보이기':'🙈 처방 가리기'">🙈 처방 가리기</button></div></div>
+<div class="card-body">
+<p class="rx-note">이 과목 표·기출 해설에서 다룬 <strong>한방 변증 → 처방</strong>을 질환별로 한 장에 모았습니다. 처방 가리기를 누르면 처방 칸이 흐려지고, 칸을 누르면 하나씩 확인할 수 있어요. (본문 표·기출 해설에서 자동 취합)</p>
+<div class="table-wrap"><table class="tbl tbl-flat rxs-tbl" onclick="var c=event.target.closest('td.rxs-rx');if(c&&this.closest('.card').classList.contains('rxs-hide'))c.classList.toggle('rxs-on')">
+<thead><tr><th style="width:19%;">변증</th><th style="width:36%;">핵심 증상</th><th style="width:17%;">치법</th><th style="width:28%;">처방</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="4"><a href="#c1-vertigo">평형장애(眩暈(현훈)): 말초성 3대 질환(메니에르병</a></td></tr>
+<tr><td><strong>精虧髓虛證(정휴수허증)</strong></td><td>舌紅(설홍) 혹 少苔(소태), 脈細(맥세) 또는 細數(세수)</td><td></td><td class="rxs-rx">耳聾左慈丸(이롱좌자환)</td></tr>
+<tr><td><strong>心脾兩虛證(심비량허증)</strong></td><td>舌淡(설담), 脈細弱(맥세약)</td><td></td><td class="rxs-rx">半夏白朮天麻湯(반하백출천마탕)</td></tr>
+<tr class="grp"><td colspan="4"><a href="#c1-facial">안면신경마비 (口眼喎斜(구안와사))</a></td></tr>
+<tr><td><strong>風邪外襲證(풍사외습증)</strong></td><td>찬바람 감촉 후 돌연 발생, 외감증상(오한발열·두통골초), 안면감각이상, 耳後隱痛(이후은통)</td><td></td><td class="rxs-rx">葛根湯(갈근탕), 柴葛解肌湯(시갈해기탕), 羌活勝濕湯(강활승습탕)</td></tr>
+<tr><td><strong>肝氣鬱結證(간기울결증)</strong></td><td>정신적 울체·예민 여성 호발, 정신자극 수반, 太息(태식)·胸脇苦滿(흉협고만)·不欲飮食(불욕음식)·비통욕곡</td><td>疏肝解鬱(소간해울), 調和經絡(조화경락)</td><td class="rxs-rx">抑肝散(억간산), 加味逍遙散(가미소요산)</td></tr>
+<tr><td><strong>風痰阻絡證(풍담조락증)</strong></td><td>체기·육식·살이 무른 체형, 안면마목·언어불청·喉有痰鳴(후유담명) , 舌強硬感(설강경감), 안주암체·안포허부</td><td>化痰去風(화담거풍), 開竅通絡(개규통락)</td><td class="rxs-rx">導痰湯(도담탕), 平胃散(평위산), 導痰湯加減合平胃散(도담탕가감합평위산)</td></tr>
+<tr class="grp"><td colspan="4"><a href="#c3-tx">비과(鼻科) 치료 및 조호법</a></td></tr>
+<tr><td><strong>疎風宣肺法(소풍선폐법)</strong></td><td>외사 초기 폐계 정체(비색·두통·오한발열)</td><td></td><td class="rxs-rx">蔥豉湯(총시탕)</td></tr>
+<tr><td><strong>芳香通竅法(방향통규법)</strong></td><td>사기 비규 유체, 코막힘·비갑개 종창·이명·중청</td><td></td><td class="rxs-rx">蒼耳子散(창이자산)</td></tr>
+<tr><td><strong>淸熱解毒法(청열해독법)</strong></td><td>화열 사독 상염으로 코 안 癰疽瘡癤(옹저창절)·발적거안</td><td></td><td class="rxs-rx">銀花解毒湯(은화해독탕)</td></tr>
+<tr><td><strong>排膿除涕法(배농제체법)</strong></td><td>습탁 정취로 다량의 황색 농성 비루·비강 축농</td><td></td><td class="rxs-rx">溫膽湯(온담탕), 六君子湯(육군자탕), 金匱腎氣丸(금궤신기환), 右歸飮(우귀음)</td></tr>
+<tr><td><strong>理氣活血法(이기활혈법)</strong></td><td>만성·외상 어혈(점막 자암·桑椹狀(상심상) 비갑개·심번이노)</td><td></td><td class="rxs-rx">丹梔逍遙散(단치소요산), 杞菊丸(기국환)</td></tr>
+<tr><td><strong>補肺固表法(보폐고표법)</strong></td><td>폐기허한·위표불고(비색비양·빈번 재채기·청체·창백)</td><td></td><td class="rxs-rx">玉屛風散(옥병풍산), 四君子湯(사군자탕)</td></tr>
+<tr><td><strong>涼血止血法(량혈지혈법)</strong></td><td>혈열망행으로 코피·비강작열·선홍/심홍색 출혈</td><td></td><td class="rxs-rx">十灰散(십회산), 黃芪建中湯(황기건중탕)</td></tr>
+<tr><td><strong>補脾益氣法(보비익기법)</strong></td><td>비기허약·중기부족(청희비루·소기나언·사지권태·변당)</td><td></td><td class="rxs-rx">蔘苓白朮散(삼령백출산)</td></tr>
+<tr><td><strong>滋補肺腎法(자보폐신법)</strong></td><td>폐신음허·위축성(비강건조·작열·농가·위축·적은 콧물)</td><td></td><td class="rxs-rx">百合固金湯(백합고금탕)</td></tr>
+<tr><td><strong>吹藥法(취약법)</strong></td><td></td><td></td><td class="rxs-rx">硇砂散(노사산)</td></tr>
+<tr class="grp"><td colspan="4"><a href="#c4-furuncle">기타</a></td></tr>
+<tr><td><strong>비절(鼻癤/鼻瘡(비창))</strong></td><td>비전정 모낭의 국소 화농성 감염(코 파기·코털 뽑기). 건조·속립상 농포·동통·국소발열</td><td></td><td class="rxs-rx">黃芩湯(황금탕), 洗肺散(세폐산), 四白散(사백산), 生地黃四物湯(생지황사물탕), 六味地黃湯(육미지황탕)</td></tr>
+<tr><td><strong>鼻疔(비정)</strong></td><td>비절 악화·혈관내 파급(봉와직염 유사· 머리를 잡아당기는 듯 극렬 통증·뺨 부종·전신 오한발열·두통 ). 양</td><td></td><td class="rxs-rx">仙方活命飮(선방활명음), 五味消毒飮(오미소독음), 黃連解毒湯(황련해독탕), 犀角地黃湯(서각지황탕), 犀角地黃湯合黃連解毒湯(서각지황탕합황련해독탕), 玉露膏(옥로고), 金黃散(금황산)</td></tr>
+<tr><td><strong>비내용종(鼻息肉·鼻痔(비치))</strong></td><td>만성 염증/알레르기 로 중비도(사골동·상악동 개구부) 호발 , 석류 모양 반투명 종물(폐쇄성 비성·후각장애)</td><td></td><td class="rxs-rx">蒼耳子散(창이자산), 辛夷淸肺飮(신이청폐음), 溫肺止流丹(온폐지류단), 桃紅四物湯(도홍사물탕), 荊芥連翹湯(형개연교탕), 星香湯(성향탕), 蠲金散(견금산), 瓜丁散(과정산), 辛夷膏(신이고)</td></tr>
+<tr><td><strong>鼻腔異物(비강이물)</strong></td><td>소아 편측성 악취 농성 비루 + 비폐색 → 이물 강력 의심!</td><td></td><td class="rxs-rx">通關散(통관산)</td></tr>
+<tr class="grp"><td colspan="4"><a href="#c4-allergy">알레르기 비염 (鼻鼽(비구)·噴嚔(분체))</a></td></tr>
+<tr><td><strong>알레르기 / · 外感風寒(외감풍한)</strong></td><td>폐기허한·위표불고 속 풍한 외습: 발작적 재채기·다량 청체· 찬 기운 시 코막힘 심화·후각저하 ·점막 창백</td><td>溫肺散寒(온폐산한), 固表通竅(고표통규)</td><td class="rxs-rx">麗澤通氣湯(여택통기탕), 溫肺止流丹(온폐지류단), 小靑龍湯(소청룡탕), 蔘蘇飮(삼소음), 葛根湯(갈근탕), 香葛湯(향갈탕), 加味通竅湯(가미통규탕), 蒼耳子散(창이자산)</td></tr>
+<tr><td><strong>脾胃濕熱(비위습열) / 콧물 점조/황색 혼탁·점막 홍종·소화장애·구고</strong></td><td>舌紅苔黃膩(설홍태황니), 脈滑數(맥활수)</td><td></td><td class="rxs-rx">葛根解肌湯(갈근해기탕), 淸脾湯(청비탕), 荊芥連翹湯(형개연교탕), 辛夷淸肺飮(신이청폐음), 麗澤通氣湯(여택통기탕)</td></tr>
+<tr><td><strong>腎氣不足(신기부족) / 만성 발작성 재채기·청체 여수·요슬산연·형한지냉</strong></td><td>舌淡苔白(설담태백), 脈沈細弱(맥침세약)</td><td></td><td class="rxs-rx">腎氣丸(신기환), 蒼耳子散(창이자산), 六味地黃湯(육미지황탕), 腎氣丸合蒼耳子散(신기환합창이자산)</td></tr>
+<tr><td><strong>급성비염 / · 外感風寒(외감풍한)</strong></td><td>(초기감기) 청체·분체·오한발열·무한·근육통·점막 담홍</td><td>辛溫解表(신온해표), 宣肺通竅(선폐통규)</td><td class="rxs-rx">葛根湯(갈근탕), 蔘蘇飮(삼소음), 小靑龍湯(소청룡탕), 杏蘇湯(행소탕), 桂枝湯(계지탕), 麻黃湯(마황탕), 荊防敗毒散(형방패독산)</td></tr>
+<tr class="grp"><td colspan="4"><a href="#c5-chronic">만성비염 (鼻窒(비질): 비후성</a></td></tr>
+<tr><td><strong>비후성 / · 肺經燥熱(폐경조열)</strong></td><td>코막힘 지속·밤에 심함 ·건조, 끈적하고 많은 콧물·비갑개 종창 , 두통·인후건조</td><td>淸肺潤燥(청폐윤조), 通竅(통규)</td><td class="rxs-rx">辛夷淸肺飮(신이청폐음), 養陰淸肺湯(양음청폐탕)</td></tr>
+<tr><td><strong>肺脾氣虛(폐비기허)</strong></td><td>舌淡苔白(설담태백), 脈緩弱(맥완약)</td><td></td><td class="rxs-rx">溫肺止流丹(온폐지류단), 蔘苓白朮散(삼령백출산)</td></tr>
+<tr><td><strong>위축성 / · 肺經燥熱(폐경조열)</strong></td><td>비강 건조·작열·동통 심함, 인통 동반 (열증 위주 건조)</td><td>淸肺潤燥(청폐윤조)</td><td class="rxs-rx">淸燥救肺湯(청조구폐탕), 養陰淸肺湯(양음청폐탕)</td></tr>
+<tr><td><strong>肺腎陰虛(폐신음허)</strong></td><td>舌紅少苔(설홍소태), 脈細(맥세)</td><td></td><td class="rxs-rx">百合固金湯(백합고금탕), 知柏地黃湯(지백지황탕)</td></tr>
+<tr><td><strong>脾肺氣虛(비폐기허) / 소기(少氣)·변당(便溏) 등 기허 전신증 동반</strong></td><td>舌淡苔白(설담태백), 脈弱(맥약)</td><td></td><td class="rxs-rx">補中益氣湯(보중익기탕)</td></tr>
+<tr class="grp"><td colspan="4"><a href="#c5-sinus">부비동질환(비부비동염 鼻淵(비연)·종양)</a></td></tr>
+<tr><td><strong>대 변증</strong></td><td></td><td></td><td class="rxs-rx">銀翹散(은교산), 蒼耳子散(합창이자산), 荊芥連翹湯(형개연교탕), 防風湯(방풍탕), 蔘蘇飮(삼소음), 龍膽瀉肝湯(용담사간탕), 黃連通聖散(황련통성산), 甘露消毒飮(감로소독음), 升麻石膏湯(승마석고탕), 黃芩滑石湯(황금활석탕), 補中益氣湯(보중익기탕), 十全大補湯(십전대보탕), 腎氣丸(신기환), 八味地黃湯(팔미지황탕), 左歸飮(좌귀음), 六味地黃湯(육미지황탕), 雙和湯(쌍화탕), 桔梗湯(길경탕), 人蔘平肺散(인삼평폐산)</td></tr>
+<tr><td><strong>鼻痛(비통)</strong></td><td>풍사·정기 상박 또는 담화 상충</td><td></td><td class="rxs-rx">人蔘順氣散(인삼순기산), 祛風通氣散(거풍통기산), 藿香正氣散(곽향정기산), 二陳湯(이진탕)</td></tr>
+<tr><td><strong>비내소양(鼻內瘙痒)</strong></td><td>폐경풍열·소아감증 충, 재채기 동반</td><td></td><td class="rxs-rx">防風通聖散(방풍통성산)</td></tr>
+<tr><td><strong>鼻痠(비산)</strong></td><td>코 뻐근·저림·둔통(외감풍열·담화)</td><td></td><td class="rxs-rx">涼隔散(양격산)</td></tr>
+<tr><td><strong>肺風粉刺(폐풍분자)</strong></td><td>폐경 혈열 → 여드름·주사비 모양 발진</td><td></td><td class="rxs-rx">枇杷淸肺飮(비파청폐음), 顚倒散(전도산)</td></tr>
+<tr><td><strong>후각장애(嗅覺障碍)</strong></td><td>肺(폐)-心(심: 심주취(心主臭)) 불화, 코로나 후 증가</td><td></td><td class="rxs-rx">通竅湯(통규탕), 荊芥連翹湯(형개연교탕), 當歸芍藥散(당귀작약산), 加味歸脾湯(가미귀비탕), 淸燥救肺湯(청조구폐탕)</td></tr>
+<tr class="grp"><td colspan="4"><a href="#c6-exam">인후 4진(望·聞·問·切: 사진)</a></td></tr>
+<tr><td><strong>만성 인두염 &amp; 虛火咽痛(허화인통)</strong></td><td>만성 인두염: 건조·이물·소양·미통( 기질적 연하곤란 없음 ) 虛火咽痛(허화인통) : 가렵고 아프나 부종 없</td><td></td><td class="rxs-rx">六味地黃湯(육미지황탕)</td></tr>
+<tr><td><strong>만성 편도염 · 酒毒喉痺(주독후비)</strong></td><td>· 오후~밤 악화·상열하한(발 참) 腎陰虛(신음허) vs 밤 악화·열감·연하곤란 肺腎陰虛(폐신음허) · 음주</td><td></td><td class="rxs-rx">八味地黃湯(팔미지황탕), 養陰淸肺湯(양음청폐탕), 鼠粘子湯(서점자탕)</td></tr>
+<tr><td><strong>慢音啞(만음아 · 만성 후두염 · 久喑(구암))</strong></td><td>수년간 음성 과용·만성 비염 병발, 무발열·갈증·인두 건조·기침</td><td></td><td class="rxs-rx">百合固金湯(백합고금탕), 人蔘固本丸(인삼고본환)</td></tr>
+</tbody></table></div>
+</div>
+</div>
+</div>
+</section>
+<section class="section-block" id="sec-rxindex">
+<div class="section-header" onclick="toggleSection(this)">
+<span class="sec-num">08</span>
 <h2>🧪 탕별 변증 색인 — 처방별로 쓰이는 변증 모아보기 (16개 처방)</h2>
 </div>
 <div class="section-body">
 <div class="card" id="card-rxindex">
-<div class="card-header"><span>07-1. 탕별 변증 색인</span><div class="tag-group"><span class="tag tag-rx">16개 처방</span></div></div>
+<div class="card-header"><span>08-1. 탕별 변증 색인</span><div class="tag-group"><span class="tag tag-rx">16개 처방</span></div></div>
 <div class="card-body">
 <p class="rx-note">이 과목의 표·기출 해설에서 <strong>2곳 이상(서로 다른 변증·병증)</strong>에 쓰인 처방 16개를 처방별로 모았습니다. 변증명을 누르면 해당 표로 이동합니다. (본문 표·기출 해설에서 자동 취합)</p>
 <div class="table-wrap"><table class="tbl rx-index-tbl">
@@ -5977,6 +6048,7 @@ table.rx-index-tbl > tbody > tr > td:first-child { white-space: normal; }
 </div>
 </div>
 </section>
+
 
 </main>
 </div>

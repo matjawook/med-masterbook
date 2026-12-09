@@ -2212,6 +2212,12 @@ table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl td.su
 .rx-dis { opacity: 0.72; font-size: 0.92em; }
 .rx-note { font-size: 0.84rem; opacity: 0.85; margin: 0 0 0.3rem; }
 table.rx-index-tbl > tbody > tr > td:first-child { white-space: normal; }
+
+/* ui-v5b rx-summary: 한방 변증→처방 한눈에 정리 */
+.rxs-btn { border: 1px solid var(--line-strong, #bbb); background: var(--panel, #f3f0ea); color: inherit; border-radius: 6px; padding: 0.22rem 0.6rem; font-size: 0.8rem; cursor: pointer; }
+.rxs-hide td.rxs-rx { filter: blur(6px); cursor: pointer; user-select: none; }
+.rxs-hide td.rxs-rx.rxs-on { filter: none; }
+table.rxs-tbl > tbody > tr > td { overflow-wrap: anywhere; }
 </style>
 </head>
 <body spellcheck="false">
@@ -2253,7 +2259,7 @@ table.rx-index-tbl > tbody > tr > td:first-child { white-space: normal; }
 <div class="toc-drawer" id="tocDrawer">
 <div class="toc-group"><span class="toc-group-label">🌿 01. 9주차: 한방신경정신과학 치료총론 · 경혈 · 상용처방 · 시호지제</span><ul class="toc-list"><li><a href="#c1-overview" onclick="toggleTocDrawer(false)">1-1. 내원동기 · 초진면담 · 플라시보 침 · 사신총(EX-HN1) · 주증상별 가이드</a></li><li><a href="#c1-herbal" onclick="toggleTocDrawer(false)">🔥 1-2. 13대 상용처방(귀비탕·분심기음·소요산 등) · 시호지제 7종 감별</a></li></ul></div><div class="toc-group"><span class="toc-group-label">🔥 02. 10주차: 한의정신요법 원론 &amp; 화병(분노) 심신중재 · ACT</span><ul class="toc-list"><li><a href="#c2-kpsych" onclick="toggleTocDrawer(false)">2-1. 한의 9대 병리 · 고전(성제총록·영추·동의보감 3도) · Rogers 3태도</a></li><li><a href="#c2-hwabyung" onclick="toggleTocDrawer(false)">🔥 2-2. 화병/IED/PTED 감별 · 4주 심신중재 &amp; 10분 루틴 · ACT · Hwa-free</a></li></ul></div><div class="toc-group"><span class="toc-group-label">🎭 03. 11주차: 한의정신요법 실제 (오지상승 · 활투법 · 이정변기 · 경자평지)</span><ul class="toc-list"><li><a href="#c3-emotion" onclick="toggleTocDrawer(false)">🔥 3-1. 오지상승(장자화·이건앙) &amp; 주단계 활투법 상생/상극 표</a></li><li><a href="#c3-methods" onclick="toggleTocDrawer(false)">3-2. 이정변기(구양수·양분형)·지언고론·경자평지(탈감작)·중용요법</a></li></ul></div><div class="toc-group"><span class="toc-group-label">💙 04. 12주차: 정신사회적 치료 9종 &amp; 불안장애 6대 변증시치 · CBT · MBCT · ACT</span><ul class="toc-list"><li><a href="#c4-psychotherapy" onclick="toggleTocDrawer(false)">4-1. 4대 치료기전 · 지지/분석/행동(탈감작·뉴로피드백)/자율훈련 6공식·Klein</a></li><li><a href="#c4-anxiety" onclick="toggleTocDrawer(false)">🔥 4-2. 불안 6대 변증시치(설맥·치방) · 1교시 CBT/MBCT/ACT · 1분 STOP</a></li></ul></div><div class="toc-group"><span class="toc-group-label">👆 05. 13주차: 트라우마 감정자유기법(EFT) · 9-Gamut · Gentle 기법</span><ul class="toc-list"><li><a href="#c5-eft-basic" onclick="toggleTocDrawer(false)">🔥 5-1. 고시 2019-232호 · 기본 4단계 · 연속두드리기 · 뇌조율(9-Gamut)</a></li><li><a href="#c5-eft-trauma" onclick="toggleTocDrawer(false)">🔥 5-2. 눈물 없는 트라우마(안전거리 SUD≤5) · 에둘러가기 · 상자 EFT</a></li></ul></div><div class="toc-group"><span class="toc-group-label">💊 06. 14주차: 정신과 약물 부작용·안전 감량 &amp; 우울증 상담(CBT · MBCT · ACT)</span><ul class="toc-list"><li><a href="#c6-drugs" onclick="toggleTocDrawer(false)">🔥 6-1. 항우울(FINISH/SS)·BZD·항정신병(EPS/NMS/클로자핀)·치매(ARIA)·Li/AED</a></li><li><a href="#c6-depression" onclick="toggleTocDrawer(false)">🔥 6-2. Validation · BA/CBT · MBCT(Decentering) · ACT 비교표(최중요 ★★)</a></li></ul></div>
 <div class="toc-group">
-<span class="toc-group-label">🧪 탕별 변증 색인</span>
+<span class="toc-group-label">📋 변증→처방 · 🧪 탕별 색인</span>
 <ul class="toc-list">
 <li><a href="#card-rxindex">07-1. 처방별 변증 모아보기</a></li>
 </ul>
@@ -2974,6 +2980,7 @@ table.rx-index-tbl > tbody > tr > td:first-child { white-space: normal; }
 </div>
 </div>
 </section>
+
 
 
 </main>

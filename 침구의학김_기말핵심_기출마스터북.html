@@ -2333,6 +2333,12 @@ table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl td.su
 .rx-dis { opacity: 0.72; font-size: 0.92em; }
 .rx-note { font-size: 0.84rem; opacity: 0.85; margin: 0 0 0.3rem; }
 table.rx-index-tbl > tbody > tr > td:first-child { white-space: normal; }
+
+/* ui-v5b rx-summary: 한방 변증→처방 한눈에 정리 */
+.rxs-btn { border: 1px solid var(--line-strong, #bbb); background: var(--panel, #f3f0ea); color: inherit; border-radius: 6px; padding: 0.22rem 0.6rem; font-size: 0.8rem; cursor: pointer; }
+.rxs-hide td.rxs-rx { filter: blur(6px); cursor: pointer; user-select: none; }
+.rxs-hide td.rxs-rx.rxs-on { filter: none; }
+table.rxs-tbl > tbody > tr > td { overflow-wrap: anywhere; }
 </style>
 </head>
 <body spellcheck="false">
@@ -2372,10 +2378,10 @@ table.rx-index-tbl > tbody > tr > td:first-child { white-space: normal; }
 <a class="qnav-link" href="#sec-rxindex">06. 탕별 변증 색인</a>
 </div>
 <div class="toc-drawer" id="tocDrawer">
-<div class="toc-group"><span class="toc-group-label">🏆 서포트 기출 20선</span><ul class="toc-list"><li><a href="#quiz-sup_1" onclick="toggleTocDrawer(false)">1차 Q1 · 9주차 소아 4대 증상</a></li><li><a href="#quiz-sup_2" onclick="toggleTocDrawer(false)">1차 Q2 · 9주차 감기 두통 혈위</a></li><li><a href="#quiz-sup_3" onclick="toggleTocDrawer(false)">1차 Q3 · 9주차 백일해(頓咳)</a></li><li><a href="#quiz-sup_4" onclick="toggleTocDrawer(false)">1차 Q4 · 9주차 급성 편도선염</a></li><li><a href="#quiz-sup_5" onclick="toggleTocDrawer(false)">1차 Q5 · 9주차 疳病(감병)</a></li><li><a href="#quiz-sup_6" onclick="toggleTocDrawer(false)">1차 Q6 · 9주차 慢脾風(만비풍)</a></li><li><a href="#quiz-sup_7" onclick="toggleTocDrawer(false)">1차 Q7 · 9주차 야뇨증</a></li><li><a href="#quiz-sup_8" onclick="toggleTocDrawer(false)">1차 Q8 · 9주차 夜啼(야제) 심열</a></li><li><a href="#quiz-sup_9" onclick="toggleTocDrawer(false)">1차 Q9 · 9주차 解顱(해로)</a></li><li><a href="#quiz-sup_10" onclick="toggleTocDrawer(false)">1차 Q10 · 9주차 아토피 금기</a></li><li><a href="#quiz-sup_11" onclick="toggleTocDrawer(false)">2차 Q1 · 10주차 부인과 신경</a></li><li><a href="#quiz-sup_12" onclick="toggleTocDrawer(false)">2차 Q2 · 10주차 희발월경(經遲)</a></li><li><a href="#quiz-sup_13" onclick="toggleTocDrawer(false)">2차 Q3 · 10주차 漏症(루증) 비경</a></li><li><a href="#quiz-sup_14" onclick="toggleTocDrawer(false)">2차 Q4 · 10주차 월경통 사암침</a></li><li><a href="#quiz-sup_15" onclick="toggleTocDrawer(false)">2차 Q5 · 10주차 帶下(대하)</a></li><li><a href="#quiz-sup_16" onclick="toggleTocDrawer(false)">2차 Q6 · 10주차 難産(난산)</a></li><li><a href="#quiz-sup_17" onclick="toggleTocDrawer(false)">2차 Q7 · 10주차 갱년기 극혈(郄穴)</a></li><li><a href="#quiz-sup_18" onclick="toggleTocDrawer(false)">2차 Q8 · 10주차 무월경 독맥(督脈)</a></li><li><a href="#quiz-sup_19" onclick="toggleTocDrawer(false)">2차 Q9 · 10주차 임신오조</a></li><li><a href="#quiz-sup_20" onclick="toggleTocDrawer(false)">2차 Q10 · 10주차 복부 아시혈 13개</a></li></ul></div>
+
 <div class="toc-group"><span class="toc-group-label">🃏 00. 상황→병증·혈자리 암기 플래시카드 (9~14주차)</span><ul class="toc-list"><li><a href="#fc-main-card" onclick="toggleTocDrawer(false)">🔥 임상상황→병명/변증·혈자리(경락·보사) 카드 175장 (카드/목록·답가리기)</a></li></ul></div><div class="toc-group"><span class="toc-group-label">👶 01. 9주차: 소아질환 (빨간색·출제예고 + 서포트 1차 10문항)</span><ul class="toc-list"><li><a href="#c1-ped-intro" onclick="toggleTocDrawer(false)">🔥 1-1. 소아 4대 증상·자락·감모·백일해(四縫)·유아·감병·적벽 ★★</a></li><li><a href="#c1-ped-neuro" onclick="toggleTocDrawer(false)">🔥 1-2. 경풍 ★★·야뇨 ★★·야제 ★★·해로·구루병·새가슴·아토피 금기</a></li></ul></div><div class="toc-group"><span class="toc-group-label">🩺 02. 10주차: 여성질환 (복부13혈·3신경 + 서포트 2차 10문항)</span><ul class="toc-list"><li><a href="#c2-gyn-key" onclick="toggleTocDrawer(false)">🔥 2-1. 복부 아시 13혈 ★★·3대 신경·무월경·경지·붕루(隱白/地機)</a></li><li><a href="#c2-gyn-tx" onclick="toggleTocDrawer(false)">🔥 2-2. 월경통(小腸正格) ★★·갱년기(交信) ★★·대하(帶脈)·불임·소양·난산</a></li></ul></div><div class="toc-group"><span class="toc-group-label">🧠 03. 11주차: 신경정신계 (출제예고 압축)</span><ul class="toc-list"><li><a href="#c3-psy-meds" onclick="toggleTocDrawer(false)">🔥 3-1. SSRI·도네페질·★★벤조디아제핀 부작용 6개+ 출제예고</a></li><li><a href="#c3-psy-acup" onclick="toggleTocDrawer(false)">🔥 3-2. 불면 보사·★★담탁두통·두풍·울증·화병·파킨슨</a></li></ul></div><div class="toc-group"><span class="toc-group-label">💧 04. 12주차: 비뇨생식·호흡기 (출제예고 압축)</span><ul class="toc-list"><li><a href="#c4-uro" onclick="toggleTocDrawer(false)">🔥 4-1. 52세 유뇨 케이스 ★★·관격(支溝)·림증·음위(透針)·목신·소갈</a></li><li><a href="#c4-resp" onclick="toggleTocDrawer(false)">🔥 4-2. 칠기/구기·해수·폐창(肺兪 ★★)·음부득어·조증·담음·한증·온병</a></li></ul></div><div class="toc-group"><span class="toc-group-label">🍽️ 05. 13주차: 소화기·내상 (출제예고 압축)</span><ul class="toc-list"><li><a href="#c5-gi-meds" onclick="toggleTocDrawer(false)">🔥 5-1. 위산 조절제(제산제·H₂RA·PPI·P-CAB) &amp; 위점막 보호제 ★★</a></li><li><a href="#c5-gi-acup" onclick="toggleTocDrawer(false)">🔥 5-2. 소화기 기본혈·애기·곽란(神闕)·급성설사·熱秘(열비) 보사 ★★</a></li></ul></div><div class="toc-group"><span class="toc-group-label">🧠 06. 14주차: 신경계 질환 (출제예고 압축)</span><ul class="toc-list"><li><a href="#c6-neuro-stroke" onclick="toggleTocDrawer(false)">🔥 6-1. 뇌졸중 분류 · 중풍예방/중장부 · 中風七處穴(중풍칠처혈) ★★★</a></li><li><a href="#c6-neuro-western" onclick="toggleTocDrawer(false)">🔥 6-2. 뇌졸중 위험인자 · MRI 시간별(DWI/FLAIR/T2) · Horner · 급성기 치료</a></li><li><a href="#c6-neuro-spine" onclick="toggleTocDrawer(false)">🔥 6-3. UMN vs LMN · 척수병증 3종 정밀비교 ★★★ · 척수공동증 · 척추손상</a></li></ul></div>
 <div class="toc-group">
-<span class="toc-group-label">🧪 탕별 변증 색인</span>
+<span class="toc-group-label">📋 변증→처방 · 🧪 탕별 색인</span>
 <ul class="toc-list">
 <li><a href="#card-rxindex">06-1. 처방별 변증 모아보기</a></li>
 </ul>
@@ -4081,27 +4087,25 @@ table.rx-index-tbl > tbody > tr > td:first-child { white-space: normal; }
 <section class="section-block" id="sec-rxindex">
 <div class="section-header" onclick="toggleSection(this)">
 <span class="sec-num">06</span>
-<h2>🧪 탕별 변증 색인 — 처방별로 쓰이는 변증 모아보기 (6개 처방)</h2>
+<h2>🧪 탕별 변증 색인 — 처방별로 쓰이는 변증 모아보기 (3개 처방)</h2>
 </div>
 <div class="section-body">
 <div class="card" id="card-rxindex">
-<div class="card-header"><span>06-1. 탕별 변증 색인</span><div class="tag-group"><span class="tag tag-rx">6개 처방</span></div></div>
+<div class="card-header"><span>06-1. 탕별 변증 색인</span><div class="tag-group"><span class="tag tag-rx">3개 처방</span></div></div>
 <div class="card-body">
-<p class="rx-note">겹치는 처방이 적은 과목이라 <strong>이 과목에 나온 처방 6개 전체</strong>를 처방별로 정리했습니다. 변증명을 누르면 해당 표·문항으로 이동합니다. (본문 표·기출 해설에서 자동 취합)</p>
+<p class="rx-note">겹치는 처방이 적은 과목이라 <strong>이 과목에 나온 처방 3개 전체</strong>를 처방별로 정리했습니다. 변증명을 누르면 해당 표·문항으로 이동합니다. (본문 표·기출 해설에서 자동 취합)</p>
 <div class="table-wrap"><table class="tbl rx-index-tbl">
 <thead><tr><th style="width:26%;">처방</th><th style="width:74%;">쓰이는 변증 (병증)</th></tr></thead>
 <tbody>
-<tr><td><span class="rx-pill">關元(관원)</span></td><td><ul class="bullet rx-ul"><li><a href="#c1-ped-neuro">夜尿症(야뇨증) 무조건출제</a> <span class="rx-dis">— 소아 신경·배뇨·근골격·피부</span></li><li><a href="#c2-gyn-key">무월경 (經閉(경폐)) 예시 문항</a> <span class="rx-dis">— 부인과 복부 아시혈 13개</span></li><li><a href="#c2-gyn-key">任脈(임맥) 5혈</a> <span class="rx-dis">— 부인과 복부 아시혈 13개</span></li><li><a href="#c2-gyn-key">예시 ② 血枯經閉(혈고경폐) 복부혈 무조건출제</a> <span class="rx-dis">— 부인과 복부 아시혈 13개</span></li><li><a href="#c2-gyn-tx">불임증 · 음부소양증</a> <span class="rx-dis">— 월경통(小腸正格(소장정격) )</span></li><li><a href="#c4-uro">陰痿(음위) 4대 출제 포인트 무조건출제</a> <span class="rx-dis">— 비뇨·생식기 출제예고</span></li><li><a href="#c4-uro">尿失禁(뇨불금) 무조건출제 / 下焦虛寒(하초허한)</a> <span class="rx-dis">— 비뇨·생식기 출제예고</span></li><li><a href="#c4-uro">疝證(산증) 寒疝(한산) / 實證(실증)</a> <span class="rx-dis">— 비뇨·생식기 출제예고</span></li><li><a href="#c4-uro">虛勞(허로) 무조건출제 / 기본치료혈</a> <span class="rx-dis">— 비뇨·생식기 출제예고</span></li><li><a href="#c4-resp">哮喘(효천) / 사암</a> <span class="rx-dis">— 호흡기·기병 빨간색 핵심</span></li><li class="rx-dis">… 외 2건</li></ul></td></tr>
-<tr><td><span class="rx-pill">口渴不欲飮(구갈불욕음)</span></td><td><ul class="bullet rx-ul"><li><a href="#c4-uro">癃閉(융폐) 수증가감 무조건출제 / 膀胱濕熱(방광습열)</a> <span class="rx-dis">— 비뇨·생식기 출제예고</span></li></ul></td></tr>
 <tr><td><span class="rx-pill">四物湯(사물탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c1-ped-neuro">아토피 피부염(奶癬(내선))</a> <span class="rx-dis">— 소아 신경·배뇨·근골격·피부</span></li></ul></td></tr>
 <tr><td><span class="rx-pill">消風散(소풍산)</span></td><td><ul class="bullet rx-ul"><li><a href="#c1-ped-neuro">아토피 피부염(奶癬(내선))</a> <span class="rx-dis">— 소아 신경·배뇨·근골격·피부</span></li></ul></td></tr>
 <tr><td><span class="rx-pill">溫膽湯(온담탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c1-ped-neuro">뇌성마비(五遲·五軟·五硬)</a> <span class="rx-dis">— 소아 신경·배뇨·근골격·피부</span></li></ul></td></tr>
-<tr><td><span class="rx-pill">煩渴多飮(번갈다음)</span></td><td><ul class="bullet rx-ul"><li><a href="#c4-uro">上消(상소 · 사암)</a> <span class="rx-dis">— 비뇨·생식기 출제예고</span></li></ul></td></tr>
 </tbody></table></div>
 </div>
 </div>
 </div>
 </section>
+
 
 </main>
 </div>
