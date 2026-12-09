@@ -864,6 +864,14 @@
     .subject-grid { grid-template-columns: 1fr; }
     .search-wrap { flex: 1 1 100%; }
   }
+/* print-v1 */
+@media print{
+header,.nav-link,.tools,.filter-btn,#btn-print{display:none!important}
+body{background:#fff!important;color:#000!important}
+.subject-card,.day-section{break-inside:avoid;page-break-inside:avoid}
+a{color:inherit!important;text-decoration:none!important}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 </style>
 </head>
 <body>
@@ -885,6 +893,7 @@
 <button class="tool-btn" id="btn-font-down" title="글자 작게" type="button">가-</button>
 <button class="tool-btn" id="btn-font-up" title="글자 크게" type="button">가+</button>
 <button class="tool-btn" id="btn-theme" title="다크모드 전환" type="button">다크모드</button>
+<button class="tool-btn" id="btn-print" title="인쇄 / PDF 저장" type="button" onclick="window.print()">🖨️ 인쇄/PDF</button>
 </div>
 </div>
 </header>

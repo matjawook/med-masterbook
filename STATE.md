@@ -23,6 +23,7 @@
 5. **경량 편집 파이프라인**: 대용량 base64 HTML은 반드시 `gemini_sync.py pack` → 경량 HTML 편집 → `gemini_sync.py unpack` → `verify.py` → `gemini_sync.py deploy` 순으로 반영.
 
 ## 3. 최근 변경 이력
+- `(이번 커밋)` — 포털 `index.html` 상단 도구줄에 `🖨️ 인쇄/PDF` 버튼과 인쇄용 CSS(`print-v1`) 추가 (과목 페이지는 기존 버튼 보유) (`19/19 [PASS]`)
 - `(이번 커밋)` — 세부목차 `🏆 서포트 기출 10선` 그룹 재삭제(산과·부인과): 자동배포(a9c01d3)가 구버전 파일로 되살린 것으로 추정 (`19/19 [PASS]`)
 - `(이번 커밋)` — 포털 `index.html` 정리: 카드의 `N문항` 표기 제거(피부·폐계·약침·비계·방사선), `정리·기출 완료`→`완료`(기출 전용 4과목만 `기출 완료` 유지) (`19/19 [PASS]`)
 - `(이번 커밋)` — 심계내과학: 요약본 PDF(9-14) 기반 추가 내용(부족분·말야마)을 브라우저 전용 오버레이로 표시하는 `pv-loader`(localStorage `kmed_private_sim_v1`) 삽입. 실제 내용은 로컬 `private/sim_additions.json`(`.gitignore`, 커밋 금지)에만 보관, 공개 사이트에는 데이터 없음 (`shared/REPORTS/TASK_20261209_PRIVATE_SIM.md`, `19/19 [PASS]`)
