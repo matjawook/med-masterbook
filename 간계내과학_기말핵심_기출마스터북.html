@@ -1265,6 +1265,96 @@ body { letter-spacing: 0.003em; word-break: keep-all; }
   margin-left: 6px;
 }
 
+
+/* === Quiz Star Bookmark & Review Mode === */
+.quiz-head-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+.quiz-star-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border, #d8cfc0);
+  background: var(--surface, #fff);
+  color: var(--muted, #6b6257);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1.4;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+.quiz-star-btn:hover {
+  border-color: #d97706;
+  color: #b45309;
+  background: #fffbeb;
+}
+.quiz-star-btn.is-starred {
+  border-color: #d97706;
+  background: #fef3c7;
+  color: #b45309;
+}
+.quiz-card.is-starred {
+  border-left: 4px solid #f59e0b !important;
+  box-shadow: 0 2px 10px rgba(245, 158, 11, 0.12);
+}
+.quiz-star-filter-btn {
+  border-color: #d97706 !important;
+  color: #b45309 !important;
+  background: #fffbeb !important;
+}
+.quiz-star-filter-btn.is-active {
+  background: #d97706 !important;
+  color: #ffffff !important;
+  border-color: #b45309 !important;
+}
+.quiz-star-banner {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 14px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #f59e0b;
+  background: #fffbeb;
+  color: #78350f;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.quiz-star-banner.is-visible {
+  display: flex;
+}
+.quiz-star-banner-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.quiz-star-banner-btn {
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid #d97706;
+  background: #ffffff;
+  color: #92400e;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.quiz-star-banner-btn:hover {
+  background: #fef3c7;
+}
+.quiz-star-hidden {
+  display: none !important;
+}
+
 </style>
 <style id="araseo-editorial-theme">
 /* === araseo.xyz Warm-Paper Neo-Editorial Swiss Terminal Override === */
@@ -5381,5 +5471,241 @@ body.sm-mode-text {
   }
 })();
 </script>
+
+<script id="quiz-star-review-script">
+(function() {
+  if (window.__quizStarInit) return;
+  window.__quizStarInit = true;
+
+  function getStarKey() {
+    try {
+      if (typeof STORE_KEY === 'string' && STORE_KEY) return STORE_KEY + '_quiz_stars_v1';
+    } catch (e) {}
+    return 'kmed_quiz_stars_v1_' + (location.pathname || 'default');
+  }
+
+  function loadStars() {
+    try {
+      var raw = localStorage.getItem(getStarKey());
+      var arr = raw ? JSON.parse(raw) : [];
+      return new Set(Array.isArray(arr) ? arr : []);
+    } catch (e) {
+      return new Set();
+    }
+  }
+
+  function saveStars(set) {
+    try {
+      localStorage.setItem(getStarKey(), JSON.stringify(Array.from(set)));
+    } catch (e) {}
+  }
+
+  function initQuizStars() {
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.quiz-card[data-qid]'));
+    if (!cards.length) return;
+
+    var stars = loadStars();
+    var starOnly = false;
+    var btnMap = new Map();
+
+    // 1. Inject per-question star buttons
+    cards.forEach(function(card) {
+      var qid = card.getAttribute('data-qid');
+      if (!qid) return;
+      var head = card.querySelector('.quiz-head');
+      if (!head || head.querySelector('.quiz-star-btn')) return;
+
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'quiz-star-btn';
+      btn.setAttribute('data-star-qid', qid);
+      btn.title = '모르는 문제 복습용 별표 표시';
+
+      function syncBtn() {
+        var on = stars.has(qid);
+        btn.classList.toggle('is-starred', on);
+        card.classList.toggle('is-starred', on);
+        btn.textContent = on ? '★ 별표' : '☆ 별표';
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+      syncBtn();
+
+      btn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        if (stars.has(qid)) {
+          stars.delete(qid);
+        } else {
+          stars.add(qid);
+        }
+        saveStars(stars);
+        syncBtn();
+        updateToolbarCount();
+        if (starOnly && stars.size === 0) {
+          applyStarFilter(false);
+        } else if (starOnly) {
+          updateBannerText();
+        }
+      });
+
+      var jump = head.querySelector('.exam-q-jump');
+      if (jump) {
+        var wrap = document.createElement('div');
+        wrap.className = 'quiz-head-right';
+        jump.parentNode.insertBefore(wrap, jump);
+        wrap.appendChild(jump);
+        wrap.appendChild(btn);
+      } else {
+        head.appendChild(btn);
+      }
+      btnMap.set(qid, syncBtn);
+    });
+
+    // 2. Inject toolbar filter button & review banner
+    var summaryBar = document.getElementById('quiz-summary-bar');
+    var toolbarBtns = summaryBar ? summaryBar.querySelector('.quiz-toolbar-btns') : null;
+    var filterBtn = null;
+    var banner = null;
+    var bannerText = null;
+
+    if (toolbarBtns && !toolbarBtns.querySelector('.quiz-star-filter-btn')) {
+      filterBtn = document.createElement('button');
+      filterBtn.type = 'button';
+      filterBtn.className = 'quiz-btn quiz-star-filter-btn';
+      toolbarBtns.appendChild(filterBtn);
+
+      banner = document.createElement('div');
+      banner.className = 'quiz-star-banner';
+      bannerText = document.createElement('span');
+      var actions = document.createElement('div');
+      actions.className = 'quiz-star-banner-actions';
+
+      var resetStarredBtn = document.createElement('button');
+      resetStarredBtn.type = 'button';
+      resetStarredBtn.className = 'quiz-star-banner-btn';
+      resetStarredBtn.textContent = '↺ 별표 문제만 다시 풀기';
+      resetStarredBtn.addEventListener('click', function() {
+        cards.forEach(function(card) {
+          if (stars.has(card.getAttribute('data-qid'))) {
+            var rb = card.querySelector('.btn-reset-one');
+            if (rb) rb.click();
+          }
+        });
+      });
+
+      var exitBtn = document.createElement('button');
+      exitBtn.type = 'button';
+      exitBtn.className = 'quiz-star-banner-btn';
+      exitBtn.textContent = '전체 문제 보기';
+      exitBtn.addEventListener('click', function() {
+        applyStarFilter(false);
+      });
+
+      var clearAllBtn = document.createElement('button');
+      clearAllBtn.type = 'button';
+      clearAllBtn.className = 'quiz-star-banner-btn';
+      clearAllBtn.textContent = '별표 전체 해제';
+      clearAllBtn.addEventListener('click', function() {
+        if (!stars.size) return;
+        if (!confirm('이 과목의 별표 ' + stars.size + '개를 모두 해제할까요?')) return;
+        stars.clear();
+        saveStars(stars);
+        btnMap.forEach(function(fn) { fn(); });
+        applyStarFilter(false);
+        updateToolbarCount();
+      });
+
+      actions.appendChild(resetStarredBtn);
+      actions.appendChild(exitBtn);
+      actions.appendChild(clearAllBtn);
+      banner.appendChild(bannerText);
+      banner.appendChild(actions);
+      summaryBar.parentNode.insertBefore(banner, summaryBar.nextSibling);
+
+      filterBtn.addEventListener('click', function() {
+        if (!starOnly && stars.size === 0) {
+          bannerText.textContent = '⭐ 아직 별표 친 문제가 없습니다. 각 문제 우측 상단 ☆ 별표 버튼으로 표시해 보세요!';
+          banner.classList.add('is-visible');
+          actions.style.display = 'none';
+          setTimeout(function() {
+            if (!starOnly) {
+              banner.classList.remove('is-visible');
+              actions.style.display = '';
+            }
+          }, 3000);
+          return;
+        }
+        actions.style.display = '';
+        applyStarFilter(!starOnly);
+      });
+    }
+
+    function updateToolbarCount() {
+      if (!filterBtn) return;
+      filterBtn.textContent = (starOnly ? '⭐ 별표 복습 중 (' : '⭐ 별표만 보기 (') + stars.size + ')';
+      filterBtn.classList.toggle('is-active', starOnly);
+    }
+
+    function updateBannerText() {
+      if (!bannerText) return;
+      bannerText.textContent = '⭐ 별표 복습 모드: 총 ' + stars.size + '문항 모아보기 중';
+    }
+
+    function applyStarFilter(enable) {
+      starOnly = !!enable;
+      updateToolbarCount();
+
+      var allSections = Array.prototype.slice.call(document.querySelectorAll('main section, .main-content section'));
+      var allContainerCards = Array.prototype.slice.call(document.querySelectorAll('main .card, .main-content .card'));
+
+      if (!starOnly) {
+        cards.forEach(function(c) { c.classList.remove('quiz-star-hidden'); });
+        allContainerCards.forEach(function(c) { c.classList.remove('quiz-star-hidden'); });
+        allSections.forEach(function(s) { s.classList.remove('quiz-star-hidden'); });
+        if (banner) banner.classList.remove('is-visible');
+        return;
+      }
+
+      // Hide non-starred quiz cards
+      cards.forEach(function(c) {
+        var on = stars.has(c.getAttribute('data-qid'));
+        c.classList.toggle('quiz-star-hidden', !on);
+      });
+
+      // Hide container .card elements that have no starred quiz card inside
+      allContainerCards.forEach(function(box) {
+        var hasStar = !!box.querySelector('.quiz-card.is-starred');
+        box.classList.toggle('quiz-star-hidden', !hasStar);
+        if (hasStar) box.classList.remove('collapsed');
+      });
+
+      // Hide sections that have no starred quiz card inside
+      allSections.forEach(function(sec) {
+        var hasStar = !!sec.querySelector('.quiz-card.is-starred');
+        sec.classList.toggle('quiz-star-hidden', !hasStar);
+        if (hasStar) sec.classList.remove('collapsed');
+      });
+
+      if (banner) {
+        updateBannerText();
+        banner.classList.add('is-visible');
+      }
+
+      var firstStar = document.querySelector('.quiz-card.is-starred');
+      if (firstStar) {
+        firstStar.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    updateToolbarCount();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initQuizStars);
+  } else {
+    initQuizStars();
+  }
+})();
+</script>
+
 </body>
 </html>

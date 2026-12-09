@@ -1266,6 +1266,96 @@ body { letter-spacing: 0.003em; word-break: keep-all; }
 .subj-answer-input::placeholder { color: var(--muted, #9a9286); opacity: 0.85; font-size: 0.86rem; }
 [data-theme="dark"] .subj-answer-input { background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.16); color: var(--ink, #ece7df); }
 
+
+/* === Quiz Star Bookmark & Review Mode === */
+.quiz-head-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+.quiz-star-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border, #d8cfc0);
+  background: var(--surface, #fff);
+  color: var(--muted, #6b6257);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1.4;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+.quiz-star-btn:hover {
+  border-color: #d97706;
+  color: #b45309;
+  background: #fffbeb;
+}
+.quiz-star-btn.is-starred {
+  border-color: #d97706;
+  background: #fef3c7;
+  color: #b45309;
+}
+.quiz-card.is-starred {
+  border-left: 4px solid #f59e0b !important;
+  box-shadow: 0 2px 10px rgba(245, 158, 11, 0.12);
+}
+.quiz-star-filter-btn {
+  border-color: #d97706 !important;
+  color: #b45309 !important;
+  background: #fffbeb !important;
+}
+.quiz-star-filter-btn.is-active {
+  background: #d97706 !important;
+  color: #ffffff !important;
+  border-color: #b45309 !important;
+}
+.quiz-star-banner {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 14px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #f59e0b;
+  background: #fffbeb;
+  color: #78350f;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.quiz-star-banner.is-visible {
+  display: flex;
+}
+.quiz-star-banner-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.quiz-star-banner-btn {
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid #d97706;
+  background: #ffffff;
+  color: #92400e;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.quiz-star-banner-btn:hover {
+  background: #fef3c7;
+}
+.quiz-star-hidden {
+  display: none !important;
+}
+
 </style>
 <style id="araseo-editorial-theme">
 /* === araseo.xyz Warm-Paper Neo-Editorial Swiss Terminal Override === */
@@ -2072,37 +2162,6 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 /* ui-v3 font-unify: 표 본문과 같은 크기로 통일 */
 ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height: 1.62; }
 .exam-box .table-wrap { margin-top: 6px; }
-
-/* ui-v4b nested-table: 4열 이상 표 안의 세부표는 항목명을 위에, 내용을 아래에 쌓아 좁은 칸 가독성 확보 */
-table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl,
-table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl > tbody,
-table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl tr { display: block !important; width: 100% !important; }
-table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl th.sub-k { display: block !important; width: 100% !important; min-width: 0 !important; max-width: none !important; border-right: none !important; border-bottom: 1px dashed var(--line) !important; background: none !important; color: var(--primary) !important; font-size: 0.76rem !important; padding: 0.28rem 0.6rem 0.1rem !important; }
-table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl td.sub-v { display: block !important; width: 100% !important; padding: 0.2rem 0.6rem 0.4rem !important; }
-@media (max-width: 640px) {
-  table.tbl:not(.tbl-flat) > thead > tr > th, table.tbl:not(.tbl-flat) > tbody > tr > td:not(.has-sub-tbl) { min-width: 4.6rem; }
-}
-
-/* ui-v5 rx-index: 탕별 변증 색인 */
-.rx-ul { margin: 0; padding-left: 1.05rem; font-size: 0.86rem; }
-.rx-ul li { margin: 0 0 0.22rem; line-height: 1.55; }
-.rx-ul a { font-weight: 700; color: inherit; text-decoration: none; border-bottom: 1px dotted currentColor; }
-.rx-dis { opacity: 0.72; font-size: 0.92em; }
-.rx-note { font-size: 0.84rem; opacity: 0.85; margin: 0 0 0.3rem; }
-table.rx-index-tbl > tbody > tr > td:first-child { white-space: normal; }
-
-/* ui-v5b rx-summary: 한방 변증→처방 한눈에 정리 */
-.rxs-btn { border: 1px solid var(--line-strong, #bbb); background: var(--panel, #f3f0ea); color: inherit; border-radius: 6px; padding: 0.22rem 0.6rem; font-size: 0.8rem; cursor: pointer; }
-.rxs-hide td.rxs-rx { filter: blur(6px); cursor: pointer; user-select: none; }
-.rxs-hide td.rxs-rx.rxs-on { filter: none; }
-table.rxs-tbl > tbody > tr > td { overflow-wrap: anywhere; }
-
-/* ui-v4 flat-table: 중첩 세부표 → 소제목 행 + 항목|내용 2열 */
-table.tbl-flat { table-layout: fixed; }
-table.tbl-flat > tbody > tr.grp > td { background: var(--panel) !important; color: var(--fg) !important; font-weight: 800 !important; padding: 0.4rem 0.68rem !important; border-bottom: 1px solid var(--line-strong) !important; border-top: 1px solid var(--line-strong) !important; }
-table.tbl-flat > tbody > tr > td.kc { font-weight: 700; background: color-mix(in srgb, var(--fg) 3.5%, transparent); }
-table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
-@media (max-width: 640px) { table.tbl-flat > tbody > tr > td { font-size: 0.82rem; } }
 </style>
 </head>
 <body>
@@ -2139,7 +2198,6 @@ table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
 <nav aria-label="빠른 이동 바" class="quick-nav-bar">
 <div class="quick-nav-inner">
 <a class="qnav-link qnav-ex" href="#quiz-summary-bar">🏆 기출 채점바</a><a class="qnav-link qnav-ex" href="#sec-g1">01. 9주차</a><a class="qnav-link qnav-ex" href="#sec-g2">02. 11주차</a><a class="qnav-link qnav-ex" href="#sec-g3">03. 12주차</a><a class="qnav-link qnav-ex" href="#sec-g4">04. 경계 (참고 문항)</a>
-<a class="qnav-link" href="#sec-rxindex">06. 탕별 변증 색인</a>
 </div>
 <div class="toc-drawer" id="tocDrawer">
 <div class="toc-group"><span class="toc-group-label">🧠 01. 1~4주차: 칠정(七情) · 思(사) 각론 · 七氣(칠기)·九氣(구기) · 담음·화</span><ul class="toc-list"><li><a href="#c1-qijung" onclick="toggleTocDrawer(false)">🔥 1-1. 칠정 총론 · 思傷脾(사상비) · 氣結生痰(기결생담)</a></li><li><a href="#c1-qigi-diff" onclick="toggleTocDrawer(false)">💊 1-2. 七氣(칠기)·九氣(구기) · 매핵기·경계·五志相勝(오지상승)</a></li></ul></div>
@@ -2153,12 +2211,6 @@ table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
 <div class="toc-group"><span class="toc-group-label">03. 12주차 (3문항)</span><ul class="toc-list"><li><a href="#subquiz-g3" onclick="toggleTocDrawer(false)">📝 12주차 기출 3문항</a></li></ul></div>
 <div class="toc-group"><span class="toc-group-label">04. 경계 (참고 문항) (21문항)</span><ul class="toc-list"><li><a href="#subquiz-g4" onclick="toggleTocDrawer(false)">📝 경계 (참고 문항) 기출 21문항</a></li></ul></div>
 <div class="toc-group"><span class="toc-group-label">05. 13주차 · 질적 평가 퀴즈 (3문항)</span><ul class="toc-list"><li><a href="#subquiz-g5" onclick="toggleTocDrawer(false)">📝 비계 질적 평가 퀴즈 3문항</a></li></ul></div>
-<div class="toc-group">
-<span class="toc-group-label">📋 변증→처방 · 🧪 탕별 색인</span>
-<ul class="toc-list">
-<li><a href="#card-rxindex">06-1. 처방별 변증 모아보기</a></li>
-</ul>
-</div>
 </div>
 </nav>
 <!-- Filter Mode Bar -->
@@ -3809,33 +3861,6 @@ table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
 </div></div>
 </div>
 </section>
-<section class="section-block" id="sec-rxindex">
-<div class="section-header" onclick="toggleSection(this)">
-<span class="sec-num">06</span>
-<h2>🧪 탕별 변증 색인 — 처방별로 쓰이는 변증 모아보기 (7개 처방)</h2>
-</div>
-<div class="section-body">
-<div class="card" id="card-rxindex">
-<div class="card-header"><span>06-1. 탕별 변증 색인</span><div class="tag-group"><span class="tag tag-rx">7개 처방</span></div></div>
-<div class="card-body">
-<p class="rx-note">겹치는 처방이 적은 과목이라 <strong>이 과목에 나온 처방 7개 전체</strong>를 처방별로 정리했습니다. 변증명을 누르면 해당 표·문항으로 이동합니다. (본문 표·기출 해설에서 자동 취합)</p>
-<div class="table-wrap"><table class="tbl rx-index-tbl">
-<thead><tr><th style="width:26%;">처방</th><th style="width:74%;">쓰이는 변증 (병증)</th></tr></thead>
-<tbody>
-<tr><td><span class="rx-pill">七氣湯(칠기탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c1-qigi-diff">七氣(칠기) vs 九氣(구기)</a></li></ul></td></tr>
-<tr><td><span class="rx-pill">分心氣飮(분심기음)</span></td><td><ul class="bullet rx-ul"><li><a href="#c1-qigi-diff">七氣(칠기) vs 九氣(구기)</a></li></ul></td></tr>
-<tr><td><span class="rx-pill">加味四七湯(가미사칠탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c1-qigi-diff">매핵기(梅核氣(매핵기)) &amp; 경계정충</a></li></ul></td></tr>
-<tr><td><span class="rx-pill">四七湯(사칠탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c1-qigi-diff">매핵기(梅核氣(매핵기)) &amp; 경계정충</a></li></ul></td></tr>
-<tr><td><span class="rx-pill">歸脾湯(귀비탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c1-qigi-diff">매핵기(梅核氣(매핵기)) &amp; 경계정충</a></li></ul></td></tr>
-<tr><td><span class="rx-pill">溫膽湯(온담탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c1-qigi-diff">매핵기(梅核氣(매핵기)) &amp; 경계정충</a></li></ul></td></tr>
-<tr><td><span class="rx-pill">肥人多是痰飲(비인다시담음)</span></td><td><ul class="bullet rx-ul"><li><a href="#c1-qijung">기울과 칠정의 기병</a> <span class="rx-dis">— 칠정(七情) 총론</span></li></ul></td></tr>
-</tbody></table></div>
-</div>
-</div>
-</div>
-</section>
-
-
 </main>
 </div>
 <script>
@@ -5000,6 +5025,242 @@ const FIG_DATA = {};
       saved = {};
       persist();
     };
+  }
+})();
+</script>
+
+
+<script id="quiz-star-review-script">
+(function() {
+  if (window.__quizStarInit) return;
+  window.__quizStarInit = true;
+
+  function getStarKey() {
+    try {
+      if (typeof STORE_KEY === 'string' && STORE_KEY) return STORE_KEY + '_quiz_stars_v1';
+    } catch (e) {}
+    return 'kmed_quiz_stars_v1_' + (location.pathname || 'default');
+  }
+
+  function loadStars() {
+    try {
+      var raw = localStorage.getItem(getStarKey());
+      var arr = raw ? JSON.parse(raw) : [];
+      return new Set(Array.isArray(arr) ? arr : []);
+    } catch (e) {
+      return new Set();
+    }
+  }
+
+  function saveStars(set) {
+    try {
+      localStorage.setItem(getStarKey(), JSON.stringify(Array.from(set)));
+    } catch (e) {}
+  }
+
+  function initQuizStars() {
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.quiz-card[data-qid]'));
+    if (!cards.length) return;
+
+    var stars = loadStars();
+    var starOnly = false;
+    var btnMap = new Map();
+
+    // 1. Inject per-question star buttons
+    cards.forEach(function(card) {
+      var qid = card.getAttribute('data-qid');
+      if (!qid) return;
+      var head = card.querySelector('.quiz-head');
+      if (!head || head.querySelector('.quiz-star-btn')) return;
+
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'quiz-star-btn';
+      btn.setAttribute('data-star-qid', qid);
+      btn.title = '모르는 문제 복습용 별표 표시';
+
+      function syncBtn() {
+        var on = stars.has(qid);
+        btn.classList.toggle('is-starred', on);
+        card.classList.toggle('is-starred', on);
+        btn.textContent = on ? '★ 별표' : '☆ 별표';
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+      syncBtn();
+
+      btn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        if (stars.has(qid)) {
+          stars.delete(qid);
+        } else {
+          stars.add(qid);
+        }
+        saveStars(stars);
+        syncBtn();
+        updateToolbarCount();
+        if (starOnly && stars.size === 0) {
+          applyStarFilter(false);
+        } else if (starOnly) {
+          updateBannerText();
+        }
+      });
+
+      var jump = head.querySelector('.exam-q-jump');
+      if (jump) {
+        var wrap = document.createElement('div');
+        wrap.className = 'quiz-head-right';
+        jump.parentNode.insertBefore(wrap, jump);
+        wrap.appendChild(jump);
+        wrap.appendChild(btn);
+      } else {
+        head.appendChild(btn);
+      }
+      btnMap.set(qid, syncBtn);
+    });
+
+    // 2. Inject toolbar filter button & review banner
+    var summaryBar = document.getElementById('quiz-summary-bar');
+    var toolbarBtns = summaryBar ? summaryBar.querySelector('.quiz-toolbar-btns') : null;
+    var filterBtn = null;
+    var banner = null;
+    var bannerText = null;
+
+    if (toolbarBtns && !toolbarBtns.querySelector('.quiz-star-filter-btn')) {
+      filterBtn = document.createElement('button');
+      filterBtn.type = 'button';
+      filterBtn.className = 'quiz-btn quiz-star-filter-btn';
+      toolbarBtns.appendChild(filterBtn);
+
+      banner = document.createElement('div');
+      banner.className = 'quiz-star-banner';
+      bannerText = document.createElement('span');
+      var actions = document.createElement('div');
+      actions.className = 'quiz-star-banner-actions';
+
+      var resetStarredBtn = document.createElement('button');
+      resetStarredBtn.type = 'button';
+      resetStarredBtn.className = 'quiz-star-banner-btn';
+      resetStarredBtn.textContent = '↺ 별표 문제만 다시 풀기';
+      resetStarredBtn.addEventListener('click', function() {
+        cards.forEach(function(card) {
+          if (stars.has(card.getAttribute('data-qid'))) {
+            var rb = card.querySelector('.btn-reset-one');
+            if (rb) rb.click();
+          }
+        });
+      });
+
+      var exitBtn = document.createElement('button');
+      exitBtn.type = 'button';
+      exitBtn.className = 'quiz-star-banner-btn';
+      exitBtn.textContent = '전체 문제 보기';
+      exitBtn.addEventListener('click', function() {
+        applyStarFilter(false);
+      });
+
+      var clearAllBtn = document.createElement('button');
+      clearAllBtn.type = 'button';
+      clearAllBtn.className = 'quiz-star-banner-btn';
+      clearAllBtn.textContent = '별표 전체 해제';
+      clearAllBtn.addEventListener('click', function() {
+        if (!stars.size) return;
+        if (!confirm('이 과목의 별표 ' + stars.size + '개를 모두 해제할까요?')) return;
+        stars.clear();
+        saveStars(stars);
+        btnMap.forEach(function(fn) { fn(); });
+        applyStarFilter(false);
+        updateToolbarCount();
+      });
+
+      actions.appendChild(resetStarredBtn);
+      actions.appendChild(exitBtn);
+      actions.appendChild(clearAllBtn);
+      banner.appendChild(bannerText);
+      banner.appendChild(actions);
+      summaryBar.parentNode.insertBefore(banner, summaryBar.nextSibling);
+
+      filterBtn.addEventListener('click', function() {
+        if (!starOnly && stars.size === 0) {
+          bannerText.textContent = '⭐ 아직 별표 친 문제가 없습니다. 각 문제 우측 상단 ☆ 별표 버튼으로 표시해 보세요!';
+          banner.classList.add('is-visible');
+          actions.style.display = 'none';
+          setTimeout(function() {
+            if (!starOnly) {
+              banner.classList.remove('is-visible');
+              actions.style.display = '';
+            }
+          }, 3000);
+          return;
+        }
+        actions.style.display = '';
+        applyStarFilter(!starOnly);
+      });
+    }
+
+    function updateToolbarCount() {
+      if (!filterBtn) return;
+      filterBtn.textContent = (starOnly ? '⭐ 별표 복습 중 (' : '⭐ 별표만 보기 (') + stars.size + ')';
+      filterBtn.classList.toggle('is-active', starOnly);
+    }
+
+    function updateBannerText() {
+      if (!bannerText) return;
+      bannerText.textContent = '⭐ 별표 복습 모드: 총 ' + stars.size + '문항 모아보기 중';
+    }
+
+    function applyStarFilter(enable) {
+      starOnly = !!enable;
+      updateToolbarCount();
+
+      var allSections = Array.prototype.slice.call(document.querySelectorAll('main section, .main-content section'));
+      var allContainerCards = Array.prototype.slice.call(document.querySelectorAll('main .card, .main-content .card'));
+
+      if (!starOnly) {
+        cards.forEach(function(c) { c.classList.remove('quiz-star-hidden'); });
+        allContainerCards.forEach(function(c) { c.classList.remove('quiz-star-hidden'); });
+        allSections.forEach(function(s) { s.classList.remove('quiz-star-hidden'); });
+        if (banner) banner.classList.remove('is-visible');
+        return;
+      }
+
+      // Hide non-starred quiz cards
+      cards.forEach(function(c) {
+        var on = stars.has(c.getAttribute('data-qid'));
+        c.classList.toggle('quiz-star-hidden', !on);
+      });
+
+      // Hide container .card elements that have no starred quiz card inside
+      allContainerCards.forEach(function(box) {
+        var hasStar = !!box.querySelector('.quiz-card.is-starred');
+        box.classList.toggle('quiz-star-hidden', !hasStar);
+        if (hasStar) box.classList.remove('collapsed');
+      });
+
+      // Hide sections that have no starred quiz card inside
+      allSections.forEach(function(sec) {
+        var hasStar = !!sec.querySelector('.quiz-card.is-starred');
+        sec.classList.toggle('quiz-star-hidden', !hasStar);
+        if (hasStar) sec.classList.remove('collapsed');
+      });
+
+      if (banner) {
+        updateBannerText();
+        banner.classList.add('is-visible');
+      }
+
+      var firstStar = document.querySelector('.quiz-card.is-starred');
+      if (firstStar) {
+        firstStar.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    updateToolbarCount();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initQuizStars);
+  } else {
+    initQuizStars();
   }
 })();
 </script>

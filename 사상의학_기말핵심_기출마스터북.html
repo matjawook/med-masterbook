@@ -1244,6 +1244,96 @@ body.hdr-collapsed #hdr-collapse-fab {
 /* readability-tuning */
 .quiz-stem, .quiz-opt, .quiz-feedback { line-height: 1.72; letter-spacing: 0.004em; word-break: keep-all; }
 body { letter-spacing: 0.003em; word-break: keep-all; }
+
+/* === Quiz Star Bookmark & Review Mode === */
+.quiz-head-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+.quiz-star-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border, #d8cfc0);
+  background: var(--surface, #fff);
+  color: var(--muted, #6b6257);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1.4;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+.quiz-star-btn:hover {
+  border-color: #d97706;
+  color: #b45309;
+  background: #fffbeb;
+}
+.quiz-star-btn.is-starred {
+  border-color: #d97706;
+  background: #fef3c7;
+  color: #b45309;
+}
+.quiz-card.is-starred {
+  border-left: 4px solid #f59e0b !important;
+  box-shadow: 0 2px 10px rgba(245, 158, 11, 0.12);
+}
+.quiz-star-filter-btn {
+  border-color: #d97706 !important;
+  color: #b45309 !important;
+  background: #fffbeb !important;
+}
+.quiz-star-filter-btn.is-active {
+  background: #d97706 !important;
+  color: #ffffff !important;
+  border-color: #b45309 !important;
+}
+.quiz-star-banner {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 14px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #f59e0b;
+  background: #fffbeb;
+  color: #78350f;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.quiz-star-banner.is-visible {
+  display: flex;
+}
+.quiz-star-banner-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.quiz-star-banner-btn {
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid #d97706;
+  background: #ffffff;
+  color: #92400e;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.quiz-star-banner-btn:hover {
+  background: #fef3c7;
+}
+.quiz-star-hidden {
+  display: none !important;
+}
+
 </style>
 <style id="araseo-editorial-theme">
 /* === araseo.xyz Warm-Paper Neo-Editorial Swiss Terminal Override === */
@@ -2187,37 +2277,6 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
   }
 }
 /* === END MOBILE TOC + CLEAN QUIZ-JUMP POLISH === */
-
-/* ui-v4 flat-table: 중첩 세부표 → 소제목 행 + 항목|내용 2열 */
-table.tbl-flat { table-layout: fixed; }
-table.tbl-flat > tbody > tr.grp > td { background: var(--panel) !important; color: var(--fg) !important; font-weight: 800 !important; padding: 0.4rem 0.68rem !important; border-bottom: 1px solid var(--line-strong) !important; border-top: 1px solid var(--line-strong) !important; }
-table.tbl-flat > tbody > tr > td.kc { font-weight: 700; background: color-mix(in srgb, var(--fg) 3.5%, transparent); }
-table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
-@media (max-width: 640px) { table.tbl-flat > tbody > tr > td { font-size: 0.82rem; } }
-
-/* ui-v4b nested-table: 4열 이상 표 안의 세부표는 항목명을 위에, 내용을 아래에 쌓아 좁은 칸 가독성 확보 */
-table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl,
-table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl > tbody,
-table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl tr { display: block !important; width: 100% !important; }
-table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl th.sub-k { display: block !important; width: 100% !important; min-width: 0 !important; max-width: none !important; border-right: none !important; border-bottom: 1px dashed var(--line) !important; background: none !important; color: var(--primary) !important; font-size: 0.76rem !important; padding: 0.28rem 0.6rem 0.1rem !important; }
-table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl td.sub-v { display: block !important; width: 100% !important; padding: 0.2rem 0.6rem 0.4rem !important; }
-@media (max-width: 640px) {
-  table.tbl:not(.tbl-flat) > thead > tr > th, table.tbl:not(.tbl-flat) > tbody > tr > td:not(.has-sub-tbl) { min-width: 4.6rem; }
-}
-
-/* ui-v5 rx-index: 탕별 변증 색인 */
-.rx-ul { margin: 0; padding-left: 1.05rem; font-size: 0.86rem; }
-.rx-ul li { margin: 0 0 0.22rem; line-height: 1.55; }
-.rx-ul a { font-weight: 700; color: inherit; text-decoration: none; border-bottom: 1px dotted currentColor; }
-.rx-dis { opacity: 0.72; font-size: 0.92em; }
-.rx-note { font-size: 0.84rem; opacity: 0.85; margin: 0 0 0.3rem; }
-table.rx-index-tbl > tbody > tr > td:first-child { white-space: normal; }
-
-/* ui-v5b rx-summary: 한방 변증→처방 한눈에 정리 */
-.rxs-btn { border: 1px solid var(--line-strong, #bbb); background: var(--panel, #f3f0ea); color: inherit; border-radius: 6px; padding: 0.22rem 0.6rem; font-size: 0.8rem; cursor: pointer; }
-.rxs-hide td.rxs-rx { filter: blur(6px); cursor: pointer; user-select: none; }
-.rxs-hide td.rxs-rx.rxs-on { filter: none; }
-table.rxs-tbl > tbody > tr > td { overflow-wrap: anywhere; }
 </style>
 </head>
 <body spellcheck="false">
@@ -2254,18 +2313,9 @@ table.rxs-tbl > tbody > tr > td { overflow-wrap: anywhere; }
 <nav aria-label="빠른 이동 바" class="quick-nav-bar">
 <div class="quick-nav-inner">
 <a class="qnav-link qnav-ex" href="#quiz-summary-bar">🏆 확인문제 채점바</a><a class="qnav-link qnav-ex" href="#sec-s1">01. 9주 소양 리열</a><a class="qnav-link qnav-ex" href="#sec-s2">02. 10주 소양 범론·17방</a><a class="qnav-link qnav-ex" href="#sec-s3">03. 10주 태음 표한</a><a class="qnav-link qnav-ex" href="#sec-s4">04. 11주 태음 리열·24방</a><a class="qnav-link qnav-ex" href="#sec-s5">05. 13주 CPG·관리</a><a class="qnav-link qnav-ex" href="#sec-s6">06. TBL 증례 치트시트</a>
-<a class="qnav-link" href="#sec-rxsummary">07. 변증→처방 정리</a>
-<a class="qnav-link" href="#sec-rxindex">08. 탕별 변증 색인</a>
 </div>
 <div class="toc-drawer" id="tocDrawer">
 <div class="toc-group"><span class="toc-group-label">🔥 01. 9주차: 소양인 표병 복습 &amp; 제10장 위수열리열병론</span><ul class="toc-list"><li><a href="#s1-pyobyung" onclick="toggleTocDrawer(false)">1-1. 소양인 장부생리 · 비수한표한병(결흉·망음 2분류)</a></li><li><a href="#s1-riyul" onclick="toggleTocDrawer(false)">🔥 1-2. 흉격열 · 양궐 · 대변 4후 ★★ · 소갈(상/중/하) · 음허오열</a></li></ul></div><div class="toc-group"><span class="toc-group-label">🧭 02. 10주차 전반: 제11장 소양인 범론 &amp; 신정 17방</span><ul class="toc-list"><li><a href="#s2-beomron" onclick="toggleTocDrawer(false)">2-1. 표리경중 순서 · 조양 vs 복약 · 부종 100일 · 노학 · 전후풍</a></li><li><a href="#s2-shinjung17" onclick="toggleTocDrawer(false)">🔥 2-2. 소양인 신정 17방 · 형방지황탕 ★★★★★ 6대가감 · 수치 금기</a></li></ul></div><div class="toc-group"><span class="toc-group-label">💦 03. 10주차 후반: 제12장 태음인 위완수한표한병론</span><ul class="toc-list"><li><a href="#s3-physio" onclick="toggleTocDrawer(false)">3-1. 사단론(2-12) · 태음인 간대폐소(호산지기) · 표병 병리</a></li><li><a href="#s3-pyobyeong" onclick="toggleTocDrawer(false)">🔥 3-2. 배추표병 · 한궐(장감병) · 쾌한/한출 6단계 ★★ · 결해 · 치험례</a></li></ul></div><div class="toc-group"><span class="toc-group-label">🌿 04. 11주차: 제13장 태음인 간수열리열병론 &amp; 신정 24방</span><ul class="toc-list"><li><a href="#s4-riyul" onclick="toggleTocDrawer(false)">🔥 4-1. 양독 · 열성온병(안병) · 조열(청폐사간탕) · 음혈모갈(두재)</a></li><li><a href="#s4-japbyeong" onclick="toggleTocDrawer(false)">4-2. 잡병 · 부종 전조4(건율제조·갈근부평) · 몽설 · 졸중풍 · 신정24방</a></li></ul></div><div class="toc-group"><span class="toc-group-label">🏥 05. 13주차: 사상의학 임상진료 총론(CPG) &amp; 예방·관리</span><ul class="toc-list"><li><a href="#s5-cpg" onclick="toggleTocDrawer(false)">🔥 5-1. 진료 알고리즘 · 소증 우선순위 · 4체질 소증 및 표리병 처방</a></li><li><a href="#s5-care" onclick="toggleTocDrawer(false)">5-2. 성정·운동요법(질환 가이드라인 우선) · 체질별 적합 식품 시험 포인트</a></li></ul></div><div class="toc-group"><span class="toc-group-label">🎯 06. 실전 TBL 증례 총정리 (환자 상태 → 병증 → 처방)</span><ul class="toc-list"><li><a href="#s6-cases" onclick="toggleTocDrawer(false)">🔥 6-1. TBL #1~#4 전체 18개 임상 증례 3초 판별 매칭표</a></li></ul></div>
-<div class="toc-group">
-<span class="toc-group-label">📋 변증→처방 · 🧪 탕별 색인</span>
-<ul class="toc-list">
-<li><a href="#card-rxsummary">07-1. 변증→처방 한눈에 정리</a></li>
-<li><a href="#card-rxindex">08-1. 처방별 변증 모아보기</a></li>
-</ul>
-</div>
 </div>
 </nav>
 <!-- Filter Mode Bar -->
@@ -2309,26 +2359,11 @@ table.rxs-tbl > tbody > tr > td { overflow-wrap: anywhere; }
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;">
 <div class="note-box">
 <strong>⚙️ 소양인 장부생리 · 보명지주(保命之主) &amp; 표병(表病) 기전</strong>
-<div class="table-wrap" style="margin-top:6px;"><table class="tbl tbl-flat"><thead><tr><th style="width:30%;">구분 · 항목</th><th style="width:70%;">핵심 내용 · 감별 · 처치</th></tr></thead><tbody>
-<tr><td><strong>비대신소(脾大腎小)</strong></td><td>수곡 열기는 강하게 대사되고 한기는 약함 → 보명지주 <span class="red">음청지기(陰淸之氣)</span>가 과다 열기 억제. 신기 정상 → 대장 <span class="red">청양(淸陽)</span> 상승(방향이 올라가서 양(陽)이지 실제로는 식히는 맑은 기운!) → 위국 서늘함 유지 + 배표(背表) 음기 하강.</td></tr>
-<tr><td><strong>표병(表病) 병리</strong></td><td>♥ <span class="red">신국음기(腎局陰氣)</span>가 열사(熱邪)에 빠지고 <span class="red">비국음기(脾局陰氣)</span>가 열사에 막혀 신국(腎局)에 못 닿고 <span class="red">여간(膂間)</span>에 응취 → 치법 <span class="red">♥ 청리열 강표음(淸裏熱 降表陰)</span> <em>(청담조담 평균화해=장중경 오답!)</em>.</td></tr>
-<tr class="grp"><td colspan="2"><strong>땀 · 섭생</strong></td></tr>
-<tr><td colspan="2">병 풀리는 땀 부위 <span class="red">♥ 수족장심한(手足掌心汗)</span> <em>(인중한(人中汗)=소음인 오답!)</em></td></tr>
-<tr><td colspan="2">경계 섭생 <span class="red">♥ 애심(哀心)·노심(怒心)</span>(애정·노성).</td></tr>
-</tbody></table></div>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:21%;">구분 · 항목</th><th style="width:79%;">핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>비대신소(脾大腎小)</strong></td><td>수곡 열기는 강하게 대사되고 한기는 약함 → 보명지주 <span class="red">음청지기(陰淸之氣)</span>가 과다 열기 억제. 신기 정상 → 대장 <span class="red">청양(淸陽)</span> 상승(방향이 올라가서 양(陽)이지 실제로는 식히는 맑은 기운!) → 위국 서늘함 유지 + 배표(背表) 음기 하강.</td></tr><tr><td><strong>표병(表病) 병리</strong></td><td>♥ <span class="red">신국음기(腎局陰氣)</span>가 열사(熱邪)에 빠지고 <span class="red">비국음기(脾局陰氣)</span>가 열사에 막혀 신국(腎局)에 못 닿고 <span class="red">여간(膂間)</span>에 응취 → 치법 <span class="red">♥ 청리열 강표음(淸裏熱 降表陰)</span> <em>(청담조담 평균화해=장중경 오답!)</em>.</td></tr><tr><td><strong>땀 · 섭생</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">병 풀리는 땀 부위 <span class="red">♥ 수족장심한(手足掌心汗)</span> <em>(인중한(人中汗)=소음인 오답!)</em></td></tr><tr><td class="sub-v">경계 섭생 <span class="red">♥ 애심(哀心)·노심(怒心)</span>(애정·노성).</td></tr></tbody></table></td></tr></tbody></table></div>
 </div>
 <div class="exam-box">
 <strong>🚨 표병 단계별 변증·치방 매칭 (7주 TBL 필수 암기!)</strong>
-<div class="table-wrap" style="margin-top:6px;"><table class="tbl tbl-flat"><thead><tr><th style="width:30%;">구분 · 항목</th><th style="width:70%;">핵심 내용 · 감별 · 처치</th></tr></thead><tbody>
-<tr><td><strong>초기 소양상풍병(少陽傷風病) · 두통</strong></td><td>♥ 외승(外勝)하나 내수(內守)하지 않는 체질 · 비만/리열 없으면 <span class="rx-pill">♥ 형방패독산(荊防敗毒散)</span> = 삼신산불사약(三神山不死藥).</td></tr>
-<tr class="grp"><td colspan="2"><strong>결흉병(結胸病)</strong></td></tr>
-<tr><td colspan="2">표음 정체가 흉부까지 파급(♥ 담결림·명치 그득·알레르기 비염 동반 가능). 물·약을 토하면(수입즉토(水入卽吐)) <span class="red">선 감수(甘遂) → ♥ 후 형방도적산(荊防導赤散)</span> <em>(감수 용량: 보통 3분(分)·심하면 5분(分), ♥ 1~2전(錢) 오답!)</em></td></tr>
-<tr><td colspan="2">조갈섬어(燥渴譫語) 동반 시 <span class="red">선 감수 → ♥ 후 지황백호탕(地黃白虎湯)</span></td></tr>
-<tr><td colspan="2">못 토할 정도 아니면 감수 생략하고 <span class="rx-pill">♥ 형방도적산(가 복령·택사)</span>.</td></tr>
-<tr class="grp"><td colspan="2"><strong>망음병(亡陰病) [내탄외빙(內炭外氷)]</strong></td></tr>
-<tr><td class="kc"><strong>신열두통설사(身熱頭痛泄瀉)</strong>(열기 위주)</td><td><span class="rx-pill">♥ 형방사백산(荊防瀉白散)</span> · <span class="rx-pill">♥ 저령차전자탕(豬苓車前子湯)</span> (+석고)</td></tr>
-<tr><td class="kc"><strong>신한복통설사(身寒腹痛泄瀉)</strong></td><td><em>(♥ 성한 양(陽)에 의해 음(陰)이 밀려 도망쳐 대장이 음한(陰寒)을 싫어해 설사 — 음양 반대 오답 주의!)</em> · <span class="rx-pill">♥ 활석고삼탕(滑石苦蔘湯)</span> · <span class="rx-pill">♥ 형방지황탕(荊防地黃湯)</span> (+♥ 열기 다소에 따라 석고(石膏) 1돈~1냥 가감, 황련·고삼)</td></tr>
-</tbody></table></div>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:21%;">구분 · 항목</th><th style="width:79%;">핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>초기 소양상풍병(少陽傷風病) · 두통</strong></td><td>♥ 외승(外勝)하나 내수(內守)하지 않는 체질 · 비만/리열 없으면 <span class="rx-pill">♥ 형방패독산(荊防敗毒散)</span> = 삼신산불사약(三神山不死藥).</td></tr><tr><td><strong>결흉병(結胸病)</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">표음 정체가 흉부까지 파급(♥ 담결림·명치 그득·알레르기 비염 동반 가능). 물·약을 토하면(수입즉토(水入卽吐)) <span class="red">선 감수(甘遂) → ♥ 후 형방도적산(荊防導赤散)</span> <em>(감수 용량: 보통 3분(分)·심하면 5분(分), ♥ 1~2전(錢) 오답!)</em></td></tr><tr><td class="sub-v">조갈섬어(燥渴譫語) 동반 시 <span class="red">선 감수 → ♥ 후 지황백호탕(地黃白虎湯)</span></td></tr><tr><td class="sub-v">못 토할 정도 아니면 감수 생략하고 <span class="rx-pill">♥ 형방도적산(가 복령·택사)</span>.</td></tr></tbody></table></td></tr><tr><td><strong>망음병(亡陰病) [내탄외빙(內炭外氷)]</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k"><strong>신열두통설사(身熱頭痛泄瀉)</strong>(열기 위주)</th><td class="sub-v"><span class="rx-pill">♥ 형방사백산(荊防瀉白散)</span> · <span class="rx-pill">♥ 저령차전자탕(豬苓車前子湯)</span> (+석고)</td></tr><tr><th class="sub-k"><strong>신한복통설사(身寒腹痛泄瀉)</strong></th><td class="sub-v"><em>(♥ 성한 양(陽)에 의해 음(陰)이 밀려 도망쳐 대장이 음한(陰寒)을 싫어해 설사 — 음양 반대 오답 주의!)</em> · <span class="rx-pill">♥ 활석고삼탕(滑石苦蔘湯)</span> · <span class="rx-pill">♥ 형방지황탕(荊防地黃湯)</span> (+♥ 열기 다소에 따라 석고(石膏) 1돈~1냥 가감, 황련·고삼)</td></tr></tbody></table></td></tr></tbody></table></div>
 </div>
 </div>
 <div style="margin-top:10px;">
@@ -2772,15 +2807,7 @@ table.rxs-tbl > tbody > tr > td { overflow-wrap: anywhere; }
 </div>
 <div class="note-box">
 <strong>💊 각론 핵심 치방 · 고창(鼓脹) vs 장결(藏結)</strong>
-<div class="table-wrap" style="margin-top:6px;"><table class="tbl tbl-flat"><thead><tr><th style="width:30%;">구분 · 항목</th><th style="width:70%;">핵심 내용 · 감별 · 처치</th></tr></thead><tbody>
-<tr><td><strong>부종(浮腫) ★11-7</strong></td><td>초발 <span class="rx-pill">목통대안탕(木通大安湯)</span> 또는 <span class="rx-pill">♥ 형방지황탕 가 목통</span> → 해후 <span class="red">100일 내 형방지황탕 가 목통(2~3돈) 매일 1~2첩 + ♥ 인기소식(忍飢小食) + ♥ 소변청(적삽 대외)</span>.</td></tr>
-<tr><td><strong>고창 vs 장결 ★11-8</strong></td><td>소음인 장결(표양온기 기절이나 <span class="red">리음온기 완장</span>) vs 소양인 고창(리양청기 기절이나 <span class="red">♥ 표음청기 완장</span>) → 수개월~1년 버티다 사망.</td></tr>
-<tr><td><strong>상한천촉</strong></td><td>선 영사(靈砂) → 후 형방도적산(과루·형방). <strong>이질</strong>: <span class="rx-pill">황련청장탕(黃連淸腸湯)</span>.</td></tr>
-<tr class="grp"><td colspan="2"><strong>노학(勞瘧, 이틀 간격 발작)</strong></td></tr>
-<tr><td colspan="2"><span class="red">♥ 불발일 독활지황탕(40첩)</span></td></tr>
-<tr><td colspan="2"><span class="red">♥ 발일 오한 전 형방패독산(20첩)</span> <em>(창(瘡) 유무 기준 아님!)</em>.</td></tr>
-<tr><td><strong>전후풍(纏喉風)·순종(脣瘇)</strong></td><td>경증 <span class="rx-pill">양격산화탕</span>·<span class="rx-pill">♥ 양독백호탕</span> (중증 수은/경분 현대 미사용). <strong>소아 감증(多食肌瘦)</strong>: <span class="rx-pill">노회비아환</span>·<span class="rx-pill">인동등지골피탕</span>.</td></tr>
-</tbody></table></div>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:21%;">구분 · 항목</th><th style="width:79%;">핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>부종(浮腫) ★11-7</strong></td><td>초발 <span class="rx-pill">목통대안탕(木通大安湯)</span> 또는 <span class="rx-pill">♥ 형방지황탕 가 목통</span> → 해후 <span class="red">100일 내 형방지황탕 가 목통(2~3돈) 매일 1~2첩 + ♥ 인기소식(忍飢小食) + ♥ 소변청(적삽 대외)</span>.</td></tr><tr><td><strong>고창 vs 장결 ★11-8</strong></td><td>소음인 장결(표양온기 기절이나 <span class="red">리음온기 완장</span>) vs 소양인 고창(리양청기 기절이나 <span class="red">♥ 표음청기 완장</span>) → 수개월~1년 버티다 사망.</td></tr><tr><td><strong>상한천촉</strong></td><td>선 영사(靈砂) → 후 형방도적산(과루·형방). <strong>이질</strong>: <span class="rx-pill">황련청장탕(黃連淸腸湯)</span>.</td></tr><tr><td><strong>노학(勞瘧, 이틀 간격 발작)</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v"><span class="red">♥ 불발일 독활지황탕(40첩)</span></td></tr><tr><td class="sub-v"><span class="red">♥ 발일 오한 전 형방패독산(20첩)</span> <em>(창(瘡) 유무 기준 아님!)</em>.</td></tr></tbody></table></td></tr><tr><td><strong>전후풍(纏喉風)·순종(脣瘇)</strong></td><td>경증 <span class="rx-pill">양격산화탕</span>·<span class="rx-pill">♥ 양독백호탕</span> (중증 수은/경분 현대 미사용). <strong>소아 감증(多食肌瘦)</strong>: <span class="rx-pill">노회비아환</span>·<span class="rx-pill">인동등지골피탕</span>.</td></tr></tbody></table></div>
 </div>
 </div>
 </div>
@@ -3056,13 +3083,7 @@ table.rxs-tbl > tbody > tr > td { overflow-wrap: anywhere; }
 </div>
 <div class="note-box">
 <strong>🔎 결해(結咳) ★12-11 &amp; 온역과 소병(素病) ★12-12</strong>
-<div class="table-wrap"><table class="tbl tbl-flat"><thead><tr><th style="width:30%;">용어 · 관계</th><th style="width:70%;">소음인 vs 태음인 · 온역 기준</th></tr></thead><tbody>
-<tr><td><strong>결해</strong></td><td>힘써 기침하나 가래가 나올 듯 안 나오는 증상<br/><strong>소음인 결해</strong> = <span class="red">흉결해(胸結咳)</span> (흉·비국)<br/><strong>태음인 결해</strong> = <span class="red">함결해(頷結咳)</span> (함·폐국)</td></tr>
-<tr class="grp"><td colspan="2"><strong>온역과 소병의 관계 ★12-12</strong></td></tr>
-<tr><td class="kc">소병 한(寒)</td><td>온병 시 한증</td></tr>
-<tr><td class="kc">소병 열(熱)</td><td>열증<br/>소병 경(輕) → 온병 시 <span class="red">중증(重證)</span></td></tr>
-<tr><td class="kc">소병 중(重)</td><td><span class="red">험증(險證)</span></td></tr>
-</tbody></table></div>
+<div class="table-wrap"><table class="tbl"><thead><tr><th style="width:22%;">용어 · 관계</th><th>소음인 vs 태음인 · 온역 기준</th></tr></thead><tbody><tr><td><strong>결해</strong></td><td>힘써 기침하나 가래가 나올 듯 안 나오는 증상<br/><strong>소음인 결해</strong> = <span class="red">흉결해(胸結咳)</span> (흉·비국)<br/><strong>태음인 결해</strong> = <span class="red">함결해(頷結咳)</span> (함·폐국)</td></tr><tr><td><strong>온역과 소병의 관계 ★12-12</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">소병 한(寒)</th><td class="sub-v">온병 시 한증</td></tr><tr><th class="sub-k">소병 열(熱)</th><td class="sub-v">열증<br/>소병 경(輕) → 온병 시 <span class="red">중증(重證)</span></td></tr><tr><th class="sub-k">소병 중(重)</th><td class="sub-v"><span class="red">험증(險證)</span></td></tr></tbody></table></td></tr></tbody></table></div>
 </div>
 </div>
 </div>
@@ -3268,23 +3289,7 @@ table.rxs-tbl > tbody > tr > td { overflow-wrap: anywhere; }
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;">
 <div class="note-box">
 <strong>📌 잡병 6종(13-29~34) &amp; 부종(13-35~36) · 몽설(13-37)</strong>
-<div class="table-wrap" style="margin-top:6px;"><table class="tbl tbl-flat"><thead><tr><th style="width:30%;">구분 · 항목</th><th style="width:70%;">핵심 내용 · 감별 · 처치</th></tr></thead><tbody>
-<tr><td><strong>식후비만 퇴각무력</strong></td><td>표한습(<span class="rx-pill">태음조위탕</span> · <span class="rx-pill">조위승청탕</span>) vs 허로(<span class="rx-pill">공진흑원단</span> · <span class="rx-pill">녹용대보탕</span>).</td></tr>
-<tr class="grp"><td colspan="2"><strong>설사</strong></td></tr>
-<tr><td colspan="2">표한증 <span class="rx-pill">태음조위탕</span></td></tr>
-<tr><td colspan="2">리열증(오타: 표열) <span class="rx-pill">갈근나복자탕</span>.</td></tr>
-<tr><td><strong><strong>해수</strong></strong></td><td>태음조위 vs 녹용대보·공진흑원단</td></tr>
-<tr><td><strong><strong>효천</strong></strong></td><td>중증 <span class="rx-pill">마황정천탕</span></td></tr>
-<tr><td><strong><strong>흉복통</strong></strong></td><td>위험증 <span class="rx-pill">마황정통탕</span></td></tr>
-<tr><td><strong><strong>소아 설사 10여 차 만경풍 예방</strong></strong></td><td><span class="rx-pill">보폐원탕</span></td></tr>
-<tr class="grp"><td colspan="2"><strong>복창부종(腹脹浮腫) ★</strong></td></tr>
-<tr><td class="kc">발하면 10병 9사</td><td><strong>♥ 부종 전조증 4가지</strong>(<span class="red">① 노심초사 누모불성 ② 구설구리 ③ ♥ 임병 소변불리 ④ 식후비만 퇴각무력</span>) 단계에서 치료! 표한 다 <span class="rx-pill">건율제조탕</span></td></tr>
-<tr><td colspan="2">리열 다 <span class="rx-pill">갈근부평탕</span> + 탕척욕화·공경기심.</td></tr>
-<tr class="grp"><td colspan="2"><strong>몽설병(1월 3~4발=허로중증) ★</strong></td></tr>
-<tr><td class="kc">원인</td><td><span class="red">모려태다 · 사상무궁</span></td></tr>
-<tr><td class="kc">대변비 1일</td><td><span class="rx-pill">♥ 열다한소탕 가 대황1돈</span></td></tr>
-<tr><td class="kc">매일 불비</td><td><span class="rx-pill">열다한소탕 가 용골(감 대황)</span> 또는 <span class="rx-pill">공진흑원단·녹용대보탕</span>.</td></tr>
-</tbody></table></div>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:21%;">구분 · 항목</th><th style="width:79%;">핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>식후비만 퇴각무력</strong></td><td>표한습(<span class="rx-pill">태음조위탕</span> · <span class="rx-pill">조위승청탕</span>) vs 허로(<span class="rx-pill">공진흑원단</span> · <span class="rx-pill">녹용대보탕</span>).</td></tr><tr><td><strong>설사</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">표한증 <span class="rx-pill">태음조위탕</span></td></tr><tr><td class="sub-v">리열증(오타: 표열) <span class="rx-pill">갈근나복자탕</span>.</td></tr></tbody></table></td></tr><tr><td><strong><strong>해수</strong></strong></td><td>태음조위 vs 녹용대보·공진흑원단</td></tr><tr><td><strong><strong>효천</strong></strong></td><td>중증 <span class="rx-pill">마황정천탕</span></td></tr><tr><td><strong><strong>흉복통</strong></strong></td><td>위험증 <span class="rx-pill">마황정통탕</span></td></tr><tr><td><strong><strong>소아 설사 10여 차 만경풍 예방</strong></strong></td><td><span class="rx-pill">보폐원탕</span></td></tr><tr><td><strong>복창부종(腹脹浮腫) ★</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">발하면 10병 9사</th><td class="sub-v"><strong>♥ 부종 전조증 4가지</strong>(<span class="red">① 노심초사 누모불성 ② 구설구리 ③ ♥ 임병 소변불리 ④ 식후비만 퇴각무력</span>) 단계에서 치료! 표한 다 <span class="rx-pill">건율제조탕</span></td></tr><tr><td class="sub-v" colspan="2">리열 다 <span class="rx-pill">갈근부평탕</span> + 탕척욕화·공경기심.</td></tr></tbody></table></td></tr><tr><td><strong>몽설병(1월 3~4발=허로중증) ★</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">원인</th><td class="sub-v"><span class="red">모려태다 · 사상무궁</span></td></tr><tr><th class="sub-k">대변비 1일</th><td class="sub-v"><span class="rx-pill">♥ 열다한소탕 가 대황1돈</span></td></tr><tr><th class="sub-k">매일 불비</th><td class="sub-v"><span class="rx-pill">열다한소탕 가 용골(감 대황)</span> 또는 <span class="rx-pill">공진흑원단·녹용대보탕</span>.</td></tr></tbody></table></td></tr></tbody></table></div>
 </div>
 <div class="exam-box">
 <strong>⚡ 졸중풍(13-38~39) &amp; 신정 24방(수치 포함) 핵심</strong>
@@ -3385,21 +3390,7 @@ table.rxs-tbl > tbody > tr > td { overflow-wrap: anywhere; }
 </div>
 <div class="exam-box">
 <strong>💊 4체질 표리병 임상 처방 운용 핵심 (Step 3)</strong>
-<div class="table-wrap" style="margin-top:6px;"><table class="tbl tbl-flat"><thead><tr><th style="width:30%;">구분 · 항목</th><th style="width:70%;">핵심 내용 · 감별 · 처치</th></tr></thead><tbody>
-<tr class="grp"><td colspan="2"><strong>소음인</strong></td></tr>
-<tr><td colspan="2">표병(땀 유무에 따라 황기·인삼·부자 가감, 기허 다한증 <span class="rx-pill">♥ 보중익기탕(補中益氣湯)</span>·<span class="rx-pill">황기계지탕(黃芪桂枝湯)</span>)</td></tr>
-<tr><td colspan="2">리병(복통·설사·식욕부진·어지럼 위주+입마름 없으면 <span class="rx-pill">태음병: ♥ 향사양위탕(香砂養胃湯)·♥ 팔물군자탕(八物君子湯)·십이미관중탕</span> / 입마름·불쾌감 있으면 <span class="rx-pill">소음병: 관계부자이중탕 + 인삼·부자·오수유</span>).</td></tr>
-<tr class="grp"><td colspan="2"><strong>소양인</strong></td></tr>
-<tr><td colspan="2">표병(소양상풍·망음, <em>형방사백산은 표리 겹침</em>)</td></tr>
-<tr><td colspan="2">리병(흉격열=<span class="rx-pill">형방사백산·양격산화탕</span>, 당뇨=<span class="rx-pill">인동등지골피탕</span>, 음허오열=<span class="rx-pill">독활지황탕·십이미지황탕</span>).</td></tr>
-<tr class="grp"><td colspan="2"><strong>태음인</strong></td></tr>
-<tr><td colspan="2">표병(소화기 침범 여부로 위완한병 vs 위완한폐조병)</td></tr>
-<tr><td colspan="2">리병(<span class="red">조열병=간열폐조병</span> 동의어 숙지!).</td></tr>
-<tr class="grp"><td colspan="2"><strong>태양인</strong></td></tr>
-<tr><td colspan="2">해역병(解㑊病 — ♥ 기질적 이상 없는 다리 무력감: <span class="rx-pill">♥ 오가피장척탕(五加皮壯脊湯)</span>)</td></tr>
-<tr><td colspan="2">리병 소화기(♥ 열격(噎膈)·반위(反胃): <span class="rx-pill">♥ 미후등식장탕(獼猴藤植腸湯)</span>). (소양인 약 사용 시 생지황·석고 과량만 주의).</td></tr>
-<tr><td><strong>호전도 평가</strong></td><td><strong>현증 변화 최우선</strong> (현증 변화 미미할 땐 소증 개선으로 치료 확신 설명).</td></tr>
-</tbody></table></div>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:21%;">구분 · 항목</th><th style="width:79%;">핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>소음인</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">표병(땀 유무에 따라 황기·인삼·부자 가감, 기허 다한증 <span class="rx-pill">♥ 보중익기탕(補中益氣湯)</span>·<span class="rx-pill">황기계지탕(黃芪桂枝湯)</span>)</td></tr><tr><td class="sub-v">리병(복통·설사·식욕부진·어지럼 위주+입마름 없으면 <span class="rx-pill">태음병: ♥ 향사양위탕(香砂養胃湯)·♥ 팔물군자탕(八物君子湯)·십이미관중탕</span> / 입마름·불쾌감 있으면 <span class="rx-pill">소음병: 관계부자이중탕 + 인삼·부자·오수유</span>).</td></tr></tbody></table></td></tr><tr><td><strong>소양인</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">표병(소양상풍·망음, <em>형방사백산은 표리 겹침</em>)</td></tr><tr><td class="sub-v">리병(흉격열=<span class="rx-pill">형방사백산·양격산화탕</span>, 당뇨=<span class="rx-pill">인동등지골피탕</span>, 음허오열=<span class="rx-pill">독활지황탕·십이미지황탕</span>).</td></tr></tbody></table></td></tr><tr><td><strong>태음인</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">표병(소화기 침범 여부로 위완한병 vs 위완한폐조병)</td></tr><tr><td class="sub-v">리병(<span class="red">조열병=간열폐조병</span> 동의어 숙지!).</td></tr></tbody></table></td></tr><tr><td><strong>태양인</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">해역병(解㑊病 — ♥ 기질적 이상 없는 다리 무력감: <span class="rx-pill">♥ 오가피장척탕(五加皮壯脊湯)</span>)</td></tr><tr><td class="sub-v">리병 소화기(♥ 열격(噎膈)·반위(反胃): <span class="rx-pill">♥ 미후등식장탕(獼猴藤植腸湯)</span>). (소양인 약 사용 시 생지황·석고 과량만 주의).</td></tr></tbody></table></td></tr><tr><td><strong>호전도 평가</strong></td><td><strong>현증 변화 최우선</strong> (현증 변화 미미할 땐 소증 개선으로 치료 확신 설명).</td></tr></tbody></table></div>
 </div>
 </div>
 <div class="table-wrap" style="margin-top:6px;"><table class="tbl">
@@ -4334,78 +4325,6 @@ table.rxs-tbl > tbody > tr > td { overflow-wrap: anywhere; }
 </div>
 </div></div>
 </div></section>
-<section class="section-block" id="sec-rxsummary">
-<div class="section-header" onclick="toggleSection(this)">
-<span class="sec-num">07</span>
-<h2>📋 사상의학 한방 변증 → 처방 한눈에 정리 (13개 변증)</h2>
-</div>
-<div class="section-body">
-<div class="card" id="card-rxsummary">
-<div class="card-header"><span>07-1. 변증 → 처방 한눈에 정리</span><div class="tag-group"><span class="tag tag-rx">13개 변증</span><button type="button" class="rxs-btn" onclick="var c=this.closest('.card');c.classList.toggle('rxs-hide');c.querySelectorAll('.rxs-on').forEach(function(e){e.classList.remove('rxs-on')});this.textContent=c.classList.contains('rxs-hide')?'👁 처방 보이기':'🙈 처방 가리기'">🙈 처방 가리기</button></div></div>
-<div class="card-body">
-<p class="rx-note">이 과목 표·기출 해설에서 다룬 <strong>한방 변증 → 처방</strong>을 질환별로 한 장에 모았습니다. 처방 가리기를 누르면 처방 칸이 흐려지고, 칸을 누르면 하나씩 확인할 수 있어요. (본문 표·기출 해설에서 자동 취합)</p>
-<div class="table-wrap"><table class="tbl tbl-flat rxs-tbl" onclick="var c=event.target.closest('td.rxs-rx');if(c&&this.closest('.card').classList.contains('rxs-hide'))c.classList.toggle('rxs-on')">
-<thead><tr><th style="width:19%;">변증</th><th style="width:36%;">핵심 증상</th><th style="width:17%;">치법</th><th style="width:28%;">처방</th></tr></thead>
-<tbody>
-<tr class="grp"><td colspan="4"><a href="#s1-pyobyung">소양인(少陽人) 장부생리</a></td></tr>
-<tr><td><strong>초기 소양상풍병(少陽傷風病) · 두통</strong></td><td></td><td></td><td class="rxs-rx">荊防敗毒散(형방패독산)</td></tr>
-<tr><td><strong>결흉병(結胸病)</strong></td><td></td><td></td><td class="rxs-rx">荊防導赤散(형방도적산), 地黃白虎湯(지황백호탕)</td></tr>
-<tr><td><strong>망음병(亡陰病)</strong></td><td></td><td></td><td class="rxs-rx">荊防瀉白散(형방사백산), 豬苓車前子湯(저령차전자탕), 滑石苦蔘湯(활석고삼탕), 荊防地黃湯(형방지황탕)</td></tr>
-<tr class="grp"><td colspan="4"><a href="#s1-riyul">제10장 위수열리열병론(胃受熱裏熱病論)</a></td></tr>
-<tr><td><strong>흉격열증(胸膈熱證)</strong></td><td>학질상(여학상(如瘧狀)) 열다한소(熱多寒少) · 양명증(소변불리·갈·단열무한) · 삼양합병</td><td></td><td class="rxs-rx">荊防瀉白散(형방사백산), 地黃白虎湯(지황백호탕)</td></tr>
-<tr><td><strong>양궐(陽厥)</strong></td><td>처음 신열두통(양증) → 4~5일 후 반나절 궐냉(厥冷) 후 다시 발열, 맥은 복하나 안지활(按之滑) , 음</td><td></td><td class="rxs-rx">地黃白虎湯(지황백호탕)</td></tr>
-<tr><td><strong>상소(上消)</strong></td><td>갈이다음(渴而多飮) · 설적순홍 · 소아 7년 도한(盜汗)</td><td></td><td class="rxs-rx">凉膈散火湯(양격산화탕)</td></tr>
-<tr><td><strong>중소(中消)</strong></td><td>소곡선기(消穀善飢) · 음식배상 · 체중감소 · 다뇨(단맛). 합병증: 옹저(癰疽)·뇌저배창·수병·안병</td><td></td><td class="rxs-rx">忍冬藤地骨皮湯(인동등지골피탕)</td></tr>
-<tr><td><strong>하소(下消)</strong></td><td>퇴슬고세 · 골절산동 · 음수불다 · 소변다 이 탁(유고유(有膏油)) ( 당뇨병성 신증·다발성 골수종)</td><td></td><td class="rxs-rx">熟地黃苦蔘湯(숙지황고삼탕)</td></tr>
-<tr><td><strong>음허오열(陰虛午熱)</strong></td><td>오후 발열·오한 + 음수 배한이구(飮水 背寒而嘔) · 두면현 (+ 족부냉증 동반 가능)</td><td></td><td class="rxs-rx">獨活地黃湯(독활지황탕), 十二味地黃湯(십이미지황탕), 荊防地黃湯(형방지황탕)</td></tr>
-<tr class="grp"><td colspan="4"><a href="#s2-beomron">소양인 범론(泛論)</a></td></tr>
-<tr><td><strong>부종(浮腫) 11-7</strong></td><td></td><td></td><td class="rxs-rx">木通大安湯(목통대안탕)</td></tr>
-<tr class="grp"><td colspan="4"><a href="#s3-pyobyeong">제12장 배추표병</a></td></tr>
-<tr><td><strong>배추표병경증(背顀表病輕證)</strong></td><td>두통·발열· 신동요통 골절개통(身疼腰痛 骨節皆痛)·오한무한(惡寒無汗) ·천</td><td></td><td class="rxs-rx">麻黃發表湯(마황발표탕)</td></tr>
-<tr class="grp"><td colspan="4"><a href="#s4-riyul">태음인 리병(裏病)</a></td></tr>
-<tr><td><strong>양독(陽毒, 13-1~5)</strong></td><td>면적반 반여금문(斑如錦紋) (지루성·습열 피부염)·인후통·타농혈·목동비건·불득와·조한·광섬· 육맥홍대</td><td></td><td class="rxs-rx">葛根解肌湯(갈근해기탕), 黑奴丸(흑노환)</td></tr>
-<tr><td><strong>조열증(燥熱證, 13-17~25)</strong></td><td>제삽고학추게(諸澁枯涸皺揭) . 면색청백 다무조증 vs 면색황적흑 다유조증(간열폐조) . · 수지초흑반창병</td><td></td><td class="rxs-rx">淸肺瀉肝湯(청폐사간탕)</td></tr>
-</tbody></table></div>
-</div>
-</div>
-</div>
-</section>
-<section class="section-block" id="sec-rxindex">
-<div class="section-header" onclick="toggleSection(this)">
-<span class="sec-num">08</span>
-<h2>🧪 탕별 변증 색인 — 처방별로 쓰이는 변증 모아보기 (16개 처방)</h2>
-</div>
-<div class="section-body">
-<div class="card" id="card-rxindex">
-<div class="card-header"><span>08-1. 탕별 변증 색인</span><div class="tag-group"><span class="tag tag-rx">16개 처방</span></div></div>
-<div class="card-body">
-<p class="rx-note">겹치는 처방이 적은 과목이라 <strong>이 과목에 나온 처방 16개 전체</strong>를 처방별로 정리했습니다. 변증명을 누르면 해당 표·문항으로 이동합니다. (본문 표·기출 해설에서 자동 취합)</p>
-<div class="table-wrap"><table class="tbl rx-index-tbl">
-<thead><tr><th style="width:26%;">처방</th><th style="width:74%;">쓰이는 변증 (병증)</th></tr></thead>
-<tbody>
-<tr><td><span class="rx-pill">地黃白虎湯(지황백호탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#s1-riyul">흉격열증(胸膈熱證)</a> <span class="rx-dis">— 제10장 위수열리열병론(胃受熱裏熱病論)</span></li><li><a href="#s1-riyul">양궐(陽厥)</a> <span class="rx-dis">— 제10장 위수열리열병론(胃受熱裏熱病論)</span></li></ul></td></tr>
-<tr><td><span class="rx-pill">荊防地黃湯(형방지황탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#s1-pyobyung">망음병(亡陰病)</a> <span class="rx-dis">— 소양인(少陽人) 장부생리</span></li><li><a href="#s1-riyul">음허오열(陰虛午熱)</a> <span class="rx-dis">— 제10장 위수열리열병론(胃受熱裏熱病論)</span></li></ul></td></tr>
-<tr><td><span class="rx-pill">荊防瀉白散(형방사백산)</span></td><td><ul class="bullet rx-ul"><li><a href="#s1-pyobyung">망음병(亡陰病)</a> <span class="rx-dis">— 소양인(少陽人) 장부생리</span></li><li><a href="#s1-riyul">흉격열증(胸膈熱證)</a> <span class="rx-dis">— 제10장 위수열리열병론(胃受熱裏熱病論)</span></li></ul></td></tr>
-<tr><td><span class="rx-pill">凉膈散火湯(양격산화탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#s1-riyul">상소(上消)</a> <span class="rx-dis">— 제10장 위수열리열병론(胃受熱裏熱病論)</span></li></ul></td></tr>
-<tr><td><span class="rx-pill">十二味地黃湯(십이미지황탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#s1-riyul">음허오열(陰虛午熱)</a> <span class="rx-dis">— 제10장 위수열리열병론(胃受熱裏熱病論)</span></li></ul></td></tr>
-<tr><td><span class="rx-pill">忍冬藤地骨皮湯(인동등지골피탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#s1-riyul">중소(中消)</a> <span class="rx-dis">— 제10장 위수열리열병론(胃受熱裏熱病論)</span></li></ul></td></tr>
-<tr><td><span class="rx-pill">木通大安湯(목통대안탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#s2-beomron">부종(浮腫) 11-7</a> <span class="rx-dis">— 소양인 범론(泛論)</span></li></ul></td></tr>
-<tr><td><span class="rx-pill">淸肺瀉肝湯(청폐사간탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#s4-riyul">조열증(燥熱證, 13-17~25)</a> <span class="rx-dis">— 태음인 리병(裏病)</span></li></ul></td></tr>
-<tr><td><span class="rx-pill">滑石苦蔘湯(활석고삼탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#s1-pyobyung">망음병(亡陰病)</a> <span class="rx-dis">— 소양인(少陽人) 장부생리</span></li></ul></td></tr>
-<tr><td><span class="rx-pill">熟地黃苦蔘湯(숙지황고삼탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#s1-riyul">하소(下消)</a> <span class="rx-dis">— 제10장 위수열리열병론(胃受熱裏熱病論)</span></li></ul></td></tr>
-<tr><td><span class="rx-pill">獨活地黃湯(독활지황탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#s1-riyul">음허오열(陰虛午熱)</a> <span class="rx-dis">— 제10장 위수열리열병론(胃受熱裏熱病論)</span></li></ul></td></tr>
-<tr><td><span class="rx-pill">荊防敗毒散(형방패독산)</span></td><td><ul class="bullet rx-ul"><li><a href="#s1-pyobyung">초기 소양상풍병(少陽傷風病) · 두통</a> <span class="rx-dis">— 소양인(少陽人) 장부생리</span></li></ul></td></tr>
-<tr><td><span class="rx-pill">葛根解肌湯(갈근해기탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#s4-riyul">양독(陽毒, 13-1~5)</a> <span class="rx-dis">— 태음인 리병(裏病)</span></li></ul></td></tr>
-<tr><td><span class="rx-pill">豬苓車前子湯(저령차전자탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#s1-pyobyung">망음병(亡陰病)</a> <span class="rx-dis">— 소양인(少陽人) 장부생리</span></li></ul></td></tr>
-<tr><td><span class="rx-pill">麻黃發表湯(마황발표탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#s3-pyobyeong">배추표병경증(背顀表病輕證)</a> <span class="rx-dis">— 제12장 배추표병</span></li></ul></td></tr>
-<tr><td><span class="rx-pill">黑奴丸(흑노환)</span></td><td><ul class="bullet rx-ul"><li><a href="#s4-riyul">양독(陽毒, 13-1~5)</a> <span class="rx-dis">— 태음인 리병(裏病)</span></li></ul></td></tr>
-</tbody></table></div>
-</div>
-</div>
-</div>
-</section>
-
-
 </main>
 </div>
 <script>
@@ -5551,5 +5470,241 @@ body.sm-mode-text {
   }
 })();
 </script>
+
+<script id="quiz-star-review-script">
+(function() {
+  if (window.__quizStarInit) return;
+  window.__quizStarInit = true;
+
+  function getStarKey() {
+    try {
+      if (typeof STORE_KEY === 'string' && STORE_KEY) return STORE_KEY + '_quiz_stars_v1';
+    } catch (e) {}
+    return 'kmed_quiz_stars_v1_' + (location.pathname || 'default');
+  }
+
+  function loadStars() {
+    try {
+      var raw = localStorage.getItem(getStarKey());
+      var arr = raw ? JSON.parse(raw) : [];
+      return new Set(Array.isArray(arr) ? arr : []);
+    } catch (e) {
+      return new Set();
+    }
+  }
+
+  function saveStars(set) {
+    try {
+      localStorage.setItem(getStarKey(), JSON.stringify(Array.from(set)));
+    } catch (e) {}
+  }
+
+  function initQuizStars() {
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.quiz-card[data-qid]'));
+    if (!cards.length) return;
+
+    var stars = loadStars();
+    var starOnly = false;
+    var btnMap = new Map();
+
+    // 1. Inject per-question star buttons
+    cards.forEach(function(card) {
+      var qid = card.getAttribute('data-qid');
+      if (!qid) return;
+      var head = card.querySelector('.quiz-head');
+      if (!head || head.querySelector('.quiz-star-btn')) return;
+
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'quiz-star-btn';
+      btn.setAttribute('data-star-qid', qid);
+      btn.title = '모르는 문제 복습용 별표 표시';
+
+      function syncBtn() {
+        var on = stars.has(qid);
+        btn.classList.toggle('is-starred', on);
+        card.classList.toggle('is-starred', on);
+        btn.textContent = on ? '★ 별표' : '☆ 별표';
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+      syncBtn();
+
+      btn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        if (stars.has(qid)) {
+          stars.delete(qid);
+        } else {
+          stars.add(qid);
+        }
+        saveStars(stars);
+        syncBtn();
+        updateToolbarCount();
+        if (starOnly && stars.size === 0) {
+          applyStarFilter(false);
+        } else if (starOnly) {
+          updateBannerText();
+        }
+      });
+
+      var jump = head.querySelector('.exam-q-jump');
+      if (jump) {
+        var wrap = document.createElement('div');
+        wrap.className = 'quiz-head-right';
+        jump.parentNode.insertBefore(wrap, jump);
+        wrap.appendChild(jump);
+        wrap.appendChild(btn);
+      } else {
+        head.appendChild(btn);
+      }
+      btnMap.set(qid, syncBtn);
+    });
+
+    // 2. Inject toolbar filter button & review banner
+    var summaryBar = document.getElementById('quiz-summary-bar');
+    var toolbarBtns = summaryBar ? summaryBar.querySelector('.quiz-toolbar-btns') : null;
+    var filterBtn = null;
+    var banner = null;
+    var bannerText = null;
+
+    if (toolbarBtns && !toolbarBtns.querySelector('.quiz-star-filter-btn')) {
+      filterBtn = document.createElement('button');
+      filterBtn.type = 'button';
+      filterBtn.className = 'quiz-btn quiz-star-filter-btn';
+      toolbarBtns.appendChild(filterBtn);
+
+      banner = document.createElement('div');
+      banner.className = 'quiz-star-banner';
+      bannerText = document.createElement('span');
+      var actions = document.createElement('div');
+      actions.className = 'quiz-star-banner-actions';
+
+      var resetStarredBtn = document.createElement('button');
+      resetStarredBtn.type = 'button';
+      resetStarredBtn.className = 'quiz-star-banner-btn';
+      resetStarredBtn.textContent = '↺ 별표 문제만 다시 풀기';
+      resetStarredBtn.addEventListener('click', function() {
+        cards.forEach(function(card) {
+          if (stars.has(card.getAttribute('data-qid'))) {
+            var rb = card.querySelector('.btn-reset-one');
+            if (rb) rb.click();
+          }
+        });
+      });
+
+      var exitBtn = document.createElement('button');
+      exitBtn.type = 'button';
+      exitBtn.className = 'quiz-star-banner-btn';
+      exitBtn.textContent = '전체 문제 보기';
+      exitBtn.addEventListener('click', function() {
+        applyStarFilter(false);
+      });
+
+      var clearAllBtn = document.createElement('button');
+      clearAllBtn.type = 'button';
+      clearAllBtn.className = 'quiz-star-banner-btn';
+      clearAllBtn.textContent = '별표 전체 해제';
+      clearAllBtn.addEventListener('click', function() {
+        if (!stars.size) return;
+        if (!confirm('이 과목의 별표 ' + stars.size + '개를 모두 해제할까요?')) return;
+        stars.clear();
+        saveStars(stars);
+        btnMap.forEach(function(fn) { fn(); });
+        applyStarFilter(false);
+        updateToolbarCount();
+      });
+
+      actions.appendChild(resetStarredBtn);
+      actions.appendChild(exitBtn);
+      actions.appendChild(clearAllBtn);
+      banner.appendChild(bannerText);
+      banner.appendChild(actions);
+      summaryBar.parentNode.insertBefore(banner, summaryBar.nextSibling);
+
+      filterBtn.addEventListener('click', function() {
+        if (!starOnly && stars.size === 0) {
+          bannerText.textContent = '⭐ 아직 별표 친 문제가 없습니다. 각 문제 우측 상단 ☆ 별표 버튼으로 표시해 보세요!';
+          banner.classList.add('is-visible');
+          actions.style.display = 'none';
+          setTimeout(function() {
+            if (!starOnly) {
+              banner.classList.remove('is-visible');
+              actions.style.display = '';
+            }
+          }, 3000);
+          return;
+        }
+        actions.style.display = '';
+        applyStarFilter(!starOnly);
+      });
+    }
+
+    function updateToolbarCount() {
+      if (!filterBtn) return;
+      filterBtn.textContent = (starOnly ? '⭐ 별표 복습 중 (' : '⭐ 별표만 보기 (') + stars.size + ')';
+      filterBtn.classList.toggle('is-active', starOnly);
+    }
+
+    function updateBannerText() {
+      if (!bannerText) return;
+      bannerText.textContent = '⭐ 별표 복습 모드: 총 ' + stars.size + '문항 모아보기 중';
+    }
+
+    function applyStarFilter(enable) {
+      starOnly = !!enable;
+      updateToolbarCount();
+
+      var allSections = Array.prototype.slice.call(document.querySelectorAll('main section, .main-content section'));
+      var allContainerCards = Array.prototype.slice.call(document.querySelectorAll('main .card, .main-content .card'));
+
+      if (!starOnly) {
+        cards.forEach(function(c) { c.classList.remove('quiz-star-hidden'); });
+        allContainerCards.forEach(function(c) { c.classList.remove('quiz-star-hidden'); });
+        allSections.forEach(function(s) { s.classList.remove('quiz-star-hidden'); });
+        if (banner) banner.classList.remove('is-visible');
+        return;
+      }
+
+      // Hide non-starred quiz cards
+      cards.forEach(function(c) {
+        var on = stars.has(c.getAttribute('data-qid'));
+        c.classList.toggle('quiz-star-hidden', !on);
+      });
+
+      // Hide container .card elements that have no starred quiz card inside
+      allContainerCards.forEach(function(box) {
+        var hasStar = !!box.querySelector('.quiz-card.is-starred');
+        box.classList.toggle('quiz-star-hidden', !hasStar);
+        if (hasStar) box.classList.remove('collapsed');
+      });
+
+      // Hide sections that have no starred quiz card inside
+      allSections.forEach(function(sec) {
+        var hasStar = !!sec.querySelector('.quiz-card.is-starred');
+        sec.classList.toggle('quiz-star-hidden', !hasStar);
+        if (hasStar) sec.classList.remove('collapsed');
+      });
+
+      if (banner) {
+        updateBannerText();
+        banner.classList.add('is-visible');
+      }
+
+      var firstStar = document.querySelector('.quiz-card.is-starred');
+      if (firstStar) {
+        firstStar.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    updateToolbarCount();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initQuizStars);
+  } else {
+    initQuizStars();
+  }
+})();
+</script>
+
 </body>
 </html>
