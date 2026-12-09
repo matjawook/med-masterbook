@@ -2204,6 +2204,14 @@ table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl td.su
 @media (max-width: 640px) {
   table.tbl:not(.tbl-flat) > thead > tr > th, table.tbl:not(.tbl-flat) > tbody > tr > td:not(.has-sub-tbl) { min-width: 4.6rem; }
 }
+
+/* ui-v5 rx-index: 탕별 변증 색인 */
+.rx-ul { margin: 0; padding-left: 1.05rem; font-size: 0.86rem; }
+.rx-ul li { margin: 0 0 0.22rem; line-height: 1.55; }
+.rx-ul a { font-weight: 700; color: inherit; text-decoration: none; border-bottom: 1px dotted currentColor; }
+.rx-dis { opacity: 0.72; font-size: 0.92em; }
+.rx-note { font-size: 0.84rem; opacity: 0.85; margin: 0 0 0.3rem; }
+table.rx-index-tbl > tbody > tr > td:first-child { white-space: normal; }
 </style>
 </head>
 <body spellcheck="false">
@@ -2240,9 +2248,16 @@ table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl td.su
 <nav aria-label="빠른 이동 바" class="quick-nav-bar">
 <div class="quick-nav-inner">
 <a class="qnav-link qnav-ex" href="#quiz-summary-bar">🏆 확인문제 채점바</a><a class="qnav-link qnav-ex" href="#sec-ch1">01. 철대사·철결핍빈혈</a><a class="qnav-link qnav-ex" href="#sec-ch2">02. 거대적아구·재생불량</a><a class="qnav-link qnav-ex" href="#sec-ch3">03. 용혈성빈혈·PNH·AIHA</a><a class="qnav-link qnav-ex" href="#sec-ch4">04. 출혈성·적혈구증가증</a><a class="qnav-link qnav-ex" href="#sec-ch5">05. 백혈병(AML/ALL/CML)</a><a class="qnav-link qnav-ex" href="#sec-ch6">06. 림프종·다발성골수종</a>
+<a class="qnav-link" href="#sec-rxindex">08. 탕별 변증 색인</a>
 </div>
 <div class="toc-drawer" id="tocDrawer">
 <div class="toc-group"><span class="toc-group-label">🩸 01. 10주차①: 빈혈 개요 · 철대사 · 철결핍빈혈(IDA)</span><ul class="toc-list"><li><a href="#c1-anemia-intro" onclick="toggleTocDrawer(false)">🔥 1-1. 빈혈 개요 · WHO 기준 · 조혈 4요소</a></li><li><a href="#c1-iron-meta" onclick="toggleTocDrawer(false)">🔥 1-2. 철대사 · TIBC/UIBC · 철결핍 진행/회복 순서 ★★</a></li><li><a href="#c1-ida-clinic" onclick="toggleTocDrawer(false)">🔥 1-3. IDA 임상 · 검사 · 병용 주의 약물 4종 ★★</a></li><li><a href="#c1-ida-km" onclick="toggleTocDrawer(false)">💊 1-4. 철결핍빈혈 辨證施治(변증시치) — 2형</a></li></ul></div><div class="toc-group"><span class="toc-group-label">🧬 02. 10주차②: 거대적혈모구빈혈 · 재생불량빈혈(AA)</span><ul class="toc-list"><li><a href="#c2-megalo" onclick="toggleTocDrawer(false)">🔥 2-1. Vit B₁₂ vs 엽산 결핍 · 악성빈혈 · 무효조혈 ★★</a></li><li><a href="#c2-megalo-km" onclick="toggleTocDrawer(false)">💊 2-2. 거대적혈모구빈혈 辨證施治(변증시치) — 3형</a></li><li><a href="#c2-aplastic" onclick="toggleTocDrawer(false)">🔥 2-3. 재생불량빈혈 · Fanconi · 범혈구감소 &amp; 3형 변증 ★★</a></li></ul></div><div class="toc-group"><span class="toc-group-label">💥 03. 11주차①: 용혈성 빈혈(HS · G6PD · PNH · AIHA)</span><ul class="toc-list"><li><a href="#c3-hemo-basic" onclick="toggleTocDrawer(false)">🔥 3-1. 혈관내 vs 혈관외 용혈 · HS · G6PD · 혈색소병증 ★★</a></li><li><a href="#c3-pnh-aiha" onclick="toggleTocDrawer(false)">🔥 3-2. PNH 야간 용혈 기전 ★★ · AIHA 온/한랭 · Coombs</a></li><li><a href="#c3-hemo-km" onclick="toggleTocDrawer(false)">💊 3-3. 용혈성 빈혈 병기 &amp; 3형 辨證施治(변증시치)</a></li></ul></div><div class="toc-group"><span class="toc-group-label">🔴 04. 11주차②: 출혈성 빈혈 · 진성적혈구증가증(PV)</span><ul class="toc-list"><li><a href="#c4-bleed" onclick="toggleTocDrawer(false)">4-1. 출혈성 빈혈 · 초기 수치 함정 &amp; 4형 辨證施治(변증시치)</a></li><li><a href="#c4-pv" onclick="toggleTocDrawer(false)">🔥 4-2. 진성적혈구증가증(PV) 3단계 · 사혈 Hct 45% ★★</a></li><li><a href="#c4-pv-km" onclick="toggleTocDrawer(false)">💊 4-3. 진성적혈구증가증 4형 辨證施治(변증시치)</a></li></ul></div><div class="toc-group"><span class="toc-group-label">🔬 05. 13주차①: 백혈병(AML·ALL·CML·CLL · MDS · MPD)</span><ul class="toc-list"><li><a href="#c5-leukemia-cls" onclick="toggleTocDrawer(false)">🔥 5-1. 백혈병 분류 · MPO 3% · 필라델피아 염색체 ★★</a></li><li><a href="#c5-leukemia-tx" onclick="toggleTocDrawer(false)">🔥 5-2. 백혈병 관해 4대 기준 ★★ &amp; 5형 辨證施治(변증시치)</a></li></ul></div><div class="toc-group"><span class="toc-group-label">🛡️ 06. 13주차②: 악성림프종 · 다발성 골수종 · 통합 감별</span><ul class="toc-list"><li><a href="#c6-lymphoma" onclick="toggleTocDrawer(false)">🔥 6-1. 호지킨 vs 비호지킨 림프종 비교 ★★ · B증상 · Ann-Arbor</a></li><li><a href="#c6-lymphoma-km" onclick="toggleTocDrawer(false)">💊 6-2. 악성림프종 3형 辨證施治(변증시치)</a></li><li><a href="#c6-myeloma" onclick="toggleTocDrawer(false)">🔥 6-3. 다발성 골수종(MM) 3대 징후 · Punched-out · 補腎壯骨(보신장골) ★★</a></li><li><a href="#c6-diff-summary" onclick="toggleTocDrawer(false)">🖼️ 6-4. [참고 도식] MCV 기반 빈혈 감별 알고리즘 3종</a></li></ul></div>
+<div class="toc-group">
+<span class="toc-group-label">🧪 탕별 변증 색인</span>
+<ul class="toc-list">
+<li><a href="#card-rxindex">08-1. 처방별 변증 모아보기</a></li>
+</ul>
+</div>
 </div>
 </nav>
 <!-- Filter Mode Bar -->
@@ -4456,6 +4471,47 @@ table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl td.su
 
 </div>
 </section>
+<section class="section-block" id="sec-rxindex">
+<div class="section-header" onclick="toggleSection(this)">
+<span class="sec-num">08</span>
+<h2>🧪 탕별 변증 색인 — 처방별로 쓰이는 변증 모아보기 (22개 처방)</h2>
+</div>
+<div class="section-body">
+<div class="card" id="card-rxindex">
+<div class="card-header"><span>08-1. 탕별 변증 색인</span><div class="tag-group"><span class="tag tag-rx">22개 처방</span></div></div>
+<div class="card-body">
+<p class="rx-note">이 과목의 표·기출 해설에서 <strong>2곳 이상(서로 다른 변증·병증)</strong>에 쓰인 처방 22개를 처방별로 모았습니다. 변증명을 누르면 해당 표로 이동합니다. (본문 표·기출 해설에서 자동 취합)</p>
+<div class="table-wrap"><table class="tbl rx-index-tbl">
+<thead><tr><th style="width:26%;">처방</th><th style="width:74%;">쓰이는 변증 (병증)</th></tr></thead>
+<tbody>
+<tr><td><span class="rx-pill">八物湯(팔물탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c1-ida-km">氣血兩虛型(기혈양허형)</a> <span class="rx-dis">— 용혈성 빈혈 한의학 병기(心肝脾(심간비))</span></li><li><a href="#c2-megalo-km">氣血陽虛型(기혈양허형)</a></li><li><a href="#c5-leukemia-tx">血瘀內阻型(혈어내조형)</a> <span class="rx-dis">— 백혈병 관해 4대 기준</span></li><li><a href="#c7-neutropenia">氣血兩虛(기혈량허)</a> <span class="rx-dis">— 제12장 호중구감소증</span></li><li><a href="#c7-itp">氣不攝血(기불섭혈)</a> <span class="rx-dis">— 제15장 특발성혈소판감소성 자반증</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">淸血地黃湯(청혈지황탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c3-hemo-km">陰虛血熱型(음허혈열형)</a> <span class="rx-dis">— 용혈성 빈혈 한의학 병기(心肝脾(심간비)) · 백혈병 관해 4대 기준</span></li><li><a href="#c4-bleed">血熱出血(혈열출혈)</a> <span class="rx-dis">— 제7장 출혈성 빈혈</span></li><li><a href="#c5-leukemia-tx">邪盛出血型(사성출혈형)</a> <span class="rx-dis">— 백혈병 관해 4대 기준</span></li><li><a href="#c7-itp">血熱發斑(혈열발반)</a> <span class="rx-dis">— 제15장 특발성혈소판감소성 자반증</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">犀角地黃湯(서각지황탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c3-hemo-km">陰虛血熱型(음허혈열형)</a> <span class="rx-dis">— 용혈성 빈혈 한의학 병기(心肝脾(심간비)) · 백혈병 관해 4대 기준</span></li><li><a href="#c4-bleed">血熱出血(혈열출혈)</a> <span class="rx-dis">— 제7장 출혈성 빈혈</span></li><li><a href="#c5-leukemia-tx">邪盛出血型(사성출혈형)</a> <span class="rx-dis">— 백혈병 관해 4대 기준</span></li><li><a href="#c7-itp">血熱發斑(혈열발반)</a> <span class="rx-dis">— 제15장 특발성혈소판감소성 자반증</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">歸脾湯(귀비탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c2-megalo-km">心脾虛損型(심비허손형)</a></li><li><a href="#c3-hemo-km">氣血兩虛型(기혈양허형)</a> <span class="rx-dis">— 용혈성 빈혈 한의학 병기(心肝脾(심간비))</span></li><li><a href="#c4-bleed">氣虛出血(기허출혈)</a> <span class="rx-dis">— 제7장 출혈성 빈혈</span></li><li><a href="#c5-leukemia-tx">氣不攝血型(기불섭혈형)</a> <span class="rx-dis">— 백혈병 관해 4대 기준</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">益氣補血湯(익기보혈탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c1-ida-km">氣血兩虛型(기혈양허형)</a></li><li><a href="#c2-megalo-km">氣血陽虛型(기혈양허형)</a></li><li><a href="#c7-neutropenia">氣血兩虛(기혈량허)</a> <span class="rx-dis">— 제12장 호중구감소증</span></li><li><a href="#c7-itp">氣不攝血(기불섭혈)</a> <span class="rx-dis">— 제15장 특발성혈소판감소성 자반증</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">益胃升陽湯(익위승양탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c4-bleed">氣虛出血(기허출혈)</a> <span class="rx-dis">— 제7장 출혈성 빈혈</span></li><li><a href="#c4-pv-km">氣不攝血型(기불섭혈형)</a> <span class="rx-dis">— 백혈병 관해 4대 기준</span></li><li><a href="#c5-leukemia-tx">陽虛瘀斑型(양허어반형)</a> <span class="rx-dis">— 백혈병 관해 4대 기준</span></li><li><a href="#c7-itp">氣不攝血(기불섭혈)</a> <span class="rx-dis">— 제15장 특발성혈소판감소성 자반증</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">三朮健脾湯(삼출건비탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c2-megalo-km">脾陽不振型(비양부진형)</a></li><li><a href="#c2-aplastic">脾腎陽虛型(비신양허형)</a> <span class="rx-dis">— 재생불량빈혈</span></li><li><a href="#c4-pv-km">脾陽不振型(비양불진형)</a></li></ul></td></tr>
+<tr><td><span class="rx-pill">八味元(팔미원)</span></td><td><ul class="bullet rx-ul"><li><a href="#c2-aplastic">脾腎陽虛型(비신양허형)</a> <span class="rx-dis">— 재생불량빈혈</span></li><li><a href="#c5-leukemia-tx">陽虛瘀斑型(양허어반형)</a> <span class="rx-dis">— 백혈병 관해 4대 기준</span></li><li><a href="#c7-neutropenia">脾腎陽虛(비신양허)</a> <span class="rx-dis">— 제12장 호중구감소증</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">十全大補湯(십전대보탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c3-hemo-km">氣血兩虛型(기혈양허형)</a> <span class="rx-dis">— 용혈성 빈혈 한의학 병기(心肝脾(심간비))</span></li><li><a href="#c5-leukemia-tx">血瘀內阻型(혈어내조형)</a> <span class="rx-dis">— 백혈병 관해 4대 기준</span></li><li><a href="#c7-neutropenia">氣血兩虛(기혈량허)</a> <span class="rx-dis">— 제12장 호중구감소증</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">右歸飮(우귀음)</span></td><td><ul class="bullet rx-ul"><li><a href="#c2-aplastic">脾腎陽虛型(비신양허형)</a> <span class="rx-dis">— 재생불량빈혈</span></li><li><a href="#c5-leukemia-tx">陽虛瘀斑型(양허어반형)</a> <span class="rx-dis">— 백혈병 관해 4대 기준</span></li><li><a href="#c7-neutropenia">脾腎陽虛(비신양허)</a> <span class="rx-dis">— 제12장 호중구감소증</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">四六湯(사육탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c3-hemo-km">陰虛血熱型(음허혈열형)</a> <span class="rx-dis">— 용혈성 빈혈 한의학 병기(心肝脾(심간비))</span></li><li><a href="#c6-lymphoma-km">肝腎陰虛型(간신음허형)</a></li><li><a href="#c7-neutropenia">肝腎陰虛(간신음허)</a> <span class="rx-dis">— 제12장 호중구감소증</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">理中湯(리중탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c1-ida-km">脾陽不振型(비양부진형)</a></li><li><a href="#c4-pv-km">脾陽不振型(비양불진형)</a></li><li><a href="#c7-neutropenia">脾腎陽虛(비신양허)</a> <span class="rx-dis">— 제12장 호중구감소증</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">血府逐瘀湯(혈부축어탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c4-bleed">瘀血出血(어혈출혈)</a> <span class="rx-dis">— 제7장 출혈성 빈혈</span></li><li><a href="#c4-pv-km">氣滯血瘀型(기체혈어형)</a></li><li><a href="#c5-leukemia-tx">血瘀內阻型(혈어내조형)</a> <span class="rx-dis">— 백혈병 관해 4대 기준</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">補中益氣湯(보중익기탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c2-aplastic">氣血兩虧型(기혈양휴형)</a> <span class="rx-dis">— 재생불량빈혈</span></li><li><a href="#c3-hemo-km">脾氣虛弱型(비기허약형)</a> <span class="rx-dis">— 용혈성 빈혈 한의학 병기(心肝脾(심간비))</span></li><li><a href="#c4-bleed">氣虛出血(기허출혈)</a> <span class="rx-dis">— 제7장 출혈성 빈혈</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">四物湯(사물탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c2-aplastic">氣血兩虧型(기혈양휴형)</a> <span class="rx-dis">— 재생불량빈혈</span></li><li><a href="#c5-leukemia-tx">氣不攝血型(기불섭혈형)</a> <span class="rx-dis">— 백혈병 관해 4대 기준</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">大補陰丸(대보음환)</span></td><td><ul class="bullet rx-ul"><li><a href="#c5-leukemia-tx">陰虛血熱型(음허혈열형)</a> <span class="rx-dis">— 백혈병 관해 4대 기준</span></li><li><a href="#c7-itp">陰虛火旺(음허화왕)</a> <span class="rx-dis">— 제15장 특발성혈소판감소성 자반증</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">左歸飮(좌귀음)</span></td><td><ul class="bullet rx-ul"><li><a href="#c2-aplastic">肝腎陰虛型(간신음허형)</a> <span class="rx-dis">— 재생불량빈혈</span></li><li><a href="#c5-leukemia-tx">陰虛血熱型(음허혈열형)</a> <span class="rx-dis">— 백혈병 관해 4대 기준</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">桃紅四物湯(도홍사물탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c4-bleed">瘀血出血(어혈출혈)</a> <span class="rx-dis">— 제7장 출혈성 빈혈</span></li><li><a href="#c5-leukemia-tx">血瘀內阻型(혈어내조형)</a> <span class="rx-dis">— 백혈병 관해 4대 기준</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">消癰解毒湯(소옹해독탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c5-leukemia-tx">邪盛出血型(사성출혈형)</a> <span class="rx-dis">— 백혈병 관해 4대 기준</span></li><li><a href="#c6-lymphoma-km">風濕痰結型(풍습담결형)</a></li></ul></td></tr>
+<tr><td><span class="rx-pill">滋陰降火湯(자음강화탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c3-hemo-km">陰虛血熱型(음허혈열형)</a> <span class="rx-dis">— 용혈성 빈혈 한의학 병기(心肝脾(심간비)) · 백혈병 관해 4대 기준</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">連翹敗毒散(련교패독산)</span></td><td><ul class="bullet rx-ul"><li><a href="#c5-leukemia-tx">邪盛出血型(사성출혈형)</a> <span class="rx-dis">— 백혈병 관해 4대 기준</span></li><li><a href="#c6-lymphoma-km">風濕痰結型(풍습담결형)</a></li></ul></td></tr>
+<tr><td><span class="rx-pill">香砂養胃湯(향사양위탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c2-megalo-km">脾陽不振型(비양부진형)</a></li><li><a href="#c4-pv-km">脾陽不振型(비양불진형)</a></li></ul></td></tr>
+</tbody></table></div>
+</div>
+</div>
+</div>
+</section>
+
 </main>
 </div>
 <script>

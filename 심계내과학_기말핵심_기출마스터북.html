@@ -2174,6 +2174,14 @@ table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl td.su
 @media (max-width: 640px) {
   table.tbl:not(.tbl-flat) > thead > tr > th, table.tbl:not(.tbl-flat) > tbody > tr > td:not(.has-sub-tbl) { min-width: 4.6rem; }
 }
+
+/* ui-v5 rx-index: 탕별 변증 색인 */
+.rx-ul { margin: 0; padding-left: 1.05rem; font-size: 0.86rem; }
+.rx-ul li { margin: 0 0 0.22rem; line-height: 1.55; }
+.rx-ul a { font-weight: 700; color: inherit; text-decoration: none; border-bottom: 1px dotted currentColor; }
+.rx-dis { opacity: 0.72; font-size: 0.92em; }
+.rx-note { font-size: 0.84rem; opacity: 0.85; margin: 0 0 0.3rem; }
+table.rx-index-tbl > tbody > tr > td:first-child { white-space: normal; }
 </style>
 </head>
 <body spellcheck="false">
@@ -2219,11 +2227,18 @@ table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl td.su
 <a class="qnav-link" href="#sec-ch7">07. 뇌영상② 출혈·종양·Test</a>
 <a class="qnav-link" href="#sec-ch8">08. 감염·ALS·MS·파킨슨</a>
 <a class="qnav-link qnav-ex" href="#sec-ch9">09. 14주 말초신경·MG·뇌전증</a><a class="qnav-link qnav-ex" href="#sec-ch10">10. 14주 면역·억제제·보체</a>
+<a class="qnav-link" href="#sec-rxindex">09. 탕별 변증 색인</a>
 </div>
 <div class="toc-drawer" id="tocDrawer">
 <div class="toc-group"><span class="toc-group-label">🧠 01. 9주차: 中風(중풍) 핵심</span><ul class="toc-list"><li><a href="#c1-def" onclick="toggleTocDrawer(false)">1-1. 🔥 中風(중풍)·Stroke 정의</a></li><li><a href="#c1-patho" onclick="toggleTocDrawer(false)">1-2. 병인병리·五臟絶證(오장절증)</a></li><li><a href="#c1-pattern" onclick="toggleTocDrawer(false)">1-3. 🔥 변증시치 5형·시기별 치료</a></li><li><a href="#c1-sx" onclick="toggleTocDrawer(false)">1-4. 증상별 치료·유사증후 감별</a></li><li><a href="#c1-acu" onclick="toggleTocDrawer(false)">1-5. 🔥 中風七處穴(중풍칠처혈)·구급약</a></li></ul></div><div class="toc-group"><span class="toc-group-label">💊 02. 9주차: 항응고·항혈소판제</span><ul class="toc-list"><li><a href="#c2-anticoag" onclick="toggleTocDrawer(false)">2-1. 🔥 항응고제·NOACs (Xa)</a></li><li><a href="#c2-antiplatelet" onclick="toggleTocDrawer(false)">2-2. 🔥 항혈소판제·실로스타졸·저항성</a></li></ul></div><div class="toc-group"><span class="toc-group-label">🧩 03. 9·13주차: 痴呆(치매)·약물</span><ul class="toc-list"><li><a href="#c3-dementia-km" onclick="toggleTocDrawer(false)">3-1. 🔥 痴呆(치매) 변증 5형·병변위치</a></li><li><a href="#c3-dementia-drug" onclick="toggleTocDrawer(false)">3-2. 🔥 AChE 억제제·메만틴·항체</a></li></ul></div><div class="toc-group"><span class="toc-group-label">⚡ 04. 10주차: 痺證(비증)·痲木(마목)·감각</span><ul class="toc-list"><li><a href="#c4-pain" onclick="toggleTocDrawer(false)">4-1. 痺證(비증) 9형·진통제·처방</a></li><li><a href="#c4-sensory" onclick="toggleTocDrawer(false)">4-2. 말초·척수·발렌버그·시상 감각</a></li><li><a href="#c4-neuralgia" onclick="toggleTocDrawer(false)">4-3. 신경통 8종·좌골신경통 검사</a></li></ul></div><div class="toc-group"><span class="toc-group-label">🩺 05. 10주차: 痿(위)·振顫(진전)·厥(궐)·혼수</span><ul class="toc-list"><li><a href="#c5-wi" onclick="toggleTocDrawer(false)">5-1. 🔥 痿證(위증)·五痿(오위)</a></li><li><a href="#c5-tremor" onclick="toggleTocDrawer(false)">5-2. 振顫(진전) 감별·변증</a></li><li><a href="#c5-gwol" onclick="toggleTocDrawer(false)">5-3. 厥證(궐증) 9형·四逆散(사역산)</a></li><li><a href="#c5-coma" onclick="toggleTocDrawer(false)">5-4. DKA vs HHS·저혈당·SE</a></li></ul></div><div class="toc-group"><span class="toc-group-label">🩻 06~07. 11~12주차: 뇌 영상의학</span><ul class="toc-list"><li><a href="#c6-basic" onclick="toggleTocDrawer(false)">6-1. 뇌해부·CSF·CT vs MRI</a></li><li><a href="#c6-infarct-time" onclick="toggleTocDrawer(false)">6-2. 초급성·DWI-PWI·시기별 경색</a></li><li><a href="#c6-territory" onclick="toggleTocDrawer(false)">6-3. 혈관영역·열공·모야모야·CADASIL</a></li><li><a href="#c7-hemorrhage" onclick="toggleTocDrawer(false)">7-1. ICH·SDH vs EDH·SAH·CAA</a></li><li><a href="#c7-mass" onclick="toggleTocDrawer(false)">7-2. 뇌종양·뇌농양·NPH 3대증상</a></li><li><a href="#c7-tests" onclick="toggleTocDrawer(false)">7-3. 🔥 Neuroradiology Test 1~6</a></li></ul></div><div class="toc-group"><span class="toc-group-label">🧬 08. 12~13주차: 신경감염·ALS·MS·파킨슨</span><ul class="toc-list"><li><a href="#c8-infect" onclick="toggleTocDrawer(false)">8-1. 수막염 CSF·대상포진·GBS</a></li><li><a href="#c8-als-ms" onclick="toggleTocDrawer(false)">8-2. ALS·다발성 경화증(McDonald)</a></li><li><a href="#c8-pd" onclick="toggleTocDrawer(false)">8-3. 파킨슨병·레보도파·NMS</a></li><li><a href="#c8-etc" onclick="toggleTocDrawer(false)">8-4. 이상운동·RLS·근연축 억제제</a></li></ul></div>
 <div class="toc-group"><span class="toc-group-label">🧠 09. 14주차 ①: 말초신경·MG·뇌전증</span><ul class="toc-list"><li><a href="#c9-pns-mg" onclick="toggleTocDrawer(false)">9-1. 말초신경장애 5종(손·발) &amp; 중증근무력증(MG)</a></li><li><a href="#c9-epilepsy-class" onclick="toggleTocDrawer(false)">9-2. 뇌전증 분류 · 뇌졸중후뇌전증(PSE) · PNES</a></li><li><a href="#c9-aed" onclick="toggleTocDrawer(false)">9-3. 항경련제 세대별 ★ · 발작유형표 · 뇌전증지속상태(SE)</a></li></ul></div>
 <div class="toc-group"><span class="toc-group-label">🛡️ 10. 14주차 ②: 면역반응·억제제·약물반응</span><ul class="toc-list"><li><a href="#c10-imm-basic" onclick="toggleTocDrawer(false)">10-1. 선천/적응면역 · MHC I/II · 감염면역 · 백신 · 과민 I~IV</a></li><li><a href="#c10-imm-drugs" onclick="toggleTocDrawer(false)">10-2. 면역억제제 · 생물학제제 · 보체억제제 · S1P · 약물반응</a></li></ul></div>
+<div class="toc-group">
+<span class="toc-group-label">🧪 탕별 변증 색인</span>
+<ul class="toc-list">
+<li><a href="#card-rxindex">09-1. 처방별 변증 모아보기</a></li>
+</ul>
+</div>
 </div>
 </nav>
 <!-- Filter Mode Bar -->
@@ -6784,6 +6799,41 @@ table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl td.su
 </div></div></div>
 </div>
 </section>
+<section class="section-block" id="sec-rxindex">
+<div class="section-header" onclick="toggleSection(this)">
+<span class="sec-num">09</span>
+<h2>🧪 탕별 변증 색인 — 처방별로 쓰이는 변증 모아보기 (16개 처방)</h2>
+</div>
+<div class="section-body">
+<div class="card" id="card-rxindex">
+<div class="card-header"><span>09-1. 탕별 변증 색인</span><div class="tag-group"><span class="tag tag-rx">16개 처방</span></div></div>
+<div class="card-body">
+<p class="rx-note">이 과목의 표·기출 해설에서 <strong>2곳 이상(서로 다른 변증·병증)</strong>에 쓰인 처방 16개를 처방별로 모았습니다. 변증명을 누르면 해당 표로 이동합니다. (본문 표·기출 해설에서 자동 취합)</p>
+<div class="table-wrap"><table class="tbl rx-index-tbl">
+<thead><tr><th style="width:26%;">처방</th><th style="width:74%;">쓰이는 변증 (병증)</th></tr></thead>
+<tbody>
+<tr><td><span class="rx-pill">歸脾湯(귀비탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c1-pattern">陰虛證(음허증)</a> <span class="rx-dis">— 中風(중풍) 辨證施治(변증시치) 5형</span></li><li><a href="#c3-dementia-km">脾腎陽虛(비신양허)</a> <span class="rx-dis">— 痴呆(치매) 개요·병변 위치</span></li><li><a href="#c5-tremor">心神虛弱(심신허약)</a></li></ul></td></tr>
+<tr><td><span class="rx-pill">二妙散(이묘산)</span></td><td><ul class="bullet rx-ul"><li><a href="#c4-pain">風濕痺阻(풍습비조)</a> <span class="rx-dis">— 통증 생리·진통제</span></li><li><a href="#c5-wi">濕熱浸淫(습열침음)</a></li></ul></td></tr>
+<tr><td><span class="rx-pill">六味地黃湯(육미지황탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c1-pattern">陰虛證(음허증)</a> <span class="rx-dis">— 中風(중풍) 辨證施治(변증시치) 5형</span></li><li><a href="#c3-dementia-km">髓海不足(수해부족)</a> <span class="rx-dis">— 痴呆(치매) 개요·병변 위치</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">半夏白朮天麻湯(반하백출천마탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c1-pattern">濕痰證(습담증)</a> <span class="rx-dis">— 中風(중풍) 辨證施治(변증시치) 5형</span></li><li><a href="#c3-dementia-km">痰濁阻竅(담탁조규) 기출 Q8</a> <span class="rx-dis">— 痴呆(치매) 개요·병변 위치</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">宣痺湯(선비탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c4-pain">行痺(행비)(風痺(풍비))</a> <span class="rx-dis">— 통증 생리·진통제</span></li><li><a href="#c4-pain">熱痺(열비)</a> <span class="rx-dis">— 통증 생리·진통제</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">導痰湯(도담탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c3-dementia-km">痰濁阻竅(담탁조규) 기출 Q8</a> <span class="rx-dis">— 痴呆(치매) 개요·병변 위치</span></li><li><a href="#c5-gwol">痰厥(담궐)</a> <span class="rx-dis">— 厥證(궐증) 9형</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">桂枝湯(계지탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c4-pain">熱痺(열비)</a> <span class="rx-dis">— 통증 생리·진통제</span></li><li><a href="#c5-gwol">침구·쇼크·레이노병</a> <span class="rx-dis">— 厥證(궐증) 9형</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">滌痰湯(척담탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c1-pattern">濕痰證(습담증)</a> <span class="rx-dis">— 中風(중풍) 辨證施治(변증시치) 5형</span></li><li><a href="#c3-dementia-km">痰濁阻竅(담탁조규) 기출 Q8</a> <span class="rx-dis">— 痴呆(치매) 개요·병변 위치</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">牛黃淸心元(우황청심원)</span></td><td><ul class="bullet rx-ul"><li><a href="#c1-acu">寒閉(한폐)·熱閉(열폐) 공통</a> <span class="rx-dis">— 중풍 침구치료</span></li><li><a href="#c3-dementia-km">心肝火盛(심간화성)</a> <span class="rx-dis">— 痴呆(치매) 개요·병변 위치</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">當歸四逆湯(당귀사역탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c4-pain">血虛不榮(혈허불영)</a> <span class="rx-dis">— 통증 생리·진통제</span></li><li><a href="#c5-gwol">침구·쇼크·레이노병</a> <span class="rx-dis">— 厥證(궐증) 9형</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">蘇合香元(소합향원)</span></td><td><ul class="bullet rx-ul"><li><a href="#c1-acu">寒閉(한폐) 전용</a> <span class="rx-dis">— 중풍 침구치료</span></li><li><a href="#c5-gwol">氣厥(기궐)</a> <span class="rx-dis">— 厥證(궐증) 9형</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">虎潛丸(호잠환)</span></td><td><ul class="bullet rx-ul"><li><a href="#c3-dementia-km">髓海不足(수해부족)</a> <span class="rx-dis">— 痴呆(치매) 개요·병변 위치</span></li><li><a href="#c5-wi">肝腎虧虛(간신휴허)</a></li></ul></td></tr>
+<tr><td><span class="rx-pill">補中益氣湯(보중익기탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c1-pattern">氣血兩虛證(기혈양허증)</a> <span class="rx-dis">— 中風(중풍) 辨證施治(변증시치) 5형</span></li><li><a href="#c4-pain">氣虛失運(기허실운)</a> <span class="rx-dis">— 통증 생리·진통제</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">補陽還五湯(보양환오탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c1-pattern">瘀血證(어혈증)</a> <span class="rx-dis">— 中風(중풍) 辨證施治(변증시치) 5형</span></li><li><a href="#c5-wi">瘀阻脈絡(어조맥락)(瘀血(어혈))</a></li></ul></td></tr>
+<tr><td><span class="rx-pill">通竅活血湯(통규활혈탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c1-pattern">瘀血證(어혈증)</a> <span class="rx-dis">— 中風(중풍) 辨證施治(변증시치) 5형</span></li><li><a href="#c3-dementia-km">瘀血內阻(어혈내조)</a> <span class="rx-dis">— 痴呆(치매) 개요·병변 위치</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">黃連解毒湯(황련해독탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c1-pattern">火熱證(화열증)(風火證(풍화증))</a> <span class="rx-dis">— 中風(중풍) 辨證施治(변증시치) 5형</span></li><li><a href="#c3-dementia-km">心肝火盛(심간화성)</a> <span class="rx-dis">— 痴呆(치매) 개요·병변 위치</span></li></ul></td></tr>
+</tbody></table></div>
+</div>
+</div>
+</div>
+</section>
+
 <!-- W14_SIM_END -->
 </main>
 </div>

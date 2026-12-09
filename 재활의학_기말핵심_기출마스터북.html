@@ -2216,6 +2216,14 @@ table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl td.su
 @media (max-width: 640px) {
   table.tbl:not(.tbl-flat) > thead > tr > th, table.tbl:not(.tbl-flat) > tbody > tr > td:not(.has-sub-tbl) { min-width: 4.6rem; }
 }
+
+/* ui-v5 rx-index: 탕별 변증 색인 */
+.rx-ul { margin: 0; padding-left: 1.05rem; font-size: 0.86rem; }
+.rx-ul li { margin: 0 0 0.22rem; line-height: 1.55; }
+.rx-ul a { font-weight: 700; color: inherit; text-decoration: none; border-bottom: 1px dotted currentColor; }
+.rx-dis { opacity: 0.72; font-size: 0.92em; }
+.rx-note { font-size: 0.84rem; opacity: 0.85; margin: 0 0 0.3rem; }
+table.rx-index-tbl > tbody > tr > td:first-child { white-space: normal; }
 </style>
 </head>
 <body spellcheck="false">
@@ -2252,9 +2260,16 @@ table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl td.su
 <nav aria-label="빠른 이동 바" class="quick-nav-bar">
 <div class="quick-nav-inner">
 <a class="qnav-link qnav-ex" href="#quiz-summary-bar">🏆 확인문제 채점바</a><a class="qnav-link qnav-ex" href="#sec-ch1">01. 7장 체형교정</a><a class="qnav-link qnav-ex" href="#sec-ch2">02. 7장 비만·대사</a><a class="qnav-link qnav-ex" href="#sec-ch3">03. 9장 통증·온도</a><a class="qnav-link qnav-ex" href="#sec-ch4">04. 9장 소통치료</a><a class="qnav-link qnav-ex" href="#sec-ch5">05. 온냉·조정·부항</a><a class="qnav-link qnav-ex" href="#sec-ch6">06. 10장 도인·CAM</a>
+<a class="qnav-link" href="#sec-rxindex">07. 탕별 변증 색인</a>
 </div>
 <div class="toc-drawer" id="tocDrawer">
 <div class="toc-group"><span class="toc-group-label">🧍 01. 10주차 전반: 제7장 체형교정</span><ul class="toc-list"><li><a href="#c1-fat" onclick="toggleTocDrawer(false)">1-1. 비만 사회적비용 · 백/갈/베이지 지방 · PMAT/IMAT · 국소치료 6종</a></li><li><a href="#c1-posture" onclick="toggleTocDrawer(false)">🔥 1-2. Sheldon 체형 · 자세/교차증후군 · 복부비만(WC·WHR·WHtR)</a></li></ul></div><div class="toc-group"><span class="toc-group-label">⚖️ 02. 10주 후반~11주 전반: 제7장 비만 · 대사증후군 ★★ · 목표심박수 ★★</span><ul class="toc-list"><li><a href="#c2-metabolic" onclick="toggleTocDrawer(false)">🔥 2-1. BMI·BIA/DXA·TEE · ★★ 대사증후군 진단기준 5항목</a></li><li><a href="#c2-kmed" onclick="toggleTocDrawer(false)">🔥 2-2. 한의 비만 6대 변증시치 · 사상체질 · 산후 마황 금기</a></li><li><a href="#c2-tx" onclick="toggleTocDrawer(false)">🔥 2-3. 식이요법 · ★★ 목표심박수 계산 · 이침/체침 · 위고비/마운자로</a></li></ul></div><div class="toc-group"><span class="toc-group-label">⚡ 03. 11주차 후반: 제9장 물리요법 총론 · 통증이론 · 수치료 온도분류</span><ul class="toc-list"><li><a href="#c3-pain" onclick="toggleTocDrawer(false)">🔥 3-1. 한방물리 3대 분류 &amp; 서양 5대 통증이론(관문조절설·PAG)</a></li><li><a href="#c3-hydrotemp" onclick="toggleTocDrawer(false)">🔥 3-2. 광선스펙트럼 · 피부 7기능 · 수치료 온도 6단계(통일기준 ★)</a></li></ul></div><div class="toc-group"><span class="toc-group-label">🔌 04. 12주차: 제9장 경락 소통치료 8종</span><ul class="toc-list"><li><a href="#c4-electro" onclick="toggleTocDrawer(false)">🔥 4-1. EST(정상 vs 변성근) · TENS · ICT · SSP · MET · FES · ESWT · 견인</a></li></ul></div><div class="toc-group"><span class="toc-group-label">🔥 05. 12주 후반~13주 전반: 온냉자극 · 조정치료 · 부항</span><ul class="toc-list"><li><a href="#c5-thermal" onclick="toggleTocDrawer(false)">🔥 5-1. 온냉 10종(핫팩·파라핀·IR·아이스·급냉·초음파[척추궁금기]·극초단파 ★)</a></li><li><a href="#c5-adjust" onclick="toggleTocDrawer(false)">🔥 5-2. 조정 11종(통전·가시광·UV·레이저·TDP·교대욕·좌욕 vs 반신욕)·부항</a></li></ul></div><div class="toc-group"><span class="toc-group-label">☯️ 06. 13주차 후반: 도인/기공 &amp; 제10장 양생 · 보완대체의학(CAM)</span><ul class="toc-list"><li><a href="#c6-doin" onclick="toggleTocDrawer(false)">🔥 6-1. 도인(동적)·기공(정적)·오금희/팔단금 · 동작침법 vs 동기침 ★</a></li><li><a href="#c6-cam" onclick="toggleTocDrawer(false)">🔥 6-2. CAM 7대 영역(동종·AK · 절식 4기 · 아로마 · 기능의학 ★)</a></li></ul></div>
+<div class="toc-group">
+<span class="toc-group-label">🧪 탕별 변증 색인</span>
+<ul class="toc-list">
+<li><a href="#card-rxindex">07-1. 처방별 변증 모아보기</a></li>
+</ul>
+</div>
 </div>
 </nav>
 <!-- Filter Mode Bar -->
@@ -5320,6 +5335,28 @@ table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl td.su
 </div>
 </div></div></div>
 </div></section>
+<section class="section-block" id="sec-rxindex">
+<div class="section-header" onclick="toggleSection(this)">
+<span class="sec-num">07</span>
+<h2>🧪 탕별 변증 색인 — 처방별로 쓰이는 변증 모아보기 (3개 처방)</h2>
+</div>
+<div class="section-body">
+<div class="card" id="card-rxindex">
+<div class="card-header"><span>07-1. 탕별 변증 색인</span><div class="tag-group"><span class="tag tag-rx">3개 처방</span></div></div>
+<div class="card-body">
+<p class="rx-note">겹치는 처방이 적은 과목이라 <strong>이 과목에 나온 처방 3개 전체</strong>를 처방별로 정리했습니다. 변증명을 누르면 해당 표·문항으로 이동합니다. (본문 표·기출 해설에서 자동 취합)</p>
+<div class="table-wrap"><table class="tbl rx-index-tbl">
+<thead><tr><th style="width:26%;">처방</th><th style="width:74%;">쓰이는 변증 (병증)</th></tr></thead>
+<tbody>
+<tr><td><span class="rx-pill">苓桂朮甘湯(영계출감탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c2-kmed">脾虛型(비허형)</a> <span class="rx-dis">— 한의학 비만 병리</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">防己黃芪湯(방기황기탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c2-kmed">脾虛型(비허형)</a> <span class="rx-dis">— 한의학 비만 병리</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">防己黃芪湯合苓桂朮甘湯(방기황기탕합영계출감탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c2-kmed">脾虛型(비허형)</a> <span class="rx-dis">— 한의학 비만 병리</span></li></ul></td></tr>
+</tbody></table></div>
+</div>
+</div>
+</div>
+</section>
+
 </main>
 </div>
 <script>

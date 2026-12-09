@@ -2168,6 +2168,14 @@ table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl td.su
 @media (max-width: 640px) {
   table.tbl:not(.tbl-flat) > thead > tr > th, table.tbl:not(.tbl-flat) > tbody > tr > td:not(.has-sub-tbl) { min-width: 4.6rem; }
 }
+
+/* ui-v5 rx-index: 탕별 변증 색인 */
+.rx-ul { margin: 0; padding-left: 1.05rem; font-size: 0.86rem; }
+.rx-ul li { margin: 0 0 0.22rem; line-height: 1.55; }
+.rx-ul a { font-weight: 700; color: inherit; text-decoration: none; border-bottom: 1px dotted currentColor; }
+.rx-dis { opacity: 0.72; font-size: 0.92em; }
+.rx-note { font-size: 0.84rem; opacity: 0.85; margin: 0 0 0.3rem; }
+table.rx-index-tbl > tbody > tr > td:first-child { white-space: normal; }
 </style>
 </head>
 <body spellcheck="false" data-view-mode="all">
@@ -2210,6 +2218,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl td.su
 <a class="qnav-link qnav-ex" href="#sec-w12">04. 12주: 비뇨기·산후풍(CPG)</a>
 <a class="qnav-link qnav-ex" href="#sec-w13">05. 13주: 신통·혈훈·허로·유방</a>
 <a class="qnav-link qnav-ex" href="#sec-malyama">06. 🐴 말야마 암기표</a>
+<a class="qnav-link" href="#sec-rxindex">07. 탕별 변증 색인</a>
 </div>
 <div class="toc-drawer" id="tocDrawer">
 <div class="toc-group">
@@ -2273,6 +2282,12 @@ table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl td.su
 <span class="toc-group-label">🐴 말야마 암기표</span>
 <ul class="toc-list">
 <li><a href="#card-malyama">6. 산과 탕치기 말야마 (9~13주차)</a></li>
+</ul>
+</div>
+<div class="toc-group">
+<span class="toc-group-label">🧪 탕별 변증 색인</span>
+<ul class="toc-list">
+<li><a href="#card-rxindex">07-1. 처방별 변증 모아보기</a></li>
 </ul>
 </div>
 </div>
@@ -6106,6 +6121,45 @@ table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl td.su
 </tbody></table></div>
 </div></div>
 </section>
+<section class="section-block" id="sec-rxindex">
+<div class="section-header" onclick="toggleSection(this)">
+<h2><span class="sec-num">07</span> 🧪 탕별 변증 색인 — 처방별로 쓰이는 변증 모아보기</h2>
+<span class="section-meta">20개 처방</span>
+</div>
+<div class="section-body">
+<div class="card" id="card-rxindex">
+<div class="card-header"><span>07-1. 탕별 변증 색인</span><div class="tag-group"><span class="tag tag-rx">20개 처방</span></div></div>
+<div class="card-body">
+<p class="rx-note">이 과목의 표·기출 해설에서 <strong>2곳 이상(서로 다른 변증·병증)</strong>에 쓰인 처방 20개를 처방별로 모았습니다. 변증명을 누르면 해당 표로 이동합니다. (본문 표·기출 해설에서 자동 취합)</p>
+<div class="table-wrap"><table class="tbl rx-index-tbl">
+<thead><tr><th style="width:26%;">처방</th><th style="width:74%;">쓰이는 변증 (병증)</th></tr></thead>
+<tbody>
+<tr><td><span class="rx-pill">生化湯(생화탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#card-w9-placenta">氣虛不運型(기허불운형)</a> <span class="rx-dis">— 胞衣不下(포의불하: 태반체류) 변증치료 3형</span></li><li><a href="#card-w9-placenta">敗血壅滯型(패혈옹체형)</a> <span class="rx-dis">— 胞衣不下(포의불하: 태반체류) 변증치료 3형</span></li><li><a href="#card-w10-fever">血瘀發熱型(혈어발열형)</a> <span class="rx-dis">— 산후발열</span></li><li><a href="#card-w13-pain">血瘀型(혈어형)</a> <span class="rx-dis">— 산후신통(産後身痛(산후신통))</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">聖愈湯(성유탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#card-w10-lochia-ret">血虛型(혈허형)</a> <span class="rx-dis">— 산후 오로불하(惡露不下(오로불하)) · 아침통(兒枕痛(아침통))</span></li><li><a href="#card-w10-fever">血虛發熱型(혈허발열형)</a> <span class="rx-dis">— 산후발열</span></li><li><a href="#card-w11-gi">氣虛失運型(기허실운형)</a> <span class="rx-dis">— 산후대변난(産後三病(산후삼병))</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">八珍湯(팔진탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#card-w11-neuro">산후경증 / 陰血虧虛型(음혈휴허형)</a> <span class="rx-dis">— 산후경증(産後痙症(산후경증))</span></li><li><a href="#card-w13-pain">산후신통 / 血虛型(혈허형)</a> <span class="rx-dis">— 산후신통(産後身痛(산후신통))</span></li><li><a href="#card-w13-qi">氣血兩虛型(기혈양허형)</a> <span class="rx-dis">— 산후혈훈</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">十全大補湯(십전대보탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#card-w10-afterpain">血虛型(혈허형)</a> <span class="rx-dis">— 아침통(兒枕痛(아침통))</span></li><li><a href="#card-w13-pain">氣血虛弱型(기혈허약형)</a> <span class="rx-dis">— 산후신통(産後身痛(산후신통))</span></li><li><a href="#card-w13-qi">氣血兩虛型(기혈양허형)</a> <span class="rx-dis">— 산후혈훈</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">失笑散(실소산)</span></td><td><ul class="bullet rx-ul"><li><a href="#card-w10-lochia">血瘀型(혈어형)</a> <span class="rx-dis">— 산후 오로부절(惡露不絶(오로부절)) · 아침통(兒枕痛(아침통))</span></li><li><a href="#card-w10-fever">感染邪毒型(감염사독형)</a> <span class="rx-dis">— 산후발열</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">獨蔘湯(독삼탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#card-w9-dystocia">氣虛型(기허형)</a> <span class="rx-dis">— 難産(난산) 변증치료 3형</span></li><li><a href="#card-w11-neuro">感染邪毒型(감염사독형)</a> <span class="rx-dis">— 산후경증(産後痙症(산후경증))</span></li><li><a href="#card-w13-qi">산후혈훈 / 血虛氣脫型(혈허기탈형)</a> <span class="rx-dis">— 산후혈훈</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">仙方活命飮(선방활명음)</span></td><td><ul class="bullet rx-ul"><li><a href="#card-w13-breast">熱毒內盛型(열독내성형)</a> <span class="rx-dis">— 산후 유방 병증</span></li><li><a href="#card-w13-breast">熱毒內盛型(열독내성형 · 화농)</a> <span class="rx-dis">— 산후 유방 병증</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">佛手散(불수산)</span></td><td><ul class="bullet rx-ul"><li><a href="#card-w10-lochia">血瘀型(혈어형)</a> <span class="rx-dis">— 산후 오로부절(惡露不絶(오로부절))</span></li><li><a href="#card-w13-qi">瘀阻氣閉型(어조기폐형)</a> <span class="rx-dis">— 산후혈훈</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">加味芷貝散(가미지패산)</span></td><td><ul class="bullet rx-ul"><li><a href="#card-w13-breast">乳癰(유옹 · 급성 유선염) / 肝鬱胃熱型(간울위열형)</a> <span class="rx-dis">— 산후 유방 병증</span></li><li><a href="#card-w13-breast">肝鬱胃熱型(간울위열형)</a> <span class="rx-dis">— 산후 유방 병증</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">化陰煎(화음전)</span></td><td><ul class="bullet rx-ul"><li><a href="#card-w12-uro">腎陰虧虛型(신음휴허형)</a> <span class="rx-dis">— 산후 소변임통</span></li><li><a href="#card-w12-uro">熱瘀型(열어형)</a> <span class="rx-dis">— 산후 소변임통</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">奪命散(탈명산)</span></td><td><ul class="bullet rx-ul"><li><a href="#card-w9-placenta">敗血壅滯型(패혈옹체형)</a> <span class="rx-dis">— 胞衣不下(포의불하: 태반체류) 변증치료 3형</span></li><li><a href="#card-w13-qi">瘀阻氣閉型(어조기폐형)</a> <span class="rx-dis">— 산후혈훈</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">小調中湯(소조중탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#card-w13-qi">산후부종(産後浮腫(산후부종))</a> <span class="rx-dis">— 산후혈훈</span></li><li><a href="#card-w13-qi">血虛氣滯型(혈허기체형)</a> <span class="rx-dis">— 산후혈훈</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">小調經散(소조경산)</span></td><td><ul class="bullet rx-ul"><li><a href="#card-w13-qi">산후부종(産後浮腫(산후부종))</a> <span class="rx-dis">— 산후혈훈</span></li><li><a href="#card-w13-qi">敗血流注型(패혈유주형)</a> <span class="rx-dis">— 산후혈훈</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">托裏消毒散(탁리소독산)</span></td><td><ul class="bullet rx-ul"><li><a href="#card-w13-breast">熱毒內盛型(열독내성형)</a> <span class="rx-dis">— 산후 유방 병증</span></li><li><a href="#card-w13-breast">熱毒內盛型(열독내성형 · 화농)</a> <span class="rx-dis">— 산후 유방 병증</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">玉燭散(옥촉산)</span></td><td><ul class="bullet rx-ul"><li><a href="#card-w11-gi">대변난 / 血虛津虧型(혈허진휴형)</a> <span class="rx-dis">— 산후대변난(産後三病(산후삼병))</span></li><li><a href="#card-w11-gi">陽明腑實型(양명부실형)</a> <span class="rx-dis">— 산후대변난(産後三病(산후삼병))</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">腎氣丸(신기환)</span></td><td><ul class="bullet rx-ul"><li><a href="#card-w13-qi">陽虛型(양허형)</a> <span class="rx-dis">— 산후혈훈</span></li><li><a href="#card-w13-qi">腎虛型(신허형)</a> <span class="rx-dis">— 산후혈훈</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">蔘苓白朮散(삼령백출산)</span></td><td><ul class="bullet rx-ul"><li><a href="#card-w11-gi">설사 / 脾胃虛弱型(비위허약형)</a> <span class="rx-dis">— 산후대변난(産後三病(산후삼병))</span></li><li><a href="#card-w13-qi">산후허로 / 氣虛型(기허형)</a> <span class="rx-dis">— 산후혈훈</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">補中益氣湯(보중익기탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#card-w9-placenta">氣虛不運型(기허불운형)</a> <span class="rx-dis">— 胞衣不下(포의불하: 태반체류) 변증치료 3형</span></li><li><a href="#card-w13-qi">산후혈훈 / 血虛氣脫型(혈허기탈형)</a> <span class="rx-dis">— 산후혈훈</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">逍遙散(소요산)</span></td><td><ul class="bullet rx-ul"><li><a href="#card-w11-psych">肝鬱型(간울형)</a> <span class="rx-dis">— 산후 정신이상</span></li><li><a href="#card-w13-breast">肝鬱氣滯型(간울기체형)</a> <span class="rx-dis">— 산후 유방 병증</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">黃芪湯(황기탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#card-w11-gi">氣虛失運型(기허실운형)</a> <span class="rx-dis">— 산후대변난(産後三病(산후삼병))</span></li><li><a href="#card-w13-qi">자한·도한 / 氣虛型(기허형, 自汗(자한))</a> <span class="rx-dis">— 산후혈훈</span></li></ul></td></tr>
+</tbody></table></div>
+</div>
+</div>
+</div>
+</section>
+
 </main>
 </div>
 <script>

@@ -2204,6 +2204,14 @@ table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl td.su
 @media (max-width: 640px) {
   table.tbl:not(.tbl-flat) > thead > tr > th, table.tbl:not(.tbl-flat) > tbody > tr > td:not(.has-sub-tbl) { min-width: 4.6rem; }
 }
+
+/* ui-v5 rx-index: 탕별 변증 색인 */
+.rx-ul { margin: 0; padding-left: 1.05rem; font-size: 0.86rem; }
+.rx-ul li { margin: 0 0 0.22rem; line-height: 1.55; }
+.rx-ul a { font-weight: 700; color: inherit; text-decoration: none; border-bottom: 1px dotted currentColor; }
+.rx-dis { opacity: 0.72; font-size: 0.92em; }
+.rx-note { font-size: 0.84rem; opacity: 0.85; margin: 0 0 0.3rem; }
+table.rx-index-tbl > tbody > tr > td:first-child { white-space: normal; }
 </style>
 </head>
 <body spellcheck="false">
@@ -2240,9 +2248,16 @@ table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl td.su
 <nav aria-label="빠른 이동 바" class="quick-nav-bar">
 <div class="quick-nav-inner">
 <a class="qnav-link qnav-ex" href="#quiz-summary-bar">🏆 확인문제 채점바</a><a class="qnav-link qnav-ex" href="#sec-s1">01. 9주 소양 리열</a><a class="qnav-link qnav-ex" href="#sec-s2">02. 10주 소양 범론·17방</a><a class="qnav-link qnav-ex" href="#sec-s3">03. 10주 태음 표한</a><a class="qnav-link qnav-ex" href="#sec-s4">04. 11주 태음 리열·24방</a><a class="qnav-link qnav-ex" href="#sec-s5">05. 13주 CPG·관리</a><a class="qnav-link qnav-ex" href="#sec-s6">06. TBL 증례 치트시트</a>
+<a class="qnav-link" href="#sec-rxindex">07. 탕별 변증 색인</a>
 </div>
 <div class="toc-drawer" id="tocDrawer">
 <div class="toc-group"><span class="toc-group-label">🔥 01. 9주차: 소양인 표병 복습 &amp; 제10장 위수열리열병론</span><ul class="toc-list"><li><a href="#s1-pyobyung" onclick="toggleTocDrawer(false)">1-1. 소양인 장부생리 · 비수한표한병(결흉·망음 2분류)</a></li><li><a href="#s1-riyul" onclick="toggleTocDrawer(false)">🔥 1-2. 흉격열 · 양궐 · 대변 4후 ★★ · 소갈(상/중/하) · 음허오열</a></li></ul></div><div class="toc-group"><span class="toc-group-label">🧭 02. 10주차 전반: 제11장 소양인 범론 &amp; 신정 17방</span><ul class="toc-list"><li><a href="#s2-beomron" onclick="toggleTocDrawer(false)">2-1. 표리경중 순서 · 조양 vs 복약 · 부종 100일 · 노학 · 전후풍</a></li><li><a href="#s2-shinjung17" onclick="toggleTocDrawer(false)">🔥 2-2. 소양인 신정 17방 · 형방지황탕 ★★★★★ 6대가감 · 수치 금기</a></li></ul></div><div class="toc-group"><span class="toc-group-label">💦 03. 10주차 후반: 제12장 태음인 위완수한표한병론</span><ul class="toc-list"><li><a href="#s3-physio" onclick="toggleTocDrawer(false)">3-1. 사단론(2-12) · 태음인 간대폐소(호산지기) · 표병 병리</a></li><li><a href="#s3-pyobyeong" onclick="toggleTocDrawer(false)">🔥 3-2. 배추표병 · 한궐(장감병) · 쾌한/한출 6단계 ★★ · 결해 · 치험례</a></li></ul></div><div class="toc-group"><span class="toc-group-label">🌿 04. 11주차: 제13장 태음인 간수열리열병론 &amp; 신정 24방</span><ul class="toc-list"><li><a href="#s4-riyul" onclick="toggleTocDrawer(false)">🔥 4-1. 양독 · 열성온병(안병) · 조열(청폐사간탕) · 음혈모갈(두재)</a></li><li><a href="#s4-japbyeong" onclick="toggleTocDrawer(false)">4-2. 잡병 · 부종 전조4(건율제조·갈근부평) · 몽설 · 졸중풍 · 신정24방</a></li></ul></div><div class="toc-group"><span class="toc-group-label">🏥 05. 13주차: 사상의학 임상진료 총론(CPG) &amp; 예방·관리</span><ul class="toc-list"><li><a href="#s5-cpg" onclick="toggleTocDrawer(false)">🔥 5-1. 진료 알고리즘 · 소증 우선순위 · 4체질 소증 및 표리병 처방</a></li><li><a href="#s5-care" onclick="toggleTocDrawer(false)">5-2. 성정·운동요법(질환 가이드라인 우선) · 체질별 적합 식품 시험 포인트</a></li></ul></div><div class="toc-group"><span class="toc-group-label">🎯 06. 실전 TBL 증례 총정리 (환자 상태 → 병증 → 처방)</span><ul class="toc-list"><li><a href="#s6-cases" onclick="toggleTocDrawer(false)">🔥 6-1. TBL #1~#4 전체 18개 임상 증례 3초 판별 매칭표</a></li></ul></div>
+<div class="toc-group">
+<span class="toc-group-label">🧪 탕별 변증 색인</span>
+<ul class="toc-list">
+<li><a href="#card-rxindex">07-1. 처방별 변증 모아보기</a></li>
+</ul>
+</div>
 </div>
 </nav>
 <!-- Filter Mode Bar -->
@@ -4311,6 +4326,42 @@ table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl td.su
 </div>
 </div></div>
 </div></section>
+<section class="section-block" id="sec-rxindex">
+<div class="section-header" onclick="toggleSection(this)">
+<span class="sec-num">07</span>
+<h2>🧪 탕별 변증 색인 — 처방별로 쓰이는 변증 모아보기 (17개 처방)</h2>
+</div>
+<div class="section-body">
+<div class="card" id="card-rxindex">
+<div class="card-header"><span>07-1. 탕별 변증 색인</span><div class="tag-group"><span class="tag tag-rx">17개 처방</span></div></div>
+<div class="card-body">
+<p class="rx-note">겹치는 처방이 적은 과목이라 <strong>이 과목에 나온 처방 17개 전체</strong>를 처방별로 정리했습니다. 변증명을 누르면 해당 표·문항으로 이동합니다. (본문 표·기출 해설에서 자동 취합)</p>
+<div class="table-wrap"><table class="tbl rx-index-tbl">
+<thead><tr><th style="width:26%;">처방</th><th style="width:74%;">쓰이는 변증 (병증)</th></tr></thead>
+<tbody>
+<tr><td><span class="rx-pill">地黃白虎湯(지황백호탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#s1-riyul">흉격열증(胸膈熱證)</a> <span class="rx-dis">— 제10장 위수열리열병론(胃受熱裏熱病論)</span></li><li><a href="#s1-riyul">양궐(陽厥)</a> <span class="rx-dis">— 제10장 위수열리열병론(胃受熱裏熱病論)</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">荊防地黃湯(형방지황탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#s1-pyobyung">망음병(亡陰病)</a> <span class="rx-dis">— 소양인(少陽人) 장부생리</span></li><li><a href="#s1-riyul">음허오열(陰虛午熱)</a> <span class="rx-dis">— 제10장 위수열리열병론(胃受熱裏熱病論)</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">荊防瀉白散(형방사백산)</span></td><td><ul class="bullet rx-ul"><li><a href="#s1-pyobyung">망음병(亡陰病)</a> <span class="rx-dis">— 소양인(少陽人) 장부생리</span></li><li><a href="#s1-riyul">흉격열증(胸膈熱證)</a> <span class="rx-dis">— 제10장 위수열리열병론(胃受熱裏熱病論)</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">凉膈散火湯(양격산화탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#s1-riyul">상소(上消)</a> <span class="rx-dis">— 제10장 위수열리열병론(胃受熱裏熱病論)</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">十二味地黃湯(십이미지황탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#s1-riyul">음허오열(陰虛午熱)</a> <span class="rx-dis">— 제10장 위수열리열병론(胃受熱裏熱病論)</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">忍冬藤地骨皮湯(인동등지골피탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#s1-riyul">중소(中消)</a> <span class="rx-dis">— 제10장 위수열리열병론(胃受熱裏熱病論)</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">木通大安湯(목통대안탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#s2-beomron">부종(浮腫) 11-7</a> <span class="rx-dis">— 소양인 범론(泛論)</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">淸肺瀉肝湯(청폐사간탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#s4-riyul">조열증(燥熱證, 13-17~25)</a> <span class="rx-dis">— 태음인 리병(裏病)</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">渴而多飮(갈이다음)</span></td><td><ul class="bullet rx-ul"><li><a href="#s1-riyul">상소(上消)</a> <span class="rx-dis">— 제10장 위수열리열병론(胃受熱裏熱病論)</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">滑石苦蔘湯(활석고삼탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#s1-pyobyung">망음병(亡陰病)</a> <span class="rx-dis">— 소양인(少陽人) 장부생리</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">熟地黃苦蔘湯(숙지황고삼탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#s1-riyul">하소(下消)</a> <span class="rx-dis">— 제10장 위수열리열병론(胃受熱裏熱病論)</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">獨活地黃湯(독활지황탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#s1-riyul">음허오열(陰虛午熱)</a> <span class="rx-dis">— 제10장 위수열리열병론(胃受熱裏熱病論)</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">荊防敗毒散(형방패독산)</span></td><td><ul class="bullet rx-ul"><li><a href="#s1-pyobyung">초기 소양상풍병(少陽傷風病) · 두통</a> <span class="rx-dis">— 소양인(少陽人) 장부생리</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">葛根解肌湯(갈근해기탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#s4-riyul">양독(陽毒, 13-1~5)</a> <span class="rx-dis">— 태음인 리병(裏病)</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">豬苓車前子湯(저령차전자탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#s1-pyobyung">망음병(亡陰病)</a> <span class="rx-dis">— 소양인(少陽人) 장부생리</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">麻黃發表湯(마황발표탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#s3-pyobyeong">배추표병경증(背顀表病輕證)</a> <span class="rx-dis">— 제12장 배추표병</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">黑奴丸(흑노환)</span></td><td><ul class="bullet rx-ul"><li><a href="#s4-riyul">양독(陽毒, 13-1~5)</a> <span class="rx-dis">— 태음인 리병(裏病)</span></li></ul></td></tr>
+</tbody></table></div>
+</div>
+</div>
+</div>
+</section>
+
 </main>
 </div>
 <script>

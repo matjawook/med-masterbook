@@ -2139,6 +2139,14 @@ table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl td.su
 @media (max-width: 640px) {
   table.tbl:not(.tbl-flat) > thead > tr > th, table.tbl:not(.tbl-flat) > tbody > tr > td:not(.has-sub-tbl) { min-width: 4.6rem; }
 }
+
+/* ui-v5 rx-index: 탕별 변증 색인 */
+.rx-ul { margin: 0; padding-left: 1.05rem; font-size: 0.86rem; }
+.rx-ul li { margin: 0 0 0.22rem; line-height: 1.55; }
+.rx-ul a { font-weight: 700; color: inherit; text-decoration: none; border-bottom: 1px dotted currentColor; }
+.rx-dis { opacity: 0.72; font-size: 0.92em; }
+.rx-note { font-size: 0.84rem; opacity: 0.85; margin: 0 0 0.3rem; }
+table.rx-index-tbl > tbody > tr > td:first-child { white-space: normal; }
 </style>
 </head>
 <body spellcheck="false" data-view-mode="all">
@@ -2180,6 +2188,7 @@ table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl td.su
 <a class="qnav-link qnav-ex" href="#sec-w12">03. 12주: 만성PID·癥瘕(징가)·근종·자궁목암</a>
 <a class="qnav-link" href="#sec-w13">04. 13주: 내막암·난소·포상기태·완화·냉증</a>
 <a class="qnav-link qnav-ex" href="#sec-w14">05. 14주: 유방·비뇨부인과</a>
+<a class="qnav-link" href="#sec-rxindex">06. 탕별 변증 색인</a>
 </div>
 <div class="toc-drawer" id="tocDrawer">
 <div class="toc-group">
@@ -2244,6 +2253,12 @@ table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl td.su
 <li><a href="#card-w14-uro-anat">5-3. ★ 항문거근·하부요로 증상 분류</a></li>
 <li><a href="#card-w14-oab-ui">5-4. 과민성방광·요실금·방광염</a></li>
 <li><a href="#card-w14-pop">5-5. 陰挺(음정)·골반장기탈출</a></li>
+</ul>
+</div>
+<div class="toc-group">
+<span class="toc-group-label">🧪 탕별 변증 색인</span>
+<ul class="toc-list">
+<li><a href="#card-rxindex">06-1. 처방별 변증 모아보기</a></li>
 </ul>
 </div>
 </div>
@@ -5940,6 +5955,38 @@ table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl td.su
 
 </div>
 </section>
+<section class="section-block" id="sec-rxindex">
+<div class="section-header" onclick="toggleSection(this)">
+<h2><span class="sec-num">06</span> 🧪 탕별 변증 색인 — 처방별로 쓰이는 변증 모아보기</h2>
+<span class="section-meta">13개 처방</span>
+</div>
+<div class="section-body">
+<div class="card" id="card-rxindex">
+<div class="card-header"><span>06-1. 탕별 변증 색인</span><div class="tag-group"><span class="tag tag-rx">13개 처방</span></div></div>
+<div class="card-body">
+<p class="rx-note">이 과목의 표·기출 해설에서 <strong>2곳 이상(서로 다른 변증·병증)</strong>에 쓰인 처방 13개를 처방별로 모았습니다. 변증명을 누르면 해당 표로 이동합니다. (본문 표·기출 해설에서 자동 취합)</p>
+<div class="table-wrap"><table class="tbl rx-index-tbl">
+<thead><tr><th style="width:26%;">처방</th><th style="width:74%;">쓰이는 변증 (병증)</th></tr></thead>
+<tbody>
+<tr><td><span class="rx-pill">龍膽瀉肝湯(용담사간탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#card-w10-eumtong-tx">濕熱下注(습열하주)</a> <span class="rx-dis">— 陰痛(음통) · 陰痒(음양: 외음 소양증)</span></li><li><a href="#card-w10-eumchang">肝經濕熱型(간경습열형)</a> <span class="rx-dis">— 과민성방광</span></li><li><a href="#card-w12-cpid">實證(실증) 대증</a> <span class="rx-dis">— 만성 PID 병리·진단·감별</span></li><li><a href="#card-w14-oab-ui">肝氣鬱結型(간기울결형)</a> <span class="rx-dis">— 과민성방광</span></li><li><a href="#card-w14-pop">濕熱下注型(습열하주형)</a></li></ul></td></tr>
+<tr><td><span class="rx-pill">補中益氣湯(보중익기탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#card-w10-eumtong-tx">氣虛下陷(기허하함)</a> <span class="rx-dis">— 陰痛(음통)</span></li><li><a href="#card-w13-palliative">氣虛型(기허형)</a> <span class="rx-dis">— 말기암 통합적 완화의료</span></li><li><a href="#card-w14-oab-ui">脾肺氣虛型(비폐기허형)</a> <span class="rx-dis">— 과민성방광</span></li><li><a href="#card-w14-oab-ui">氣虛不固型(기허불고형)</a> <span class="rx-dis">— 과민성방광</span></li><li><a href="#card-w14-pop">氣虛下陷型(기허하함형)</a></li></ul></td></tr>
+<tr><td><span class="rx-pill">複方紅藤敗醬散(복방홍등패장산)</span></td><td><ul class="bullet rx-ul"><li><a href="#card-w12-cpid">濕熱夾血瘀型(습열협혈어형)</a> <span class="rx-dis">— 만성 PID 병리·진단·감별</span></li><li><a href="#card-w12-cpid">肝腎不足型(간신부족형)</a> <span class="rx-dis">— 만성 PID 병리·진단·감별</span></li><li><a href="#card-w12-cpid">脾腎虛弱型(비신허약형)</a> <span class="rx-dis">— 만성 PID 병리·진단·감별</span></li><li><a href="#card-w12-cpid">心肝氣鬱型(심간기울형)</a> <span class="rx-dis">— 만성 PID 병리·진단·감별</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">丹梔逍遙散(단치소요산)</span></td><td><ul class="bullet rx-ul"><li><a href="#card-w10-eumtong-tx">肝經鬱火(간경울화)</a> <span class="rx-dis">— 陰痛(음통)</span></li><li><a href="#card-w10-eumyang">心肝鬱火(심간울화)</a> <span class="rx-dis">— 陰痒(음양: 외음 소양증)</span></li><li><a href="#card-w14-breast-ca">乳衄(유뉵, 혈성 유두분비)</a> <span class="rx-dis">— 유방 양성종양</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">五味消毒飮(오미소독음)</span></td><td><ul class="bullet rx-ul"><li><a href="#card-w10-eumchang">熱毒陰瘡(열독음창)</a></li><li><a href="#card-w14-pop">濕熱下注型(습열하주형)</a></li></ul></td></tr>
+<tr><td><span class="rx-pill">右歸丸(우귀환)</span></td><td><ul class="bullet rx-ul"><li><a href="#card-w10-eumnaeng">腎陽虛衰(신양허쇠)</a> <span class="rx-dis">— 陰冷(음냉: 陰寒(음한))</span></li><li><a href="#card-w13-palliative">腎陽虛型(신양허형)</a> <span class="rx-dis">— 말기암 통합적 완화의료</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">抵當湯(저당탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#card-w12-myoma">瘀熱交阻型(어열교조형)</a> <span class="rx-dis">— 자궁근종</span></li><li><a href="#card-w12-myoma">下血(하혈)·과다월경 지혈</a> <span class="rx-dis">— 자궁근종</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">擧元煎(거원전)</span></td><td><ul class="bullet rx-ul"><li><a href="#card-w10-eumtong-tx">氣虛下陷(기허하함)</a> <span class="rx-dis">— 陰痛(음통)</span></li><li><a href="#card-w14-pop">腎虛不固型(신허불고형)</a></li></ul></td></tr>
+<tr><td><span class="rx-pill">桂枝茯苓丸(계지복령환)</span></td><td><ul class="bullet rx-ul"><li><a href="#card-w12-jingjia">血瘀型(혈어형)</a></li><li><a href="#card-w12-myoma">寒濕凝滯型(한습응체형)</a> <span class="rx-dis">— 자궁근종</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">淸肝解鬱湯(청간해울탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#card-w10-eumnaeng">肝經鬱結(간경울결)</a> <span class="rx-dis">— 陰冷(음냉: 陰寒(음한))</span></li><li><a href="#card-w14-breast-ca">痰氣凝結型(담기응결형)</a> <span class="rx-dis">— 유방 양성종양</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">知柏地黃湯(지백지황탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#card-w10-eumtong-tx">肝腎陰虛(간신음허)</a> <span class="rx-dis">— 陰痛(음통) · 陰痒(음양: 외음 소양증)</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">紅藤敗醬散(홍등패장산)</span></td><td><ul class="bullet rx-ul"><li><a href="#card-w12-cpid">濕熱夾血瘀型(습열협혈어형)</a> <span class="rx-dis">— 만성 PID 병리·진단·감별</span></li><li><a href="#card-w12-cpid">肝腎不足型(간신부족형)</a> <span class="rx-dis">— 만성 PID 병리·진단·감별</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">逍遙散(소요산)</span></td><td><ul class="bullet rx-ul"><li><a href="#card-w14-breast-ca">肝鬱氣滯型(간울기체형)</a> <span class="rx-dis">— 유방 양성종양</span></li><li><a href="#card-w14-breast-ca">痰氣凝結型(담기응결형)</a> <span class="rx-dis">— 유방 양성종양</span></li></ul></td></tr>
+</tbody></table></div>
+</div>
+</div>
+</div>
+</section>
+
 </main>
 </div>
 <script>

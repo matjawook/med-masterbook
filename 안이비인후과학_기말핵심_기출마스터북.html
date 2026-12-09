@@ -2204,6 +2204,14 @@ table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl td.su
 @media (max-width: 640px) {
   table.tbl:not(.tbl-flat) > thead > tr > th, table.tbl:not(.tbl-flat) > tbody > tr > td:not(.has-sub-tbl) { min-width: 4.6rem; }
 }
+
+/* ui-v5 rx-index: 탕별 변증 색인 */
+.rx-ul { margin: 0; padding-left: 1.05rem; font-size: 0.86rem; }
+.rx-ul li { margin: 0 0 0.22rem; line-height: 1.55; }
+.rx-ul a { font-weight: 700; color: inherit; text-decoration: none; border-bottom: 1px dotted currentColor; }
+.rx-dis { opacity: 0.72; font-size: 0.92em; }
+.rx-note { font-size: 0.84rem; opacity: 0.85; margin: 0 0 0.3rem; }
+table.rx-index-tbl > tbody > tr > td:first-child { white-space: normal; }
 </style>
 </head>
 <body spellcheck="false">
@@ -2240,9 +2248,16 @@ table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl td.su
 <nav aria-label="빠른 이동 바" class="quick-nav-bar">
 <div class="quick-nav-inner">
 <a class="qnav-link qnav-ex" href="#quiz-summary-bar">🏆 확인문제 채점바</a><a class="qnav-link qnav-ex" href="#sec-ch1">01. 9주 평형·안면마비</a><a class="qnav-link qnav-ex" href="#sec-ch2">02. 10주 비과총론</a><a class="qnav-link qnav-ex" href="#sec-ch3">03. 11주 증상·비중격</a><a class="qnav-link qnav-ex" href="#sec-ch4">04. 11주 비출혈·비염</a><a class="qnav-link qnav-ex" href="#sec-ch5">05. 12주 만성·부비동</a><a class="qnav-link qnav-ex" href="#sec-ch6">06. 12주 인후과총론</a>
+<a class="qnav-link" href="#sec-rxindex">07. 탕별 변증 색인</a>
 </div>
 <div class="toc-drawer" id="tocDrawer">
 <div class="toc-group"><span class="toc-group-label">👂 01. 9주차: 평형장애 · 기타 이질환 · 안면신경마비</span><ul class="toc-list"><li><a href="#c1-vertigo" onclick="toggleTocDrawer(false)">🔥 1-1. 메니에르병 · 전정신경염 · BPPV &amp; 변증시치</a></li><li><a href="#c1-other-ear" onclick="toggleTocDrawer(false)">1-2. 이경화증(Carhart notch) &amp; 미로염 · 미로누공</a></li><li><a href="#c1-facial" onclick="toggleTocDrawer(false)">🔥 1-3. 안면신경마비(중추 vs 말초 · H-B · 람세이헌트 · 변증)</a></li></ul></div><div class="toc-group"><span class="toc-group-label">👃 02. 10주차: 제3장 비과 총론 (해부 · 생리 · 진단검사)</span><ul class="toc-list"><li><a href="#c2-anatomy" onclick="toggleTocDrawer(false)">🔥 2-1. 외비·비강(비판막·비갑개/비도)·4대 부비동·비주기</a></li><li><a href="#c2-zangfu" onclick="toggleTocDrawer(false)">2-2. 鼻(비)와 7경맥 · 장부변증 · 5대 병인병리</a></li><li><a href="#c2-diag" onclick="toggleTocDrawer(false)">🔥 2-3. 4診(망진·맥진·직업문진) &amp; X-ray(Water's/Caldwell's)·내시경</a></li></ul></div><div class="toc-group"><span class="toc-group-label">🤧 03. 11주차 전반: 비질환 일반증상 · 치법 · 외비 · 비중격</span><ul class="toc-list"><li><a href="#c3-symptoms" onclick="toggleTocDrawer(false)">🔥 3-1. 비질환 8대 일반증상 &amp; 부비동별 두통/안면통</a></li><li><a href="#c3-tx" onclick="toggleTocDrawer(false)">3-2. 내치 9대 치법 &amp; 외치 5법(적비·증기·취약·새비·외부)</a></li><li><a href="#c3-septum" onclick="toggleTocDrawer(false)">3-3. 외비(비전정염·주사비) &amp; 비중격 6대 질환(건성전비염·농양·만곡)</a></li></ul></div><div class="toc-group"><span class="toc-group-label">🩸 04. 11주차 후반: 비강질환 (비절/비정 · 비출혈 · 알레르기/급성비염)</span><ul class="toc-list"><li><a href="#c4-furuncle" onclick="toggleTocDrawer(false)">🔥 4-1. 비절·비정(위험삼각)·비용종·비강이물·비출혈 6대 변증</a></li><li><a href="#c4-allergy" onclick="toggleTocDrawer(false)">🔥 4-2. 알레르기 비염(ARIA·감별5종·변증) &amp; 급성비염 4기</a></li></ul></div><div class="toc-group"><span class="toc-group-label">🌬️ 05. 12주차 전반: 만성비염 · 부비동질환 · 증후성 비질환</span><ul class="toc-list"><li><a href="#c5-chronic" onclick="toggleTocDrawer(false)">🔥 5-1. 만성 비후성 vs 위축성 비염 vs 빈코증후군(ENS)</a></li><li><a href="#c5-sinus" onclick="toggleTocDrawer(false)">🔥 5-2. 비부비동염(鼻淵)·종양 &amp; 증후성 비질환 11종 ★</a></li></ul></div><div class="toc-group"><span class="toc-group-label">🗣️ 06. 12주차 후반: 제1장 인후과 총론</span><ul class="toc-list"><li><a href="#c6-anatomy" onclick="toggleTocDrawer(false)">🔥 6-1. 인두(상/중/하)·편도(Waldeyer)·후두(9연골)·성음 7기관 ★★</a></li><li><a href="#c6-exam" onclick="toggleTocDrawer(false)">🔥 6-2. 인후 4진(診)·인두성 vs 후두성 호흡곤란·형태감별 11종</a></li></ul></div>
+<div class="toc-group">
+<span class="toc-group-label">🧪 탕별 변증 색인</span>
+<ul class="toc-list">
+<li><a href="#card-rxindex">07-1. 처방별 변증 모아보기</a></li>
+</ul>
+</div>
 </div>
 </nav>
 <!-- Filter Mode Bar -->
@@ -5928,6 +5943,41 @@ table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl td.su
 
 
 </div></section>
+<section class="section-block" id="sec-rxindex">
+<div class="section-header" onclick="toggleSection(this)">
+<span class="sec-num">07</span>
+<h2>🧪 탕별 변증 색인 — 처방별로 쓰이는 변증 모아보기 (16개 처방)</h2>
+</div>
+<div class="section-body">
+<div class="card" id="card-rxindex">
+<div class="card-header"><span>07-1. 탕별 변증 색인</span><div class="tag-group"><span class="tag tag-rx">16개 처방</span></div></div>
+<div class="card-body">
+<p class="rx-note">이 과목의 표·기출 해설에서 <strong>2곳 이상(서로 다른 변증·병증)</strong>에 쓰인 처방 16개를 처방별로 모았습니다. 변증명을 누르면 해당 표로 이동합니다. (본문 표·기출 해설에서 자동 취합)</p>
+<div class="table-wrap"><table class="tbl rx-index-tbl">
+<thead><tr><th style="width:26%;">처방</th><th style="width:74%;">쓰이는 변증 (병증)</th></tr></thead>
+<tbody>
+<tr><td><span class="rx-pill">蒼耳子散(창이자산)</span></td><td><ul class="bullet rx-ul"><li><a href="#c3-tx">芳香通竅法(방향통규법)</a> <span class="rx-dis">— 비과(鼻科) 치료 및 조호법</span></li><li><a href="#c4-furuncle">비내용종(鼻息肉·鼻痔(비치))</a></li><li><a href="#c4-allergy">알레르기 / · 外感風寒(외감풍한)</a> <span class="rx-dis">— 알레르기 비염 (鼻鼽(비구)·噴嚔(분체))</span></li><li><a href="#c4-allergy">腎氣不足(신기부족) / 만성 발작성 재채기·청체 여수·요슬산연·형한지냉</a> <span class="rx-dis">— 알레르기 비염 (鼻鼽(비구)·噴嚔(분체))</span></li><li><a href="#c5-sinus">肺經熱盛(폐경열성: 초기)</a> <span class="rx-dis">— 부비동질환(비부비동염 鼻淵(비연)·종양)</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">六味地黃湯(육미지황탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c4-furuncle">비절(鼻癤/鼻瘡(비창))</a></li><li><a href="#c4-allergy">腎氣不足(신기부족) / 만성 발작성 재채기·청체 여수·요슬산연·형한지냉</a> <span class="rx-dis">— 알레르기 비염 (鼻鼽(비구)·噴嚔(분체))</span></li><li><a href="#c5-sinus">腎陰不足(신음부족: 만성)</a> <span class="rx-dis">— 부비동질환(비부비동염 鼻淵(비연)·종양)</span></li><li><a href="#c6-exam">만성 인두염 &amp; 虛火咽痛(허화인통)</a> <span class="rx-dis">— 인후 4진(望·聞·問·切: 사진)</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">荊芥連翹湯(형개연교탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c4-furuncle">비내용종(鼻息肉·鼻痔(비치))</a></li><li><a href="#c4-allergy">脾胃濕熱(비위습열) / 콧물 점조/황색 혼탁·점막 홍종·소화장애·구고</a> <span class="rx-dis">— 알레르기 비염 (鼻鼽(비구)·噴嚔(분체))</span></li><li><a href="#c5-sinus">肺經熱盛(폐경열성: 초기)</a> <span class="rx-dis">— 부비동질환(비부비동염 鼻淵(비연)·종양)</span></li><li><a href="#c5-sinus">후각장애(嗅覺障碍)</a> <span class="rx-dis">— 부비동질환(비부비동염 鼻淵(비연)·종양)</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">溫肺止流丹(온폐지류단)</span></td><td><ul class="bullet rx-ul"><li><a href="#c4-furuncle">비내용종(鼻息肉·鼻痔(비치))</a></li><li><a href="#c4-allergy">알레르기 / · 外感風寒(외감풍한)</a> <span class="rx-dis">— 알레르기 비염 (鼻鼽(비구)·噴嚔(분체))</span></li><li><a href="#c5-chronic">肺脾氣虛(폐비기허)</a> <span class="rx-dis">— 만성비염 (鼻窒(비질): 비후성</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">百合固金湯(백합고금탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c3-tx">滋補肺腎法(자보폐신법)</a> <span class="rx-dis">— 비과(鼻科) 치료 및 조호법</span></li><li><a href="#c5-chronic">肺腎陰虛(폐신음허)</a> <span class="rx-dis">— 만성비염 (鼻窒(비질): 비후성</span></li><li><a href="#c6-exam">慢音啞(만음아 · 만성 후두염 · 久喑(구암))</a> <span class="rx-dis">— 인후 4진(望·聞·問·切: 사진)</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">葛根湯(갈근탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c1-facial">風邪外襲證(풍사외습증)</a> <span class="rx-dis">— 안면신경마비 (口眼喎斜(구안와사))</span></li><li><a href="#c4-allergy">알레르기 / · 外感風寒(외감풍한)</a> <span class="rx-dis">— 알레르기 비염 (鼻鼽(비구)·噴嚔(분체))</span></li><li><a href="#c4-allergy">급성비염 / · 外感風寒(외감풍한)</a> <span class="rx-dis">— 알레르기 비염 (鼻鼽(비구)·噴嚔(분체))</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">蔘蘇飮(삼소음)</span></td><td><ul class="bullet rx-ul"><li><a href="#c4-allergy">알레르기 / · 外感風寒(외감풍한)</a> <span class="rx-dis">— 알레르기 비염 (鼻鼽(비구)·噴嚔(분체))</span></li><li><a href="#c4-allergy">급성비염 / · 外感風寒(외감풍한)</a> <span class="rx-dis">— 알레르기 비염 (鼻鼽(비구)·噴嚔(분체))</span></li><li><a href="#c5-sinus">肺經熱盛(폐경열성: 초기)</a> <span class="rx-dis">— 부비동질환(비부비동염 鼻淵(비연)·종양)</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">辛夷淸肺飮(신이청폐음)</span></td><td><ul class="bullet rx-ul"><li><a href="#c4-furuncle">비내용종(鼻息肉·鼻痔(비치))</a></li><li><a href="#c4-allergy">脾胃濕熱(비위습열) / 콧물 점조/황색 혼탁·점막 홍종·소화장애·구고</a> <span class="rx-dis">— 알레르기 비염 (鼻鼽(비구)·噴嚔(분체))</span></li><li><a href="#c5-chronic">비후성 / · 肺經燥熱(폐경조열)</a> <span class="rx-dis">— 만성비염 (鼻窒(비질): 비후성</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">養陰淸肺湯(양음청폐탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c5-chronic">비후성 / · 肺經燥熱(폐경조열)</a> <span class="rx-dis">— 만성비염 (鼻窒(비질): 비후성</span></li><li><a href="#c5-chronic">위축성 / · 肺經燥熱(폐경조열)</a> <span class="rx-dis">— 만성비염 (鼻窒(비질): 비후성</span></li><li><a href="#c6-exam">만성 편도염 · 酒毒喉痺(주독후비)</a> <span class="rx-dis">— 인후 4진(望·聞·問·切: 사진)</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">八味地黃湯(팔미지황탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c5-sinus">腎陽虧虛(신양휴허: 만성)</a> <span class="rx-dis">— 부비동질환(비부비동염 鼻淵(비연)·종양)</span></li><li><a href="#c6-exam">만성 편도염 · 酒毒喉痺(주독후비)</a> <span class="rx-dis">— 인후 4진(望·聞·問·切: 사진)</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">小靑龍湯(소청룡탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c4-allergy">알레르기 / · 外感風寒(외감풍한)</a> <span class="rx-dis">— 알레르기 비염 (鼻鼽(비구)·噴嚔(분체))</span></li><li><a href="#c4-allergy">급성비염 / · 外感風寒(외감풍한)</a> <span class="rx-dis">— 알레르기 비염 (鼻鼽(비구)·噴嚔(분체))</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">淸燥救肺湯(청조구폐탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c5-chronic">위축성 / · 肺經燥熱(폐경조열)</a> <span class="rx-dis">— 만성비염 (鼻窒(비질): 비후성</span></li><li><a href="#c5-sinus">후각장애(嗅覺障碍)</a> <span class="rx-dis">— 부비동질환(비부비동염 鼻淵(비연)·종양)</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">腎氣丸(신기환)</span></td><td><ul class="bullet rx-ul"><li><a href="#c4-allergy">腎氣不足(신기부족) / 만성 발작성 재채기·청체 여수·요슬산연·형한지냉</a> <span class="rx-dis">— 알레르기 비염 (鼻鼽(비구)·噴嚔(분체))</span></li><li><a href="#c5-sinus">腎陽虧虛(신양휴허: 만성)</a> <span class="rx-dis">— 부비동질환(비부비동염 鼻淵(비연)·종양)</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">蔘苓白朮散(삼령백출산)</span></td><td><ul class="bullet rx-ul"><li><a href="#c3-tx">補脾益氣法(보비익기법)</a> <span class="rx-dis">— 비과(鼻科) 치료 및 조호법</span></li><li><a href="#c5-chronic">肺脾氣虛(폐비기허)</a> <span class="rx-dis">— 만성비염 (鼻窒(비질): 비후성</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">補中益氣湯(보중익기탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c5-chronic">脾肺氣虛(비폐기허) / 소기(少氣)·변당(便溏) 등 기허 전신증 동반</a> <span class="rx-dis">— 만성비염 (鼻窒(비질): 비후성</span></li><li><a href="#c5-sinus">脾虛肺弱(비허폐약: 만성)</a> <span class="rx-dis">— 부비동질환(비부비동염 鼻淵(비연)·종양)</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">麗澤通氣湯(여택통기탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c4-allergy">알레르기 / · 外感風寒(외감풍한)</a> <span class="rx-dis">— 알레르기 비염 (鼻鼽(비구)·噴嚔(분체))</span></li><li><a href="#c4-allergy">脾胃濕熱(비위습열) / 콧물 점조/황색 혼탁·점막 홍종·소화장애·구고</a> <span class="rx-dis">— 알레르기 비염 (鼻鼽(비구)·噴嚔(분체))</span></li></ul></td></tr>
+</tbody></table></div>
+</div>
+</div>
+</div>
+</section>
+
 </main>
 </div>
 <script>
