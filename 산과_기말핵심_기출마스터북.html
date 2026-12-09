@@ -1990,22 +1990,29 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 .inline-mly {
   display: block;
   margin-top: 6px;
-  padding: 4px 8px;
-  border-left: 2.5px solid var(--acc, #b45309);
-  background: color-mix(in srgb, var(--acc, #b45309) 5.5%, transparent);
-  border-radius: 0 3px 3px 0;
-  font-size: 0.77rem;
-  line-height: 1.5;
+  padding: 5px 10px;
+  border-left: 2.5px solid color-mix(in srgb, var(--acc, #b45309) 65%, transparent);
+  background: color-mix(in srgb, var(--acc, #b45309) 4.5%, transparent);
+  border-radius: 0 5px 5px 0;
+  font-size: 0.79rem;
+  line-height: 1.55;
   color: var(--muted, #57534e);
   font-weight: 400;
   word-break: keep-all;
 }
+.inline-mly strong {
+  color: var(--fg, #1c1917);
+  font-weight: 600;
+}
+td.has-sub-tbl > .inline-mly {
+  margin: 6px 10px 8px;
+}
 .inline-mly .mly-tag {
   display: inline-block;
-  font-weight: 700;
-  color: var(--acc, #b45309);
-  margin-right: 4px;
-  font-size: 0.75rem;
+  margin-right: 5px;
+  font-size: 0.82rem;
+  line-height: 1;
+  vertical-align: -0.05em;
 }
 
 /* === Readability & Context-Aware Sub-Table Polish === */
