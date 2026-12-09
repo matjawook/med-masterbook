@@ -6,11 +6,11 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>피부외과학 기출 문제집 (19~21학번 전범위)</title>
 <!-- araseo-fonts-start -->
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link id="araseo-fonts" rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.min.css"/>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap"/>
+<link crossorigin="" href="https://cdn.jsdelivr.net" rel="preconnect"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.min.css" id="araseo-fonts" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800;900&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
 <!-- araseo-fonts-end -->
 <style>
 
@@ -1304,6 +1304,12 @@ body { letter-spacing: 0.003em; word-break: keep-all; }
   display: none !important;
 }
 
+
+/* RC야마 빨간 하트 강조 */
+.rc-h{color:#c92a2a;font-weight:900;letter-spacing:-0.5px;margin:0 2px 0 1px;white-space:nowrap}
+.rc-legend{background:#fff5f5;border:1px solid #ffc9c9;border-left:4px solid #c92a2a;border-radius:10px;padding:10px 14px;margin:0 0 16px;font-size:13px;color:#495057;line-height:1.55}
+.rc-legend strong{color:#c92a2a}
+
 </style>
 <style id="araseo-editorial-theme">
 /* === araseo.xyz Warm-Paper Neo-Editorial Swiss Terminal Override === */
@@ -2247,23 +2253,6 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
   }
 }
 /* === END MOBILE TOC + CLEAN QUIZ-JUMP POLISH === */
-
-/* ui-v4b nested-table: 4열 이상 표 안의 세부표는 항목명을 위에, 내용을 아래에 쌓아 좁은 칸 가독성 확보 */
-table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl,
-table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl > tbody,
-table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl tr { display: block !important; width: 100% !important; }
-table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl th.sub-k { display: block !important; width: 100% !important; min-width: 0 !important; max-width: none !important; border-right: none !important; border-bottom: 1px dashed var(--line) !important; background: none !important; color: var(--primary) !important; font-size: 0.76rem !important; padding: 0.28rem 0.6rem 0.1rem !important; }
-table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl td.sub-v { display: block !important; width: 100% !important; padding: 0.2rem 0.6rem 0.4rem !important; }
-@media (max-width: 640px) {
-  table.tbl:not(.tbl-flat) > thead > tr > th, table.tbl:not(.tbl-flat) > tbody > tr > td:not(.has-sub-tbl) { min-width: 4.6rem; }
-}
-
-/* ui-v4 flat-table: 중첩 세부표 → 소제목 행 + 항목|내용 2열 */
-table.tbl-flat { table-layout: fixed; }
-table.tbl-flat > tbody > tr.grp > td { background: var(--panel) !important; color: var(--fg) !important; font-weight: 800 !important; padding: 0.4rem 0.68rem !important; border-bottom: 1px solid var(--line-strong) !important; border-top: 1px solid var(--line-strong) !important; }
-table.tbl-flat > tbody > tr > td.kc { font-weight: 700; background: color-mix(in srgb, var(--fg) 3.5%, transparent); }
-table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
-@media (max-width: 640px) { table.tbl-flat > tbody > tr > td { font-size: 0.82rem; } }
 </style>
 </head>
 <body spellcheck="false">
@@ -2283,7 +2272,7 @@ table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
 <a class="btn-ctrl" href="./index.html" style="text-decoration:none;" title="전체 과목 시간표 포털로 이동">🏠 홈</a>
 <div class="search-wrap">
 <span class="search-icon">🔍</span>
-<input spellcheck="false" class="search-input" id="searchInput" oninput="handleSearch(this.value)" placeholder="베체트·우드등·펠라그라·대상포진·루푸스·레이노·좌창·오개·치핵·건선 검색 (Ctrl+K)" type="text"/>
+<input class="search-input" id="searchInput" oninput="handleSearch(this.value)" placeholder="베체트·우드등·펠라그라·대상포진·루푸스·레이노·좌창·오개·치핵·건선 검색 (Ctrl+K)" spellcheck="false" type="text"/>
 </div>
 <button class="btn-ctrl" onclick="toggleTocDrawer()" type="button">📑 세부목차</button>
 <button class="btn-ctrl" onclick="toggleAllSections(true)" type="button">📂 전체 펼치기</button>
@@ -2300,7 +2289,7 @@ table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
 <a class="qnav-link qnav-ex" href="#sec-d1">21학번 3-2 기말</a><a class="qnav-link qnav-ex" href="#sec-d2">20학번 3-2 기말</a><a class="qnav-link qnav-ex" href="#sec-d3">19학번 3-2 기말</a><a class="qnav-link qnav-ex" href="#sec-d4">21학번 3-2 중간</a><a class="qnav-link qnav-ex" href="#sec-d5">20학번 3-2 중간</a><a class="qnav-link qnav-ex" href="#sec-d6">19학번 3-2 중간</a><a class="qnav-link qnav-ex" href="#sec-d7">21학번 3-1 기말</a><a class="qnav-link qnav-ex" href="#sec-d8">20학번 3-1 기말</a><a class="qnav-link qnav-ex" href="#sec-d9">19학번 3-1 기말</a><a class="qnav-link qnav-ex" href="#sec-d10">21학번 3-1 중간</a><a class="qnav-link qnav-ex" href="#sec-d11">20학번 3-1 중간</a><a class="qnav-link qnav-ex" href="#sec-d12">19학번 3-1 중간</a>
 </div>
 <div class="toc-drawer" id="tocDrawer">
-<div class="toc-group"><span class="toc-group-label">🩺 피부외과학 기출 전범위 (180문항 · 3-2 기말 우선)</span><ul class="toc-list">
+<div class="toc-group"><span class="toc-group-label">🩺 피부외과학 기출 전범위 (180문항 · 3-2 기말 우선)</span><ul class="toc-list"><li><a href="#sec-d0" onclick="toggleTocDrawer(false)">❤️ 3-2 기말 문제은행 해설 (45문항)</a></li>
 <li><a href="#sec-d1" onclick="toggleTocDrawer(false)">피부 21학번 3-2 기말 (15문항)</a></li><li><a href="#sec-d2" onclick="toggleTocDrawer(false)">피부 20학번 3-2 기말 (15문항)</a></li><li><a href="#sec-d3" onclick="toggleTocDrawer(false)">피부 19학번 3-2 기말 (15문항)</a></li><li><a href="#sec-d4" onclick="toggleTocDrawer(false)">피부 21학번 3-2 중간 (15문항)</a></li><li><a href="#sec-d5" onclick="toggleTocDrawer(false)">피부 20학번 3-2 중간 (15문항)</a></li><li><a href="#sec-d6" onclick="toggleTocDrawer(false)">피부 19학번 3-2 중간 (15문항)</a></li><li><a href="#sec-d7" onclick="toggleTocDrawer(false)">피부 21학번 3-1 기말 (15문항)</a></li><li><a href="#sec-d8" onclick="toggleTocDrawer(false)">피부 20학번 3-1 기말 (15문항)</a></li><li><a href="#sec-d9" onclick="toggleTocDrawer(false)">피부 19학번 3-1 기말 (15문항)</a></li><li><a href="#sec-d10" onclick="toggleTocDrawer(false)">피부 21학번 3-1 중간 (15문항)</a></li><li><a href="#sec-d11" onclick="toggleTocDrawer(false)">피부 20학번 3-1 중간 (15문항)</a></li><li><a href="#sec-d12" onclick="toggleTocDrawer(false)">피부 19학번 3-1 중간 (15문항)</a></li>
 </ul></div>
 </div>
@@ -2317,8 +2306,101 @@ table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
 <button class="quiz-btn primary" onclick="revealAllQuizExplanations()" type="button">📖 전체 모범답안 보기</button>
 <button class="quiz-btn" onclick="resetAllQuizzes()" type="button">🔄 전체 초기화</button>
 </div>
-<div class="quiz-jump-row"><span class="quiz-jump-label">📍 시험별 바로가기:</span><a class="quiz-jump-pill" href="#sec-d1">21학번 3-2 기말 (15) ↓</a><a class="quiz-jump-pill" href="#sec-d2">20학번 3-2 기말 (15) ↓</a><a class="quiz-jump-pill" href="#sec-d3">19학번 3-2 기말 (15) ↓</a><a class="quiz-jump-pill" href="#sec-d4">21학번 3-2 중간 (15) ↓</a><a class="quiz-jump-pill" href="#sec-d5">20학번 3-2 중간 (15) ↓</a><a class="quiz-jump-pill" href="#sec-d6">19학번 3-2 중간 (15) ↓</a><a class="quiz-jump-pill" href="#sec-d7">21학번 3-1 기말 (15) ↓</a><a class="quiz-jump-pill" href="#sec-d8">20학번 3-1 기말 (15) ↓</a><a class="quiz-jump-pill" href="#sec-d9">19학번 3-1 기말 (15) ↓</a><a class="quiz-jump-pill" href="#sec-d10">21학번 3-1 중간 (15) ↓</a><a class="quiz-jump-pill" href="#sec-d11">20학번 3-1 중간 (15) ↓</a><a class="quiz-jump-pill" href="#sec-d12">19학번 3-1 중간 (15) ↓</a></div>
+<div class="quiz-jump-row"><span class="quiz-jump-label">📍 시험별 바로가기:</span><a class="quiz-jump-pill" href="#sec-d0">❤️ 기말 문제은행 해설 ↓</a><a class="quiz-jump-pill" href="#sec-d1">21학번 3-2 기말 (15) ↓</a><a class="quiz-jump-pill" href="#sec-d2">20학번 3-2 기말 (15) ↓</a><a class="quiz-jump-pill" href="#sec-d3">19학번 3-2 기말 (15) ↓</a><a class="quiz-jump-pill" href="#sec-d4">21학번 3-2 중간 (15) ↓</a><a class="quiz-jump-pill" href="#sec-d5">20학번 3-2 중간 (15) ↓</a><a class="quiz-jump-pill" href="#sec-d6">19학번 3-2 중간 (15) ↓</a><a class="quiz-jump-pill" href="#sec-d7">21학번 3-1 기말 (15) ↓</a><a class="quiz-jump-pill" href="#sec-d8">20학번 3-1 기말 (15) ↓</a><a class="quiz-jump-pill" href="#sec-d9">19학번 3-1 기말 (15) ↓</a><a class="quiz-jump-pill" href="#sec-d10">21학번 3-1 중간 (15) ↓</a><a class="quiz-jump-pill" href="#sec-d11">20학번 3-1 중간 (15) ↓</a><a class="quiz-jump-pill" href="#sec-d12">19학번 3-1 중간 (15) ↓</a></div>
 </div>
+
+<section class="section-block" id="sec-d0">
+<div class="section-header" onclick="toggleSection(this)"><span class="sec-num">00</span><h2>3-2 기말 문제은행 핵심 해설 (전 45문항 · RC 하트 완벽 반영)</h2></div>
+<div class="section-body">
+<div class="rc-legend">
+<strong>❤️ 3-2 기말 문제은행 하트 강조 기준</strong> :
+<span class="rc-h">♥♥♥</span> 기말 핵심 단골 출제 (13항목) ·
+<span class="rc-h">♥♥♥♥♥</span> 최우선 필수 암기 (<strong>Raynaud's disease</strong>)
+</div>
+<div class="card" id="d0-infect">
+<div class="card-header"><span>🦠 1. 바이러스 · 매독 · 기생충 (단순포진 · 수두 · 대상포진 · 홍역 · 풍진 · 매독 · 옴)</span><div class="tag-group"><span class="tag tag-exam">기말 문제은행</span></div></div>
+<div class="card-body">
+<table class="tbl">
+<thead><tr><th style="width:24%">문제은행 항목</th><th>핵심 해설 (교수님 정답 기준)</th></tr></thead>
+<tbody>
+<tr><td><strong><span class="rc-h">♥♥♥</span> 단순포진의 분류</strong></td><td>단순 헤르페스 바이러스(HSV)는 1형과 2형 두 종류. <strong>I형</strong>: 배꼽 상부, 주로 입 주위 침범 / <strong>II형</strong>: 배꼽 하부, 주로 성기 부위 침범. 피부 점막 물집부터 뇌염 등 중증 질환까지 다양한 증상 유발.</td></tr>
+<tr><td><strong>수두(水痘) 전염성</strong></td><td>발진 1일 전부터 수포성 병변에 가피(痂皮)가 생길 때까지 전염력(평균 7일). 접촉감염 및 강한 비말감염. 90% 이상 10세 이하 소아 발생, 겨울철 호발.</td></tr>
+<tr><td><strong>수두(水痘) 치법·치방</strong></td><td>① <strong>수두(水痘)</strong>(기분편열(氣分偏熱)): 수포 적고 투명(이슬방울), 2~3일 소실, 설태 박백(薄白)·맥부삭(脈浮數) → 협습자(挾濕者) 신량투표(辛凉透表)·소풍청기(疏風淸氣), <strong>은교산가감(銀翹散加減)</strong>.<br/>② <strong>적두(赤痘)</strong>(혈분편열(血分偏熱)): 수포 많고 붉음, 홍훈(紅暈)·혈포(血疱), 1주 경과해도 미소실, 발열번조(發熱煩躁)·추축(抽搐)·태건황(苔乾黃)·설홍강(舌紅絳) → 양혈해독(凉血解毒), <strong>청영탕가감(淸營湯加減)</strong>.<br/>③ <strong>중증 감염</strong>: 장열번갈(壯熱煩渴), 수포 자암(紫黯), 소변단적(小便短赤), 대변건(大便乾), 설태 황이후(黃而厚)·맥홍삭(脈洪數) → <strong>청온패독음가감(淸瘟敗毒飮加減)</strong>.</td></tr>
+<tr><td><strong>대상포진(帶狀疱疹)<br/>원인·호발부위·합병증</strong></td><td><strong>원인</strong>: 수두 초감염 후 잠복 바이러스 재활성화(세포성 면역 장애: 상기도감염·악성종양·계통성 홍반성 낭창·외상/화상·방사선치료·면역억제제).<br/><strong>호발부위</strong>: 흉부(55%) &gt; 뇌신경(20%, 삼차신경 최다) &gt; 요추신경(15%) &gt; 천골신경(5%).<br/><strong>합병증</strong>: ① <strong>포진후동통(疱疹後疼痛, postherpetic neuralgia)</strong>: 가장 흔하고 고통스러운 합병증 ② 삼차신경 안지 침범(각막염·각막궤양·실명 50%, 안면·청신경 파급 시 면탄(面癱)·이명(耳鳴)·이통(耳痛)·이롱(耳聾)) ③ 호지킨병·림프종·백혈병 환자 전신 발진 ④ <strong>Ramsay-Hunt syndrome</strong>(안면·청신경 침범 → 안면마비·귀앓이) ⑤ 뇌염(드묾, 수일~3주 이내).</td></tr>
+<tr><td><strong><span class="rc-h">♥♥♥</span> 홍역(紅疫) 진단상 특징적 증상</strong></td><td><strong>고열(高熱), Koplik's spot, 특징적인 코감기 증세(콧물), 피부발진(皮膚發疹), 몹시 눈물을 흘리면서 울었다는 인상을 주는 것(결막염)</strong>.</td></tr>
+<tr><td><strong>홍역 전구기 &amp; Koplik's spot</strong></td><td><strong>전구기(카타르기, 2~3일)</strong>: 고열·콧물·재채기·기침(상기도), 유루·눈곱·결막충혈(결막염), 구강점막 Koplik's spot(70~95%).<br/><strong>Koplik's spot</strong>: 상부 어금니 근처 구강점막·잇몸에 둘레가 빨간 백색 구진.</td></tr>
+<tr><td><strong>마진(痲疹, 홍역) 치법</strong></td><td>① <strong>풍열증(風熱證, 전구기)</strong>: 38~39℃, 콧물·재채기·결막충혈·설사·Koplik반점, 설태 박황(薄黃)·맥부삭(脈浮數) → 신량(辛凉) 투진 → <strong>가미승마갈근탕(加味升麻葛根湯) / 가미은교산(加味銀翹散)</strong> (가래: 행인·전호·길경, 구토: 죽여).<br/>② <strong>열독증(熱毒證, 발진기)</strong>: 39℃, 귀 뒤→눈썹 위→얼굴→목→가슴→몸통→팔다리 순 발진, 설태 후황(厚黃)·맥삭(脈數) → 청열해독(淸熱解毒) 투진 → <strong>가미청해투표탕(加味淸解透表湯) / 청열해표탕(淸熱解表湯)</strong>.<br/>③ <strong>기음허증(氣陰虛證, 회복기)</strong>: 해열·발진 소퇴·색소침착·쌀겨 비듬, 설태 적고 맥세삭무력(脈細數無力) → 부정양음(扶正養陰) → <strong>사삼맥문동탕(沙蔘麥門冬湯)</strong>.</td></tr>
+<tr><td><strong>풍진 전염성 &amp; 선천성 풍진증후군</strong></td><td><strong>전염성</strong>: 발진 1~2일 전~발진 후 5일, 비말 전염, 5~6세 호발.<br/><strong>선천성 풍진증후군</strong>: 임신 첫 3개월(특히 첫 달) 감염 시 태반 통해 약 10% 이환 → 풍진백내장·심장질환·농아·심한 지능박약 동반 소두증 → 임신부 발생 시 임신중절 고려.</td></tr>
+<tr><td><strong>돌발진 &amp; 수족구병</strong></td><td><strong>돌발진(突發疹) 원인</strong>: 유·소아에서 원인 불명의 갑작스런 고열(高熱)이 가장 흔한 원인.<br/><strong>수족구병 원인균</strong>: 주로 <strong>Coxsackie virus A16</strong> 또는 <strong>Entero virus 71</strong>.</td></tr>
+<tr><td><strong>매독(梅毒, Syphilis)</strong></td><td><strong>자연경과</strong>: 1/3은 3기 매독 이행, 1/3은 평생 무증상 잠복매독, 1/3은 자연치유. <strong>원인균</strong>: <em>Treponema pallidum</em> (5~15μ).</td></tr>
+<tr><td><strong><span class="rc-h">♥♥♥</span> 개창(疥瘡) 각각의 원인 (오개(五疥))</strong></td><td>① <strong>건개(乾疥)</strong>: 폐경조열(肺經燥熱) — 피부건조·소양·백색인설.<br/>② <strong>습개(濕疥)</strong>: 비경습(脾經濕) — 화농종통·궤파 시 황색 삼출물(심하면 흑즙 유출).<br/>③ <strong>사개(砂疥)</strong>: 혈액응체(血液凝滯) — 세사상(細砂狀)·작열감·적색·소양·동통·궤파 시 수분.<br/>④ <strong>충개(蟲疥)</strong>: 간경풍(肝經風) — 소양극심(瘙痒極甚)이나 동통 없음.<br/>⑤ <strong>농개(膿疥)</strong>: 신경습열(腎經濕熱) 혹은 비경습(脾經濕) — 두립상(豆粒狀)·변연·소양·담백색 농·동통.</td></tr>
+<tr><td><strong>개선(疥癬, Scabies) &amp; 옴진드기 생활사</strong></td><td><strong>원인</strong>: <em>Sarcoptes scabiei</em>(옴진드기/소양진드기). <strong>진단 특이점</strong>: 약간 융기된 회색·암갈색 굴곡 선 = <strong>수도(隧道, burrow)</strong>.<br/><strong>생활사</strong>: 성충은 피부 밖 2~3일 생존(밀접 접촉 전파). 초감염 2~4주 후 감작 소양증(재감염은 수일 내). 암컷은 교배·수정 후 수도 생성, 수 시간 후 산란(1~2개월간 매일 2~3개) → 3~4일 부화 → 10일 성충. 수컷은 교배 후 사멸(발견 어려움).</td></tr>
+<tr><td><strong><span class="rc-h">♥♥♥</span> Burrow ink test</strong></td><td><strong>굴잉크 검사</strong>: 의심 부위에 잉크를 발라 문지른 뒤 알코올 솜으로 닦아냄. 옴 감염 시 굴(수도)에 잉크가 스며들어 특징적인 <strong>'지그재그' 모양의 선</strong>이 나타남.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="card" id="d0-nutr-vasc">
+<div class="card-header"><span>🩸 2. 영양결핍 · 색소 · 혈관 · 말초신경 (Raynaud 5하트 · Pellagra · 우드등 · Tinel/Phalen · 탈저 · Buerger)</span><div class="tag-group"><span class="tag tag-exam">기말 문제은행</span></div></div>
+<div class="card-body">
+<table class="tbl">
+<thead><tr><th style="width:24%">문제은행 항목</th><th>핵심 해설 (교수님 정답 기준)</th></tr></thead>
+<tbody>
+<tr><td><strong>Bitot spot</strong></td><td>비타민 A 결핍 시 야맹증·안구건조증·각막연화증 외에 <strong>눈의 결막 건조증으로 작은 삼각형의 흰색 반점</strong>이 생기는 소견.</td></tr>
+<tr><td><strong><span class="rc-h">♥♥♥</span> Pellagra (3D 증상)</strong></td><td>만성 소모성 결핍성 질환(나이아신 결핍)으로 소화기관·신경계·피부를 침범하여 특징적인 <strong>3D 증상(Diarrhea 설사, Dementia 치매, Dermatitis 피부염)</strong>을 유발.</td></tr>
+<tr><td><strong>Scurvy (괴혈병)</strong></td><td>비타민 C(ascorbic acid) 결핍. 각화전 구진 주위 점상·반상출혈, 하지무력감·압통. 가장 특이한 피부병변은 상박전면·복부·대퇴후면 모낭의 <strong>각전(角栓)</strong>(모발이 모낭 속 꼬임). 출혈성 치은염(잇몸 출혈·종창·악취).</td></tr>
+<tr><td><strong>기미 발병기전 &amp; 백반증(白斑症) 원인설</strong></td><td><strong>기미</strong>: 내분비 이상(임신기·피임약 복용) → Estrogen·Progesterone → 멜라닌세포 자극.<br/><strong>백반증 3대 원인설</strong>: ① <strong>자가면역설</strong>(자기 면역이 색소세포를 이물질로 오인 파괴) ② <strong>신경체액설</strong>(비정상 신경세포 화학물질 분비로 색소세포 손상) ③ <strong>멜라닌세포 자가파괴설</strong>(스스로 파괴).</td></tr>
+<tr><td><strong><span class="rc-h">♥♥♥</span> 우드등 소견 감별</strong></td><td>① <strong>백반증(白斑症)</strong>: 경계 뚜렷한 <strong>밝은 청백색 형광</strong><br/>② <strong>어루러기(자백전풍(紫白癜風))</strong>: 경계 불명확한 <strong>황금색 형광</strong><br/>③ <strong>머리백선증(白癬症)</strong>: <strong>황녹색 형광</strong>.</td></tr>
+<tr><td><strong>Raynaud's syndrome 색변화</strong></td><td>허혈발작으로 혈관 마비 → <strong>창백(蒼白) → 청색증(靑色症) → 홍반증(紅斑症, 발적)</strong>.</td></tr>
+<tr><td><strong><span class="rc-h">♥♥♥♥♥</span> Raynaud's disease</strong></td><td>① 젊은 여성 호발 ② 지지(指趾)에 돌발적 궐랭(厥冷)·청색(靑色)·창백(蒼白)·자통(刺痛)·마목감(麻木感) ③ 오래되면 경화(硬化)로 지지 굴신불리 ④ 발작은 수분~수시간 ⑤ 심하면 수차례 발작·국소 궤양 및 괴사 유발 ⑥ 정서적 자극·한랭으로 유발, 겨울철 악화 ⑦ 완해 시 정상 회복.</td></tr>
+<tr><td><strong>사지역랭(四肢逆冷) 변증·치방</strong></td><td>① <strong>비신양허형(脾腎陽虛型)</strong>: 부자이중탕(附子理中湯), 당귀사역탕(當歸四逆湯), 인삼양영탕(人蔘養營湯)<br/>② <strong>기울불서형(氣鬱不舒型)</strong>: 사역산(四逆散), 소요산(逍遙散)<br/>③ <strong>기혈양허형(氣血兩虛型)</strong>: 익기양혈탕(益氣養血湯), 팔진탕(八珍湯).</td></tr>
+<tr><td><strong><span class="rc-h">♥♥♥</span> Tinel 징후 &amp; Phalen 검사</strong></td><td><strong>Tinel 징후</strong>: 손목 부위 정중신경을 타진했을 때 정중신경 지배부에 방사통 발생 여부 관찰.<br/><strong>Phalen 검사</strong>: 손목을 약 1분 동안 굴곡시켜 정중신경 지배부에 방사통과 감각 이상을 관찰.</td></tr>
+<tr><td><strong>탈저(脫疽) 변증시치<br/>(내치 5형 · 외치 5항)</strong></td><td><strong>1) 내치법</strong>: ① 한습침습형(寒濕侵襲型): 온경산한·통어활혈 — 양화탕(陽和湯)·회양통락환(回陽通絡丸)·당귀사역탕 ② 기체혈어형(氣滯血瘀型): 활혈산어·이기지통 — 도홍사물탕(桃紅四物湯)·활혈통맥음(活血通脈飮)·혈부축어탕(血府逐瘀湯) ③ 습열온독형(濕熱蘊毒型): 청열화습·활혈통락 — 인진적소두탕(茵陳赤小豆湯) ④ 열독침부형(熱毒侵膚型): 청열해독·활혈양음 — 사묘용안탕(四妙勇安湯)·사묘활혈탕·청영탕·사홍탕 ⑤ 기혈양허형(氣血兩虛型): 보익기혈·조화영위 — 팔진탕·고보탕(顧步湯)·인삼양영탕·귀비탕·십전대보탕.<br/><strong>2) 외치법</strong>: ① 미궤양: 건강·유향·홍화·몰약·소목·오수유·천초 전탕 훈세(매일 1~2회, 30분) ② 미궤양 외부: 양화해응고(陽和解凝膏)·금황고(金黃膏) ③ 궤양 형성: 세척 후 삼황세액(三黃洗液) 습포 ④ 부육(腐肉) 미제거: 전갈고(全蝎膏)·구일단(九一丹) ⑤ 궤후 미유합: 생기옥홍고(生肌玉紅膏).</td></tr>
+<tr><td><strong>Buerger's disease 감별진단</strong></td><td>① <strong>임상증상</strong>: 간헐성파행증(間歇性跛行症), 진행 시 야간 <strong>휴식 시 통증(Rest pain</strong> — 허혈성 신경염, 다리를 가슴에 감싸 안아야 완화), 폐색부 이하 맥박 감소/소실·냉각감·난치성 궤양 ② <strong>동맥혈관촬영</strong>: 말단 중·소혈관 분절상 폐색 + 측부혈관(側副血管) ③ 침범 혈관 <strong>조직학적 소견</strong> 가장 도움 ④ Runoff vessel 없으면 개통해도 혈액응고로 재폐색.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="card" id="d0-auto-acne">
+<div class="card-header"><span>🧬 3. 자가면역 · 결체조직 · 멜라닌 · 여드름(좌창) · 주사비</span><div class="tag-group"><span class="tag tag-exam">기말 문제은행</span></div></div>
+<div class="card-body">
+<table class="tbl">
+<thead><tr><th style="width:24%">문제은행 항목</th><th>핵심 해설 (교수님 정답 기준)</th></tr></thead>
+<tbody>
+<tr><td><strong><span class="rc-h">♥♥♥</span> 루푸스(SLE) 진단기준<br/>(11개 중 4개↑ · 시험 6개↑ 기재)</strong></td><td>1. <strong>협부 발진(Malar rash)</strong>(나비 모양) 2. <strong>원반형 발진(Discoid rash)</strong>(흉터 남김) 3. <strong>광과민(Photosensitivity)</strong> 4. <strong>구강 궤양(Oral ulcer)</strong> 5. <strong>비미란성 관절염(Nonerosive arthritis)</strong>(2개↑ 말초관절) 6. <strong>장막염(Serositis)</strong>(흉막염·심장막염) 7. <strong>신장 질환</strong>(단백뇨·세포 cast) 8. <strong>신경학적 이상</strong>(뇌전증 발작 Seizure) 9. <strong>혈액학적 이상</strong>(용혈성 빈혈, WBC&lt;4,000, PLT&lt;100,000, 림프구&lt;1,500) 10. <strong>면역학적 이상</strong>(Anti-dsDNA, Anti-Sm) 11. <strong>항핵항체(ANA) 양성</strong>. ※ 11항목 중 4항목 이상 충족 시 진단.</td></tr>
+<tr><td><strong><span class="rc-h">♥♥♥</span> 두 종류의 멜라닌세포 &amp; 관련 문항</strong></td><td><strong>2종류</strong>: ① <strong>eumelanin</strong>(피부·모발 갈색/검은색 근원) ② <strong>pheomelanin</strong>(모발 황색~적갈색 엷은 색조).<br/><strong>인종별 수</strong>: 표피 멜라닌세포 수는 민족·피부색 무관 일정하며, <strong>멜라닌소체(색소과립)의 수와 크기</strong>로 결정.<br/><strong>증가요인</strong>: 자외선, MSH, ACTH, estrogen, lipotropin, progesterone, thyroxine, androgen.<br/><strong>기능</strong>: ① 자외선 유해 효과로부터 보호 ② 염증 부산물인 유해 자유기 산소 유도체(free radical)의 생화학적 중화체.</td></tr>
+<tr><td><strong>고트론 징후(Gottron sign) &amp; 피부근염</strong></td><td><strong>Gottron sign</strong>: 팔꿈치·무릎·손가락 마디 등 뼈 가까운 부위 피부가 적자색 변색(특히 손등 쪽 마디 각질·적자색 부종 = <strong>Gottron's papule</strong> → 피부근육염 진단).<br/><strong>피부근염 피부증상</strong>: 안검 홍반·부종·동통 시작 → 안면·목·가슴·어깨·상지 확대 → 색소침착·인설·위축·모세혈관 확장, 수지 관절 배면·주슬부 Gottron 구진, 레이노 현상(궤양·탈모 동반).</td></tr>
+<tr><td><strong>경피증(硬皮症) ACR 분류기준</strong></td><td><strong>1)을 만족하거나, 2)~4) 중 2개 이상 만족</strong> 시 진단.<br/>1. <strong>몸통 가까운 쪽의 경피증</strong>(손/발바닥 관절보다 근위부 피부 대칭성 두꺼워짐·긴장·경화 → 얼굴·목·흉부·복부 침범)<br/>2. 손발가락 경화증 3. 손가락 오목한 흉터 또는 지문 부위 조직 소실 4. 양측 폐 아래쪽 폐섬유증.</td></tr>
+<tr><td><strong><span class="rc-h">♥♥♥</span> 좌창(痤瘡, 여드름) 기전 &amp; 원인</strong></td><td><strong>핵심 2대 요인</strong>: 피지선 자극 <strong>androgen</strong> + 피지 분해해 <strong>유리지방산</strong> 생성하는 <em>Propionibacterium(Corynebacterium) acnes</em>.<br/><strong>단계</strong>: Androgen으로 피지선 비대·피지 분비 증가 + 모낭벽 세포 이상각화로 모낭구 폐쇄(피지 정체) → 면포 형성(개방면포 BH / 폐쇄면포 WH) → <em>P. acnes</em> 증식·유리지방산 형성 → 모낭벽 자극·진피내 염증 → 구진·농포·결절·반흔. (정서적 스트레스·부신 androgen·스테로이드·화장품도 악화).</td></tr>
+<tr><td><strong>응괴성 vs 전격성 여드름</strong></td><td><strong>응괴성</strong>: 큰 농양·배농성 누관·낭종·염증성 결절(가장 심한 형태), 위축성/켈로이드 반흔, 이마·뺨, 16세 전후 젊은 남자.<br/><strong>전격성</strong>: 10대 소년 심한 낭종성 여드름, 흉·배부 고도 염증성 경결·화농성 궤양 + <strong>발열·백혈구증다증 등 전신 증상 수반</strong>.</td></tr>
+<tr><td><strong>좌창(폐풍분자(肺風粉刺)) 변증·치방</strong></td><td>① 폐열혈열형(심상형): <strong>비파청폐음(枇杷淸肺飮)</strong> ② 폐위화성형(농포형): <strong>사백산합청위산(瀉白散合淸胃散)</strong> ③ 어열담결형(낭종형): <strong>도인이진탕(桃仁二陳湯)·도홍사물탕</strong> ④ 음허혈열형(재발형): <strong>청영탕(淸營湯)</strong> ⑤ 비위적열형(주사형): <strong>삼황환합인진호탕(三黃丸合茵蔯蒿湯)</strong> ⑥ 충임부조형(경기형): <strong>단치소요산(丹梔逍遙散)</strong>.</td></tr>
+<tr><td><strong>주사비(酒齄鼻) 3기 &amp; 변증</strong></td><td><strong>3기</strong>: ① 경도(1도): 안면 중심부 경미한 홍조(모세혈관 확장)·홍반 ② 중등도(2도): 홍조 심화·구진·농포 ③ 고도(3도): 농포·결절·낭종, 심하면 <strong>비류(鼻瘤</strong>, 결합조직 증식).<br/><strong>한의학 변증 3형</strong>: 음주·신랄 과식 → 위 복열(伏熱)이 폐 상증·비첨 훈증 → (1) 폐열형(肺熱型) (2) 습열형(濕熱型) (3) 혈어담결형(血瘀痰結型).</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="card" id="d0-hair-oral">
+<div class="card-header"><span>👄 4. 한선 · 탈모 · 모낭염 · 구강(구미·허화구창·베체트) · 소아 · Schirmer 시험</span><div class="tag-group"><span class="tag tag-exam">기말 문제은행</span></div></div>
+<div class="card-body">
+<table class="tbl">
+<thead><tr><th style="width:24%">문제은행 항목</th><th>핵심 해설 (교수님 정답 기준)</th></tr></thead>
+<tbody>
+<tr><td><strong>색한증(色汗症) 구분</strong></td><td><strong>외인성 색한증</strong>: 세균·곰팡이 오염으로 염색 물질이 아포크린샘에 채색(대부분). <strong>내인성 색한증</strong>: 아포크린샘 자체 변형이나 지질 대사 장애.</td></tr>
+<tr><td><strong>원형탈모증(圓形脫毛症) 진단기준</strong></td><td>1~수 개의 원형 탈모반(환부 광활(光滑)), 병변 가장자리 <strong>감탄부호 모발</strong>, 염증 증상 없음(無).</td></tr>
+<tr><td><strong><span class="rc-h">♥♥♥</span> 남성형 탈모 3인자 &amp; 탈모 일반원인</strong></td><td><strong>3대 인자</strong>: <strong>유전적 소인, 연령, 남성 hormone</strong>.<br/><strong>일반원인 7가지</strong>: ① 유전적 요소 ② 남성호르몬 과다분비 ③ 지루성 피부 ④ 스트레스 ⑤ 식생활 ⑥ 모발 공해 ⑦ 대기 오염.</td></tr>
+<tr><td><strong>모낭염(毛囊炎) 분류</strong></td><td>① <strong>표재성 모낭염</strong>: 모공 개구부 작은 농포, 가렵고 통증, 가피 형성하나 <strong>반흔 없이 치유</strong>(예: 농가진(膿痂疹)).<br/>② <strong>심재성 모낭염</strong>: 더 깊고 큰 농양 연결(코털 뽑기·역방향 면도·화학물질), 심부 확대 → 절종증(癤腫症), <strong>반흔과 탈모 야기</strong>(예: 모창(毛瘡)).</td></tr>
+<tr><td><strong><span class="rc-h">♥♥♥</span> 구미(口糜) 원인 4가지</strong></td><td>① <strong>실화울체(實火鬱滯)</strong>: 갑자기 구취(口臭)·변리(便利) 발생<br/>② <strong>허화(虛火)</strong>: 화병(火病) 혹 질병 치료 후<br/>③ <strong>비기허약(脾氣虛弱), 양기결핍(陽氣缺乏)</strong><br/>④ <strong>상화망동(相火妄動)</strong> → 손기(損氣)·위구훈증(胃口熏蒸).</td></tr>
+<tr><td><strong>허화구창(虛火口瘡) 빈칸 &lt;동의보감&gt;</strong></td><td>구창복량약불유자(口瘡服凉藥不愈者) 차중초기부족(此中焦氣不足) (<strong>허화범상(虛火泛上)</strong>) 선용(先用) (<strong>이중탕(理中湯)</strong>) 심자(甚者) 가부자(加附子) 음허자(陰虛者) (<strong>사물탕(四物湯)</strong>) 가지모황백(加知母黃柏), 허화범상 감초건강위말(甘草乾薑爲末) 세작금지(細嚼噙之).</td></tr>
+<tr><td><strong><span class="rc-h">♥♥♥</span> Behcet's syndrome &amp; 주증상 4가지</strong></td><td><strong>설명(Oculo-oral-genital syndrome)</strong>: 구강·외음부 궤양 동시 → 안병변(안와부 동통·수명(羞明, photophobia) 시작 → 홍채염·결막염 → 심하면 시신경 위축·녹내장 실명), 혈전성 정맥염·혈전·다발성 관절염 동반.<br/><strong>진단 주증상 4가지</strong>: ① <strong>재발성 구강 궤양</strong> ② <strong>피부 증상</strong>(결절 홍반양 발진, 피하 혈전성 정맥염, 피부 자극성 항진) ③ <strong>안 증상</strong>(재발성 전방 축농, 홍채염, 홍채모양체염, 맥락망막염) ④ <strong>외음부 궤양</strong>.</td></tr>
+<tr><td><strong>아기가 젖을 안 빨고 울며 보채는 4가지</strong></td><td>① <strong>체(滯)한 경우</strong> ② <strong>열(熱)</strong> ③ <strong>경기(驚氣)</strong> ④ <strong>아구창(鵝口瘡)</strong>.</td></tr>
+<tr><td><strong>Schirmer 시험 (안구건조증)</strong></td><td>여과지를 아래 눈꺼풀에 끼우고 눈물의 분비량을 측정. <strong>5분간 10 mm 이상이면 정상</strong>.</td></tr>
+</tbody>
+</table>
+<div class="fig-box compact"><img alt="Schirmer 시험 — 5분간 10mm 이상 정상" class="zoomable-fig" data-fig="derm_p13_schirmer" src="data:image/webp;base64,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"/><div class="fig-cap">🖼️ Schirmer 시험 (여과지를 아래 눈꺼풀에 끼워 5분간 10 mm 이상이면 정상) <span class="zoom-hint">클릭 확대</span></div></div>
+</div>
+</div>
+</div>
+</section>
 <section class="section-block" id="sec-d1">
 <div class="section-header" onclick="toggleSection(this)"><span class="sec-num">01</span><h2>피부 21학번 3-2 기말 (15문항)</h2></div>
 <div class="section-body">
@@ -2334,16 +2416,14 @@ table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
 </div>
 <a class="exam-q-jump" href="#sec-d1">21학번 3-2 기말 ↗</a>
 </div>
-<div class="quiz-stem">Behcet’s syndrome을 진단하기 위한 주증상 4가지는?</div>
+<div class="quiz-stem"><span class="rc-h">♥♥♥</span> Behcet’s syndrome을 진단하기 위한 주증상 4가지는?</div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_1" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_1" data-self="correct" type="button">⭕ 맞음</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_1" data-self="wrong" type="button">❌ 틀림</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_1" type="button">↺ 초기화</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_1" style="display:none;">
-<p><strong>모범답안 핵심</strong>: <strong>베체트병 4대 주증상</strong>: ① 재발성 구강 궤양(아프타) ② 외음부 궤양 ③ 안구 병변(포도막염·홍채염) ④ 피부 병변(결절홍반·모낭염·이상초과민반응 pathergy).</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_1" style="display:none;"><strong>모범답안 핵심 :</strong> <strong>베체트병 4대 주증상</strong> : ① <strong>재발성 구강 궤양</strong> ② <strong>피부 증상</strong>(결절 홍반양 발진, 피하 혈전성 정맥염, 피부 자극성 항진) ③ <strong>안 증상</strong>(재발성 전방 축농, 홍채염, 홍채모양체염, 맥락망막염) ④ <strong>외음부 궤양</strong>.</div>
 </div><div class="quiz-card" data-qid="exam_2" data-type="short" id="quiz-exam_2">
 <div class="quiz-head">
 <div class="quiz-badges">
@@ -2353,16 +2433,14 @@ table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
 </div>
 <a class="exam-q-jump" href="#sec-d1">21학번 3-2 기말 ↗</a>
 </div>
-<div class="quiz-stem">백반증(白斑症), 자백전풍(紫백(白)癜風(한자)), 백선증(白癬症)의 우드등 소견을 비교하시오.</div>
+<div class="quiz-stem"><span class="rc-h">♥♥♥</span> 백반증(白斑症), 자백전풍(紫백(白)癜風(한자)), 백선증(白癬症)의 우드등 소견을 비교하시오.</div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_2" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_2" data-self="correct" type="button">⭕ 맞음</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_2" data-self="wrong" type="button">❌ 틀림</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_2" type="button">↺ 초기화</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_2" style="display:none;">
-<p><strong>모범답안 핵심</strong>: <strong>우드등(Wood's lamp) 감별</strong>: ① 백반증(白斑症): 뚜렷한 <strong>청백색(우유빛) 형광</strong> ② 자백전풍(어루러기): <strong>황금색~황녹색 형광</strong> ③ 백선증(두부백선): <strong>녹색(청록색) 형광</strong>.</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_2" style="display:none;"><strong>모범답안 핵심 :</strong> <strong>우드등(Wood's lamp) 소견</strong> : ① <strong>백반증(白斑症)</strong>: 흰색 반점 경계 뚜렷, <strong>밝은 청백색 형광</strong> ② <strong>어루러기(자백전풍(紫白癜風))</strong>: 경계 불명확, <strong>황금색 형광</strong> ③ <strong>머리백선증(白癬症)</strong>: <strong>황녹색 형광</strong>.</div>
 </div><div class="quiz-card" data-qid="exam_3" data-type="short" id="quiz-exam_3">
 <div class="quiz-head">
 <div class="quiz-badges">
@@ -2372,16 +2450,14 @@ table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
 </div>
 <a class="exam-q-jump" href="#sec-d1">21학번 3-2 기말 ↗</a>
 </div>
-<div class="quiz-stem">Tinel 징후, Phalen 검사를 설명하시오.</div>
+<div class="quiz-stem"><span class="rc-h">♥♥♥</span> Tinel 징후, Phalen 검사를 설명하시오.</div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_3" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_3" data-self="correct" type="button">⭕ 맞음</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_3" data-self="wrong" type="button">❌ 틀림</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_3" type="button">↺ 초기화</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_3" style="display:none;">
-<p><strong>모범답안 핵심</strong>: <strong>Tinel 징후</strong>: 손목 수근관(정중신경) 부위를 타진 시 1~3지·4지 요측 저림/방사통. <strong>Phalen 검사</strong>: 양 손등을 맞대고 손목을 90° 굴곡 상태로 30~60초 유지 시 정중신경 영역 저림 유발.</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_3" style="display:none;"><strong>모범답안 핵심 :</strong> <strong>Tinel 징후</strong>: 손목 부위 정중신경 타진 시 정중신경 지배부 방사통 발생 여부 관찰. <strong>Phalen 검사</strong>: 손목을 약 1분 동안 굴곡시켜 정중신경 지배부 방사통과 감각 이상 관찰.</div>
 </div><div class="quiz-card" data-qid="exam_4" data-type="short" id="quiz-exam_4">
 <div class="quiz-head">
 <div class="quiz-badges">
@@ -2391,16 +2467,14 @@ table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
 </div>
 <a class="exam-q-jump" href="#sec-d1">21학번 3-2 기말 ↗</a>
 </div>
-<div class="quiz-stem">Pellagra를 3D증상 중심으로 설명하시오.</div>
+<div class="quiz-stem"><span class="rc-h">♥♥♥</span> Pellagra를 3D증상 중심으로 설명하시오.</div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_4" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_4" data-self="correct" type="button">⭕ 맞음</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_4" data-self="wrong" type="button">❌ 틀림</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_4" type="button">↺ 초기화</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_4" style="display:none;">
-<p><strong>모범답안 핵심</strong>: <strong>펠라그라(나이아신/비타민 B3 결핍) 3D 증상</strong>: ① <strong>Dermatitis(피부염</strong>: 일광 노출부 대칭성 홍반·색소침착·Casal 목걸이) ② <strong>Diarrhea(설사</strong>) ③ <strong>Dementia(치매</strong>) (+ 미치료 시 4D: Death).</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_4" style="display:none;"><strong>모범답안 핵심 :</strong> <strong>Pellagra</strong>: 만성 소모성 결핍성 질환으로 소화기관·신경계·피부를 침범하여 특징적인 <strong>3D 증상(Diarrhea 설사, Dementia 치매, Dermatitis 피부염)</strong>을 유발.</div>
 </div><div class="quiz-card" data-qid="exam_5" data-type="short" id="quiz-exam_5">
 <div class="quiz-head">
 <div class="quiz-badges">
@@ -2410,16 +2484,14 @@ table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
 </div>
 <a class="exam-q-jump" href="#sec-d1">21학번 3-2 기말 ↗</a>
 </div>
-<div class="quiz-stem">burrow ink test를 설명하면?</div>
+<div class="quiz-stem"><span class="rc-h">♥♥♥</span> burrow ink test를 설명하면?</div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_5" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_5" data-self="correct" type="button">⭕ 맞음</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_5" data-self="wrong" type="button">❌ 틀림</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_5" type="button">↺ 초기화</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_5" style="display:none;">
-<p><strong>모범답안 핵심</strong>: <strong>Burrow ink test(옴 굴 잉크검사)</strong>: 의심 병변(손가락 사이·손목 등)에 잉크를 바른 뒤 알코올 솜으로 닦아내어, 옴 진드기가 파놓은 피부 속 터널(수도, burrow)이 지그재그 선으로 염색되어 나타나는지 확인하는 검사.</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_5" style="display:none;"><strong>모범답안 핵심 :</strong> <strong>Burrow ink test(굴잉크 검사)</strong>: 의심 부위에 잉크를 발라 문지른 뒤 알코올 솜으로 닦아내어, 옴 감염 시 굴(수도)에 잉크가 스며들어 나타나는 특징적인 <strong>'지그재그' 모양의 선</strong>을 확인.</div>
 </div><div class="quiz-card" data-qid="exam_6" data-type="short" id="quiz-exam_6">
 <div class="quiz-head">
 <div class="quiz-badges">
@@ -2448,16 +2520,14 @@ table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
 </div>
 <a class="exam-q-jump" href="#sec-d1">21학번 3-2 기말 ↗</a>
 </div>
-<div class="quiz-stem">홍역(紅疫)의 진단상 특징적인 증상은?</div>
+<div class="quiz-stem"><span class="rc-h">♥♥♥</span> 홍역(紅疫)의 진단상 특징적인 증상은?</div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_7" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_7" data-self="correct" type="button">⭕ 맞음</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_7" data-self="wrong" type="button">❌ 틀림</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_7" type="button">↺ 초기화</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_7" style="display:none;">
-<p><strong>모범답안 핵심</strong>: <strong>홍역 특징적 증상</strong>: 전구기 3C(기침 Cough · 콧물 Coryza · 결막염 Conjunctivitis) + 구강 협부 점막의 회백색 반점인 <strong>코플릭 반점(Koplik's spot)</strong> + 귀 뒤에서 시작해 얼굴→몸통→사지로 퍼지는 반구진 발진.</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_7" style="display:none;"><strong>모범답안 핵심 :</strong> <strong>홍역(紅疫) 진단상 특징적 증상</strong>: <strong>고열(高熱), Koplik's spot, 특징적인 코감기 증세(콧물), 피부발진(皮膚發疹), 몹시 눈물을 흘리면서 울었다는 인상을 주는 것(결막염)</strong>.</div>
 </div><div class="quiz-card" data-qid="exam_8" data-type="short" id="quiz-exam_8">
 <div class="quiz-head">
 <div class="quiz-badges">
@@ -2467,16 +2537,14 @@ table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
 </div>
 <a class="exam-q-jump" href="#sec-d1">21학번 3-2 기말 ↗</a>
 </div>
-<div class="quiz-stem">단순포진의 분류를 서술하시오.</div>
+<div class="quiz-stem"><span class="rc-h">♥♥♥</span> 단순포진의 분류를 서술하시오.</div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_8" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_8" data-self="correct" type="button">⭕ 맞음</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_8" data-self="wrong" type="button">❌ 틀림</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_8" type="button">↺ 초기화</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_8" style="display:none;">
-<p><strong>모범답안 핵심</strong>: <strong>단순포진(HSV) 분류</strong>: ① <strong>HSV-1형</strong>: 주로 입술·구강·안면 등 상반신(구순포진) ② <strong>HSV-2형</strong>: 주로 외음부·성기 등 하반신(성기포진). 임상적으로 초발성(원발성)과 재발성으로 구분.</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_8" style="display:none;"><strong>모범답안 핵심 :</strong> <strong>단순포진(HSV) 분류</strong>: ① <strong>I형</strong>: 배꼽 상부, 주로 입 주위 침범 ② <strong>II형</strong>: 배꼽 하부, 주로 성기 부위 침범. 피부 점막 물집부터 뇌염 등 중증 질환까지 다양한 증상.</div>
 </div><div class="quiz-card" data-qid="exam_9" data-type="short" id="quiz-exam_9">
 <div class="quiz-head">
 <div class="quiz-badges">
@@ -2486,16 +2554,14 @@ table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
 </div>
 <a class="exam-q-jump" href="#sec-d1">21학번 3-2 기말 ↗</a>
 </div>
-<div class="quiz-stem">1982년 미국 류마티스 협회에서 만든 루푸스 진단 기중 11개 중 6가지 이상을 기하시오</div>
+<div class="quiz-stem"><span class="rc-h">♥♥♥</span> 1982년 미국 류마티스 협회에서 만든 루푸스 진단 기중 11개 중 6가지 이상을 기하시오</div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_9" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_9" data-self="correct" type="button">⭕ 맞음</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_9" data-self="wrong" type="button">❌ 틀림</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_9" type="button">↺ 초기화</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_9" style="display:none;">
-<p><strong>모범답안 핵심</strong>: <strong>1982 ACR 루푸스(SLE) 진단기준 11항목 중 6개 이상</strong>: ① 협부발진(나비모양) ② 원판상 발진 ③ 광과민성 ④ 구강궤양 ⑤ 비미란성 관절염 ⑥ 장막염(흉막염/심낭염) ⑦ 신질환(단백뇨/세포원주) ⑧ 신경질환(경련/정신병) ⑨ 혈액학적 이상(용혈빈혈·백혈구/림프구/혈소판 감소) ⑩ 면역학적 이상(anti-dsDNA·anti-Sm) ⑪ 항핵항체(ANA) 양성.</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_9" style="display:none;"><strong>모범답안 핵심 :</strong> <strong>1982 ACR 루푸스(SLE) 진단기준 11항목(4개↑ 진단, 6개↑ 기재)</strong>: ① 협부 발진(Malar rash) ② 원반형 발진(Discoid rash, 흉터) ③ 광과민 ④ 구강 궤양 ⑤ 비미란성 관절염(2개↑) ⑥ 장막염(흉막·심장막염) ⑦ 신장 질환(단백뇨·세포 cast) ⑧ 신경학적 이상(뇌전증 발작) ⑨ 혈액학적 이상(용혈성 빈혈, WBC&lt;4,000, PLT&lt;100,000, 림프구&lt;1,500) ⑩ 면역학적 이상(Anti-dsDNA, Anti-Sm) ⑪ 항핵항체(ANA) 양성.</div>
 </div><div class="quiz-card" data-qid="exam_10" data-type="short" id="quiz-exam_10">
 <div class="quiz-head">
 <div class="quiz-badges">
@@ -2505,16 +2571,14 @@ table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
 </div>
 <a class="exam-q-jump" href="#sec-d1">21학번 3-2 기말 ↗</a>
 </div>
-<div class="quiz-stem">Raynaud’s disease에 대해 설명하시오.</div>
+<div class="quiz-stem"><span class="rc-h">♥♥♥♥♥</span> Raynaud’s disease에 대해 설명하시오.</div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_10" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_10" data-self="correct" type="button">⭕ 맞음</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_10" data-self="wrong" type="button">❌ 틀림</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_10" type="button">↺ 초기화</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_10" style="display:none;">
-<p><strong>모범답안 핵심</strong>: <strong>레이노병(Raynaud's disease)</strong>: 한랭·스트레스 자극으로 말초 세동맥이 발작적으로 연축되어 손·발가락에 <strong>창백(허혈) → 청색증(탈산소) → 발적(재관류 충혈)</strong>의 3단계 색 변화와 통증·저림이 나타나는 혈관운동성 질환.</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_10" style="display:none;"><strong>모범답안 핵심 :</strong> <strong>레이노병(Raynaud's disease)</strong> : ① 젊은 여성 호발 ② 지지(指趾)에 돌발적 궐랭(厥冷)·청색(靑色)·창백(蒼白)·자통(刺痛)·마목감(麻木感) ③ 오래되면 경화(硬化)로 지지 굴신불리 ④ 발작은 수분~수시간 ⑤ 심하면 수차례 발작 및 국소 궤양·괴사 유발 ⑥ 정서적 자극·한랭으로 유발(겨울철 악화) ⑦ 완해 시 정상 회복.</div>
 </div><div class="quiz-card" data-qid="exam_11" data-type="short" id="quiz-exam_11">
 <div class="quiz-head">
 <div class="quiz-badges">
@@ -2524,16 +2588,14 @@ table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
 </div>
 <a class="exam-q-jump" href="#sec-d1">21학번 3-2 기말 ↗</a>
 </div>
-<div class="quiz-stem">좌창(痤瘡)의 기전을 쓰시오</div>
+<div class="quiz-stem"><span class="rc-h">♥♥♥</span> 좌창(痤瘡)의 기전을 쓰시오</div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_11" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_11" data-self="correct" type="button">⭕ 맞음</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_11" data-self="wrong" type="button">❌ 틀림</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_11" type="button">↺ 초기화</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_11" style="display:none;">
-<p><strong>모범답안 핵심</strong>: <strong>여드름(좌창) 4대 발생 기전</strong>: ① 안드로겐 자극에 의한 <strong>피지 분비 증가</strong> ② 모낭 누두부의 <strong>이상 각화(면포 형성)</strong> ③ <strong>여드름균(C. acnes) 증식</strong> ④ <strong>염증 반응</strong>.</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_11" style="display:none;"><strong>모범답안 핵심 :</strong> <strong>좌창(여드름) 기전</strong>: ① <strong>androgen</strong>에 의해 피지선 비대·피지 분비 증가 + 모낭벽 세포 이상각화로 모낭구 폐쇄(피지 정체) → 개방면포(BH)/폐쇄면포(WH) 형성 ② <em>Propionibacterium(Corynebacterium) acnes</em>가 피지 분해해 <strong>유리지방산</strong> 형성 → 모낭벽 자극 및 진피내 염증 → 구진·농포·결절·반흔. (스트레스·부신 androgen·스테로이드·화장품도 악화).</div>
 </div><div class="quiz-card" data-qid="exam_12" data-type="short" id="quiz-exam_12">
 <div class="quiz-head">
 <div class="quiz-badges">
@@ -2543,16 +2605,14 @@ table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
 </div>
 <a class="exam-q-jump" href="#sec-d1">21학번 3-2 기말 ↗</a>
 </div>
-<div class="quiz-stem">남성형 탈모의 세 가지 요인을 쓰시오.</div>
+<div class="quiz-stem"><span class="rc-h">♥♥♥</span> 남성형 탈모의 세 가지 요인을 쓰시오.</div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_12" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_12" data-self="correct" type="button">⭕ 맞음</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_12" data-self="wrong" type="button">❌ 틀림</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_12" type="button">↺ 초기화</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_12" style="display:none;">
-<p><strong>모범답안 핵심</strong>: <strong>남성형 탈모 3대 인자</strong>: ① <strong>유전적 소인</strong> ② <strong>남성호르몬(안드로겐 · DHT)</strong> ③ <strong>노화(연령)</strong>.</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_12" style="display:none;"><strong>모범답안 핵심 :</strong> <strong>남성형 탈모 3대 인자</strong>: ① <strong>유전적 소인</strong> ② <strong>연령</strong> ③ <strong>남성 hormone</strong>.</div>
 </div><div class="quiz-card" data-qid="exam_13" data-type="short" id="quiz-exam_13">
 <div class="quiz-head">
 <div class="quiz-badges">
@@ -2562,16 +2622,14 @@ table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
 </div>
 <a class="exam-q-jump" href="#sec-d1">21학번 3-2 기말 ↗</a>
 </div>
-<div class="quiz-stem">구미(口糜)의 원인 4가지를 적으시오.</div>
+<div class="quiz-stem"><span class="rc-h">♥♥♥</span> 구미(口糜)의 원인 4가지를 적으시오.</div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_13" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_13" data-self="correct" type="button">⭕ 맞음</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_13" data-self="wrong" type="button">❌ 틀림</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_13" type="button">↺ 초기화</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_13" style="display:none;">
-<p><strong>모범답안 핵심</strong>: <strong>구미(구강 궤양·아구창) 4대 원인</strong>: ① 심비적열(心脾積熱) ② 음허화왕(陰虛火旺) ③ 비위허약(脾胃虛弱)/중기부족 ④ 칸디다 등 진균·감염 및 위생 불량.</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_13" style="display:none;"><strong>모범답안 핵심 :</strong> <strong>구미(口糜) 원인 4가지</strong>: ① <strong>실화울체(實火鬱滯)</strong>(갑자기 구취·변리 발생) ② <strong>허화(虛火)</strong>(화병 혹 질병 치료 후) ③ <strong>비기허약(脾氣虛弱), 양기결핍(陽氣缺乏)</strong> ④ <strong>상화망동(相火妄動)</strong>(손기·위구훈증).</div>
 </div><div class="quiz-card" data-qid="exam_14" data-type="short" id="quiz-exam_14">
 <div class="quiz-head">
 <div class="quiz-badges">
@@ -2581,16 +2639,14 @@ table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
 </div>
 <a class="exam-q-jump" href="#sec-d1">21학번 3-2 기말 ↗</a>
 </div>
-<div class="quiz-stem">두 종류의 멜라닌세포(Melanocyte)의 기능을 간략하게 설명하시오</div>
+<div class="quiz-stem"><span class="rc-h">♥♥♥</span> 두 종류의 멜라닌세포(Melanocyte)의 기능을 간략하게 설명하시오</div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_14" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_14" data-self="correct" type="button">⭕ 맞음</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_14" data-self="wrong" type="button">❌ 틀림</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_14" type="button">↺ 초기화</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_14" style="display:none;">
-<p><strong>모범답안 핵심</strong>: <strong>멜라닌 2종</strong>: ① <strong>유멜라닌(Eumelanin)</strong>: 흑갈색, 자외선 차단·광보호 기능 우수 ② <strong>페오멜라닌(Pheomelanin)</strong>: 황적색, 자외선 방어력이 약하고 활성산소 생성 위험 높음.</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_14" style="display:none;"><strong>모범답안 핵심 :</strong> <strong>두 종류의 멜라닌세포</strong>: ① <strong>eumelanin</strong>: 피부나 모발의 갈색 및 검은색의 근원 ② <strong>pheomelanin</strong>: 모발에 황색 내지 적갈색의 엷은 색조. (기능: 자외선 보호 + 염증 부산물인 유해 자유기 산소 유도체 중화).</div>
 </div><div class="quiz-card" data-qid="exam_15" data-type="short" id="quiz-exam_15">
 <div class="quiz-head">
 <div class="quiz-badges">
@@ -2600,16 +2656,14 @@ table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
 </div>
 <a class="exam-q-jump" href="#sec-d1">21학번 3-2 기말 ↗</a>
 </div>
-<div class="quiz-stem">개창(疥瘡) 각각의 이름과 원인(原因)(오개(五疥))을 기술하시오.</div>
+<div class="quiz-stem"><span class="rc-h">♥♥♥</span> 개창(疥瘡) 각각의 이름과 원인(原因)(오개(五疥))을 기술하시오.</div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_15" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_15" data-self="correct" type="button">⭕ 맞음</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_15" data-self="wrong" type="button">❌ 틀림</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_15" type="button">↺ 초기화</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_15" style="display:none;">
-<p><strong>모범답안 핵심</strong>: <strong>오개(五疥: 개창 5종)</strong>: ① <strong>건개(乾疥)</strong>(풍열·혈조로 건조·가려움) ② <strong>습개(濕疥)</strong>(습열로 진물·수포) ③ <strong>충개(蟲疥)</strong>(옴 진드기 감염·야간 소양 극심) ④ <strong>사개(砂疥)</strong>(모래알 같은 구진·혈열풍습) ⑤ <strong>농개(膿疥)</strong>(열독 화농·농포 형성).</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_15" style="display:none;"><strong>모범답안 핵심 :</strong> <strong>오개(五疥: 개창 5종 이름과 원인)</strong>: ① <strong>건개(乾疥)</strong>(폐경조열(肺經燥熱) — 피부건조·소양·백색인설) ② <strong>습개(濕疥)</strong>(비경습(脾經濕) — 화농종통·황색 삼출물) ③ <strong>사개(砂疥)</strong>(혈액응체(血液凝滯) — 세사상·작열감·적색·소양·동통) ④ <strong>충개(蟲疥)</strong>(간경풍(肝經風) — 소양극심·무동통) ⑤ <strong>농개(膿疥)</strong>(신경습열(腎經濕熱) 혹 비경습 — 두립상·담백색 농·동통).</div>
 </div>
 </div>
 </div>
@@ -2630,16 +2684,14 @@ table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
 </div>
 <a class="exam-q-jump" href="#sec-d2">20학번 3-2 기말 ↗</a>
 </div>
-<div class="quiz-stem">Behcet’s syndrome을 진단하기 위한 주증상 4가지는?</div>
+<div class="quiz-stem"><span class="rc-h">♥♥♥</span> Behcet’s syndrome을 진단하기 위한 주증상 4가지는?</div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_16" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_16" data-self="correct" type="button">⭕ 맞음</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_16" data-self="wrong" type="button">❌ 틀림</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_16" type="button">↺ 초기화</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_16" style="display:none;">
-<p><strong>모범답안 핵심</strong>: <strong>베체트병 4대 주증상</strong>: ① 재발성 구강 궤양(아프타) ② 외음부 궤양 ③ 안구 병변(포도막염·홍채염) ④ 피부 병변(결절홍반·모낭염·이상초과민반응 pathergy).</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_16" style="display:none;"><strong>모범답안 핵심 :</strong> <strong>베체트병 4대 주증상</strong> : ① <strong>재발성 구강 궤양</strong> ② <strong>피부 증상</strong>(결절 홍반양 발진, 피하 혈전성 정맥염, 피부 자극성 항진) ③ <strong>안 증상</strong>(재발성 전방 축농, 홍채염, 홍채모양체염, 맥락망막염) ④ <strong>외음부 궤양</strong>.</div>
 </div><div class="quiz-card" data-qid="exam_17" data-type="short" id="quiz-exam_17">
 <div class="quiz-head">
 <div class="quiz-badges">
@@ -2649,16 +2701,14 @@ table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
 </div>
 <a class="exam-q-jump" href="#sec-d2">20학번 3-2 기말 ↗</a>
 </div>
-<div class="quiz-stem">백반증(白斑症)과 자백전풍(紫백(白)癜風(한자)), 백선증(白癬症)의 우드등 소견</div>
+<div class="quiz-stem"><span class="rc-h">♥♥♥</span> 백반증(白斑症)과 자백전풍(紫백(白)癜風(한자)), 백선증(白癬症)의 우드등 소견</div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_17" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_17" data-self="correct" type="button">⭕ 맞음</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_17" data-self="wrong" type="button">❌ 틀림</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_17" type="button">↺ 초기화</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_17" style="display:none;">
-<p><strong>모범답안 핵심</strong>: <strong>우드등(Wood's lamp) 감별</strong>: ① 백반증(白斑症): 뚜렷한 <strong>청백색(우유빛) 형광</strong> ② 자백전풍(어루러기): <strong>황금색~황녹색 형광</strong> ③ 백선증(두부백선): <strong>녹색(청록색) 형광</strong>.</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_17" style="display:none;"><strong>모범답안 핵심 :</strong> <strong>우드등(Wood's lamp) 소견</strong> : ① <strong>백반증(白斑症)</strong>: 흰색 반점 경계 뚜렷, <strong>밝은 청백색 형광</strong> ② <strong>어루러기(자백전풍(紫白癜風))</strong>: 경계 불명확, <strong>황금색 형광</strong> ③ <strong>머리백선증(白癬症)</strong>: <strong>황녹색 형광</strong>.</div>
 </div><div class="quiz-card" data-qid="exam_18" data-type="short" id="quiz-exam_18">
 <div class="quiz-head">
 <div class="quiz-badges">
@@ -2668,16 +2718,14 @@ table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
 </div>
 <a class="exam-q-jump" href="#sec-d2">20학번 3-2 기말 ↗</a>
 </div>
-<div class="quiz-stem">Tinel 징후, Phalen검사를 설명하시오</div>
+<div class="quiz-stem"><span class="rc-h">♥♥♥</span> Tinel 징후, Phalen검사를 설명하시오</div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_18" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_18" data-self="correct" type="button">⭕ 맞음</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_18" data-self="wrong" type="button">❌ 틀림</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_18" type="button">↺ 초기화</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_18" style="display:none;">
-<p><strong>모범답안 핵심</strong>: <strong>Tinel 징후</strong>: 손목 수근관(정중신경) 부위를 타진 시 1~3지·4지 요측 저림/방사통. <strong>Phalen 검사</strong>: 양 손등을 맞대고 손목을 90° 굴곡 상태로 30~60초 유지 시 정중신경 영역 저림 유발.</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_18" style="display:none;"><strong>모범답안 핵심 :</strong> <strong>Tinel 징후</strong>: 손목 부위 정중신경 타진 시 정중신경 지배부 방사통 발생 여부 관찰. <strong>Phalen 검사</strong>: 손목을 약 1분 동안 굴곡시켜 정중신경 지배부 방사통과 감각 이상 관찰.</div>
 </div><div class="quiz-card" data-qid="exam_19" data-type="short" id="quiz-exam_19">
 <div class="quiz-head">
 <div class="quiz-badges">
@@ -2687,16 +2735,14 @@ table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
 </div>
 <a class="exam-q-jump" href="#sec-d2">20학번 3-2 기말 ↗</a>
 </div>
-<div class="quiz-stem">pellagra를 3d 증상을 중심으로 설명하시오.</div>
+<div class="quiz-stem"><span class="rc-h">♥♥♥</span> pellagra를 3d 증상을 중심으로 설명하시오.</div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_19" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_19" data-self="correct" type="button">⭕ 맞음</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_19" data-self="wrong" type="button">❌ 틀림</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_19" type="button">↺ 초기화</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_19" style="display:none;">
-<p><strong>모범답안 핵심</strong>: <strong>펠라그라(나이아신/비타민 B3 결핍) 3D 증상</strong>: ① <strong>Dermatitis(피부염</strong>: 일광 노출부 대칭성 홍반·색소침착·Casal 목걸이) ② <strong>Diarrhea(설사</strong>) ③ <strong>Dementia(치매</strong>) (+ 미치료 시 4D: Death).</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_19" style="display:none;"><strong>모범답안 핵심 :</strong> <strong>Pellagra</strong>: 만성 소모성 결핍성 질환으로 소화기관·신경계·피부를 침범하여 특징적인 <strong>3D 증상(Diarrhea 설사, Dementia 치매, Dermatitis 피부염)</strong>을 유발.</div>
 </div><div class="quiz-card" data-qid="exam_20" data-type="short" id="quiz-exam_20">
 <div class="quiz-head">
 <div class="quiz-badges">
@@ -2706,16 +2752,14 @@ table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
 </div>
 <a class="exam-q-jump" href="#sec-d2">20학번 3-2 기말 ↗</a>
 </div>
-<div class="quiz-stem">Burrow ink test에 대해 설명하시오</div>
+<div class="quiz-stem"><span class="rc-h">♥♥♥</span> Burrow ink test에 대해 설명하시오</div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_20" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_20" data-self="correct" type="button">⭕ 맞음</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_20" data-self="wrong" type="button">❌ 틀림</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_20" type="button">↺ 초기화</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_20" style="display:none;">
-<p><strong>모범답안 핵심</strong>: <strong>Burrow ink test(옴 굴 잉크검사)</strong>: 의심 병변(손가락 사이·손목 등)에 잉크를 바른 뒤 알코올 솜으로 닦아내어, 옴 진드기가 파놓은 피부 속 터널(수도, burrow)이 지그재그 선으로 염색되어 나타나는지 확인하는 검사.</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_20" style="display:none;"><strong>모범답안 핵심 :</strong> <strong>Burrow ink test(굴잉크 검사)</strong>: 의심 부위에 잉크를 발라 문지른 뒤 알코올 솜으로 닦아내어, 옴 감염 시 굴(수도)에 잉크가 스며들어 나타나는 특징적인 <strong>'지그재그' 모양의 선</strong>을 확인.</div>
 </div><div class="quiz-card" data-qid="exam_21" data-type="short" id="quiz-exam_21">
 <div class="quiz-head">
 <div class="quiz-badges">
@@ -2744,16 +2788,14 @@ table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
 </div>
 <a class="exam-q-jump" href="#sec-d2">20학번 3-2 기말 ↗</a>
 </div>
-<div class="quiz-stem">홍역의 진단상 특징은?</div>
+<div class="quiz-stem"><span class="rc-h">♥♥♥</span> 홍역의 진단상 특징은?</div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_22" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_22" data-self="correct" type="button">⭕ 맞음</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_22" data-self="wrong" type="button">❌ 틀림</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_22" type="button">↺ 초기화</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_22" style="display:none;">
-<p><strong>모범답안 핵심</strong>: <strong>홍역 특징적 증상</strong>: 전구기 3C(기침 Cough · 콧물 Coryza · 결막염 Conjunctivitis) + 구강 협부 점막의 회백색 반점인 <strong>코플릭 반점(Koplik's spot)</strong> + 귀 뒤에서 시작해 얼굴→몸통→사지로 퍼지는 반구진 발진.</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_22" style="display:none;"><strong>모범답안 핵심 :</strong> <strong>홍역(紅疫) 진단상 특징적 증상</strong>: <strong>고열(高熱), Koplik's spot, 특징적인 코감기 증세(콧물), 피부발진(皮膚發疹), 몹시 눈물을 흘리면서 울었다는 인상을 주는 것(결막염)</strong>.</div>
 </div><div class="quiz-card" data-qid="exam_23" data-type="short" id="quiz-exam_23">
 <div class="quiz-head">
 <div class="quiz-badges">
@@ -2763,16 +2805,14 @@ table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
 </div>
 <a class="exam-q-jump" href="#sec-d2">20학번 3-2 기말 ↗</a>
 </div>
-<div class="quiz-stem">단순포진의 분류는?</div>
+<div class="quiz-stem"><span class="rc-h">♥♥♥</span> 단순포진의 분류는?</div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_23" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_23" data-self="correct" type="button">⭕ 맞음</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_23" data-self="wrong" type="button">❌ 틀림</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_23" type="button">↺ 초기화</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_23" style="display:none;">
-<p><strong>모범답안 핵심</strong>: <strong>단순포진(HSV) 분류</strong>: ① <strong>HSV-1형</strong>: 주로 입술·구강·안면 등 상반신(구순포진) ② <strong>HSV-2형</strong>: 주로 외음부·성기 등 하반신(성기포진). 임상적으로 초발성(원발성)과 재발성으로 구분.</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_23" style="display:none;"><strong>모범답안 핵심 :</strong> <strong>단순포진(HSV) 분류</strong>: ① <strong>I형</strong>: 배꼽 상부, 주로 입 주위 침범 ② <strong>II형</strong>: 배꼽 하부, 주로 성기 부위 침범. 피부 점막 물집부터 뇌염 등 중증 질환까지 다양한 증상.</div>
 </div><div class="quiz-card" data-qid="exam_24" data-type="short" id="quiz-exam_24">
 <div class="quiz-head">
 <div class="quiz-badges">
@@ -2782,16 +2822,14 @@ table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
 </div>
 <a class="exam-q-jump" href="#sec-d2">20학번 3-2 기말 ↗</a>
 </div>
-<div class="quiz-stem">1982년 미국 류마티스협회에서 재정한 루푸스 진단기준 11가지 중 6가지 이상을 기재하시오.</div>
+<div class="quiz-stem"><span class="rc-h">♥♥♥</span> 1982년 미국 류마티스협회에서 재정한 루푸스 진단기준 11가지 중 6가지 이상을 기재하시오.</div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_24" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_24" data-self="correct" type="button">⭕ 맞음</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_24" data-self="wrong" type="button">❌ 틀림</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_24" type="button">↺ 초기화</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_24" style="display:none;">
-<p><strong>모범답안 핵심</strong>: <strong>1982 ACR 루푸스(SLE) 진단기준 11항목 중 6개 이상</strong>: ① 협부발진(나비모양) ② 원판상 발진 ③ 광과민성 ④ 구강궤양 ⑤ 비미란성 관절염 ⑥ 장막염(흉막염/심낭염) ⑦ 신질환(단백뇨/세포원주) ⑧ 신경질환(경련/정신병) ⑨ 혈액학적 이상(용혈빈혈·백혈구/림프구/혈소판 감소) ⑩ 면역학적 이상(anti-dsDNA·anti-Sm) ⑪ 항핵항체(ANA) 양성.</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_24" style="display:none;"><strong>모범답안 핵심 :</strong> <strong>1982 ACR 루푸스(SLE) 진단기준 11항목(4개↑ 진단, 6개↑ 기재)</strong>: ① 협부 발진(Malar rash) ② 원반형 발진(Discoid rash, 흉터) ③ 광과민 ④ 구강 궤양 ⑤ 비미란성 관절염(2개↑) ⑥ 장막염(흉막·심장막염) ⑦ 신장 질환(단백뇨·세포 cast) ⑧ 신경학적 이상(뇌전증 발작) ⑨ 혈액학적 이상(용혈성 빈혈, WBC&lt;4,000, PLT&lt;100,000, 림프구&lt;1,500) ⑩ 면역학적 이상(Anti-dsDNA, Anti-Sm) ⑪ 항핵항체(ANA) 양성.</div>
 </div><div class="quiz-card" data-qid="exam_25" data-type="short" id="quiz-exam_25">
 <div class="quiz-head">
 <div class="quiz-badges">
@@ -2801,16 +2839,14 @@ table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
 </div>
 <a class="exam-q-jump" href="#sec-d2">20학번 3-2 기말 ↗</a>
 </div>
-<div class="quiz-stem">Raynaud’s disease에 대해 설명하십시오.</div>
+<div class="quiz-stem"><span class="rc-h">♥♥♥♥♥</span> Raynaud’s disease에 대해 설명하십시오.</div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_25" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_25" data-self="correct" type="button">⭕ 맞음</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_25" data-self="wrong" type="button">❌ 틀림</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_25" type="button">↺ 초기화</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_25" style="display:none;">
-<p><strong>모범답안 핵심</strong>: <strong>레이노병(Raynaud's disease)</strong>: 한랭·스트레스 자극으로 말초 세동맥이 발작적으로 연축되어 손·발가락에 <strong>창백(허혈) → 청색증(탈산소) → 발적(재관류 충혈)</strong>의 3단계 색 변화와 통증·저림이 나타나는 혈관운동성 질환.</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_25" style="display:none;"><strong>모범답안 핵심 :</strong> <strong>레이노병(Raynaud's disease)</strong> : ① 젊은 여성 호발 ② 지지(指趾)에 돌발적 궐랭(厥冷)·청색(靑色)·창백(蒼白)·자통(刺痛)·마목감(麻木感) ③ 오래되면 경화(硬化)로 지지 굴신불리 ④ 발작은 수분~수시간 ⑤ 심하면 수차례 발작 및 국소 궤양·괴사 유발 ⑥ 정서적 자극·한랭으로 유발(겨울철 악화) ⑦ 완해 시 정상 회복.</div>
 </div><div class="quiz-card" data-qid="exam_26" data-type="short" id="quiz-exam_26">
 <div class="quiz-head">
 <div class="quiz-badges">
@@ -2820,16 +2856,14 @@ table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
 </div>
 <a class="exam-q-jump" href="#sec-d2">20학번 3-2 기말 ↗</a>
 </div>
-<div class="quiz-stem">좌창(痤瘡)의 기전은?</div>
+<div class="quiz-stem"><span class="rc-h">♥♥♥</span> 좌창(痤瘡)의 기전은?</div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_26" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_26" data-self="correct" type="button">⭕ 맞음</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_26" data-self="wrong" type="button">❌ 틀림</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_26" type="button">↺ 초기화</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_26" style="display:none;">
-<p><strong>모범답안 핵심</strong>: <strong>여드름(좌창) 4대 발생 기전</strong>: ① 안드로겐 자극에 의한 <strong>피지 분비 증가</strong> ② 모낭 누두부의 <strong>이상 각화(면포 형성)</strong> ③ <strong>여드름균(C. acnes) 증식</strong> ④ <strong>염증 반응</strong>.</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_26" style="display:none;"><strong>모범답안 핵심 :</strong> <strong>좌창(여드름) 기전</strong>: ① <strong>androgen</strong>에 의해 피지선 비대·피지 분비 증가 + 모낭벽 세포 이상각화로 모낭구 폐쇄(피지 정체) → 개방면포(BH)/폐쇄면포(WH) 형성 ② <em>Propionibacterium(Corynebacterium) acnes</em>가 피지 분해해 <strong>유리지방산</strong> 형성 → 모낭벽 자극 및 진피내 염증 → 구진·농포·결절·반흔. (스트레스·부신 androgen·스테로이드·화장품도 악화).</div>
 </div><div class="quiz-card" data-qid="exam_27" data-type="short" id="quiz-exam_27">
 <div class="quiz-head">
 <div class="quiz-badges">
@@ -2839,16 +2873,14 @@ table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
 </div>
 <a class="exam-q-jump" href="#sec-d2">20학번 3-2 기말 ↗</a>
 </div>
-<div class="quiz-stem">남성형 탈모의 3가지 요인을 쓰시오.</div>
+<div class="quiz-stem"><span class="rc-h">♥♥♥</span> 남성형 탈모의 3가지 요인을 쓰시오.</div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_27" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_27" data-self="correct" type="button">⭕ 맞음</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_27" data-self="wrong" type="button">❌ 틀림</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_27" type="button">↺ 초기화</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_27" style="display:none;">
-<p><strong>모범답안 핵심</strong>: <strong>남성형 탈모 3대 인자</strong>: ① <strong>유전적 소인</strong> ② <strong>남성호르몬(안드로겐 · DHT)</strong> ③ <strong>노화(연령)</strong>.</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_27" style="display:none;"><strong>모범답안 핵심 :</strong> <strong>남성형 탈모 3대 인자</strong>: ① <strong>유전적 소인</strong> ② <strong>연령</strong> ③ <strong>남성 hormone</strong>.</div>
 </div><div class="quiz-card" data-qid="exam_28" data-type="short" id="quiz-exam_28">
 <div class="quiz-head">
 <div class="quiz-badges">
@@ -2858,16 +2890,14 @@ table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
 </div>
 <a class="exam-q-jump" href="#sec-d2">20학번 3-2 기말 ↗</a>
 </div>
-<div class="quiz-stem">구미(口糜)의 원인 4가지를 적으시오</div>
+<div class="quiz-stem"><span class="rc-h">♥♥♥</span> 구미(口糜)의 원인 4가지를 적으시오</div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_28" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_28" data-self="correct" type="button">⭕ 맞음</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_28" data-self="wrong" type="button">❌ 틀림</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_28" type="button">↺ 초기화</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_28" style="display:none;">
-<p><strong>모범답안 핵심</strong>: <strong>구미(구강 궤양·아구창) 4대 원인</strong>: ① 심비적열(心脾積熱) ② 음허화왕(陰虛火旺) ③ 비위허약(脾胃虛弱)/중기부족 ④ 칸디다 등 진균·감염 및 위생 불량.</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_28" style="display:none;"><strong>모범답안 핵심 :</strong> <strong>구미(口糜) 원인 4가지</strong>: ① <strong>실화울체(實火鬱滯)</strong>(갑자기 구취·변리 발생) ② <strong>허화(虛火)</strong>(화병 혹 질병 치료 후) ③ <strong>비기허약(脾氣虛弱), 양기결핍(陽氣缺乏)</strong> ④ <strong>상화망동(相火妄動)</strong>(손기·위구훈증).</div>
 </div><div class="quiz-card" data-qid="exam_29" data-type="short" id="quiz-exam_29">
 <div class="quiz-head">
 <div class="quiz-badges">
@@ -2896,16 +2926,14 @@ table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
 </div>
 <a class="exam-q-jump" href="#sec-d2">20학번 3-2 기말 ↗</a>
 </div>
-<div class="quiz-stem">개창(疥瘡) 5개의 이름을 쓰고 각각의 원인(原因)을 기술하시오</div>
+<div class="quiz-stem"><span class="rc-h">♥♥♥</span> 개창(疥瘡) 5개의 이름을 쓰고 각각의 원인(原因)을 기술하시오</div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_30" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_30" data-self="correct" type="button">⭕ 맞음</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_30" data-self="wrong" type="button">❌ 틀림</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_30" type="button">↺ 초기화</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_30" style="display:none;">
-<p><strong>모범답안 핵심</strong>: <strong>오개(五疥: 개창 5종)</strong>: ① <strong>건개(乾疥)</strong>(풍열·혈조로 건조·가려움) ② <strong>습개(濕疥)</strong>(습열로 진물·수포) ③ <strong>충개(蟲疥)</strong>(옴 진드기 감염·야간 소양 극심) ④ <strong>사개(砂疥)</strong>(모래알 같은 구진·혈열풍습) ⑤ <strong>농개(膿疥)</strong>(열독 화농·농포 형성).</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_30" style="display:none;"><strong>모범답안 핵심 :</strong> <strong>오개(五疥: 개창 5종 이름과 원인)</strong>: ① <strong>건개(乾疥)</strong>(폐경조열(肺經燥熱) — 피부건조·소양·백색인설) ② <strong>습개(濕疥)</strong>(비경습(脾經濕) — 화농종통·황색 삼출물) ③ <strong>사개(砂疥)</strong>(혈액응체(血液凝滯) — 세사상·작열감·적색·소양·동통) ④ <strong>충개(蟲疥)</strong>(간경풍(肝經風) — 소양극심·무동통) ⑤ <strong>농개(膿疥)</strong>(신경습열(腎經濕熱) 혹 비경습 — 두립상·담백색 농·동통).</div>
 </div>
 </div>
 </div>
@@ -2926,16 +2954,14 @@ table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
 </div>
 <a class="exam-q-jump" href="#sec-d3">19학번 3-2 기말 ↗</a>
 </div>
-<div class="quiz-stem">Behcet’s syndrome을 진단하기 위한 증상 4가지는?</div>
+<div class="quiz-stem"><span class="rc-h">♥♥♥</span> Behcet’s syndrome을 진단하기 위한 증상 4가지는?</div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_31" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_31" data-self="correct" type="button">⭕ 맞음</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_31" data-self="wrong" type="button">❌ 틀림</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_31" type="button">↺ 초기화</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_31" style="display:none;">
-<p><strong>모범답안 핵심</strong>: <strong>베체트병 4대 주증상</strong>: ① 재발성 구강 궤양(아프타) ② 외음부 궤양 ③ 안구 병변(포도막염·홍채염) ④ 피부 병변(결절홍반·모낭염·이상초과민반응 pathergy).</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_31" style="display:none;"><strong>모범답안 핵심 :</strong> <strong>베체트병 4대 주증상</strong> : ① <strong>재발성 구강 궤양</strong> ② <strong>피부 증상</strong>(결절 홍반양 발진, 피하 혈전성 정맥염, 피부 자극성 항진) ③ <strong>안 증상</strong>(재발성 전방 축농, 홍채염, 홍채모양체염, 맥락망막염) ④ <strong>외음부 궤양</strong>.</div>
 </div><div class="quiz-card" data-qid="exam_32" data-type="short" id="quiz-exam_32">
 <div class="quiz-head">
 <div class="quiz-badges">
@@ -2945,16 +2971,14 @@ table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
 </div>
 <a class="exam-q-jump" href="#sec-d3">19학번 3-2 기말 ↗</a>
 </div>
-<div class="quiz-stem">백반증(白斑症)과 자백전풍(紫백(白)癜風(한자)), 백선증(白癬症)의 우드등 소견을 비교하면?</div>
+<div class="quiz-stem"><span class="rc-h">♥♥♥</span> 백반증(白斑症)과 자백전풍(紫백(白)癜風(한자)), 백선증(白癬症)의 우드등 소견을 비교하면?</div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_32" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_32" data-self="correct" type="button">⭕ 맞음</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_32" data-self="wrong" type="button">❌ 틀림</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_32" type="button">↺ 초기화</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_32" style="display:none;">
-<p><strong>모범답안 핵심</strong>: <strong>우드등(Wood's lamp) 감별</strong>: ① 백반증(白斑症): 뚜렷한 <strong>청백색(우유빛) 형광</strong> ② 자백전풍(어루러기): <strong>황금색~황녹색 형광</strong> ③ 백선증(두부백선): <strong>녹색(청록색) 형광</strong>.</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_32" style="display:none;"><strong>모범답안 핵심 :</strong> <strong>우드등(Wood's lamp) 소견</strong> : ① <strong>백반증(白斑症)</strong>: 흰색 반점 경계 뚜렷, <strong>밝은 청백색 형광</strong> ② <strong>어루러기(자백전풍(紫白癜風))</strong>: 경계 불명확, <strong>황금색 형광</strong> ③ <strong>머리백선증(白癬症)</strong>: <strong>황녹색 형광</strong>.</div>
 </div><div class="quiz-card" data-qid="exam_33" data-type="short" id="quiz-exam_33">
 <div class="quiz-head">
 <div class="quiz-badges">
@@ -2964,16 +2988,14 @@ table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
 </div>
 <a class="exam-q-jump" href="#sec-d3">19학번 3-2 기말 ↗</a>
 </div>
-<div class="quiz-stem">Tinel징후와 Phalen검사에 대해 설명하시오.</div>
+<div class="quiz-stem"><span class="rc-h">♥♥♥</span> Tinel징후와 Phalen검사에 대해 설명하시오.</div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_33" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_33" data-self="correct" type="button">⭕ 맞음</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_33" data-self="wrong" type="button">❌ 틀림</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_33" type="button">↺ 초기화</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_33" style="display:none;">
-<p><strong>모범답안 핵심</strong>: <strong>Tinel 징후</strong>: 손목 수근관(정중신경) 부위를 타진 시 1~3지·4지 요측 저림/방사통. <strong>Phalen 검사</strong>: 양 손등을 맞대고 손목을 90° 굴곡 상태로 30~60초 유지 시 정중신경 영역 저림 유발.</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_33" style="display:none;"><strong>모범답안 핵심 :</strong> <strong>Tinel 징후</strong>: 손목 부위 정중신경 타진 시 정중신경 지배부 방사통 발생 여부 관찰. <strong>Phalen 검사</strong>: 손목을 약 1분 동안 굴곡시켜 정중신경 지배부 방사통과 감각 이상 관찰.</div>
 </div><div class="quiz-card" data-qid="exam_34" data-type="short" id="quiz-exam_34">
 <div class="quiz-head">
 <div class="quiz-badges">
@@ -2983,16 +3005,14 @@ table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
 </div>
 <a class="exam-q-jump" href="#sec-d3">19학번 3-2 기말 ↗</a>
 </div>
-<div class="quiz-stem">pellagra를 3d 증상을 중심으로 설명하시오.</div>
+<div class="quiz-stem"><span class="rc-h">♥♥♥</span> pellagra를 3d 증상을 중심으로 설명하시오.</div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_34" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_34" data-self="correct" type="button">⭕ 맞음</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_34" data-self="wrong" type="button">❌ 틀림</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_34" type="button">↺ 초기화</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_34" style="display:none;">
-<p><strong>모범답안 핵심</strong>: <strong>펠라그라(나이아신/비타민 B3 결핍) 3D 증상</strong>: ① <strong>Dermatitis(피부염</strong>: 일광 노출부 대칭성 홍반·색소침착·Casal 목걸이) ② <strong>Diarrhea(설사</strong>) ③ <strong>Dementia(치매</strong>) (+ 미치료 시 4D: Death).</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_34" style="display:none;"><strong>모범답안 핵심 :</strong> <strong>Pellagra</strong>: 만성 소모성 결핍성 질환으로 소화기관·신경계·피부를 침범하여 특징적인 <strong>3D 증상(Diarrhea 설사, Dementia 치매, Dermatitis 피부염)</strong>을 유발.</div>
 </div><div class="quiz-card" data-qid="exam_35" data-type="short" id="quiz-exam_35">
 <div class="quiz-head">
 <div class="quiz-badges">
@@ -3002,16 +3022,14 @@ table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
 </div>
 <a class="exam-q-jump" href="#sec-d3">19학번 3-2 기말 ↗</a>
 </div>
-<div class="quiz-stem">Burrow ink test를 설명하면?</div>
+<div class="quiz-stem"><span class="rc-h">♥♥♥</span> Burrow ink test를 설명하면?</div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_35" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_35" data-self="correct" type="button">⭕ 맞음</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_35" data-self="wrong" type="button">❌ 틀림</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_35" type="button">↺ 초기화</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_35" style="display:none;">
-<p><strong>모범답안 핵심</strong>: <strong>Burrow ink test(옴 굴 잉크검사)</strong>: 의심 병변(손가락 사이·손목 등)에 잉크를 바른 뒤 알코올 솜으로 닦아내어, 옴 진드기가 파놓은 피부 속 터널(수도, burrow)이 지그재그 선으로 염색되어 나타나는지 확인하는 검사.</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_35" style="display:none;"><strong>모범답안 핵심 :</strong> <strong>Burrow ink test(굴잉크 검사)</strong>: 의심 부위에 잉크를 발라 문지른 뒤 알코올 솜으로 닦아내어, 옴 감염 시 굴(수도)에 잉크가 스며들어 나타나는 특징적인 <strong>'지그재그' 모양의 선</strong>을 확인.</div>
 </div><div class="quiz-card" data-qid="exam_36" data-type="short" id="quiz-exam_36">
 <div class="quiz-head">
 <div class="quiz-badges">
@@ -3040,16 +3058,14 @@ table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
 </div>
 <a class="exam-q-jump" href="#sec-d3">19학번 3-2 기말 ↗</a>
 </div>
-<div class="quiz-stem">홍역 진단상 특징적인 증상을 쓰시오</div>
+<div class="quiz-stem"><span class="rc-h">♥♥♥</span> 홍역 진단상 특징적인 증상을 쓰시오</div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_37" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_37" data-self="correct" type="button">⭕ 맞음</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_37" data-self="wrong" type="button">❌ 틀림</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_37" type="button">↺ 초기화</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_37" style="display:none;">
-<p><strong>모범답안 핵심</strong>: <strong>홍역 특징적 증상</strong>: 전구기 3C(기침 Cough · 콧물 Coryza · 결막염 Conjunctivitis) + 구강 협부 점막의 회백색 반점인 <strong>코플릭 반점(Koplik's spot)</strong> + 귀 뒤에서 시작해 얼굴→몸통→사지로 퍼지는 반구진 발진.</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_37" style="display:none;"><strong>모범답안 핵심 :</strong> <strong>홍역(紅疫) 진단상 특징적 증상</strong>: <strong>고열(高熱), Koplik's spot, 특징적인 코감기 증세(콧물), 피부발진(皮膚發疹), 몹시 눈물을 흘리면서 울었다는 인상을 주는 것(결막염)</strong>.</div>
 </div><div class="quiz-card" data-qid="exam_38" data-type="short" id="quiz-exam_38">
 <div class="quiz-head">
 <div class="quiz-badges">
@@ -3059,16 +3075,14 @@ table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
 </div>
 <a class="exam-q-jump" href="#sec-d3">19학번 3-2 기말 ↗</a>
 </div>
-<div class="quiz-stem">단순포진의 분류는?</div>
+<div class="quiz-stem"><span class="rc-h">♥♥♥</span> 단순포진의 분류는?</div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_38" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_38" data-self="correct" type="button">⭕ 맞음</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_38" data-self="wrong" type="button">❌ 틀림</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_38" type="button">↺ 초기화</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_38" style="display:none;">
-<p><strong>모범답안 핵심</strong>: <strong>단순포진(HSV) 분류</strong>: ① <strong>HSV-1형</strong>: 주로 입술·구강·안면 등 상반신(구순포진) ② <strong>HSV-2형</strong>: 주로 외음부·성기 등 하반신(성기포진). 임상적으로 초발성(원발성)과 재발성으로 구분.</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_38" style="display:none;"><strong>모범답안 핵심 :</strong> <strong>단순포진(HSV) 분류</strong>: ① <strong>I형</strong>: 배꼽 상부, 주로 입 주위 침범 ② <strong>II형</strong>: 배꼽 하부, 주로 성기 부위 침범. 피부 점막 물집부터 뇌염 등 중증 질환까지 다양한 증상.</div>
 </div><div class="quiz-card" data-qid="exam_39" data-type="short" id="quiz-exam_39">
 <div class="quiz-head">
 <div class="quiz-badges">
@@ -3078,16 +3092,14 @@ table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
 </div>
 <a class="exam-q-jump" href="#sec-d3">19학번 3-2 기말 ↗</a>
 </div>
-<div class="quiz-stem">1982년 미국 류마티스협회에서 제정한 루푸스 진단 기준 11개 중 6개 이상을 기하시오</div>
+<div class="quiz-stem"><span class="rc-h">♥♥♥</span> 1982년 미국 류마티스협회에서 제정한 루푸스 진단 기준 11개 중 6개 이상을 기하시오</div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_39" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_39" data-self="correct" type="button">⭕ 맞음</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_39" data-self="wrong" type="button">❌ 틀림</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_39" type="button">↺ 초기화</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_39" style="display:none;">
-<p><strong>모범답안 핵심</strong>: <strong>1982 ACR 루푸스(SLE) 진단기준 11항목 중 6개 이상</strong>: ① 협부발진(나비모양) ② 원판상 발진 ③ 광과민성 ④ 구강궤양 ⑤ 비미란성 관절염 ⑥ 장막염(흉막염/심낭염) ⑦ 신질환(단백뇨/세포원주) ⑧ 신경질환(경련/정신병) ⑨ 혈액학적 이상(용혈빈혈·백혈구/림프구/혈소판 감소) ⑩ 면역학적 이상(anti-dsDNA·anti-Sm) ⑪ 항핵항체(ANA) 양성.</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_39" style="display:none;"><strong>모범답안 핵심 :</strong> <strong>1982 ACR 루푸스(SLE) 진단기준 11항목(4개↑ 진단, 6개↑ 기재)</strong>: ① 협부 발진(Malar rash) ② 원반형 발진(Discoid rash, 흉터) ③ 광과민 ④ 구강 궤양 ⑤ 비미란성 관절염(2개↑) ⑥ 장막염(흉막·심장막염) ⑦ 신장 질환(단백뇨·세포 cast) ⑧ 신경학적 이상(뇌전증 발작) ⑨ 혈액학적 이상(용혈성 빈혈, WBC&lt;4,000, PLT&lt;100,000, 림프구&lt;1,500) ⑩ 면역학적 이상(Anti-dsDNA, Anti-Sm) ⑪ 항핵항체(ANA) 양성.</div>
 </div><div class="quiz-card" data-qid="exam_40" data-type="short" id="quiz-exam_40">
 <div class="quiz-head">
 <div class="quiz-badges">
@@ -3097,16 +3109,14 @@ table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
 </div>
 <a class="exam-q-jump" href="#sec-d3">19학번 3-2 기말 ↗</a>
 </div>
-<div class="quiz-stem">Raynaud’s disease에 대해 설명(說明)</div>
+<div class="quiz-stem"><span class="rc-h">♥♥♥♥♥</span> Raynaud’s disease에 대해 설명(說明)</div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_40" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_40" data-self="correct" type="button">⭕ 맞음</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_40" data-self="wrong" type="button">❌ 틀림</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_40" type="button">↺ 초기화</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_40" style="display:none;">
-<p><strong>모범답안 핵심</strong>: <strong>레이노병(Raynaud's disease)</strong>: 한랭·스트레스 자극으로 말초 세동맥이 발작적으로 연축되어 손·발가락에 <strong>창백(허혈) → 청색증(탈산소) → 발적(재관류 충혈)</strong>의 3단계 색 변화와 통증·저림이 나타나는 혈관운동성 질환.</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_40" style="display:none;"><strong>모범답안 핵심 :</strong> <strong>레이노병(Raynaud's disease)</strong> : ① 젊은 여성 호발 ② 지지(指趾)에 돌발적 궐랭(厥冷)·청색(靑色)·창백(蒼白)·자통(刺痛)·마목감(麻木感) ③ 오래되면 경화(硬化)로 지지 굴신불리 ④ 발작은 수분~수시간 ⑤ 심하면 수차례 발작 및 국소 궤양·괴사 유발 ⑥ 정서적 자극·한랭으로 유발(겨울철 악화) ⑦ 완해 시 정상 회복.</div>
 </div><div class="quiz-card" data-qid="exam_41" data-type="short" id="quiz-exam_41">
 <div class="quiz-head">
 <div class="quiz-badges">
@@ -3116,16 +3126,14 @@ table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
 </div>
 <a class="exam-q-jump" href="#sec-d3">19학번 3-2 기말 ↗</a>
 </div>
-<div class="quiz-stem">좌창의 기전을 쓰시오</div>
+<div class="quiz-stem"><span class="rc-h">♥♥♥</span> 좌창의 기전을 쓰시오</div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_41" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_41" data-self="correct" type="button">⭕ 맞음</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_41" data-self="wrong" type="button">❌ 틀림</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_41" type="button">↺ 초기화</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_41" style="display:none;">
-<p><strong>모범답안 핵심</strong>: <strong>여드름(좌창) 4대 발생 기전</strong>: ① 안드로겐 자극에 의한 <strong>피지 분비 증가</strong> ② 모낭 누두부의 <strong>이상 각화(면포 형성)</strong> ③ <strong>여드름균(C. acnes) 증식</strong> ④ <strong>염증 반응</strong>.</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_41" style="display:none;"><strong>모범답안 핵심 :</strong> <strong>좌창(여드름) 기전</strong>: ① <strong>androgen</strong>에 의해 피지선 비대·피지 분비 증가 + 모낭벽 세포 이상각화로 모낭구 폐쇄(피지 정체) → 개방면포(BH)/폐쇄면포(WH) 형성 ② <em>Propionibacterium(Corynebacterium) acnes</em>가 피지 분해해 <strong>유리지방산</strong> 형성 → 모낭벽 자극 및 진피내 염증 → 구진·농포·결절·반흔. (스트레스·부신 androgen·스테로이드·화장품도 악화).</div>
 </div><div class="quiz-card" data-qid="exam_42" data-type="short" id="quiz-exam_42">
 <div class="quiz-head">
 <div class="quiz-badges">
@@ -3135,16 +3143,14 @@ table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
 </div>
 <a class="exam-q-jump" href="#sec-d3">19학번 3-2 기말 ↗</a>
 </div>
-<div class="quiz-stem">남성형(男性型) 탈모(脫毛)를 일으키는 세 가지 인자</div>
+<div class="quiz-stem"><span class="rc-h">♥♥♥</span> 남성형(男性型) 탈모(脫毛)를 일으키는 세 가지 인자</div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_42" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_42" data-self="correct" type="button">⭕ 맞음</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_42" data-self="wrong" type="button">❌ 틀림</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_42" type="button">↺ 초기화</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_42" style="display:none;">
-<p><strong>모범답안 핵심</strong>: <strong>남성형 탈모 3대 인자</strong>: ① <strong>유전적 소인</strong> ② <strong>남성호르몬(안드로겐 · DHT)</strong> ③ <strong>노화(연령)</strong>.</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_42" style="display:none;"><strong>모범답안 핵심 :</strong> <strong>남성형 탈모 3대 인자</strong>: ① <strong>유전적 소인</strong> ② <strong>연령</strong> ③ <strong>남성 hormone</strong>.</div>
 </div><div class="quiz-card" data-qid="exam_43" data-type="short" id="quiz-exam_43">
 <div class="quiz-head">
 <div class="quiz-badges">
@@ -3154,16 +3160,14 @@ table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
 </div>
 <a class="exam-q-jump" href="#sec-d3">19학번 3-2 기말 ↗</a>
 </div>
-<div class="quiz-stem">구미(口糜)의 원인 네 가지를 쓰세요</div>
+<div class="quiz-stem"><span class="rc-h">♥♥♥</span> 구미(口糜)의 원인 네 가지를 쓰세요</div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_43" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_43" data-self="correct" type="button">⭕ 맞음</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_43" data-self="wrong" type="button">❌ 틀림</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_43" type="button">↺ 초기화</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_43" style="display:none;">
-<p><strong>모범답안 핵심</strong>: <strong>구미(구강 궤양·아구창) 4대 원인</strong>: ① 심비적열(心脾積熱) ② 음허화왕(陰虛火旺) ③ 비위허약(脾胃虛弱)/중기부족 ④ 칸디다 등 진균·감염 및 위생 불량.</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_43" style="display:none;"><strong>모범답안 핵심 :</strong> <strong>구미(口糜) 원인 4가지</strong>: ① <strong>실화울체(實火鬱滯)</strong>(갑자기 구취·변리 발생) ② <strong>허화(虛火)</strong>(화병 혹 질병 치료 후) ③ <strong>비기허약(脾氣虛弱), 양기결핍(陽氣缺乏)</strong> ④ <strong>상화망동(相火妄動)</strong>(손기·위구훈증).</div>
 </div><div class="quiz-card" data-qid="exam_44" data-type="short" id="quiz-exam_44">
 <div class="quiz-head">
 <div class="quiz-badges">
@@ -3192,16 +3196,14 @@ table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
 </div>
 <a class="exam-q-jump" href="#sec-d3">19학번 3-2 기말 ↗</a>
 </div>
-<div class="quiz-stem">개창(疥瘡) 각각의 이름과 원인(原因)(오개(五疥))을 기술하시오.</div>
+<div class="quiz-stem"><span class="rc-h">♥♥♥</span> 개창(疥瘡) 각각의 이름과 원인(原因)(오개(五疥))을 기술하시오.</div>
 <div class="quiz-actions">
 <button class="quiz-btn primary btn-exp-one" data-qid="exam_45" type="button">📖 모범답안·해설</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_45" data-self="correct" type="button">⭕ 맞음</button>
 <button class="quiz-btn btn-self-grade" data-qid="exam_45" data-self="wrong" type="button">❌ 틀림</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_45" type="button">↺ 초기화</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_45" style="display:none;">
-<p><strong>모범답안 핵심</strong>: <strong>오개(五疥: 개창 5종)</strong>: ① <strong>건개(乾疥)</strong>(풍열·혈조로 건조·가려움) ② <strong>습개(濕疥)</strong>(습열로 진물·수포) ③ <strong>충개(蟲疥)</strong>(옴 진드기 감염·야간 소양 극심) ④ <strong>사개(砂疥)</strong>(모래알 같은 구진·혈열풍습) ⑤ <strong>농개(膿疥)</strong>(열독 화농·농포 형성).</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_45" style="display:none;"><strong>모범답안 핵심 :</strong> <strong>오개(五疥: 개창 5종 이름과 원인)</strong>: ① <strong>건개(乾疥)</strong>(폐경조열(肺經燥熱) — 피부건조·소양·백색인설) ② <strong>습개(濕疥)</strong>(비경습(脾經濕) — 화농종통·황색 삼출물) ③ <strong>사개(砂疥)</strong>(혈액응체(血液凝滯) — 세사상·작열감·적색·소양·동통) ④ <strong>충개(蟲疥)</strong>(간경풍(肝經風) — 소양극심·무동통) ⑤ <strong>농개(膿疥)</strong>(신경습열(腎經濕熱) 혹 비경습 — 두립상·담백색 농·동통).</div>
 </div>
 </div>
 </div>
@@ -5873,7 +5875,7 @@ table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
 </section>
 </main>
 </div>
-</div>
+
 <script>
 const FIG_DATA = {};
 
@@ -6138,7 +6140,7 @@ const FIG_DATA = {};
 <button class="sm-btn" id="sm-clear-all" title="이 과목 필기 전체 지우기" type="button">🗑️</button>
 <button class="sm-btn" id="sm-export" title="필기 JSON 백업" type="button">💾</button>
 <button class="sm-btn" id="sm-import" title="필기 JSON 불러오기" type="button">📂</button>
-<input spellcheck="false" accept=".json" id="sm-import-file" style="display:none;" type="file"/>
+<input accept=".json" id="sm-import-file" spellcheck="false" style="display:none;" type="file"/>
 </div>
 </div>
 <!-- STUDY_MARKUP_BAR_END -->
@@ -7017,7 +7019,6 @@ body.sm-mode-text {
   }
 })();
 </script>
-
 <script>
 (function () {
   var SUBJ_KEY = "study_markup_v1_derm_subj_ans";
@@ -7122,8 +7123,6 @@ body.sm-mode-text {
   }
 })();
 </script>
-
-
 <script id="quiz-star-review-script">
 (function() {
   if (window.__quizStarInit) return;
@@ -7358,6 +7357,5 @@ body.sm-mode-text {
   }
 })();
 </script>
-
 </body>
 </html>
