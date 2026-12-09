@@ -2247,6 +2247,37 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
   }
 }
 /* === END MOBILE TOC + CLEAN QUIZ-JUMP POLISH === */
+
+/* ui-v4b nested-table: 4열 이상 표 안의 세부표는 항목명을 위에, 내용을 아래에 쌓아 좁은 칸 가독성 확보 */
+table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl,
+table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl > tbody,
+table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl tr { display: block !important; width: 100% !important; }
+table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl th.sub-k { display: block !important; width: 100% !important; min-width: 0 !important; max-width: none !important; border-right: none !important; border-bottom: 1px dashed var(--line) !important; background: none !important; color: var(--primary) !important; font-size: 0.76rem !important; padding: 0.28rem 0.6rem 0.1rem !important; }
+table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl td.sub-v { display: block !important; width: 100% !important; padding: 0.2rem 0.6rem 0.4rem !important; }
+@media (max-width: 640px) {
+  table.tbl:not(.tbl-flat) > thead > tr > th, table.tbl:not(.tbl-flat) > tbody > tr > td:not(.has-sub-tbl) { min-width: 4.6rem; }
+}
+
+/* ui-v5 rx-index: 탕별 변증 색인 */
+.rx-ul { margin: 0; padding-left: 1.05rem; font-size: 0.86rem; }
+.rx-ul li { margin: 0 0 0.22rem; line-height: 1.55; }
+.rx-ul a { font-weight: 700; color: inherit; text-decoration: none; border-bottom: 1px dotted currentColor; }
+.rx-dis { opacity: 0.72; font-size: 0.92em; }
+.rx-note { font-size: 0.84rem; opacity: 0.85; margin: 0 0 0.3rem; }
+table.rx-index-tbl > tbody > tr > td:first-child { white-space: normal; }
+
+/* ui-v5b rx-summary: 한방 변증→처방 한눈에 정리 */
+.rxs-btn { border: 1px solid var(--line-strong, #bbb); background: var(--panel, #f3f0ea); color: inherit; border-radius: 6px; padding: 0.22rem 0.6rem; font-size: 0.8rem; cursor: pointer; }
+.rxs-hide td.rxs-rx { filter: blur(6px); cursor: pointer; user-select: none; }
+.rxs-hide td.rxs-rx.rxs-on { filter: none; }
+table.rxs-tbl > tbody > tr > td { overflow-wrap: anywhere; }
+
+/* ui-v4 flat-table: 중첩 세부표 → 소제목 행 + 항목|내용 2열 */
+table.tbl-flat { table-layout: fixed; }
+table.tbl-flat > tbody > tr.grp > td { background: var(--panel) !important; color: var(--fg) !important; font-weight: 800 !important; padding: 0.4rem 0.68rem !important; border-bottom: 1px solid var(--line-strong) !important; border-top: 1px solid var(--line-strong) !important; }
+table.tbl-flat > tbody > tr > td.kc { font-weight: 700; background: color-mix(in srgb, var(--fg) 3.5%, transparent); }
+table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
+@media (max-width: 640px) { table.tbl-flat > tbody > tr > td { font-size: 0.82rem; } }
 </style>
 </head>
 <body spellcheck="false">
@@ -2289,6 +2320,8 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <a class="qnav-link" href="#sec-ch7">07. 기관지 천식(Ast (29)</a>
 <a class="qnav-link" href="#sec-ch8">08. 폐결핵(Tuberc (12)</a>
 <a class="qnav-link" href="#sec-ch9">09. 흉막질환(흉막삼출증 (30)</a>
+<a class="qnav-link" href="#sec-rxsummary">10. 변증→처방 정리</a>
+<a class="qnav-link" href="#sec-rxindex">11. 탕별 변증 색인</a>
 </div>
 <div class="toc-drawer" id="tocDrawer">
 <div class="toc-group"><span class="toc-group-label">🫁 폐계내과학 챕터별 기출 (192문항)</span><ul class="toc-list">
@@ -2302,6 +2335,13 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <li><a href="#sec-ch8" onclick="toggleTocDrawer(false)">08. 폐결핵(Tuberculosis) · 척추결핵 (12문항)</a></li>
 <li><a href="#sec-ch9" onclick="toggleTocDrawer(false)">09. 흉막질환(흉막삼출증·기흉) · 폐부종(폐수종) (30문항)</a></li>
 </ul></div>
+<div class="toc-group">
+<span class="toc-group-label">📋 변증→처방 · 🧪 탕별 색인</span>
+<ul class="toc-list">
+<li><a href="#card-rxsummary">10-1. 변증→처방 한눈에 정리</a></li>
+<li><a href="#card-rxindex">11-1. 처방별 변증 모아보기</a></li>
+</ul>
+</div>
 </div>
 </nav>
 <div class="container">
@@ -3541,6 +3581,54 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 </div>
 </div>
 </section>
+<section class="section-block" id="sec-rxsummary">
+<div class="section-header" onclick="toggleSection(this)">
+<span class="sec-num">10</span>
+<h2>📋 폐계내과학 한방 변증 → 처방 한눈에 정리 (5개 변증)</h2>
+</div>
+<div class="section-body">
+<div class="card" id="card-rxsummary">
+<div class="card-header"><span>10-1. 변증 → 처방 한눈에 정리</span><div class="tag-group"><span class="tag tag-rx">5개 변증</span><button type="button" class="rxs-btn" onclick="var c=this.closest('.card');c.classList.toggle('rxs-hide');c.querySelectorAll('.rxs-on').forEach(function(e){e.classList.remove('rxs-on')});this.textContent=c.classList.contains('rxs-hide')?'👁 처방 보이기':'🙈 처방 가리기'">🙈 처방 가리기</button></div></div>
+<div class="card-body">
+<p class="rx-note">이 과목 표·기출 해설에서 다룬 <strong>한방 변증 → 처방</strong>을 질환별로 한 장에 모았습니다. 처방 가리기를 누르면 처방 칸이 흐려지고, 칸을 누르면 하나씩 확인할 수 있어요. (본문 표·기출 해설에서 자동 취합)</p>
+<div class="table-wrap"><table class="tbl tbl-flat rxs-tbl" onclick="var c=event.target.closest('td.rxs-rx');if(c&&this.closest('.card').classList.contains('rxs-hide'))c.classList.toggle('rxs-on')">
+<thead><tr><th style="width:19%;">변증</th><th style="width:36%;">핵심 증상</th><th style="width:17%;">치법</th><th style="width:28%;">처방</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="4"><a href="#quiz-lung_38">한의학 폐계</a></td></tr>
+<tr><td><strong>현음(懸飮)</strong></td><td>물이 흉협(협하)에 머물러 기침·가래·통증</td><td></td><td class="rxs-rx">十棗湯(십조탕)</td></tr>
+<tr><td><strong>풍한폐창(風寒肺脹)</strong></td><td>기침 시 상기·흉민·눈이 빠질 듯·맥부대</td><td></td><td class="rxs-rx">半夏湯(반하탕), 越婢加半夏湯(월비가반하탕)</td></tr>
+<tr><td><strong>풍열해수</strong></td><td>황색 점조 다량 가래·두통·발열·비건·구갈·인후통</td><td></td><td class="rxs-rx">荊芥連翹湯(형개연교탕)</td></tr>
+<tr><td><strong>풍한해수</strong></td><td>무한·오한·두통·골절산통·비색·맑은 콧물·설태박백·맥부</td><td></td><td class="rxs-rx">三拗湯(삼요탕)</td></tr>
+<tr><td><strong>한실결흉(寒實結胸)</strong></td><td>신불열·구불갈·심중창경이통·무열증</td><td></td><td class="rxs-rx">三物白散(삼물백산)</td></tr>
+</tbody></table></div>
+</div>
+</div>
+</div>
+</section>
+<section class="section-block" id="sec-rxindex">
+<div class="section-header" onclick="toggleSection(this)">
+<span class="sec-num">11</span>
+<h2>🧪 탕별 변증 색인 — 처방별로 쓰이는 변증 모아보기 (4개 처방)</h2>
+</div>
+<div class="section-body">
+<div class="card" id="card-rxindex">
+<div class="card-header"><span>11-1. 탕별 변증 색인</span><div class="tag-group"><span class="tag tag-rx">4개 처방</span></div></div>
+<div class="card-body">
+<p class="rx-note">겹치는 처방이 적은 과목이라 <strong>이 과목에 나온 처방 4개 전체</strong>를 처방별로 정리했습니다. 변증명을 누르면 해당 표·문항으로 이동합니다. (본문 표·기출 해설에서 자동 취합)</p>
+<div class="table-wrap"><table class="tbl rx-index-tbl">
+<thead><tr><th style="width:26%;">처방</th><th style="width:74%;">쓰이는 변증 (병증)</th></tr></thead>
+<tbody>
+<tr><td><span class="rx-pill">三物白散(삼물백산)</span></td><td><ul class="bullet rx-ul"><li><a href="#quiz-lung_69">한실결흉(寒實結胸)</a> <span class="rx-dis">— 한의학 폐계</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">十棗湯(십조탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#quiz-lung_38">현음(懸飮)</a> <span class="rx-dis">— 한의학 폐계</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">半夏湯(반하탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#quiz-lung_42">풍한폐창(風寒肺脹)</a> <span class="rx-dis">— 한의학 폐계</span></li></ul></td></tr>
+<tr><td><span class="rx-pill">越婢加半夏湯(월비가반하탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#quiz-lung_42">풍한폐창(風寒肺脹)</a> <span class="rx-dis">— 한의학 폐계</span></li></ul></td></tr>
+</tbody></table></div>
+</div>
+</div>
+</div>
+</section>
+
+
 </main>
 </div>
 

@@ -2162,6 +2162,37 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 /* ui-v3 font-unify: 표 본문과 같은 크기로 통일 */
 ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height: 1.62; }
 .exam-box .table-wrap { margin-top: 6px; }
+
+/* ui-v4b nested-table: 4열 이상 표 안의 세부표는 항목명을 위에, 내용을 아래에 쌓아 좁은 칸 가독성 확보 */
+table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl,
+table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl > tbody,
+table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl tr { display: block !important; width: 100% !important; }
+table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl th.sub-k { display: block !important; width: 100% !important; min-width: 0 !important; max-width: none !important; border-right: none !important; border-bottom: 1px dashed var(--line) !important; background: none !important; color: var(--primary) !important; font-size: 0.76rem !important; padding: 0.28rem 0.6rem 0.1rem !important; }
+table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl td.sub-v { display: block !important; width: 100% !important; padding: 0.2rem 0.6rem 0.4rem !important; }
+@media (max-width: 640px) {
+  table.tbl:not(.tbl-flat) > thead > tr > th, table.tbl:not(.tbl-flat) > tbody > tr > td:not(.has-sub-tbl) { min-width: 4.6rem; }
+}
+
+/* ui-v5 rx-index: 탕별 변증 색인 */
+.rx-ul { margin: 0; padding-left: 1.05rem; font-size: 0.86rem; }
+.rx-ul li { margin: 0 0 0.22rem; line-height: 1.55; }
+.rx-ul a { font-weight: 700; color: inherit; text-decoration: none; border-bottom: 1px dotted currentColor; }
+.rx-dis { opacity: 0.72; font-size: 0.92em; }
+.rx-note { font-size: 0.84rem; opacity: 0.85; margin: 0 0 0.3rem; }
+table.rx-index-tbl > tbody > tr > td:first-child { white-space: normal; }
+
+/* ui-v5b rx-summary: 한방 변증→처방 한눈에 정리 */
+.rxs-btn { border: 1px solid var(--line-strong, #bbb); background: var(--panel, #f3f0ea); color: inherit; border-radius: 6px; padding: 0.22rem 0.6rem; font-size: 0.8rem; cursor: pointer; }
+.rxs-hide td.rxs-rx { filter: blur(6px); cursor: pointer; user-select: none; }
+.rxs-hide td.rxs-rx.rxs-on { filter: none; }
+table.rxs-tbl > tbody > tr > td { overflow-wrap: anywhere; }
+
+/* ui-v4 flat-table: 중첩 세부표 → 소제목 행 + 항목|내용 2열 */
+table.tbl-flat { table-layout: fixed; }
+table.tbl-flat > tbody > tr.grp > td { background: var(--panel) !important; color: var(--fg) !important; font-weight: 800 !important; padding: 0.4rem 0.68rem !important; border-bottom: 1px solid var(--line-strong) !important; border-top: 1px solid var(--line-strong) !important; }
+table.tbl-flat > tbody > tr > td.kc { font-weight: 700; background: color-mix(in srgb, var(--fg) 3.5%, transparent); }
+table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
+@media (max-width: 640px) { table.tbl-flat > tbody > tr > td { font-size: 0.82rem; } }
 </style>
 </head>
 <body>
@@ -2198,6 +2229,7 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 <nav aria-label="빠른 이동 바" class="quick-nav-bar">
 <div class="quick-nav-inner">
 <a class="qnav-link qnav-ex" href="#quiz-summary-bar">🏆 기출 채점바</a><a class="qnav-link qnav-ex" href="#sec-g1">01. 9주차</a><a class="qnav-link qnav-ex" href="#sec-g2">02. 11주차</a><a class="qnav-link qnav-ex" href="#sec-g3">03. 12주차</a><a class="qnav-link qnav-ex" href="#sec-g4">04. 경계 (참고 문항)</a>
+<a class="qnav-link" href="#sec-rxindex">06. 탕별 변증 색인</a>
 </div>
 <div class="toc-drawer" id="tocDrawer">
 <div class="toc-group"><span class="toc-group-label">🧠 01. 1~4주차: 칠정(七情) · 思(사) 각론 · 七氣(칠기)·九氣(구기) · 담음·화</span><ul class="toc-list"><li><a href="#c1-qijung" onclick="toggleTocDrawer(false)">🔥 1-1. 칠정 총론 · 思傷脾(사상비) · 氣結生痰(기결생담)</a></li><li><a href="#c1-qigi-diff" onclick="toggleTocDrawer(false)">💊 1-2. 七氣(칠기)·九氣(구기) · 매핵기·경계·五志相勝(오지상승)</a></li></ul></div>
@@ -2211,6 +2243,12 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 <div class="toc-group"><span class="toc-group-label">03. 12주차 (3문항)</span><ul class="toc-list"><li><a href="#subquiz-g3" onclick="toggleTocDrawer(false)">📝 12주차 기출 3문항</a></li></ul></div>
 <div class="toc-group"><span class="toc-group-label">04. 경계 (참고 문항) (21문항)</span><ul class="toc-list"><li><a href="#subquiz-g4" onclick="toggleTocDrawer(false)">📝 경계 (참고 문항) 기출 21문항</a></li></ul></div>
 <div class="toc-group"><span class="toc-group-label">05. 13주차 · 질적 평가 퀴즈 (3문항)</span><ul class="toc-list"><li><a href="#subquiz-g5" onclick="toggleTocDrawer(false)">📝 비계 질적 평가 퀴즈 3문항</a></li></ul></div>
+<div class="toc-group">
+<span class="toc-group-label">📋 변증→처방 · 🧪 탕별 색인</span>
+<ul class="toc-list">
+<li><a href="#card-rxindex">06-1. 처방별 변증 모아보기</a></li>
+</ul>
+</div>
 </div>
 </nav>
 <!-- Filter Mode Bar -->
@@ -3861,6 +3899,33 @@ ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height
 </div></div>
 </div>
 </section>
+<section class="section-block" id="sec-rxindex">
+<div class="section-header" onclick="toggleSection(this)">
+<span class="sec-num">06</span>
+<h2>🧪 탕별 변증 색인 — 처방별로 쓰이는 변증 모아보기 (7개 처방)</h2>
+</div>
+<div class="section-body">
+<div class="card" id="card-rxindex">
+<div class="card-header"><span>06-1. 탕별 변증 색인</span><div class="tag-group"><span class="tag tag-rx">7개 처방</span></div></div>
+<div class="card-body">
+<p class="rx-note">겹치는 처방이 적은 과목이라 <strong>이 과목에 나온 처방 7개 전체</strong>를 처방별로 정리했습니다. 변증명을 누르면 해당 표·문항으로 이동합니다. (본문 표·기출 해설에서 자동 취합)</p>
+<div class="table-wrap"><table class="tbl rx-index-tbl">
+<thead><tr><th style="width:26%;">처방</th><th style="width:74%;">쓰이는 변증 (병증)</th></tr></thead>
+<tbody>
+<tr><td><span class="rx-pill">七氣湯(칠기탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c1-qigi-diff">七氣(칠기) vs 九氣(구기)</a></li></ul></td></tr>
+<tr><td><span class="rx-pill">分心氣飮(분심기음)</span></td><td><ul class="bullet rx-ul"><li><a href="#c1-qigi-diff">七氣(칠기) vs 九氣(구기)</a></li></ul></td></tr>
+<tr><td><span class="rx-pill">加味四七湯(가미사칠탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c1-qigi-diff">매핵기(梅核氣(매핵기)) &amp; 경계정충</a></li></ul></td></tr>
+<tr><td><span class="rx-pill">四七湯(사칠탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c1-qigi-diff">매핵기(梅核氣(매핵기)) &amp; 경계정충</a></li></ul></td></tr>
+<tr><td><span class="rx-pill">歸脾湯(귀비탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c1-qigi-diff">매핵기(梅核氣(매핵기)) &amp; 경계정충</a></li></ul></td></tr>
+<tr><td><span class="rx-pill">溫膽湯(온담탕)</span></td><td><ul class="bullet rx-ul"><li><a href="#c1-qigi-diff">매핵기(梅核氣(매핵기)) &amp; 경계정충</a></li></ul></td></tr>
+<tr><td><span class="rx-pill">肥人多是痰飲(비인다시담음)</span></td><td><ul class="bullet rx-ul"><li><a href="#c1-qijung">기울과 칠정의 기병</a> <span class="rx-dis">— 칠정(七情) 총론</span></li></ul></td></tr>
+</tbody></table></div>
+</div>
+</div>
+</div>
+</section>
+
+
 </main>
 </div>
 <script>
