@@ -2050,6 +2050,16 @@ table.sub-tbl tr:hover { background: var(--surface-hover) !important; }
 /* ui-v3 font-unify: 표 본문과 같은 크기로 통일 */
 ul.bullet, ol.bullet, .exam-box, .card-body > p { font-size: 0.9rem; line-height: 1.62; }
 .exam-box .table-wrap { margin-top: 6px; }
+
+/* ui-v4b nested-table: 4열 이상 표 안의 세부표는 항목명을 위에, 내용을 아래에 쌓아 좁은 칸 가독성 확보 */
+table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl,
+table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl > tbody,
+table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl tr { display: block !important; width: 100% !important; }
+table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl th.sub-k { display: block !important; width: 100% !important; min-width: 0 !important; max-width: none !important; border-right: none !important; border-bottom: 1px dashed var(--line) !important; background: none !important; color: var(--primary) !important; font-size: 0.76rem !important; padding: 0.28rem 0.6rem 0.1rem !important; }
+table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl td.sub-v { display: block !important; width: 100% !important; padding: 0.2rem 0.6rem 0.4rem !important; }
+@media (max-width: 640px) {
+  table.tbl:not(.tbl-flat) > thead > tr > th, table.tbl:not(.tbl-flat) > tbody > tr > td:not(.has-sub-tbl) { min-width: 4.6rem; }
+}
 </style>
 </head>
 <body>

@@ -2145,6 +2145,23 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
   }
 }
 /* === END MOBILE TOC + CLEAN QUIZ-JUMP POLISH === */
+
+/* ui-v4 flat-table: 중첩 세부표 → 소제목 행 + 항목|내용 2열 */
+table.tbl-flat { table-layout: fixed; }
+table.tbl-flat > tbody > tr.grp > td { background: var(--panel) !important; color: var(--fg) !important; font-weight: 800 !important; padding: 0.4rem 0.68rem !important; border-bottom: 1px solid var(--line-strong) !important; border-top: 1px solid var(--line-strong) !important; }
+table.tbl-flat > tbody > tr > td.kc { font-weight: 700; background: color-mix(in srgb, var(--fg) 3.5%, transparent); }
+table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
+@media (max-width: 640px) { table.tbl-flat > tbody > tr > td { font-size: 0.82rem; } }
+
+/* ui-v4b nested-table: 4열 이상 표 안의 세부표는 항목명을 위에, 내용을 아래에 쌓아 좁은 칸 가독성 확보 */
+table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl,
+table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl > tbody,
+table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl tr { display: block !important; width: 100% !important; }
+table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl th.sub-k { display: block !important; width: 100% !important; min-width: 0 !important; max-width: none !important; border-right: none !important; border-bottom: 1px dashed var(--line) !important; background: none !important; color: var(--primary) !important; font-size: 0.76rem !important; padding: 0.28rem 0.6rem 0.1rem !important; }
+table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl td.sub-v { display: block !important; width: 100% !important; padding: 0.2rem 0.6rem 0.4rem !important; }
+@media (max-width: 640px) {
+  table.tbl:not(.tbl-flat) > thead > tr > th, table.tbl:not(.tbl-flat) > tbody > tr > td:not(.has-sub-tbl) { min-width: 4.6rem; }
+}
 </style>
 </head>
 <body spellcheck="false">
@@ -2243,15 +2260,25 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <span>1-1. 호르몬 분류 · 되먹임 · 시상하부 · 뇌하수체 · 부신 · 생식선</span>
 <div class="tag-group"><span class="tag tag-prof">10주차 핵심</span><span class="tag tag-exam">독립분비 3기관</span></div>
 </div>
-<div class="table-wrap" style="margin-top:6px;"><table class="tbl">
-<thead><tr><th style="width:21%;">구분 · 항목</th><th style="width:79%;">핵심 내용 · 감별 · 비교</th></tr></thead>
-<tbody>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl tbl-flat"><thead><tr><th style="width:30%;">구분 · 항목</th><th style="width:70%;">핵심 내용 · 감별 · 비교</th></tr></thead><tbody>
 <tr><td><strong>분비유형 5종</strong></td><td>내분비(혈류 이동) · 측분비(인접 세포) · 자가분비(자기 자신) · 신경내분비(신경세포) · 외분비. <strong>프로스타글란딘(PG)</strong>은 대부분 조직에서 합성되는 아라키돈산 유도체 생리활성물질.</td></tr>
-<tr><td><strong>화학구조 3종</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">펩타이드·단백질</th><td class="sub-v">수용성 → 세포막 수용체 결합 · 2차 전령(막투과성 변화·효소 활성화)</td></tr><tr><th class="sub-k">스테로이드</th><td class="sub-v">콜레스테롤 유래·지용성 → 세포내·핵 수용체 결합 → <strong>유전자 활성화</strong></td></tr><tr><th class="sub-k">티로신 유도체</th><td class="sub-v">갑상선호르몬(T4·T3) · 카테콜아민(부신수질)</td></tr></tbody></table></td></tr>
-<tr><td><strong>표적 작용 &amp; 되먹임</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">전신 vs 특정 표적</th><td class="sub-v"><strong>GH · T4</strong>는 신체 전반 거의 모든 세포에 작용</td></tr><tr><th class="sub-k">음성 되먹임</th><td class="sub-v">결과(말초 호르몬)가 원인(시상하부·뇌하수체)을 억제하여 항상성 유지</td></tr><tr><th class="sub-k">독립 분비 3기관 ★</th><td class="sub-v">뇌하수체 지배 X: <strong>부갑상선</strong>(혈중 Ca) · <strong>부신수질</strong>(교감신경) · <strong>췌장</strong>(혈당)</td></tr></tbody></table></td></tr>
-<tr><td><strong>뇌하수체<br>전엽 vs 후엽</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">전엽 (6종)</th><td class="sub-v">GH · TSH(갑상선) · ACTH(부신피질) · FSH(난포/정자 성숙) · LH(배란·고환 간질세포 테스토스테론) · PRL(유즙 생성)</td></tr><tr><th class="sub-k">후엽 (2종) ★</th><td class="sub-v"><strong>생산: 시상하부 신경세포 / 저장·분비: 뇌하수체 후엽</strong>. ADH(수분 재흡수) · 옥시토신(자궁수축·유즙사출·혈관수축·유대감)</td></tr></tbody></table></td></tr>
-<tr><td><strong>부신피질(3층) vs<br>부신수질</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">부신피질 (외배엽)</th><td class="sub-v">ACTH 지배, 느린 지속 반응. ① <strong>사구대</strong>: 알도스테론 / ② <strong>속상대</strong>: 코티솔(혈당·혈압·콜레스테롤↑, 림프구·항체 억제, 신장 P 재흡수 억제→골결핍) / ③ <strong>망상대</strong>: 안드로겐. 만성 스트레스 시 대사·심혈관 질환 유발(여성 취약)</td></tr><tr><th class="sub-k">부신수질 (중배엽)</th><td class="sub-v">교감신경 지배, <strong>구급설(救急說)</strong> — 에피네프린·노르에피네프린(응급 즉각 반응)</td></tr></tbody></table></td></tr>
-<tr><td><strong>정소(고환) vs 난소</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">정소 (고환)</th><td class="sub-v">안드로겐 · 에스트로겐 · <strong>인히빈(제3호르몬)</strong>. 정자 생산: 평생 <strong>15조 개</strong>(~70여 세, 3억 개/일)</td></tr><tr><th class="sub-k">난소</th><td class="sub-v">에스트로겐 · 프로게스테론. 난자 생산: 평생 <strong>300~400개</strong>(13~50세, 30~40년간)</td></tr></tbody></table></td></tr>
+<tr class="grp"><td colspan="2"><strong>화학구조 3종</strong></td></tr>
+<tr><td class="kc">펩타이드·단백질</td><td>수용성 → 세포막 수용체 결합 · 2차 전령(막투과성 변화·효소 활성화)</td></tr>
+<tr><td class="kc">스테로이드</td><td>콜레스테롤 유래·지용성 → 세포내·핵 수용체 결합 → <strong>유전자 활성화</strong></td></tr>
+<tr><td class="kc">티로신 유도체</td><td>갑상선호르몬(T4·T3) · 카테콜아민(부신수질)</td></tr>
+<tr class="grp"><td colspan="2"><strong>표적 작용 &amp; 되먹임</strong></td></tr>
+<tr><td class="kc">전신 vs 특정 표적</td><td><strong>GH · T4</strong>는 신체 전반 거의 모든 세포에 작용</td></tr>
+<tr><td class="kc">음성 되먹임</td><td>결과(말초 호르몬)가 원인(시상하부·뇌하수체)을 억제하여 항상성 유지</td></tr>
+<tr><td class="kc">독립 분비 3기관 ★</td><td>뇌하수체 지배 X: <strong>부갑상선</strong>(혈중 Ca) · <strong>부신수질</strong>(교감신경) · <strong>췌장</strong>(혈당)</td></tr>
+<tr class="grp"><td colspan="2"><strong>뇌하수체<br/>전엽 vs 후엽</strong></td></tr>
+<tr><td class="kc">전엽 (6종)</td><td>GH · TSH(갑상선) · ACTH(부신피질) · FSH(난포/정자 성숙) · LH(배란·고환 간질세포 테스토스테론) · PRL(유즙 생성)</td></tr>
+<tr><td class="kc">후엽 (2종) ★</td><td><strong>생산: 시상하부 신경세포 / 저장·분비: 뇌하수체 후엽</strong>. ADH(수분 재흡수) · 옥시토신(자궁수축·유즙사출·혈관수축·유대감)</td></tr>
+<tr class="grp"><td colspan="2"><strong>부신피질(3층) vs<br/>부신수질</strong></td></tr>
+<tr><td class="kc">부신피질 (외배엽)</td><td>ACTH 지배, 느린 지속 반응. ① <strong>사구대</strong>: 알도스테론 / ② <strong>속상대</strong>: 코티솔(혈당·혈압·콜레스테롤↑, 림프구·항체 억제, 신장 P 재흡수 억제→골결핍) / ③ <strong>망상대</strong>: 안드로겐. 만성 스트레스 시 대사·심혈관 질환 유발(여성 취약)</td></tr>
+<tr><td class="kc">부신수질 (중배엽)</td><td>교감신경 지배, <strong>구급설(救急說)</strong> — 에피네프린·노르에피네프린(응급 즉각 반응)</td></tr>
+<tr class="grp"><td colspan="2"><strong>정소(고환) vs 난소</strong></td></tr>
+<tr><td class="kc">정소 (고환)</td><td>안드로겐 · 에스트로겐 · <strong>인히빈(제3호르몬)</strong>. 정자 생산: 평생 <strong>15조 개</strong>(~70여 세, 3억 개/일)</td></tr>
+<tr><td class="kc">난소</td><td>에스트로겐 · 프로게스테론. 난자 생산: 평생 <strong>300~400개</strong>(13~50세, 30~40년간)</td></tr>
 </tbody></table></div>
 </div>
 
@@ -2260,12 +2287,16 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <span>1-2. 갑상선(HPT축) · 칼슘대사 3대 인자(PTH vs 칼시토닌 vs Vit D) · 췌장</span>
 <div class="tag-group"><span class="tag tag-star">★ 비교표 필수</span><span class="tag tag-prof">10주차 핵심</span></div>
 </div>
-<div class="table-wrap" style="margin-top:6px;"><table class="tbl">
-<thead><tr><th style="width:21%;">구분 · 항목</th><th style="width:79%;">핵심 내용 · 감별 · 수치</th></tr></thead>
-<tbody>
-<tr><td><strong>갑상선 구조 · 기능</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">감염 저항성 강함(强)</th><td class="sub-v">풍부한 혈액공급 + 고농도 요오드·과산화수소 + 피막 형성 → 일차 감염 극히 드물며 <strong>대부분 자가면역성 질환</strong></td></tr><tr><th class="sub-k">HPT 축 · 열발생</th><td class="sub-v">TRH → TSH → T4·T3(말초 T4→T3 전환). <strong>전신 열발생·대사촉진</strong>(<strong>뇌·비장·고환 제외</strong>)</td></tr><tr><th class="sub-k">검사 지표</th><td class="sub-v">총 T4(생산능력) · <strong>Free T4</strong>(활성, 0.74~1.80 ng/dL) · <strong>TSH</strong>(최민감 선별) · <strong>TPO</strong>(합성 효소) · RAIU</td></tr></tbody></table></td></tr>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl tbl-flat"><thead><tr><th style="width:30%;">구분 · 항목</th><th style="width:70%;">핵심 내용 · 감별 · 수치</th></tr></thead><tbody>
+<tr class="grp"><td colspan="2"><strong>갑상선 구조 · 기능</strong></td></tr>
+<tr><td class="kc">감염 저항성 강함(强)</td><td>풍부한 혈액공급 + 고농도 요오드·과산화수소 + 피막 형성 → 일차 감염 극히 드물며 <strong>대부분 자가면역성 질환</strong></td></tr>
+<tr><td class="kc">HPT 축 · 열발생</td><td>TRH → TSH → T4·T3(말초 T4→T3 전환). <strong>전신 열발생·대사촉진</strong>(<strong>뇌·비장·고환 제외</strong>)</td></tr>
+<tr><td class="kc">검사 지표</td><td>총 T4(생산능력) · <strong>Free T4</strong>(활성, 0.74~1.80 ng/dL) · <strong>TSH</strong>(최민감 선별) · <strong>TPO</strong>(합성 효소) · RAIU</td></tr>
 <tr><td><strong>뼈 구성 · Ca 저장</strong></td><td>유기질 1/3(교원섬유 90~95%) + 무기질 2/3(인체 Ca 99%, P 90%). 뼈·치아가 최대 저장고(99.5%), 혈중 Ca은 극소량이나 대사 바로미터.</td></tr>
-<tr><td><strong>췌장 랑게르한스섬<br>인슐린 vs 글루카곤</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">β세포 · 인슐린</th><td class="sub-v">혈당↑·아미노산 자극 → 간 포도당 생성 억제, 근육·지방 포도당 유입·합성 촉진 → <strong>혈당 강하(유일)</strong></td></tr><tr><th class="sub-k">α세포 · 글루카곤</th><td class="sub-v">저혈당·교감신경 자극 → 간 글리코겐 분해·당신생·지방분해 촉진 → <strong>혈당 상승</strong></td></tr><tr><th class="sub-k">δ세포 · 소마토스타틴</th><td class="sub-v">인슐린·글루카곤·GH 분비 억제(국소 측분비 조절)</td></tr></tbody></table></td></tr>
+<tr class="grp"><td colspan="2"><strong>췌장 랑게르한스섬<br/>인슐린 vs 글루카곤</strong></td></tr>
+<tr><td class="kc">β세포 · 인슐린</td><td>혈당↑·아미노산 자극 → 간 포도당 생성 억제, 근육·지방 포도당 유입·합성 촉진 → <strong>혈당 강하(유일)</strong></td></tr>
+<tr><td class="kc">α세포 · 글루카곤</td><td>저혈당·교감신경 자극 → 간 글리코겐 분해·당신생·지방분해 촉진 → <strong>혈당 상승</strong></td></tr>
+<tr><td class="kc">δ세포 · 소마토스타틴</td><td>인슐린·글루카곤·GH 분비 억제(국소 측분비 조절)</td></tr>
 </tbody></table></div>
 <div class="sub-h">칼슘(Ca) 대사 3대 조절인자 비교 (PTH vs 칼시토닌 vs 활성형 비타민 D)</div>
 <div class="table-wrap" style="margin-top:4px;"><table class="tbl">
@@ -2290,14 +2321,20 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <span>2-1. 뇌하수체 전엽 선종 · 기능저하증(Sheehan) · 한방 처방</span>
 <div class="tag-group"><span class="tag tag-star">당귀보혈탕 ★3</span><span class="tag tag-exam">결핍 순서 필수</span></div>
 </div>
-<div class="table-wrap" style="margin-top:6px;"><table class="tbl">
-<thead><tr><th style="width:21%;">구분 · 항목</th><th style="width:79%;">핵심 내용 · 감별 · 처방</th></tr></thead>
-<tbody>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl tbl-flat"><thead><tr><th style="width:30%;">구분 · 항목</th><th style="width:70%;">핵심 내용 · 감별 · 처방</th></tr></thead><tbody>
 <tr><td><strong>뇌하수체 선종</strong></td><td>터어키안(sella turcica) 확장 · 시야장애 · 호르몬 과다/결핍. <strong>호르몬 분비 O, 되먹임 억제조절 X</strong>.</td></tr>
-<tr><td><strong>전엽 기능항진증</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">거인증 vs 말단비대증</th><td class="sub-v">GH 과다(뼈·연조직 과성장, 남녀 동일) — 성장판 열림 <strong>거인증</strong> vs 성인(30~40대) <strong>말단비대증</strong></td></tr><tr><th class="sub-k">쿠싱병 vs 넬슨증후군</th><td class="sub-v">ACTH 과다(쿠싱병·각종 대사질환) / 양측 부신절제술 후 15~25%에서 <strong>넬슨(Nelson) 증후군</strong></td></tr><tr><th class="sub-k">PRL 선종 (최다)</th><td class="sub-v">뇌하수체 내분비 이상 1위. 미세선종 경미 시 경과관찰(접형골 경유 수술 재발률 25%↑)</td></tr></tbody></table></td></tr>
-<tr><td><strong>뇌하수체 기능저하증</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">결핍 순서 ★</th><td class="sub-v"><strong>GH &gt; Gn(LH/FSH) &gt; TSH &gt; ACTH &gt; PRL</strong></td></tr><tr><th class="sub-k">호르몬별 결핍 증상</th><td class="sub-v">ACTH(허약·탈수·기립저혈압·저체온·피부탈색·음모/액모 소실) · Gn(고환위축·무월경) · GH(소아 발육장애/성인 무증상 많음)</td></tr></tbody></table></td></tr>
+<tr class="grp"><td colspan="2"><strong>전엽 기능항진증</strong></td></tr>
+<tr><td class="kc">거인증 vs 말단비대증</td><td>GH 과다(뼈·연조직 과성장, 남녀 동일) — 성장판 열림 <strong>거인증</strong> vs 성인(30~40대) <strong>말단비대증</strong></td></tr>
+<tr><td class="kc">쿠싱병 vs 넬슨증후군</td><td>ACTH 과다(쿠싱병·각종 대사질환) / 양측 부신절제술 후 15~25%에서 <strong>넬슨(Nelson) 증후군</strong></td></tr>
+<tr><td class="kc">PRL 선종 (최다)</td><td>뇌하수체 내분비 이상 1위. 미세선종 경미 시 경과관찰(접형골 경유 수술 재발률 25%↑)</td></tr>
+<tr class="grp"><td colspan="2"><strong>뇌하수체 기능저하증</strong></td></tr>
+<tr><td class="kc">결핍 순서 ★</td><td><strong>GH &gt; Gn(LH/FSH) &gt; TSH &gt; ACTH &gt; PRL</strong></td></tr>
+<tr><td class="kc">호르몬별 결핍 증상</td><td>ACTH(허약·탈수·기립저혈압·저체온·피부탈색·음모/액모 소실) · Gn(고환위축·무월경) · GH(소아 발육장애/성인 무증상 많음)</td></tr>
 <tr><td><strong>Sheehan 증후군 ★</strong></td><td>출산 시 대량 출혈·저혈압 → 산후 허혈성 뇌하수체 괴사(PRL·ACTH·TSH 결핍 → <strong>수유 불가·무월경·2차성 갑상선기능저하증</strong>). 우리나라 뇌하수체 저하 최다 원인(대량출혈 산모의 2/3 가능성).</td></tr>
-<tr><td><strong>산후 뇌하수체 저하<br>한방 처방 ★</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">전생활혈탕·당귀보혈탕</th><td class="sub-v"><strong>당귀보혈탕(★3)</strong> · 전생활혈탕 — 산후 어혈·혈허·기혈대허 핵심</td></tr><tr><th class="sub-k">형개산(荊芥散)</th><td class="sub-v">치혈훈여신(治血暈如神) — 산후 혈허 현훈(사물탕 등 보혈·활혈방에 가미)</td></tr><tr><th class="sub-k">유풍산(愈風散)</th><td class="sub-v">치산후중풍(治産後中風)</td></tr></tbody></table></td></tr>
+<tr class="grp"><td colspan="2"><strong>산후 뇌하수체 저하<br/>한방 처방 ★</strong></td></tr>
+<tr><td class="kc">전생활혈탕·당귀보혈탕</td><td><strong>당귀보혈탕(★3)</strong> · 전생활혈탕 — 산후 어혈·혈허·기혈대허 핵심</td></tr>
+<tr><td class="kc">형개산(荊芥散)</td><td>치혈훈여신(治血暈如神) — 산후 혈허 현훈(사물탕 등 보혈·활혈방에 가미)</td></tr>
+<tr><td class="kc">유풍산(愈風散)</td><td>치산후중풍(治産後中風)</td></tr>
 </tbody></table></div>
 </div>
 
@@ -2314,11 +2351,11 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <tr><td><strong>원발성 번갈다음증</strong></td><td>수분 과다섭취 → ADH 분비 억제</td><td><strong>소변 ↓ · 혈장 ↓ 모두 저하</strong></td><td>탈수검사 시 요농축 가능</td></tr>
 <tr><td><strong>삼투성 이뇨</strong> (고혈당)</td><td>고삼투압 용질(포도당) 배출</td><td><strong>소변 ≒ 혈장 삼투압</strong></td><td>혈당 · 요당 확인</td></tr>
 </tbody></table></div>
-<div class="table-wrap" style="margin-top:6px;"><table class="tbl">
-<thead><tr><th style="width:21%;">단순갑상선종</th><th style="width:79%;">원인 · 진단 · 한방 처방 감별</th></tr></thead>
-<tbody>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl tbl-flat"><thead><tr><th style="width:30%;">단순갑상선종</th><th style="width:70%;">원인 · 진단 · 한방 처방 감별</th></tr></thead><tbody>
 <tr><td><strong>원인 · 역학 · 진단</strong></td><td>요오드 결핍(산간 풍토병·부복수토(不伏水土)) 또는 요오드 과잉(생산 중단). <strong>여성·청소년·임산부</strong> 호발. <strong>갑상선 기능 정상</strong> + 종대 + 자가항체 음성.</td></tr>
-<tr><td><strong>약재 &amp; 처방 감별</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">해조류 약재</th><td class="sub-v"><strong>해조(海藻) · 곤포(昆布) · 해대(海帶)</strong></td></tr><tr><th class="sub-k">온담탕 vs 시호용골모려탕</th><td class="sub-v"><strong>온담탕(溫膽湯)</strong>(담음·심담허겁) vs <strong>시호용골모려탕(柴胡龍骨牡蠣湯)</strong>(간울·흉협고만·진정연견)</td></tr></tbody></table></td></tr>
+<tr class="grp"><td colspan="2"><strong>약재 &amp; 처방 감별</strong></td></tr>
+<tr><td class="kc">해조류 약재</td><td><strong>해조(海藻) · 곤포(昆布) · 해대(海帶)</strong></td></tr>
+<tr><td class="kc">온담탕 vs 시호용골모려탕</td><td><strong>온담탕(溫膽湯)</strong>(담음·심담허겁) vs <strong>시호용골모려탕(柴胡龍骨牡蠣湯)</strong>(간울·흉협고만·진정연견)</td></tr>
 </tbody></table></div>
 </div>
 
@@ -2350,14 +2387,22 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <span>3-2. 갑상선염 분류(유통성 vs 무통성) &amp; 아급성 갑상선염★★★</span>
 <div class="tag-group"><span class="tag tag-star">아급성염 ★★★</span><span class="tag tag-exam">그레이브스 감별</span></div>
 </div>
-<div class="table-wrap" style="margin-top:6px;"><table class="tbl">
-<thead><tr><th style="width:21%;">구분 · 항목</th><th style="width:79%;">핵심 내용 · 감별 · 변증</th></tr></thead>
-<tbody>
-<tr><td><strong>유통성 vs 무통성</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">유통성 (통증 O)</th><td class="sub-v">급성 화농성(세균) · <strong>아급성 갑상선염 ★★★</strong>(바이러스·통증 1위·여성 3배·40~50대·턱/귀밑 방사통) · 방사선성(요오드 시술 1%, 수일 내)</td></tr><tr><th class="sub-k">무통성 (통증 X)</th><td class="sub-v"><strong>하시모토 ★★★</strong>(만성 자가면역) · 아급성 림프구성(산후 임신성 / 산발성 비임신성)</td></tr></tbody></table></td></tr>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl tbl-flat"><thead><tr><th style="width:30%;">구분 · 항목</th><th style="width:70%;">핵심 내용 · 감별 · 변증</th></tr></thead><tbody>
+<tr class="grp"><td colspan="2"><strong>유통성 vs 무통성</strong></td></tr>
+<tr><td class="kc">유통성 (통증 O)</td><td>급성 화농성(세균) · <strong>아급성 갑상선염 ★★★</strong>(바이러스·통증 1위·여성 3배·40~50대·턱/귀밑 방사통) · 방사선성(요오드 시술 1%, 수일 내)</td></tr>
+<tr><td class="kc">무통성 (통증 X)</td><td><strong>하시모토 ★★★</strong>(만성 자가면역) · 아급성 림프구성(산후 임신성 / 산발성 비임신성)</td></tr>
 <tr><td><strong>아급성염 3단계 경과</strong></td><td>① <strong>갑상선 중독기(50% 발현)</strong>(파괴 여포에서 T4·T3 유리) → ② <strong>기능저하기</strong>(호르몬 고갈) → ③ <strong>회복기</strong>(정상화).</td></tr>
-<tr><td><strong>그레이브스병 vs<br>아급성 갑상선염 ★</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">그레이브스병</th><td class="sub-v">갑상선 압통 X · 상기도 감염력 X · <strong>혈류 증가·갑상선 떨림·잡음(bruit) O</strong></td></tr><tr><th class="sub-k">아급성 갑상선염</th><td class="sub-v"><strong>갑상선 압통 O</strong>(상기도 감염 1~3주 후) · <strong>잡음(bruit) X</strong> · 일과성 3단계</td></tr></tbody></table></td></tr>
-<tr><td><strong>아급성염 4변증 ★</strong><br><span style="font-size:0.84em;opacity:0.8;">간경 군약: 별갑·하고초·용골·모려·목단피</span></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">외감풍열(外感風熱)</th><td class="sub-v"><strong>연교패독산(連翹敗毒散)</strong></td></tr><tr><th class="sub-k">간울위열(肝鬱胃熱)</th><td class="sub-v"><strong>시호소간산(柴胡疏肝散)</strong></td></tr><tr><th class="sub-k">음허화왕(陰虛火旺)</th><td class="sub-v"><strong>기국지황탕(杞菊地黃湯)</strong></td></tr><tr><th class="sub-k">기허담응(氣虛痰凝)</th><td class="sub-v"><strong>황기별갑탕(黃芪鱉甲湯)</strong></td></tr></tbody></table></td></tr>
-<tr><td><strong>귀판 vs 별갑</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">귀판(龜板)</th><td class="sub-v">신경(腎經) → 선천품부 부족 · 허약 소아(자음잠양)</td></tr><tr><th class="sub-k">별갑(鱉甲)</th><td class="sub-v">간경(肝經) → 궐음 혈음 보익 · 이수소종 · 소적(消積)</td></tr></tbody></table></td></tr>
+<tr class="grp"><td colspan="2"><strong>그레이브스병 vs<br/>아급성 갑상선염 ★</strong></td></tr>
+<tr><td class="kc">그레이브스병</td><td>갑상선 압통 X · 상기도 감염력 X · <strong>혈류 증가·갑상선 떨림·잡음(bruit) O</strong></td></tr>
+<tr><td class="kc">아급성 갑상선염</td><td><strong>갑상선 압통 O</strong>(상기도 감염 1~3주 후) · <strong>잡음(bruit) X</strong> · 일과성 3단계</td></tr>
+<tr class="grp"><td colspan="2"><strong>아급성염 4변증 ★</strong><br/><span style="font-size:0.84em;opacity:0.8;">간경 군약: 별갑·하고초·용골·모려·목단피</span></td></tr>
+<tr><td class="kc">외감풍열(外感風熱)</td><td><strong>연교패독산(連翹敗毒散)</strong></td></tr>
+<tr><td class="kc">간울위열(肝鬱胃熱)</td><td><strong>시호소간산(柴胡疏肝散)</strong></td></tr>
+<tr><td class="kc">음허화왕(陰虛火旺)</td><td><strong>기국지황탕(杞菊地黃湯)</strong></td></tr>
+<tr><td class="kc">기허담응(氣虛痰凝)</td><td><strong>황기별갑탕(黃芪鱉甲湯)</strong></td></tr>
+<tr class="grp"><td colspan="2"><strong>귀판 vs 별갑</strong></td></tr>
+<tr><td class="kc">귀판(龜板)</td><td>신경(腎經) → 선천품부 부족 · 허약 소아(자음잠양)</td></tr>
+<tr><td class="kc">별갑(鱉甲)</td><td>간경(肝經) → 궐음 혈음 보익 · 이수소종 · 소적(消積)</td></tr>
 </tbody></table></div>
 </div>
 
@@ -2374,13 +2419,19 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <span>4-1. 하시모토★★★ · 산후염(청화보음탕★★★) · 결절/암 · 영류 5변증</span>
 <div class="tag-group"><span class="tag tag-star">청화보음탕 ★★★</span><span class="tag tag-exam">유두암 80%</span></div>
 </div>
-<div class="table-wrap" style="margin-top:6px;"><table class="tbl">
-<thead><tr><th style="width:21%;">구분 · 항목</th><th style="width:79%;">핵심 내용 · 감별 · 처방</th></tr></thead>
-<tbody>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl tbl-flat"><thead><tr><th style="width:30%;">구분 · 항목</th><th style="width:70%;">핵심 내용 · 감별 · 처방</th></tr></thead><tbody>
 <tr><td><strong>하시모토 ★★★</strong></td><td>만성 자가면역성 림프구성 갑상선염(저하증 최다). <strong>TPO-Ab 양성 · 허들세포(Hürthle cell)</strong>. 치법: 온보비신(溫補脾腎)·연견산결(軟堅散結).</td></tr>
-<tr><td><strong>산후 갑상선염 &amp;<br>인후 처방 비교</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">역학 · 특징</th><td class="sub-v">여성 4배, 출산 여성 5~7%(50% 가족력), <strong>출산 후 2~6개월(특히 3개월 전후)</strong>. 전구증상·압통 X, TPO-Ab 50%. 산후 혈허·음허조열 → 하고초산·현삼</td></tr><tr><th class="sub-k">필용방감길탕 vs<br>청화보음탕 ★★★</th><td class="sub-v">필용방감길탕(외감 제한) vs <strong>청화보음탕(淸火補陰湯 ★★★)</strong>(현삼으로 허화 치료 — 감기 아닌데 피곤하면 목 잠김·통증·부종의 최우선 명방). 상화소양(相火瘙痒)은 양명약 승마갈근탕과 구분</td></tr></tbody></table></td></tr>
-<tr><td><strong>갑상선 결절 · 암<br>양성 vs 악성 ★</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">양성 결절 (93~95%)</th><td class="sub-v">낭종(cyst) · 결절(nodule) · 선종(adenoma). 초음파 성인 30%(부검 50%)</td></tr><tr><th class="sub-k">악성 결절 (5~7%)</th><td class="sub-v"><strong>유두암 80%(1위) · 여포암 15%(2위)</strong> · 미분화암. 의심 소견: <strong>≤20세·≥60세, 남성, 두경부 방사선 조사력, 급격 성장, 현저한 저음영</strong> → <strong>FNA</strong> 확진(호르몬 중단 시 TSH↑ 암 급증 주의)</td></tr></tbody></table></td></tr>
-<tr><td><strong>영류(癭瘤) 5변증</strong><br><span style="font-size:0.84em;opacity:0.8;">기울→화성→정쇠</span></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">기혈울결·기울담조</th><td class="sub-v">목 거칠거나 결절·이노 → 해조옥호탕 · 사해수영환</td></tr><tr><th class="sub-k">간위화성(肝胃火盛)</th><td class="sub-v">청간사화</td></tr><tr><th class="sub-k">음정휴손(陰精虧損)</th><td class="sub-v">파열다한·심계이경·수척·오심번열 → <strong>황련아교탕(黃連阿膠湯) · 조원신기환(調元腎氣丸)</strong></td></tr><tr><th class="sub-k">기혈어결·양기허약</th><td class="sub-v">기혈어결(활혈화어) / 양기허약(온보비신)</td></tr></tbody></table></td></tr>
+<tr class="grp"><td colspan="2"><strong>산후 갑상선염 &amp;<br/>인후 처방 비교</strong></td></tr>
+<tr><td class="kc">역학 · 특징</td><td>여성 4배, 출산 여성 5~7%(50% 가족력), <strong>출산 후 2~6개월(특히 3개월 전후)</strong>. 전구증상·압통 X, TPO-Ab 50%. 산후 혈허·음허조열 → 하고초산·현삼</td></tr>
+<tr><td class="kc">필용방감길탕 vs<br/>청화보음탕 ★★★</td><td>필용방감길탕(외감 제한) vs <strong>청화보음탕(淸火補陰湯 ★★★)</strong>(현삼으로 허화 치료 — 감기 아닌데 피곤하면 목 잠김·통증·부종의 최우선 명방). 상화소양(相火瘙痒)은 양명약 승마갈근탕과 구분</td></tr>
+<tr class="grp"><td colspan="2"><strong>갑상선 결절 · 암<br/>양성 vs 악성 ★</strong></td></tr>
+<tr><td class="kc">양성 결절 (93~95%)</td><td>낭종(cyst) · 결절(nodule) · 선종(adenoma). 초음파 성인 30%(부검 50%)</td></tr>
+<tr><td class="kc">악성 결절 (5~7%)</td><td><strong>유두암 80%(1위) · 여포암 15%(2위)</strong> · 미분화암. 의심 소견: <strong>≤20세·≥60세, 남성, 두경부 방사선 조사력, 급격 성장, 현저한 저음영</strong> → <strong>FNA</strong> 확진(호르몬 중단 시 TSH↑ 암 급증 주의)</td></tr>
+<tr class="grp"><td colspan="2"><strong>영류(癭瘤) 5변증</strong><br/><span style="font-size:0.84em;opacity:0.8;">기울→화성→정쇠</span></td></tr>
+<tr><td class="kc">기혈울결·기울담조</td><td>목 거칠거나 결절·이노 → 해조옥호탕 · 사해수영환</td></tr>
+<tr><td class="kc">간위화성(肝胃火盛)</td><td>청간사화</td></tr>
+<tr><td class="kc">음정휴손(陰精虧損)</td><td>파열다한·심계이경·수척·오심번열 → <strong>황련아교탕(黃連阿膠湯) · 조원신기환(調元腎氣丸)</strong></td></tr>
+<tr><td class="kc">기혈어결·양기허약</td><td>기혈어결(활혈화어) / 양기허약(온보비신)</td></tr>
 </tbody></table></div>
 </div>
 
@@ -2389,13 +2440,21 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <span>4-2. 부갑상선 질환 · 뼈 대사질환 3종(제천전★★★) · 골위(骨痿)</span>
 <div class="tag-group"><span class="tag tag-star">제천전 ★★★</span><span class="tag tag-exam">치위독취양명(治痿獨取陽明)</span></div>
 </div>
-<div class="table-wrap" style="margin-top:6px;"><table class="tbl">
-<thead><tr><th style="width:21%;">구분 · 항목</th><th style="width:79%;">핵심 기전 · 감별 · 치방</th></tr></thead>
-<tbody>
-<tr><td><strong>부갑상선<br>항진 vs 저하</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">기능항진증</th><td class="sub-v">원발성(선종) / 가성 / 이차성(저Ca 보상, 신부전). ① <strong>고Ca혈증</strong>(요농축장애→다뇨·다음) ② <strong>대사성 산증</strong>(HCO3⁻ 재흡수 억제→요중 Ca↑·신결석) ③ <strong>섬유성 골염</strong></td></tr><tr><th class="sub-k">기능저하증</th><td class="sub-v">PTH 부족 → 저Ca혈증 → 신경·근 흥분(테타니·경련), 중추흥분(초조·히스테리)</td></tr></tbody></table></td></tr>
-<tr><td><strong>뼈 대사질환 3종</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">섬유성 골염</th><td class="sub-v">PTH 과다 → Ca·P 유출 후 섬유조직만 잔존</td></tr><tr><th class="sub-k">골연화증</th><td class="sub-v">비타민 D 결핍 → 골 석회화 장애</td></tr><tr><th class="sub-k">골다공증</th><td class="sub-v">골질량 감소·척추 골변화 최다. Ca 1000~1500 mg/day(한국인 250~500 부족), 자외선, 금기(흡연·음주·커피·콜라·짠 음식)</td></tr></tbody></table></td></tr>
-<tr><td><strong>강조 변비·소화<br>처방 비교 ★★★</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">노인성 변비 ★3</th><td class="sub-v">장 무력·진액 부족 장조성 → <strong>제천전(濟川煎 ★★★)</strong> (택사 이수 조절)</td></tr><tr><th class="sub-k">젊은이 변비</th><td class="sub-v">기기울체성 → <strong>사마탕(四磨湯)</strong> (빈랑·지각·목향 핵심)</td></tr><tr><th class="sub-k">소화불량 기본방</th><td class="sub-v">평위산 대신 <strong>대화중음(大和中飮)</strong></td></tr></tbody></table></td></tr>
-<tr><td><strong>골위(骨痿) · 위증(痿證)</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">임상 · 원리</th><td class="sub-v">요배산연(腰背痠軟)·난어직립(難於直立)·하지위약·면색암흑·아치건고(牙齒乾枯), 골응족소음·소음기절. 오위 중 폐만 위벽(痿躄)</td></tr><tr><th class="sub-k">치법 · 경락 ★</th><td class="sub-v"><strong>치위독취양명(治痿獨取陽明)</strong>. 침 경락 순서: <strong>수태음폐경 → 족양명위경</strong>. <strong>간음허·혈불양근(血不養筋)</strong>=근육질환 병리. 병경 취혈 — 취상(取象)</td></tr></tbody></table></td></tr>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl tbl-flat"><thead><tr><th style="width:30%;">구분 · 항목</th><th style="width:70%;">핵심 기전 · 감별 · 치방</th></tr></thead><tbody>
+<tr class="grp"><td colspan="2"><strong>부갑상선<br/>항진 vs 저하</strong></td></tr>
+<tr><td class="kc">기능항진증</td><td>원발성(선종) / 가성 / 이차성(저Ca 보상, 신부전). ① <strong>고Ca혈증</strong>(요농축장애→다뇨·다음) ② <strong>대사성 산증</strong>(HCO3⁻ 재흡수 억제→요중 Ca↑·신결석) ③ <strong>섬유성 골염</strong></td></tr>
+<tr><td class="kc">기능저하증</td><td>PTH 부족 → 저Ca혈증 → 신경·근 흥분(테타니·경련), 중추흥분(초조·히스테리)</td></tr>
+<tr class="grp"><td colspan="2"><strong>뼈 대사질환 3종</strong></td></tr>
+<tr><td class="kc">섬유성 골염</td><td>PTH 과다 → Ca·P 유출 후 섬유조직만 잔존</td></tr>
+<tr><td class="kc">골연화증</td><td>비타민 D 결핍 → 골 석회화 장애</td></tr>
+<tr><td class="kc">골다공증</td><td>골질량 감소·척추 골변화 최다. Ca 1000~1500 mg/day(한국인 250~500 부족), 자외선, 금기(흡연·음주·커피·콜라·짠 음식)</td></tr>
+<tr class="grp"><td colspan="2"><strong>강조 변비·소화<br/>처방 비교 ★★★</strong></td></tr>
+<tr><td class="kc">노인성 변비 ★3</td><td>장 무력·진액 부족 장조성 → <strong>제천전(濟川煎 ★★★)</strong> (택사 이수 조절)</td></tr>
+<tr><td class="kc">젊은이 변비</td><td>기기울체성 → <strong>사마탕(四磨湯)</strong> (빈랑·지각·목향 핵심)</td></tr>
+<tr><td class="kc">소화불량 기본방</td><td>평위산 대신 <strong>대화중음(大和中飮)</strong></td></tr>
+<tr class="grp"><td colspan="2"><strong>골위(骨痿) · 위증(痿證)</strong></td></tr>
+<tr><td class="kc">임상 · 원리</td><td>요배산연(腰背痠軟)·난어직립(難於直立)·하지위약·면색암흑·아치건고(牙齒乾枯), 골응족소음·소음기절. 오위 중 폐만 위벽(痿躄)</td></tr>
+<tr><td class="kc">치법 · 경락 ★</td><td><strong>치위독취양명(治痿獨取陽明)</strong>. 침 경락 순서: <strong>수태음폐경 → 족양명위경</strong>. <strong>간음허·혈불양근(血不養筋)</strong>=근육질환 병리. 병경 취혈 — 취상(取象)</td></tr>
 </tbody></table></div>
 </div>
 
@@ -2420,14 +2479,26 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <tr><td><strong>고위험군 (전단계)</strong></td><td>100 ~ 125 (공복혈당장애)</td><td>140 ~ 199 (내당능장애)</td><td>5.7 ~ 6.4%</td></tr>
 <tr><td><strong>당뇨병 확진 ★</strong></td><td><strong>≥ 126 mg/dL</strong></td><td><strong>≥ 200 mg/dL</strong> (또는 증상+무작위 ≥200)</td><td><strong>≥ 6.5%</strong></td></tr>
 </tbody></table></div>
-<div class="table-wrap" style="margin-top:6px;"><table class="tbl">
-<thead><tr><th style="width:21%;">구분 · 항목</th><th style="width:79%;">핵심 비교 · 치료 · 처방</th></tr></thead>
-<tbody>
-<tr><td><strong>1형 vs 2형 당뇨병</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">1형 당뇨병</th><td class="sub-v">췌장 β세포 파괴(자가면역) · 인슐린 절대 결핍 · <strong>케톤산증(DKA) 빈발</strong></td></tr><tr><th class="sub-k">2형 당뇨병</th><td class="sub-v">유전 + 환경(비만·운동부족) · 인슐린 저항성 · 케톤산증 드뭄. 4대 증상: 다음·다식·다뇨·체중감소</td></tr></tbody></table></td></tr>
-<tr><td><strong>경구약제 vs 인슐린</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">경구약제</th><td class="sub-v">설폰요소제 / <strong>메트포르민</strong>(비만·대사증후군 1차 추천, 감수성↑·TG↓·저혈당↓, <strong>유산산증 주의</strong>) / GLP-1 / SGLT-2</td></tr><tr><th class="sub-k">초기 인슐린 추천</th><td class="sub-v"><strong>혈당 ≥250 mg/dL</strong> 또는 <strong>혈청 Cr ≥2.0 mg/dL</strong></td></tr></tbody></table></td></tr>
-<tr><td><strong>급성 합병증 4종<br>(DKA vs HHS)</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">DKA (케톤산증)</th><td class="sub-v">1형 빈발 · 지방대사 산증 · 극심 탈수 · <strong>쿠스마울(Kussmaul) 호흡 · 아세톤 냄새</strong></td></tr><tr><th class="sub-k">HHS (고삼투압 혼수)</th><td class="sub-v">2형 노인 · 심한 탈수·고삼투압 (케톤산증 없음)</td></tr><tr><th class="sub-k">유산산증 · 저혈당</th><td class="sub-v">메트포르민 신부전 주의(유산산증) / 인슐린·설폰요소제 과량(저혈당)</td></tr></tbody></table></td></tr>
-<tr><td><strong>만성 합병증 3종</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">망막병증</th><td class="sub-v">실명 주요 원인 — <strong>이환기간</strong>이 최중요 위험인자</td></tr><tr><th class="sub-k">신증 (4기)</th><td class="sub-v">말기신질환 최다·당뇨 최중요 사망원인(20년↑ 환자 20~40%). <strong>2기(미세단백뇨기)</strong>: 1기 후 5년, 미세알부민뇨(+)·일반뇨검사(-)</td></tr><tr><th class="sub-k">신경병증·족부궤양</th><td class="sub-v">자율신경(연하곤란·위배출지연·실신) / 족부궤양 고위험(남성·10년↑·혈당불량)</td></tr></tbody></table></td></tr>
-<tr><td><strong>소갈(消渴) 3소 &amp;<br>기본 약물 세트 ★</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">상소(上消)</th><td class="sub-v">청열사화·생진지갈 → <strong>백호가인삼탕 · 죽엽석고탕 · 생맥산</strong>(상·중소 주방; 열증 +승기탕 / 더위 +황련해독탕)</td></tr><tr><th class="sub-k">중소(中消)</th><td class="sub-v">청위사화·양음증액 → <strong>조위승기탕 · 옥녀전 · 천문동환</strong></td></tr><tr><th class="sub-k">하소(下消)</th><td class="sub-v">음허 → <strong>육미지황탕</strong> / 음양양허 → <strong>금궤신기환 · 가감팔미환 · 우귀음</strong> (양비생진: 삼령백출산)</td></tr><tr><th class="sub-k">기본 세트 · 섭생 ★</th><td class="sub-v"><strong>천화분(소갈 신약·생진청열·종기해독) · 산약 · 유백피(만성 허증·옹저 예방)</strong>. 선행 120~1000보 후 식사, 구기탕(枸杞湯). 소갈(소모성 병증) ≠ 당뇨병</td></tr></tbody></table></td></tr>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl tbl-flat"><thead><tr><th style="width:30%;">구분 · 항목</th><th style="width:70%;">핵심 비교 · 치료 · 처방</th></tr></thead><tbody>
+<tr class="grp"><td colspan="2"><strong>1형 vs 2형 당뇨병</strong></td></tr>
+<tr><td class="kc">1형 당뇨병</td><td>췌장 β세포 파괴(자가면역) · 인슐린 절대 결핍 · <strong>케톤산증(DKA) 빈발</strong></td></tr>
+<tr><td class="kc">2형 당뇨병</td><td>유전 + 환경(비만·운동부족) · 인슐린 저항성 · 케톤산증 드뭄. 4대 증상: 다음·다식·다뇨·체중감소</td></tr>
+<tr class="grp"><td colspan="2"><strong>경구약제 vs 인슐린</strong></td></tr>
+<tr><td class="kc">경구약제</td><td>설폰요소제 / <strong>메트포르민</strong>(비만·대사증후군 1차 추천, 감수성↑·TG↓·저혈당↓, <strong>유산산증 주의</strong>) / GLP-1 / SGLT-2</td></tr>
+<tr><td class="kc">초기 인슐린 추천</td><td><strong>혈당 ≥250 mg/dL</strong> 또는 <strong>혈청 Cr ≥2.0 mg/dL</strong></td></tr>
+<tr class="grp"><td colspan="2"><strong>급성 합병증 4종<br/>(DKA vs HHS)</strong></td></tr>
+<tr><td class="kc">DKA (케톤산증)</td><td>1형 빈발 · 지방대사 산증 · 극심 탈수 · <strong>쿠스마울(Kussmaul) 호흡 · 아세톤 냄새</strong></td></tr>
+<tr><td class="kc">HHS (고삼투압 혼수)</td><td>2형 노인 · 심한 탈수·고삼투압 (케톤산증 없음)</td></tr>
+<tr><td class="kc">유산산증 · 저혈당</td><td>메트포르민 신부전 주의(유산산증) / 인슐린·설폰요소제 과량(저혈당)</td></tr>
+<tr class="grp"><td colspan="2"><strong>만성 합병증 3종</strong></td></tr>
+<tr><td class="kc">망막병증</td><td>실명 주요 원인 — <strong>이환기간</strong>이 최중요 위험인자</td></tr>
+<tr><td class="kc">신증 (4기)</td><td>말기신질환 최다·당뇨 최중요 사망원인(20년↑ 환자 20~40%). <strong>2기(미세단백뇨기)</strong>: 1기 후 5년, 미세알부민뇨(+)·일반뇨검사(-)</td></tr>
+<tr><td class="kc">신경병증·족부궤양</td><td>자율신경(연하곤란·위배출지연·실신) / 족부궤양 고위험(남성·10년↑·혈당불량)</td></tr>
+<tr class="grp"><td colspan="2"><strong>소갈(消渴) 3소 &amp;<br/>기본 약물 세트 ★</strong></td></tr>
+<tr><td class="kc">상소(上消)</td><td>청열사화·생진지갈 → <strong>백호가인삼탕 · 죽엽석고탕 · 생맥산</strong>(상·중소 주방; 열증 +승기탕 / 더위 +황련해독탕)</td></tr>
+<tr><td class="kc">중소(中消)</td><td>청위사화·양음증액 → <strong>조위승기탕 · 옥녀전 · 천문동환</strong></td></tr>
+<tr><td class="kc">하소(下消)</td><td>음허 → <strong>육미지황탕</strong> / 음양양허 → <strong>금궤신기환 · 가감팔미환 · 우귀음</strong> (양비생진: 삼령백출산)</td></tr>
+<tr><td class="kc">기본 세트 · 섭생 ★</td><td><strong>천화분(소갈 신약·생진청열·종기해독) · 산약 · 유백피(만성 허증·옹저 예방)</strong>. 선행 120~1000보 후 식사, 구기탕(枸杞湯). 소갈(소모성 병증) ≠ 당뇨병</td></tr>
 </tbody></table></div>
 </div>
 
@@ -2436,16 +2507,26 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <span>5-2. 부신 4대 질환 · 비만(비인 vs 수인) · 지질 · 대사증후군 · 골다공증 · 통풍★5</span>
 <div class="tag-group"><span class="tag tag-star">청열사습탕 ★5</span><span class="tag tag-rx">향소산 ★4</span></div>
 </div>
-<div class="table-wrap" style="margin-top:6px;"><table class="tbl">
-<thead><tr><th style="width:21%;">질환 · 항목</th><th style="width:79%;">핵심 감별 · 진단기준 · 한방 처방</th></tr></thead>
-<tbody>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl tbl-flat"><thead><tr><th style="width:30%;">질환 · 항목</th><th style="width:70%;">핵심 감별 · 진단기준 · 한방 처방</th></tr></thead><tbody>
 <tr><td><strong>쿠싱증후군</strong></td><td>코티솔 과다(내인성 vs 외인성/의인성). 중심비만·당뇨·고혈압 + 안드로겐↑(여드름·다모증·무월경). 뇌하수체 미세선종 수술(70~80%). 한의: <strong>음허양항(陰虛陽亢)</strong>.</td></tr>
-<tr><td><strong>애디슨병<br>(1차 vs 2차 ★)</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">1차성 (부신 자체)</th><td class="sub-v"><strong>혈장 ACTH ↑</strong> · 피부 색소침착 · 식염갈망 · 저Na·고Ca. <strong>Glucocorticoid + Mineralocorticoid 병용</strong></td></tr><tr><th class="sub-k">2차성 (뇌하수체)</th><td class="sub-v"><strong>혈장 ACTH ↓</strong> · 색소침착 X · 대개 Mineralocorticoid 비투여. 급속 ACTH 자극시험 감별. 한의: 비신양허·기음양허</td></tr></tbody></table></td></tr>
-<tr><td><strong>원발성 알도스테론증<br>(Conn 증후군)</strong></td><td>부신 자체 알도스테론 과잉(전체 고혈압 1%, 여성 2배, 30~50대) vs 2차성(RAAS 활성화). 고혈압·저칼륨혈증·요농축장애(구갈·다음·다뇨).</td></tr>
-<tr><td><strong>크롬친화세포종<br>(10% 법칙 ★)</strong></td><td>부신수질 카테콜아민 종양(발작성 고혈압·두통·심계·발한). <strong>10% 법칙</strong>: 이소성(10%) · 양측성(10%) · 악성(10%) · 가족성(10%).</td></tr>
-<tr><td><strong>비만<br>(비인 vs 수인 ★)</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">BMI 기준 (한국)</th><td class="sub-v"><strong>1단계 비만 25~29.9</strong> · <strong>2단계 비만 30~34.9</strong></td></tr><tr><th class="sub-k">비인(肥人) ★4</th><td class="sub-v"><strong>비인다습담·기허·기체(形盛氣衰)</strong>: 습담 <strong>이진탕</strong> / 기허 <strong>보중익기탕</strong> / 기울 <strong>향소산(★4)</strong>. 마황은 음을 말려 남용 주의</td></tr><tr><th class="sub-k">수인(瘦人)</th><td class="sub-v"><strong>수인다혈허유화</strong> → <strong>사물탕 + 청열지제</strong></td></tr></tbody></table></td></tr>
-<tr><td><strong>이상지질혈증 ·<br>대사증후군 · 골다공증</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">이상지질혈증</th><td class="sub-v"><strong>12시간 이상 금식</strong>(TG 식사·음주 영향). <strong>Friedewald 공식</strong>: <strong>LDL-C = Total-C − HDL-C − TG/5</strong> ★</td></tr><tr><th class="sub-k">대사증후군</th><td class="sub-v">유병률 22.9%. <strong>IDF 2005 한국 기준</strong>: <strong>복부비만(남 ≥90 cm, 여 ≥85 cm)</strong> 필수 + (TG↑·저HDL·고혈압·공복혈당↑ 중 2개↑)</td></tr><tr><th class="sub-k">골다공증</th><td class="sub-v">WHO <strong>T-score ≤ -2.5</strong> (젊은 성인 대비; Z-score는 동일 연령 대비)</td></tr></tbody></table></td></tr>
-<tr><td><strong>통풍 (Gout) ★5<br>(vs 류마티스)</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">기전 · 기준</th><td class="sub-v">퓨린(간 대사) → 요산(신장 배설). <strong>고요산혈증 ≥7.0 mg/dL</strong></td></tr><tr><th class="sub-k">통풍 vs 류마티스</th><td class="sub-v"><strong>통풍</strong>: 한쪽 <strong>편측 급성 발작 · 제1중족지관절(podagra)</strong> vs <strong>류마티스</strong>: 양측 대칭성</td></tr><tr><th class="sub-k">4단계 경과</th><td class="sub-v">① 무증상(<strong>약물 불필요</strong>, 금주·저퓨린) → ② 급성 발작 → ③ 간헐기 → ④ 만성 결절성(미치료 50%, 평균 10~11.6년 후 이륜·관절주위 결절)</td></tr><tr><th class="sub-k">최중요 처방 ★5</th><td class="sub-v"><strong>청열사습탕(淸熱瀉濕湯 ★5) = 이묘산(二妙散) + 빈소산(檳蘇散)</strong> ★</td></tr></tbody></table></td></tr>
+<tr class="grp"><td colspan="2"><strong>애디슨병<br/>(1차 vs 2차 ★)</strong></td></tr>
+<tr><td class="kc">1차성 (부신 자체)</td><td><strong>혈장 ACTH ↑</strong> · 피부 색소침착 · 식염갈망 · 저Na·고Ca. <strong>Glucocorticoid + Mineralocorticoid 병용</strong></td></tr>
+<tr><td class="kc">2차성 (뇌하수체)</td><td><strong>혈장 ACTH ↓</strong> · 색소침착 X · 대개 Mineralocorticoid 비투여. 급속 ACTH 자극시험 감별. 한의: 비신양허·기음양허</td></tr>
+<tr><td><strong>원발성 알도스테론증<br/>(Conn 증후군)</strong></td><td>부신 자체 알도스테론 과잉(전체 고혈압 1%, 여성 2배, 30~50대) vs 2차성(RAAS 활성화). 고혈압·저칼륨혈증·요농축장애(구갈·다음·다뇨).</td></tr>
+<tr><td><strong>크롬친화세포종<br/>(10% 법칙 ★)</strong></td><td>부신수질 카테콜아민 종양(발작성 고혈압·두통·심계·발한). <strong>10% 법칙</strong>: 이소성(10%) · 양측성(10%) · 악성(10%) · 가족성(10%).</td></tr>
+<tr class="grp"><td colspan="2"><strong>비만<br/>(비인 vs 수인 ★)</strong></td></tr>
+<tr><td class="kc">BMI 기준 (한국)</td><td><strong>1단계 비만 25~29.9</strong> · <strong>2단계 비만 30~34.9</strong></td></tr>
+<tr><td class="kc">비인(肥人) ★4</td><td><strong>비인다습담·기허·기체(形盛氣衰)</strong>: 습담 <strong>이진탕</strong> / 기허 <strong>보중익기탕</strong> / 기울 <strong>향소산(★4)</strong>. 마황은 음을 말려 남용 주의</td></tr>
+<tr><td class="kc">수인(瘦人)</td><td><strong>수인다혈허유화</strong> → <strong>사물탕 + 청열지제</strong></td></tr>
+<tr class="grp"><td colspan="2"><strong>이상지질혈증 ·<br/>대사증후군 · 골다공증</strong></td></tr>
+<tr><td class="kc">이상지질혈증</td><td><strong>12시간 이상 금식</strong>(TG 식사·음주 영향). <strong>Friedewald 공식</strong>: <strong>LDL-C = Total-C − HDL-C − TG/5</strong> ★</td></tr>
+<tr><td class="kc">대사증후군</td><td>유병률 22.9%. <strong>IDF 2005 한국 기준</strong>: <strong>복부비만(남 ≥90 cm, 여 ≥85 cm)</strong> 필수 + (TG↑·저HDL·고혈압·공복혈당↑ 중 2개↑)</td></tr>
+<tr><td class="kc">골다공증</td><td>WHO <strong>T-score ≤ -2.5</strong> (젊은 성인 대비; Z-score는 동일 연령 대비)</td></tr>
+<tr class="grp"><td colspan="2"><strong>통풍 (Gout) ★5<br/>(vs 류마티스)</strong></td></tr>
+<tr><td class="kc">기전 · 기준</td><td>퓨린(간 대사) → 요산(신장 배설). <strong>고요산혈증 ≥7.0 mg/dL</strong></td></tr>
+<tr><td class="kc">통풍 vs 류마티스</td><td><strong>통풍</strong>: 한쪽 <strong>편측 급성 발작 · 제1중족지관절(podagra)</strong> vs <strong>류마티스</strong>: 양측 대칭성</td></tr>
+<tr><td class="kc">4단계 경과</td><td>① 무증상(<strong>약물 불필요</strong>, 금주·저퓨린) → ② 급성 발작 → ③ 간헐기 → ④ 만성 결절성(미치료 50%, 평균 10~11.6년 후 이륜·관절주위 결절)</td></tr>
+<tr><td class="kc">최중요 처방 ★5</td><td><strong>청열사습탕(淸熱瀉濕湯 ★5) = 이묘산(二妙散) + 빈소산(檳蘇散)</strong> ★</td></tr>
 </tbody></table></div>
 </div>
 

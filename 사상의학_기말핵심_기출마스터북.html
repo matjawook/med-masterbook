@@ -2187,6 +2187,23 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
   }
 }
 /* === END MOBILE TOC + CLEAN QUIZ-JUMP POLISH === */
+
+/* ui-v4 flat-table: 중첩 세부표 → 소제목 행 + 항목|내용 2열 */
+table.tbl-flat { table-layout: fixed; }
+table.tbl-flat > tbody > tr.grp > td { background: var(--panel) !important; color: var(--fg) !important; font-weight: 800 !important; padding: 0.4rem 0.68rem !important; border-bottom: 1px solid var(--line-strong) !important; border-top: 1px solid var(--line-strong) !important; }
+table.tbl-flat > tbody > tr > td.kc { font-weight: 700; background: color-mix(in srgb, var(--fg) 3.5%, transparent); }
+table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
+@media (max-width: 640px) { table.tbl-flat > tbody > tr > td { font-size: 0.82rem; } }
+
+/* ui-v4b nested-table: 4열 이상 표 안의 세부표는 항목명을 위에, 내용을 아래에 쌓아 좁은 칸 가독성 확보 */
+table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl,
+table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl > tbody,
+table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl tr { display: block !important; width: 100% !important; }
+table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl th.sub-k { display: block !important; width: 100% !important; min-width: 0 !important; max-width: none !important; border-right: none !important; border-bottom: 1px dashed var(--line) !important; background: none !important; color: var(--primary) !important; font-size: 0.76rem !important; padding: 0.28rem 0.6rem 0.1rem !important; }
+table.tbl:has(> thead > tr > th:nth-child(4)) td.has-sub-tbl table.sub-tbl td.sub-v { display: block !important; width: 100% !important; padding: 0.2rem 0.6rem 0.4rem !important; }
+@media (max-width: 640px) {
+  table.tbl:not(.tbl-flat) > thead > tr > th, table.tbl:not(.tbl-flat) > tbody > tr > td:not(.has-sub-tbl) { min-width: 4.6rem; }
+}
 </style>
 </head>
 <body spellcheck="false">
@@ -2269,11 +2286,26 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;">
 <div class="note-box">
 <strong>⚙️ 소양인 장부생리 · 보명지주(保命之主) &amp; 표병(表病) 기전</strong>
-<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:21%;">구분 · 항목</th><th style="width:79%;">핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>비대신소(脾大腎小)</strong></td><td>수곡 열기는 강하게 대사되고 한기는 약함 → 보명지주 <span class="red">음청지기(陰淸之氣)</span>가 과다 열기 억제. 신기 정상 → 대장 <span class="red">청양(淸陽)</span> 상승(방향이 올라가서 양(陽)이지 실제로는 식히는 맑은 기운!) → 위국 서늘함 유지 + 배표(背表) 음기 하강.</td></tr><tr><td><strong>표병(表病) 병리</strong></td><td>♥ <span class="red">신국음기(腎局陰氣)</span>가 열사(熱邪)에 빠지고 <span class="red">비국음기(脾局陰氣)</span>가 열사에 막혀 신국(腎局)에 못 닿고 <span class="red">여간(膂間)</span>에 응취 → 치법 <span class="red">♥ 청리열 강표음(淸裏熱 降表陰)</span> <em>(청담조담 평균화해=장중경 오답!)</em>.</td></tr><tr><td><strong>땀 · 섭생</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">병 풀리는 땀 부위 <span class="red">♥ 수족장심한(手足掌心汗)</span> <em>(인중한(人中汗)=소음인 오답!)</em></td></tr><tr><td class="sub-v">경계 섭생 <span class="red">♥ 애심(哀心)·노심(怒心)</span>(애정·노성).</td></tr></tbody></table></td></tr></tbody></table></div>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl tbl-flat"><thead><tr><th style="width:30%;">구분 · 항목</th><th style="width:70%;">핵심 내용 · 감별 · 처치</th></tr></thead><tbody>
+<tr><td><strong>비대신소(脾大腎小)</strong></td><td>수곡 열기는 강하게 대사되고 한기는 약함 → 보명지주 <span class="red">음청지기(陰淸之氣)</span>가 과다 열기 억제. 신기 정상 → 대장 <span class="red">청양(淸陽)</span> 상승(방향이 올라가서 양(陽)이지 실제로는 식히는 맑은 기운!) → 위국 서늘함 유지 + 배표(背表) 음기 하강.</td></tr>
+<tr><td><strong>표병(表病) 병리</strong></td><td>♥ <span class="red">신국음기(腎局陰氣)</span>가 열사(熱邪)에 빠지고 <span class="red">비국음기(脾局陰氣)</span>가 열사에 막혀 신국(腎局)에 못 닿고 <span class="red">여간(膂間)</span>에 응취 → 치법 <span class="red">♥ 청리열 강표음(淸裏熱 降表陰)</span> <em>(청담조담 평균화해=장중경 오답!)</em>.</td></tr>
+<tr class="grp"><td colspan="2"><strong>땀 · 섭생</strong></td></tr>
+<tr><td colspan="2">병 풀리는 땀 부위 <span class="red">♥ 수족장심한(手足掌心汗)</span> <em>(인중한(人中汗)=소음인 오답!)</em></td></tr>
+<tr><td colspan="2">경계 섭생 <span class="red">♥ 애심(哀心)·노심(怒心)</span>(애정·노성).</td></tr>
+</tbody></table></div>
 </div>
 <div class="exam-box">
 <strong>🚨 표병 단계별 변증·치방 매칭 (7주 TBL 필수 암기!)</strong>
-<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:21%;">구분 · 항목</th><th style="width:79%;">핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>초기 소양상풍병(少陽傷風病) · 두통</strong></td><td>♥ 외승(外勝)하나 내수(內守)하지 않는 체질 · 비만/리열 없으면 <span class="rx-pill">♥ 형방패독산(荊防敗毒散)</span> = 삼신산불사약(三神山不死藥).</td></tr><tr><td><strong>결흉병(結胸病)</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">표음 정체가 흉부까지 파급(♥ 담결림·명치 그득·알레르기 비염 동반 가능). 물·약을 토하면(수입즉토(水入卽吐)) <span class="red">선 감수(甘遂) → ♥ 후 형방도적산(荊防導赤散)</span> <em>(감수 용량: 보통 3분(分)·심하면 5분(分), ♥ 1~2전(錢) 오답!)</em></td></tr><tr><td class="sub-v">조갈섬어(燥渴譫語) 동반 시 <span class="red">선 감수 → ♥ 후 지황백호탕(地黃白虎湯)</span></td></tr><tr><td class="sub-v">못 토할 정도 아니면 감수 생략하고 <span class="rx-pill">♥ 형방도적산(가 복령·택사)</span>.</td></tr></tbody></table></td></tr><tr><td><strong>망음병(亡陰病) [내탄외빙(內炭外氷)]</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k"><strong>신열두통설사(身熱頭痛泄瀉)</strong>(열기 위주)</th><td class="sub-v"><span class="rx-pill">♥ 형방사백산(荊防瀉白散)</span> · <span class="rx-pill">♥ 저령차전자탕(豬苓車前子湯)</span> (+석고)</td></tr><tr><th class="sub-k"><strong>신한복통설사(身寒腹痛泄瀉)</strong></th><td class="sub-v"><em>(♥ 성한 양(陽)에 의해 음(陰)이 밀려 도망쳐 대장이 음한(陰寒)을 싫어해 설사 — 음양 반대 오답 주의!)</em> · <span class="rx-pill">♥ 활석고삼탕(滑石苦蔘湯)</span> · <span class="rx-pill">♥ 형방지황탕(荊防地黃湯)</span> (+♥ 열기 다소에 따라 석고(石膏) 1돈~1냥 가감, 황련·고삼)</td></tr></tbody></table></td></tr></tbody></table></div>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl tbl-flat"><thead><tr><th style="width:30%;">구분 · 항목</th><th style="width:70%;">핵심 내용 · 감별 · 처치</th></tr></thead><tbody>
+<tr><td><strong>초기 소양상풍병(少陽傷風病) · 두통</strong></td><td>♥ 외승(外勝)하나 내수(內守)하지 않는 체질 · 비만/리열 없으면 <span class="rx-pill">♥ 형방패독산(荊防敗毒散)</span> = 삼신산불사약(三神山不死藥).</td></tr>
+<tr class="grp"><td colspan="2"><strong>결흉병(結胸病)</strong></td></tr>
+<tr><td colspan="2">표음 정체가 흉부까지 파급(♥ 담결림·명치 그득·알레르기 비염 동반 가능). 물·약을 토하면(수입즉토(水入卽吐)) <span class="red">선 감수(甘遂) → ♥ 후 형방도적산(荊防導赤散)</span> <em>(감수 용량: 보통 3분(分)·심하면 5분(分), ♥ 1~2전(錢) 오답!)</em></td></tr>
+<tr><td colspan="2">조갈섬어(燥渴譫語) 동반 시 <span class="red">선 감수 → ♥ 후 지황백호탕(地黃白虎湯)</span></td></tr>
+<tr><td colspan="2">못 토할 정도 아니면 감수 생략하고 <span class="rx-pill">♥ 형방도적산(가 복령·택사)</span>.</td></tr>
+<tr class="grp"><td colspan="2"><strong>망음병(亡陰病) [내탄외빙(內炭外氷)]</strong></td></tr>
+<tr><td class="kc"><strong>신열두통설사(身熱頭痛泄瀉)</strong>(열기 위주)</td><td><span class="rx-pill">♥ 형방사백산(荊防瀉白散)</span> · <span class="rx-pill">♥ 저령차전자탕(豬苓車前子湯)</span> (+석고)</td></tr>
+<tr><td class="kc"><strong>신한복통설사(身寒腹痛泄瀉)</strong></td><td><em>(♥ 성한 양(陽)에 의해 음(陰)이 밀려 도망쳐 대장이 음한(陰寒)을 싫어해 설사 — 음양 반대 오답 주의!)</em> · <span class="rx-pill">♥ 활석고삼탕(滑石苦蔘湯)</span> · <span class="rx-pill">♥ 형방지황탕(荊防地黃湯)</span> (+♥ 열기 다소에 따라 석고(石膏) 1돈~1냥 가감, 황련·고삼)</td></tr>
+</tbody></table></div>
 </div>
 </div>
 <div style="margin-top:10px;">
@@ -2717,7 +2749,15 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 </div>
 <div class="note-box">
 <strong>💊 각론 핵심 치방 · 고창(鼓脹) vs 장결(藏結)</strong>
-<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:21%;">구분 · 항목</th><th style="width:79%;">핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>부종(浮腫) ★11-7</strong></td><td>초발 <span class="rx-pill">목통대안탕(木通大安湯)</span> 또는 <span class="rx-pill">♥ 형방지황탕 가 목통</span> → 해후 <span class="red">100일 내 형방지황탕 가 목통(2~3돈) 매일 1~2첩 + ♥ 인기소식(忍飢小食) + ♥ 소변청(적삽 대외)</span>.</td></tr><tr><td><strong>고창 vs 장결 ★11-8</strong></td><td>소음인 장결(표양온기 기절이나 <span class="red">리음온기 완장</span>) vs 소양인 고창(리양청기 기절이나 <span class="red">♥ 표음청기 완장</span>) → 수개월~1년 버티다 사망.</td></tr><tr><td><strong>상한천촉</strong></td><td>선 영사(靈砂) → 후 형방도적산(과루·형방). <strong>이질</strong>: <span class="rx-pill">황련청장탕(黃連淸腸湯)</span>.</td></tr><tr><td><strong>노학(勞瘧, 이틀 간격 발작)</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v"><span class="red">♥ 불발일 독활지황탕(40첩)</span></td></tr><tr><td class="sub-v"><span class="red">♥ 발일 오한 전 형방패독산(20첩)</span> <em>(창(瘡) 유무 기준 아님!)</em>.</td></tr></tbody></table></td></tr><tr><td><strong>전후풍(纏喉風)·순종(脣瘇)</strong></td><td>경증 <span class="rx-pill">양격산화탕</span>·<span class="rx-pill">♥ 양독백호탕</span> (중증 수은/경분 현대 미사용). <strong>소아 감증(多食肌瘦)</strong>: <span class="rx-pill">노회비아환</span>·<span class="rx-pill">인동등지골피탕</span>.</td></tr></tbody></table></div>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl tbl-flat"><thead><tr><th style="width:30%;">구분 · 항목</th><th style="width:70%;">핵심 내용 · 감별 · 처치</th></tr></thead><tbody>
+<tr><td><strong>부종(浮腫) ★11-7</strong></td><td>초발 <span class="rx-pill">목통대안탕(木通大安湯)</span> 또는 <span class="rx-pill">♥ 형방지황탕 가 목통</span> → 해후 <span class="red">100일 내 형방지황탕 가 목통(2~3돈) 매일 1~2첩 + ♥ 인기소식(忍飢小食) + ♥ 소변청(적삽 대외)</span>.</td></tr>
+<tr><td><strong>고창 vs 장결 ★11-8</strong></td><td>소음인 장결(표양온기 기절이나 <span class="red">리음온기 완장</span>) vs 소양인 고창(리양청기 기절이나 <span class="red">♥ 표음청기 완장</span>) → 수개월~1년 버티다 사망.</td></tr>
+<tr><td><strong>상한천촉</strong></td><td>선 영사(靈砂) → 후 형방도적산(과루·형방). <strong>이질</strong>: <span class="rx-pill">황련청장탕(黃連淸腸湯)</span>.</td></tr>
+<tr class="grp"><td colspan="2"><strong>노학(勞瘧, 이틀 간격 발작)</strong></td></tr>
+<tr><td colspan="2"><span class="red">♥ 불발일 독활지황탕(40첩)</span></td></tr>
+<tr><td colspan="2"><span class="red">♥ 발일 오한 전 형방패독산(20첩)</span> <em>(창(瘡) 유무 기준 아님!)</em>.</td></tr>
+<tr><td><strong>전후풍(纏喉風)·순종(脣瘇)</strong></td><td>경증 <span class="rx-pill">양격산화탕</span>·<span class="rx-pill">♥ 양독백호탕</span> (중증 수은/경분 현대 미사용). <strong>소아 감증(多食肌瘦)</strong>: <span class="rx-pill">노회비아환</span>·<span class="rx-pill">인동등지골피탕</span>.</td></tr>
+</tbody></table></div>
 </div>
 </div>
 </div>
@@ -2993,7 +3033,13 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 </div>
 <div class="note-box">
 <strong>🔎 결해(結咳) ★12-11 &amp; 온역과 소병(素病) ★12-12</strong>
-<div class="table-wrap"><table class="tbl"><thead><tr><th style="width:22%;">용어 · 관계</th><th>소음인 vs 태음인 · 온역 기준</th></tr></thead><tbody><tr><td><strong>결해</strong></td><td>힘써 기침하나 가래가 나올 듯 안 나오는 증상<br/><strong>소음인 결해</strong> = <span class="red">흉결해(胸結咳)</span> (흉·비국)<br/><strong>태음인 결해</strong> = <span class="red">함결해(頷結咳)</span> (함·폐국)</td></tr><tr><td><strong>온역과 소병의 관계 ★12-12</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">소병 한(寒)</th><td class="sub-v">온병 시 한증</td></tr><tr><th class="sub-k">소병 열(熱)</th><td class="sub-v">열증<br/>소병 경(輕) → 온병 시 <span class="red">중증(重證)</span></td></tr><tr><th class="sub-k">소병 중(重)</th><td class="sub-v"><span class="red">험증(險證)</span></td></tr></tbody></table></td></tr></tbody></table></div>
+<div class="table-wrap"><table class="tbl tbl-flat"><thead><tr><th style="width:30%;">용어 · 관계</th><th style="width:70%;">소음인 vs 태음인 · 온역 기준</th></tr></thead><tbody>
+<tr><td><strong>결해</strong></td><td>힘써 기침하나 가래가 나올 듯 안 나오는 증상<br/><strong>소음인 결해</strong> = <span class="red">흉결해(胸結咳)</span> (흉·비국)<br/><strong>태음인 결해</strong> = <span class="red">함결해(頷結咳)</span> (함·폐국)</td></tr>
+<tr class="grp"><td colspan="2"><strong>온역과 소병의 관계 ★12-12</strong></td></tr>
+<tr><td class="kc">소병 한(寒)</td><td>온병 시 한증</td></tr>
+<tr><td class="kc">소병 열(熱)</td><td>열증<br/>소병 경(輕) → 온병 시 <span class="red">중증(重證)</span></td></tr>
+<tr><td class="kc">소병 중(重)</td><td><span class="red">험증(險證)</span></td></tr>
+</tbody></table></div>
 </div>
 </div>
 </div>
@@ -3199,7 +3245,23 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;">
 <div class="note-box">
 <strong>📌 잡병 6종(13-29~34) &amp; 부종(13-35~36) · 몽설(13-37)</strong>
-<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:21%;">구분 · 항목</th><th style="width:79%;">핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>식후비만 퇴각무력</strong></td><td>표한습(<span class="rx-pill">태음조위탕</span> · <span class="rx-pill">조위승청탕</span>) vs 허로(<span class="rx-pill">공진흑원단</span> · <span class="rx-pill">녹용대보탕</span>).</td></tr><tr><td><strong>설사</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">표한증 <span class="rx-pill">태음조위탕</span></td></tr><tr><td class="sub-v">리열증(오타: 표열) <span class="rx-pill">갈근나복자탕</span>.</td></tr></tbody></table></td></tr><tr><td><strong><strong>해수</strong></strong></td><td>태음조위 vs 녹용대보·공진흑원단</td></tr><tr><td><strong><strong>효천</strong></strong></td><td>중증 <span class="rx-pill">마황정천탕</span></td></tr><tr><td><strong><strong>흉복통</strong></strong></td><td>위험증 <span class="rx-pill">마황정통탕</span></td></tr><tr><td><strong><strong>소아 설사 10여 차 만경풍 예방</strong></strong></td><td><span class="rx-pill">보폐원탕</span></td></tr><tr><td><strong>복창부종(腹脹浮腫) ★</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">발하면 10병 9사</th><td class="sub-v"><strong>♥ 부종 전조증 4가지</strong>(<span class="red">① 노심초사 누모불성 ② 구설구리 ③ ♥ 임병 소변불리 ④ 식후비만 퇴각무력</span>) 단계에서 치료! 표한 다 <span class="rx-pill">건율제조탕</span></td></tr><tr><td class="sub-v" colspan="2">리열 다 <span class="rx-pill">갈근부평탕</span> + 탕척욕화·공경기심.</td></tr></tbody></table></td></tr><tr><td><strong>몽설병(1월 3~4발=허로중증) ★</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">원인</th><td class="sub-v"><span class="red">모려태다 · 사상무궁</span></td></tr><tr><th class="sub-k">대변비 1일</th><td class="sub-v"><span class="rx-pill">♥ 열다한소탕 가 대황1돈</span></td></tr><tr><th class="sub-k">매일 불비</th><td class="sub-v"><span class="rx-pill">열다한소탕 가 용골(감 대황)</span> 또는 <span class="rx-pill">공진흑원단·녹용대보탕</span>.</td></tr></tbody></table></td></tr></tbody></table></div>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl tbl-flat"><thead><tr><th style="width:30%;">구분 · 항목</th><th style="width:70%;">핵심 내용 · 감별 · 처치</th></tr></thead><tbody>
+<tr><td><strong>식후비만 퇴각무력</strong></td><td>표한습(<span class="rx-pill">태음조위탕</span> · <span class="rx-pill">조위승청탕</span>) vs 허로(<span class="rx-pill">공진흑원단</span> · <span class="rx-pill">녹용대보탕</span>).</td></tr>
+<tr class="grp"><td colspan="2"><strong>설사</strong></td></tr>
+<tr><td colspan="2">표한증 <span class="rx-pill">태음조위탕</span></td></tr>
+<tr><td colspan="2">리열증(오타: 표열) <span class="rx-pill">갈근나복자탕</span>.</td></tr>
+<tr><td><strong><strong>해수</strong></strong></td><td>태음조위 vs 녹용대보·공진흑원단</td></tr>
+<tr><td><strong><strong>효천</strong></strong></td><td>중증 <span class="rx-pill">마황정천탕</span></td></tr>
+<tr><td><strong><strong>흉복통</strong></strong></td><td>위험증 <span class="rx-pill">마황정통탕</span></td></tr>
+<tr><td><strong><strong>소아 설사 10여 차 만경풍 예방</strong></strong></td><td><span class="rx-pill">보폐원탕</span></td></tr>
+<tr class="grp"><td colspan="2"><strong>복창부종(腹脹浮腫) ★</strong></td></tr>
+<tr><td class="kc">발하면 10병 9사</td><td><strong>♥ 부종 전조증 4가지</strong>(<span class="red">① 노심초사 누모불성 ② 구설구리 ③ ♥ 임병 소변불리 ④ 식후비만 퇴각무력</span>) 단계에서 치료! 표한 다 <span class="rx-pill">건율제조탕</span></td></tr>
+<tr><td colspan="2">리열 다 <span class="rx-pill">갈근부평탕</span> + 탕척욕화·공경기심.</td></tr>
+<tr class="grp"><td colspan="2"><strong>몽설병(1월 3~4발=허로중증) ★</strong></td></tr>
+<tr><td class="kc">원인</td><td><span class="red">모려태다 · 사상무궁</span></td></tr>
+<tr><td class="kc">대변비 1일</td><td><span class="rx-pill">♥ 열다한소탕 가 대황1돈</span></td></tr>
+<tr><td class="kc">매일 불비</td><td><span class="rx-pill">열다한소탕 가 용골(감 대황)</span> 또는 <span class="rx-pill">공진흑원단·녹용대보탕</span>.</td></tr>
+</tbody></table></div>
 </div>
 <div class="exam-box">
 <strong>⚡ 졸중풍(13-38~39) &amp; 신정 24방(수치 포함) 핵심</strong>
@@ -3300,7 +3362,21 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 </div>
 <div class="exam-box">
 <strong>💊 4체질 표리병 임상 처방 운용 핵심 (Step 3)</strong>
-<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:21%;">구분 · 항목</th><th style="width:79%;">핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>소음인</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">표병(땀 유무에 따라 황기·인삼·부자 가감, 기허 다한증 <span class="rx-pill">♥ 보중익기탕(補中益氣湯)</span>·<span class="rx-pill">황기계지탕(黃芪桂枝湯)</span>)</td></tr><tr><td class="sub-v">리병(복통·설사·식욕부진·어지럼 위주+입마름 없으면 <span class="rx-pill">태음병: ♥ 향사양위탕(香砂養胃湯)·♥ 팔물군자탕(八物君子湯)·십이미관중탕</span> / 입마름·불쾌감 있으면 <span class="rx-pill">소음병: 관계부자이중탕 + 인삼·부자·오수유</span>).</td></tr></tbody></table></td></tr><tr><td><strong>소양인</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">표병(소양상풍·망음, <em>형방사백산은 표리 겹침</em>)</td></tr><tr><td class="sub-v">리병(흉격열=<span class="rx-pill">형방사백산·양격산화탕</span>, 당뇨=<span class="rx-pill">인동등지골피탕</span>, 음허오열=<span class="rx-pill">독활지황탕·십이미지황탕</span>).</td></tr></tbody></table></td></tr><tr><td><strong>태음인</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">표병(소화기 침범 여부로 위완한병 vs 위완한폐조병)</td></tr><tr><td class="sub-v">리병(<span class="red">조열병=간열폐조병</span> 동의어 숙지!).</td></tr></tbody></table></td></tr><tr><td><strong>태양인</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">해역병(解㑊病 — ♥ 기질적 이상 없는 다리 무력감: <span class="rx-pill">♥ 오가피장척탕(五加皮壯脊湯)</span>)</td></tr><tr><td class="sub-v">리병 소화기(♥ 열격(噎膈)·반위(反胃): <span class="rx-pill">♥ 미후등식장탕(獼猴藤植腸湯)</span>). (소양인 약 사용 시 생지황·석고 과량만 주의).</td></tr></tbody></table></td></tr><tr><td><strong>호전도 평가</strong></td><td><strong>현증 변화 최우선</strong> (현증 변화 미미할 땐 소증 개선으로 치료 확신 설명).</td></tr></tbody></table></div>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl tbl-flat"><thead><tr><th style="width:30%;">구분 · 항목</th><th style="width:70%;">핵심 내용 · 감별 · 처치</th></tr></thead><tbody>
+<tr class="grp"><td colspan="2"><strong>소음인</strong></td></tr>
+<tr><td colspan="2">표병(땀 유무에 따라 황기·인삼·부자 가감, 기허 다한증 <span class="rx-pill">♥ 보중익기탕(補中益氣湯)</span>·<span class="rx-pill">황기계지탕(黃芪桂枝湯)</span>)</td></tr>
+<tr><td colspan="2">리병(복통·설사·식욕부진·어지럼 위주+입마름 없으면 <span class="rx-pill">태음병: ♥ 향사양위탕(香砂養胃湯)·♥ 팔물군자탕(八物君子湯)·십이미관중탕</span> / 입마름·불쾌감 있으면 <span class="rx-pill">소음병: 관계부자이중탕 + 인삼·부자·오수유</span>).</td></tr>
+<tr class="grp"><td colspan="2"><strong>소양인</strong></td></tr>
+<tr><td colspan="2">표병(소양상풍·망음, <em>형방사백산은 표리 겹침</em>)</td></tr>
+<tr><td colspan="2">리병(흉격열=<span class="rx-pill">형방사백산·양격산화탕</span>, 당뇨=<span class="rx-pill">인동등지골피탕</span>, 음허오열=<span class="rx-pill">독활지황탕·십이미지황탕</span>).</td></tr>
+<tr class="grp"><td colspan="2"><strong>태음인</strong></td></tr>
+<tr><td colspan="2">표병(소화기 침범 여부로 위완한병 vs 위완한폐조병)</td></tr>
+<tr><td colspan="2">리병(<span class="red">조열병=간열폐조병</span> 동의어 숙지!).</td></tr>
+<tr class="grp"><td colspan="2"><strong>태양인</strong></td></tr>
+<tr><td colspan="2">해역병(解㑊病 — ♥ 기질적 이상 없는 다리 무력감: <span class="rx-pill">♥ 오가피장척탕(五加皮壯脊湯)</span>)</td></tr>
+<tr><td colspan="2">리병 소화기(♥ 열격(噎膈)·반위(反胃): <span class="rx-pill">♥ 미후등식장탕(獼猴藤植腸湯)</span>). (소양인 약 사용 시 생지황·석고 과량만 주의).</td></tr>
+<tr><td><strong>호전도 평가</strong></td><td><strong>현증 변화 최우선</strong> (현증 변화 미미할 땐 소증 개선으로 치료 확신 설명).</td></tr>
+</tbody></table></div>
 </div>
 </div>
 <div class="table-wrap" style="margin-top:6px;"><table class="tbl">
