@@ -28,6 +28,7 @@ def strip_non_visible(html: str) -> str:
 
 def strip_exam_text(html: str) -> str:
     """Exam stems and options keep the original exam wording (Hanja without readings, DEC-009)."""
+    html = re.sub(r'<td class="qo">.*?</td>', '', html, flags=re.S)  # option echo in explanation tables (DEC-009)
     out, i = [], 0
     pat = re.compile(r'<div class="quiz-stem"|<button class="quiz-opt[^"]*"')
     while True:
