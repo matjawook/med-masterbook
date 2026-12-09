@@ -102,6 +102,9 @@ for k, e in enumerate(EDITS):
             for d in mly: c.append(d)
             continue
         inner = re.sub(r'(\s|<br/?>)+$', '', inner[:i])
+    if 'class="sub-tbl' in inner:
+        cls = c.get('class') or []
+        if 'has-sub-tbl' not in cls: c['class'] = cls + ['has-sub-tbl']
     c.clear()
     frag = BeautifulSoup(respan(inner), 'html.parser')
     for x in list(frag.contents): c.append(x)
