@@ -75,6 +75,12 @@
   3. 야마/기출에는 있으나 사이트 HTML에 누락된 내용은 새로 추가하고 **`♥`** 표시를 붙인다.
   4. **3단 릴레이 원칙**: Gemini/AI Studio(방식 B, Drive `kmed-sync`) → 토큰 소진 시 `kmed-sync/inbox/`에 중간 산출물(`.md`/HTML) 저장 → Claude Code 이어받기 → 필요 시 Antigravity 마무리·배포.
 
+## 5-2. RC야마 반영 (DEC-022·DEC-023)
+- 사용자가 RC야마/야마 PDF 반영을 요청하면 **`.claude/skills/rc-yama-merge/SKILL.md`를 먼저 읽고 그대로 따른다.**
+- 역할 분담: 야마 읽기·분류(중복/신규/충돌) = `yama-reader` 서브에이전트(Sonnet, `.claude/agents/yama-reader.md`) → 브리프 검토·HTML 작성·검증·배포 = 메인 모델(Opus).
+- 핵심: 자동 유사도 배치 금지, 내용을 이해해 해당 칸 문장에 녹여 쓰기, 각주 번호·별도 박스 금지, ♥ 유지, 충돌 시 야마 우선, 3개 이상 병렬 항목은 `sub-tbl` 하위표.
+- 도구: `tools/rc_yama/` (`yama_dump.py`, `rowgrep.py`, `cellhtml.py`, `rowctx.py`, `apply_spec.py`, `specs/` 예시).
+
 ## 6. 검증 및 자동 배포 워크플로우 (Windows PowerShell 5.1 기준)
 - **자동 배포 기본값**: Claude Code는 HTML 수정 완료 후 사용자 재확인 없이 아래 파이프라인을 끝까지 자동 실행한다.
 - **절대 조건**: 반드시 `python verify.py`에서 **`13/13 [PASS]`**를 확인한 뒤에만 커밋·푸시한다. 하나라도 `FAIL`이면 push를 중단하고 원인을 수정해 재검증한다.
