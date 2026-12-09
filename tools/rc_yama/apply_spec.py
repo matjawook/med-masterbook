@@ -71,7 +71,7 @@ for k, e in enumerate(EDITS):
         for x in list(new.contents): tr.insert_before(x)
         tr.decompose()
         continue
-    if op == 'sub' and c.select('.inline-mly'):
+    if op == 'sub' and c.select('.inline-mly') and not e.get('mly_ok'):
         print(f'FAIL#{k} cell has inline-mly: {e["a"]}'); fails += 1; continue
     mly = [d for d in c.find_all('div', recursive=False) if 'mly-inl' in (d.get('class') or [])]
     for d in mly: d.extract()
