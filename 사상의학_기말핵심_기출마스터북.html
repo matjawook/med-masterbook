@@ -470,9 +470,8 @@
     color: var(--danger);
     font-size: 0.88rem;
     margin-bottom: 0.3rem;
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
+    display: block;
+    line-height: 1.5;
   }
   .warn-box {
     background: var(--warn-bg);
@@ -2380,15 +2379,15 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 <div class="quiz-toolbar quiz-global-bar" id="quiz-summary-bar">
 <div class="quiz-score-box">
 <span>현재 점수</span>
-<span class="quiz-score-num" id="quizScoreBadge">0 / 79</span>
-<span id="quizSolvedBadge" style="font-size:0.86rem;opacity:0.85;">채점 완료: 0 / 79</span>
+<span class="quiz-score-num" id="quizScoreBadge">0 / 35</span>
+<span id="quizSolvedBadge" style="font-size:0.86rem;opacity:0.85;">채점 완료: 0 / 35</span>
 </div>
 <div class="quiz-toolbar-btns">
 <button class="quiz-btn primary" onclick="gradeAllQuizzes()" type="button">🎯 전체 채점하기</button>
 <button class="quiz-btn" onclick="revealAllQuizExplanations()" type="button">📖 전체 정답·해설 보기</button>
 <button class="quiz-btn" onclick="resetAllQuizzes()" type="button">🔄 전체 초기화</button>
 </div>
-<div class="quiz-jump-row"><span class="quiz-jump-label">📍 세부챕터별 기말 기출 바로가기:</span><a class="quiz-jump-pill" href="#subquiz-s1-pyobyung">1-1. 소양인 장부생리 &amp; 비수한표한병 (10) ↓</a><a class="quiz-jump-pill" href="#subquiz-s1-riyul">1-2. 제10장 위수열리열병론 (9) ↓</a><a class="quiz-jump-pill" href="#subquiz-s2-beomron">2-1. 소양인 범론 (4) ↓</a><a class="quiz-jump-pill" href="#subquiz-s2-shinjung17">2-2. 소양인 신정 17방 (4) ↓</a><a class="quiz-jump-pill" href="#subquiz-s3-pyobyeong">3-2. 제12장 태음인 위완수한표한병론 (6) ↓</a><a class="quiz-jump-pill" href="#subquiz-s4-riyul">4-1. 제13장 태음인 간수열리열병론 (2) ↓</a><a class="quiz-jump-pill" href="#subquiz-s4-japbyeong">4-2. 태음인 범론(잡병·부종·몽설·졸중풍) &amp; 신정 24방 (3) ↓</a><a class="quiz-jump-pill" href="#subquiz-s5-cpg">5-1. 사상체질병증 CPG 4단계 &amp; 4체질 소증 (8) ↓</a><a class="quiz-jump-pill" href="#subquiz-s5-care">5-2. 예방 및 관리(성정·운동·식사요법) (1) ↓</a><a class="quiz-jump-pill" href="#subquiz-s6-linked">6-2. 연계 증례 세트 (32) ↓</a></div>
+<div class="quiz-jump-row"><span class="quiz-jump-label">📍 세부챕터별 기말 기출 바로가기:</span><a class="quiz-jump-pill" href="#subquiz-s1-pyobyung">1-1. 소양인 장부생리 &amp; 비수한표한병 (10) ↓</a><a class="quiz-jump-pill" href="#subquiz-s1-riyul">1-2. 제10장 위수열리열병론 (9) ↓</a><a class="quiz-jump-pill" href="#subquiz-s2-beomron">2-1. 소양인 범론 (4) ↓</a><a class="quiz-jump-pill" href="#subquiz-s3-pyobyeong">3-2. 제12장 태음인 위완수한표한병론 (6) ↓</a><a class="quiz-jump-pill" href="#subquiz-s4-riyul">4-1. 제13장 태음인 간수열리열병론 (2) ↓</a><a class="quiz-jump-pill" href="#subquiz-s4-japbyeong">4-2. 태음인 범론(잡병·부종·몽설·졸중풍) &amp; 신정 24방 (3) ↓</a><a class="quiz-jump-pill" href="#subquiz-s5-cpg">5-1. 사상체질병증 CPG 4단계 &amp; 4체질 소증 (8) ↓</a><a class="quiz-jump-pill" href="#subquiz-s5-care">5-2. 예방 및 관리(성정·운동·식사요법) (1) ↓</a><a class="quiz-jump-pill" href="#subquiz-s6-linked">6-2. 연계 증례 세트 (32) ↓</a></div>
 </div>
 <section class="section-block" id="sec-s1">
 <div class="section-header" onclick="toggleSection(this)"><span class="sec-num">01</span><h2>9주차 · 제10장 — 소양인(少陽人) 표병 복습 &amp; 위수열리열병론(胃受熱裏熱病論)</h2></div>
@@ -2420,7 +2419,7 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 <tr><td colspan="2">못 토할 정도 아니면 감수 생략하고 <span class="rx-pill">♥ 형방도적산(가 복령·택사)</span>.</td></tr>
 <tr class="grp"><td colspan="2"><strong>망음병(亡陰病) [내탄외빙(內炭外氷)]</strong></td></tr>
 <tr><td class="kc"><strong>신열두통설사(身熱頭痛泄瀉)</strong>(열기 위주)</td><td><span class="rx-pill">♥ 형방사백산(荊防瀉白散)</span> · <span class="rx-pill">♥ 저령차전자탕(豬苓車前子湯)</span> (+석고)</td></tr>
-<tr><td class="kc"><strong>신한복통설사(身寒腹痛泄瀉)</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k"><em>기전 (<span class="rc-h">♥</span> 오답 주의)</em></th><td class="sub-v">성한 양(陽)에 의해 음(陰)이 밀려 도망쳐 대장이 음한(陰寒)을 싫어해 설사 — 음양 반대 오답 주의!</td></tr><tr><th class="sub-k">처방</th><td class="sub-v"><span class="rx-pill"><span class="rc-h">♥</span> 활석고삼탕(滑石苦蔘湯)</span> · <span class="rx-pill"><span class="rc-h">♥</span> 형방지황탕(荊防地黃湯)</span></td></tr><tr><th class="sub-k">가감</th><td class="sub-v"><span class="rc-h">♥</span> 열기 다소에 따라 석고(石膏) 1돈~1냥 가감, 황련·고삼</td></tr></tbody></table></td></tr>
+<tr><td class="kc"><strong><span class="red">♥♥♥</span><span class="red">♥♥♥</span>신한복통설사(身寒腹痛泄瀉)</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k"><em>기전 (<span class="rc-h">♥</span> 오답 주의)</em></th><td class="sub-v">성한 양(陽)에 의해 음(陰)이 밀려 도망쳐 대장이 음한(陰寒)을 싫어해 설사 — 음양 반대 오답 주의!</td></tr><tr><th class="sub-k">처방</th><td class="sub-v"><span class="rx-pill"><span class="rc-h">♥</span> <span class="red">♥♥</span><span class="red">♥♥</span>활석고삼탕(滑石苦蔘湯)</span> · <span class="rx-pill"><span class="rc-h">♥</span> <span class="red">♥♥♥</span><span class="red">♥♥♥</span>형방지황탕(荊防地黃湯)</span></td></tr><tr><th class="sub-k">가감</th><td class="sub-v"><span class="rc-h">♥</span> 열기 다소에 따라 석고(石膏) 1돈~1냥 가감, 황련·고삼</td></tr></tbody></table></td></tr>
 </tbody></table></div>
 </div>
 </div>
@@ -2430,121 +2429,7 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 </div>
 </div>
 </div>
-<div class="card chapter-quiz-card" data-exam="true" id="subquiz-s1-pyobyung"><div class="card-header"><span>📝 기출 실전 문제 · 1-1. 소양인 장부생리 &amp; 비수한표한병 (10문항)</span><div class="tag-group"><span class="tag tag-exam">3-2 기말 기출 · 즉시 채점</span></div></div><div class="card-body"><div class="quiz-card" data-answer="1" data-max="1" data-qid="exam_1" data-type="mcq" id="quiz-exam_1">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">19학번 3-2 중간 2번</span>
-<span class="quiz-type-badge">객관식</span>
-<span class="quiz-status-pill" id="status-exam_1">미채점</span>
-</div>
-<a class="exam-q-jump" href="#s1-pyobyung">1-1. 소양인 장부생리 &amp; 비수한표한병 ↗</a>
-</div>
-<div class="quiz-stem">26세 남성(소양인) 소액사기를 당한 후 가슴이 답답하고 헛구역질 몸이 뜨거웠다 차가워졌다 함. 2일 전에는 눈앞이 아릿하고, 소리도 잘 들리지 않았다. 이 남성은 급성 스트레스 질환을 진단받았다. 사상의학적으로 옳은 것을 모두 고르시오.</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_1" type="button">① 처방은 독활지황탕이다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_1" type="button">② 치법은 표음을 내리고 리열을 청하는 것이다.</button><button class="quiz-opt" data-idx="2" data-qid="exam_1" type="button">③ 헛구역질을 하는 것은 따뜻한 기운이 찬 기운을 감싸안고 병과 함께 가는 것이다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_1" type="button">④ 비국의 음기가 열사에 막혀 간국에 접하지 못하는 것이다.</button><button class="quiz-opt" data-idx="4" data-qid="exam_1" type="button">⑤ 몸이 뜨거웠다 차가워지는 것보다 눈앞이 아릿하고 소리가 잘 들리지 않는 것이 더 가벼운 증상이다.</button></div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-grade-one" data-qid="exam_1" type="button">✅ 채점하기</button>
-<button class="quiz-btn btn-exp-one" data-qid="exam_1" type="button">📖 정답·해설</button>
-<button class="quiz-btn btn-reset-one" data-qid="exam_1" type="button">↺ 다시 풀기</button>
-</div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_1" style="display:none;">
-<p><strong>정답: ②</strong> <span style="opacity:0.8;font-size:0.88em;">(9주차 (소양인 표병 복습))</span></p><p><strong>해설</strong>:<br/>• 少陽人(소양인) 脾受寒表寒病(비수한표한병) 結胸(결흉) 범주로, 표음 정체가 흉격부에 맺혀 가슴 답답함(胸悶(흉민))·헛구역질(乾嘔(건구))·한열왕래가 나타난 상태이다.<br/>• ② 표병의 기본 치법은 <strong>淸裏熱(청리열) 降表陰(강표음)</strong>(표음을 내리고 리열을 청하는 것)이므로 옳다.<br/>• 오답 정리: ① 獨活地黃湯(독활지황탕)은 음허오열·중풍·구토 등에 쓰며, 결흉에는 荊防導赤散(형방도적산)(물·약을 토하면 先(선) 甘遂(감수) → 後(후) 荊防導赤散(형방도적산))을 쓴다. ④ 脾局(비국)의 陰氣(음기)가 熱邪(열사)에 막혀 <strong>腎局(신국)</strong>에 접하지 못하는 것이다(肝局(간국) 아님). ⑤ 눈앞이 아릿하고 소리가 잘 들리지 않는 것(目暗耳聾(목암이롱))은 단순 한열왕래보다 중증에 가깝다.</p>
-</div>
-</div><div class="quiz-card" data-answer="2" data-max="1" data-qid="exam_2" data-type="mcq" id="quiz-exam_2">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">19학번 3-2 중간 4번</span>
-<span class="quiz-type-badge">객관식</span>
-<span class="quiz-status-pill" id="status-exam_2">미채점</span>
-</div>
-<a class="exam-q-jump" href="#s1-pyobyung">1-1. 소양인 장부생리 &amp; 비수한표한병 ↗</a>
-</div>
-<div class="quiz-stem">소양인 17세 남자가 1주일 전 물놀이를 다녀온 뒤로 갑자기 구토를 하고 5일 전부터 머리가 아프고 물을 마시고 싶어하고 손발을 내저으며 하루에 5-7번 설사를 한다. 1일 전 내과에서 노로바이러스 장염 진단을 받았다. 사상의학적 치방으로 옳은 것을 모두 고르시오.</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_2" type="button">① 향사양위탕</button><button class="quiz-opt" data-idx="1" data-qid="exam_2" type="button">② 한다열소탕</button><button class="quiz-opt" data-idx="2" data-qid="exam_2" type="button">③ 형방사백산</button><button class="quiz-opt" data-idx="3" data-qid="exam_2" type="button">④ 황련고삼탕</button><button class="quiz-opt" data-idx="4" data-qid="exam_2" type="button">⑤ 독활지황탕</button></div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-grade-one" data-qid="exam_2" type="button">✅ 채점하기</button>
-<button class="quiz-btn btn-exp-one" data-qid="exam_2" type="button">📖 정답·해설</button>
-<button class="quiz-btn btn-reset-one" data-qid="exam_2" type="button">↺ 다시 풀기</button>
-</div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_2" style="display:none;">
-<p><strong>정답: ③</strong> <span style="opacity:0.8;font-size:0.88em;">(9주차 (소양인 표병 복습))</span></p><p><strong>해설</strong>:<br/>• 少陽人(소양인) 亡陰病(망음병) 중 <strong>身熱頭痛泄瀉(신열두통설사)</strong>(열기가 과다한 망음 설사) 증례이다. 구토로 시작하여 두통·구갈(물 마시고 싶음)·손발을 가만두지 못하며 설사를 하므로 <strong>③ 荊防瀉白散(형방사백산)</strong>(또는 豬苓車前子湯(저령차전자탕))을 쓴다.<br/>• 오답 정리: ① 香砂養胃湯(향사양위탕)은 少陰人(소음인), ② 寒多熱少湯(한다열소탕)은 太陰人(태음인), ④ 황련고삼탕(신한복통설사는 滑石苦蔘湯(활석고삼탕)이므로 오답), ⑤ 獨活地黃湯(독활지황탕)은 음허오열·중풍·구토에 쓴다.</p>
-</div>
-</div><div class="quiz-card" data-answer="3" data-max="1" data-qid="exam_3" data-type="mcq" id="quiz-exam_3">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">19학번 3-2 중간 6번</span>
-<span class="quiz-type-badge">객관식</span>
-<span class="quiz-status-pill" id="status-exam_3">미채점</span>
-</div>
-<a class="exam-q-jump" href="#s1-pyobyung">1-1. 소양인 장부생리 &amp; 비수한표한병 ↗</a>
-</div>
-<div class="quiz-stem">소양인 32세 여성이 병원에 내원하였다. 평소에 딸꾹질을 하고 음식을 먹으면 잘 체하고 배가 아픈 증상이 있다. 3일 전 삼계탕을 먹고 체해서 모한의원에서 소합향환을 처방받아 먹었는데 하루에 5~10번 설사하고 가끔씩 헛소리를 하며 물은 마실 수 있었다. 이때 사상학적 처방과 가감으로 짝지어진 것 중 옳은 것은?</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_3" type="button">① 형방사백산 - 파두</button><button class="quiz-opt" data-idx="1" data-qid="exam_3" type="button">② 독활지황탕 - 석고</button><button class="quiz-opt" data-idx="2" data-qid="exam_3" type="button">③ 지모지황탕 - 대황</button><button class="quiz-opt" data-idx="3" data-qid="exam_3" type="button">④ 형방지황탕 - 석고</button><button class="quiz-opt" data-idx="4" data-qid="exam_3" type="button">⑤ 형방지황탕 - 저근백피</button></div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-grade-one" data-qid="exam_3" type="button">✅ 채점하기</button>
-<button class="quiz-btn btn-exp-one" data-qid="exam_3" type="button">📖 정답·해설</button>
-<button class="quiz-btn btn-reset-one" data-qid="exam_3" type="button">↺ 다시 풀기</button>
-</div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_3" style="display:none;">
-<p><strong>정답: ④</strong> <span style="opacity:0.8;font-size:0.88em;">(9주차 (소양인 표병 복습))</span></p><p><strong>해설</strong>:<br/>• 조문 9-44 및 9주차 TBL #5 기출: 少陽人(소양인) 身寒腹痛(신한복통) 亡陰病(망음병) 치험례이다. 蘇合香元(소합향원) 복용 후 심한 설사와 가끔 헛소리(譫語(섬어))가 있으나 물을 마실 수 있는 경우, <strong>荊防地黃湯(형방지황탕)</strong>을 기본으로 열기의 다소에 따라 <strong>石膏(석고)</strong>를 1돈에서 1냥까지 가감한다.</p>
-</div>
-</div><div class="quiz-card" data-answer="4" data-max="1" data-qid="exam_4" data-type="mcq" id="quiz-exam_4">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">19학번 3-2 중간 9번</span>
-<span class="quiz-type-badge">객관식</span>
-<span class="quiz-status-pill" id="status-exam_4">미채점</span>
-</div>
-<a class="exam-q-jump" href="#s1-pyobyung">1-1. 소양인 장부생리 &amp; 비수한표한병 ↗</a>
-</div>
-<div class="quiz-stem">선천적으로 目, 兩乳, 筋이 잘 발달하는 34세 남성이 3개월 전 좁은 고시원에서 생활한 뒤로, 명치 아래가 그득하고 옆구리와 등에 자주 담이 결리고 갈증이 나서 물을 마시면 간혹 토하기도 한다. 1주일 전 날씨가 폭염이 된 후부터는 갈증이 더욱 심해지고 말을 할 때 횡설수설한다고 한다. 이 병증에 대해 사상학적 설명으로 옳은 것을 모두 고르시오. [2점]</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_4" type="button">① 진단은 少陽人 表病의 腸結證이다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_4" type="button">② 甘遂는 보통 증상에 1錢을 사용하고 심한 증상에 2錢을 사용한다.</button><button class="quiz-opt" data-idx="2" data-qid="exam_4" type="button">③ 음료를 토하지 않으면 먼저 甘遂를 쓰고 이어서 荊防導赤散을 사용한다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_4" type="button">④ 裏氣가 허약하여 正邪가 서로 다투어 여러 날 쾌유되지 못하다가 表邪 역시 고르지 못하여 생긴 증이다.</button><button class="quiz-opt" data-idx="4" data-qid="exam_4" type="button">⑤ 갈증이 심해지고 횡설수설하는 것은 가장 심한 증상으로 甘遂를 쓰고 이어서 地黃白虎湯을 사용한다.</button></div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-grade-one" data-qid="exam_4" type="button">✅ 채점하기</button>
-<button class="quiz-btn btn-exp-one" data-qid="exam_4" type="button">📖 정답·해설</button>
-<button class="quiz-btn btn-reset-one" data-qid="exam_4" type="button">↺ 다시 풀기</button>
-</div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_4" style="display:none;">
-<p><strong>정답: ⑤</strong> <span style="opacity:0.8;font-size:0.88em;">(9주차 (소양인 표병 복습))</span></p><p><strong>해설</strong>:<br/>• 9주차 TBL #6 기출 변형: 目(목)·兩乳(양유)·筋(근)이 발달한 <strong>少陽人(소양인)</strong>의 <strong>結胸病(결흉병)</strong>(명치 그득, 옆구리·등 담결림, 水入卽吐(수입즉토))에 폭염 후 <strong>燥渴譫語(조갈섬어)</strong>(갈증 심화·횡설수설)가 동반된 표리겸병 극험증이다.<br/>• <strong>⑤ 옳음</strong>: 물·약을 토하고 燥渴譫語(조갈섬어)가 동반되면 급히 <strong>甘遂(감수)</strong>로 흉격의 수결을 뚫은 뒤 <strong>地黃白虎湯(지황백호탕)</strong>을 연복한다.<br/>• 오답 정리: ① 腸結證(장결증)이 아니라 <strong>結胸證(결흉증)</strong>이다. ② 甘遂(감수) 용량은 보통 3分(분), 심하면 5分(분)이다(1~2錢(전) 아님). ③ 음료를 토하지 않으면 독약인 甘遂(감수)를 쓰지 않고 荊防導赤散(형방도적산)(가 茯苓(복령)·澤瀉(택사))을 쓴다. ④ 表氣(표기)가 먼저 불리해져 오래되면서 裏氣(리기)가 불량해진 것이다.</p>
-</div>
-</div><div class="quiz-card" data-answer="0,1" data-max="2" data-qid="exam_5" data-type="mcq" id="quiz-exam_5">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">19학번 3-2 중간 12번</span>
-<span class="quiz-type-badge">복수 선택 (2개)</span>
-<span class="quiz-status-pill" id="status-exam_5">미채점</span>
-</div>
-<a class="exam-q-jump" href="#s1-pyobyung">1-1. 소양인 장부생리 &amp; 비수한표한병 ↗</a>
-</div>
-<div class="quiz-stem">흉격지포세가 웅장한 45세 여성이 두 달 전 충수돌기염 수술을 받고 한 달 전부터 추위를 타고 배꼽 주변이 자주 아프며 하루에 2-3번 설사를 한다. 사상의학적 설명으로 옳은 것을 모두 고르시오.</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_5" type="button">① 치방으로 활석고삼탕, 형방지황탕을 쓴다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_5" type="button">② 복통은 냉통으로 인한 것으로, 표병의 증거가 된다.</button><button class="quiz-opt" data-idx="2" data-qid="exam_5" type="button">③ 평소 가슴이 자주 답답하고 땀이 많은 사람이 잘 걸린다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_5" type="button">④ 설사는 성한 음에 의해 양이 패해서 도망쳐 안으로 가장이 찬 것을 싫어해서 생긴다.</button><button class="quiz-opt" data-idx="4" data-qid="exam_5" type="button">⑤ 섭생법으로는 마음을 편안케 하고 생각을 안정시키고 항상 슬퍼하는 마음과 기뻐하는 마음을 경계해야 한다.</button></div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-grade-one" data-qid="exam_5" type="button">✅ 채점하기</button>
-<button class="quiz-btn btn-exp-one" data-qid="exam_5" type="button">📖 정답·해설</button>
-<button class="quiz-btn btn-reset-one" data-qid="exam_5" type="button">↺ 다시 풀기</button>
-</div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_5" style="display:none;">
-<p><strong>정답: ①, ②</strong> <span style="opacity:0.8;font-size:0.88em;">(9주차 (소양인 표병 복습))</span></p><p><strong>해설</strong>:<br/>• 胸襟之包勢(흉금지포세)가 웅장한 <strong>少陽人(소양인)</strong>의 亡陰病(망음병) 중 <strong>身寒腹痛泄瀉(신한복통설사)</strong> 증례이다.</p><div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:36%;">선지</th><th style="width:8%;">판정</th><th style="width:56%;">해설 · 근거</th></tr></thead><tbody><tr><td class="qo"><strong>①</strong> 치방으로 활석고삼탕, 형방지황탕을 쓴다.</td><td style="text-align:center;"><strong>O</strong></td><td>옳음: 신한복통설사의 치방은 <strong>滑石苦蔘湯(활석고삼탕)</strong>, <strong>荊防地黃湯(형방지황탕)</strong>이다.</td></tr><tr><td class="qo"><strong>②</strong> 복통은 냉통으로 인한 것으로, 표병의 증거가 된다.</td><td style="text-align:center;"><strong>O</strong></td><td>옳음: 복통(배꼽 주변 냉통)은 표부 음기 정체가 대장에 미친 표병(망음병)의 증거이다.</td></tr><tr><td class="qo"><strong>③</strong> 평소 가슴이 자주 답답하고 땀이 많은 사람이 잘 걸린다.</td><td style="text-align:center;">X</td><td>—</td></tr><tr><td class="qo"><strong>④</strong> 설사는 성한 음에 의해 양이 패해서 도망쳐 안으로 가장이 찬 것을 싫어해서 생긴다.</td><td style="text-align:center;">X</td><td>—</td></tr><tr><td class="qo"><strong>⑤</strong> 섭생법으로는 마음을 편안케 하고 생각을 안정시키고 항상 슬퍼하는 마음과 기뻐하는 마음을 경계해야 한다.</td><td style="text-align:center;">X</td><td>—</td></tr></tbody></table></div><p>• 오답 정리: ③ 평소 추위를 타는 표한형에게 많다(가슴 답답·다한은 열형). ④ 성한 <strong>양</strong>에 의해 <strong>음</strong>이 밀려 도망쳐 대장이 음한을 싫어하여 설사하는 것이다(陰(음)과 陽(양)이 반대로 서술됨). ⑤ 섭생법은 항상 <strong>哀心(애심)</strong>과 <strong>怒心(노심)</strong>(슬퍼함과 성냄)을 경계해야 한다(기뻐하는 마음 X).</p>
-</div>
-</div><div class="quiz-card" data-answer="1" data-max="1" data-qid="exam_6" data-type="mcq" id="quiz-exam_6">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">19학번 3-2 중간 18번</span>
-<span class="quiz-type-badge">객관식</span>
-<span class="quiz-status-pill" id="status-exam_6">미채점</span>
-</div>
-<a class="exam-q-jump" href="#s1-pyobyung">1-1. 소양인 장부생리 &amp; 비수한표한병 ↗</a>
-</div>
-<div class="quiz-stem">소양인 땀에 대한 설명으로 옳은 것은?</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_6" type="button">① 인중에 땀이 나는 것은 길한 증상이다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_6" type="button">② 표병에 손발에 땀이 나는 것은 병이 낫는다는 것이다.</button><button class="quiz-opt" data-idx="2" data-qid="exam_6" type="button">③ 손발에 땀이 나지 않고 몸에만 땀이 나는 것은 병이 낫는다는 것이다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_6" type="button">④ 땀을 2-3회 내어 낫는 경우는 계속 풍한에 감촉된 것이다.</button><button class="quiz-opt" data-idx="4" data-qid="exam_6" type="button">⑤ 열나고 가슴 답답하고 땀이 많이 나가는 것은 양이 빠지는 것으로 길한 증상이다.</button></div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-grade-one" data-qid="exam_6" type="button">✅ 채점하기</button>
-<button class="quiz-btn btn-exp-one" data-qid="exam_6" type="button">📖 정답·해설</button>
-<button class="quiz-btn btn-reset-one" data-qid="exam_6" type="button">↺ 다시 풀기</button>
-</div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_6" style="display:none;">
-<p><strong>정답: ②</strong> <span style="opacity:0.8;font-size:0.88em;">(9주차 (소양인 표병/리병))</span></p><p><strong>해설</strong>:<br/>• 9주차 TBL #8 기출: 少陽人(소양인)은 <strong>手足掌心汗(수족장심한)</strong>(손발바닥에 땀이 나는 것)이 병이 풀리는 길한 징후이다.<br/>• 오답 정리: ① 人中汗(인중한)은 少陰人(소음인)의 길한 징후이다.</p>
-</div>
-</div><div class="quiz-card" data-answer="0,1,3" data-max="3" data-qid="exam_7" data-type="mcq" id="quiz-exam_7">
+<div class="card chapter-quiz-card" data-exam="true" id="subquiz-s1-pyobyung"><div class="card-header"><span>📝 기출 실전 문제 · 1-1. 소양인 장부생리 &amp; 비수한표한병 (4문항)</span><div class="tag-group"><span class="tag tag-exam">3-2 기말 기출 · 즉시 채점</span></div></div><div class="card-body"><div class="quiz-card" data-answer="0,3,4" data-max="3" data-qid="exam_7" data-type="mcq" id="quiz-exam_7">
 <div class="quiz-head">
 <div class="quiz-badges">
 <span class="exam-q-badge">19학번 3-2 기말 3번</span>
@@ -2560,9 +2445,7 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 <button class="quiz-btn btn-exp-one" data-qid="exam_7" type="button">📖 정답·해설</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_7" type="button">↺ 다시 풀기</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_7" style="display:none;">
-<p><strong>정답: ①, ②, ④</strong> <span style="opacity:0.8;font-size:0.88em;">(9주차 (소양인 표병 복습))</span></p><p><strong>해설</strong>:<br/>• 外勝(외승)하나 內守(내수)하지 않는 체질은 <strong>少陽人(소양인)</strong>이며, 입이 쓰고 가슴이 답답하고 한열왕래하는 것은 <strong>少陽傷風病(소양상풍병)</strong>(표병 초기)이다. 틀린 선지는 다음과 같다.</p><div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:36%;">선지</th><th style="width:8%;">판정</th><th style="width:56%;">해설 · 근거</th></tr></thead><tbody><tr><td class="qo"><strong>①</strong> 치법은 溫裏熱 降表陰하는 것이다.</td><td style="text-align:center;"><strong>O</strong></td><td>치법은 溫裏熱(온리열)이 아니라 <strong>淸裏熱 降表陰(청리열 강표음)</strong>이다.</td></tr><tr><td class="qo"><strong>②</strong> 치방은 형방도적산이다.</td><td style="text-align:center;"><strong>O</strong></td><td>초기 소양상풍증 치방은 <strong>荊防敗毒散(형방패독산)</strong>이다(결흉이 심할 때 荊防導赤散(형방도적산)).</td></tr><tr><td class="qo"><strong>③</strong> 병증은 소양인 表病 소양상풍증이다.</td><td style="text-align:center;">X</td><td>—</td></tr><tr><td class="qo"><strong>④</strong> 손발에만 땀이 나고 인중에는 땀이 없으면 병이 완전히 낫지 않은 것이다.</td><td style="text-align:center;"><strong>O</strong></td><td>소양인은 손발바닥(手足掌心(수족장심))에 땀이 나면 병이 풀리는 것이며, 人中汗(인중한)은 少陰人(소음인)의 지표이다.</td></tr><tr><td class="qo"><strong>⑤</strong> 입이 쓴 것은 바깥의 찬 기운이 내부의 열을 싸서 올라오기 때문이다.</td><td style="text-align:center;">X</td><td>—</td></tr></tbody></table></div>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_7" style="display:none;"><p><strong>정답: ①, ④, ⑤</strong> <span style="opacity:0.8;font-size:0.88em;">(사상의학 19학번 3-2 기말 기출해설)</span></p><p><strong>해설</strong>:<br/>欲外勝 不欲內守(욕외승 불욕내수)하는 사상인 ⇒ 소양인<br/>입이 쓰고 가슴이 답답하며 더웠다가 추웠다가 한다 ⇒ 소양인 비수한표한병 少陽傷風證(소양상풍증) [조문 9-5, 9-8] (p.60, p.62)<br/>① X, [조문 9-8] 치법은 溫裏熱(온리열)이 아니라 淸裏熱 降表陰(청리열 강표음)입니다. (p.64)<br/>② O, [조문 9-7] 少陽傷風證(소양상풍증)에는 荊防敗毒散(형방패독산), 荊防瀉白散(형방사백산), 荊防導赤散(형방도적산)을 씁니다. (p.60)<br/>③ O, [조문 9-5] 口苦 耳聾 胸滿者 少陽傷風證也(구고 이롱 흉만자 소양상풍증야) (p.60)<br/>④ X, [조문 9-35] 인중에서 먼저 땀이 나는 것은 소음인 병이 낫는 땀(少陰人 病愈之汗 人中先汗(소음인 병유지한 인중선한))에 대한 설명입니다. (p.84)<br/>⑤ X, [조문 9-8] 外寒包裡熱(외한포리열)은 입이 쓴 것이 아니라 구역(嘔(구))에 대한 설명입니다. (p.62)</p></div>
 </div><div class="quiz-card" data-answer="3" data-max="1" data-qid="exam_8" data-type="mcq" id="quiz-exam_8">
 <div class="quiz-head">
 <div class="quiz-badges">
@@ -2579,9 +2462,7 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 <button class="quiz-btn btn-exp-one" data-qid="exam_8" type="button">📖 정답·해설</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_8" type="button">↺ 다시 풀기</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_8" style="display:none;">
-<p><strong>정답: ④</strong> <span style="opacity:0.8;font-size:0.88em;">(9주차 (소양인 표병 복습))</span></p><p><strong>해설</strong>:<br/>• 가슴이 웅장하고 골반이 연약한 체질은 <strong>少陽人(소양인)</strong>이며, 평소 추위를 타고 무른 변을 보다 복통·설사를 하는 <strong>身寒腹痛泄瀉(신한복통설사) 亡陰病(망음병)</strong>이므로 <strong>④ 荊防地黃湯(형방지황탕)</strong>을 처방한다.</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_8" style="display:none;"><p><strong>정답: ④</strong> <span style="opacity:0.8;font-size:0.88em;">(사상의학 19학번 3-2 기말 기출해설)</span></p><p><strong>해설</strong>:<br/>가슴의 벌어진 형세가 웅장하고 골반의 앉은 자세가 연약해 보이는 체질 ⇒ 소양인<br/>추위를 타고 배가 아프며 설사 ⇒ 소양인 身寒腹痛泄瀉(신한복통설사) [조문 9-22] ⇒ 滑石苦蔘湯(활석고삼탕), 荊防地黃湯(형방지황탕) (p.73)<br/>① X, 荊防敗毒散(형방패독산)은 소양인 표한병(少陽傷風證(소양상풍증)) 처방입니다. (p.152)<br/>② X, 太陰調胃湯(태음조위탕)은 태음인 처방입니다. (p.202)<br/>③ X, 荊防瀉白散(형방사백산) ⇒ 身熱頭痛泄瀉(신열두통설사) (p.73)<br/>④ O, 身寒腹痛泄瀉者 當用 滑石苦蔘湯 荊防地黃湯(신한복통설사자 당용 활석고삼탕 형방지황탕) (p.73)<br/>⑤ X, 獼猴藤植腸湯(미후등식장탕)은 태양인 처방 (p.23)</p></div>
 </div><div class="quiz-card" data-answer="1,2" data-max="2" data-qid="exam_11" data-type="mcq" id="quiz-exam_11">
 <div class="quiz-head">
 <div class="quiz-badges">
@@ -2598,9 +2479,7 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 <button class="quiz-btn btn-exp-one" data-qid="exam_11" type="button">📖 정답·해설</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_11" type="button">↺ 다시 풀기</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_11" style="display:none;">
-<p><strong>정답: ②, ③</strong> <span style="opacity:0.8;font-size:0.88em;">(9주차·13주차 (소양인 결흉·알레르기 비염))</span></p><p><strong>해설</strong>:<br/>• 가슴이 발달하고 엉덩이가 빈약한 체질은 <strong>少陽人(소양인)</strong>이며, 명치 아래가 그득하고 옆구리·등에 담이 결리는 것은 <strong>結胸證(결흉증)</strong>(① 흉격열증 X)에 해당한다.</p><div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:36%;">선지</th><th style="width:8%;">판정</th><th style="width:56%;">해설 · 근거</th></tr></thead><tbody><tr><td class="qo"><strong>①</strong> 흉격열증에 해당한다.</td><td style="text-align:center;">X</td><td>—</td></tr><tr><td class="qo"><strong>②</strong> 항원인 강아지털로부터 회피, 격리시킨다.</td><td style="text-align:center;"><strong>O</strong></td><td>옳음: 알레르기 비염의 기본 관리는 항원(강아지털) 회피 및 격리이다.</td></tr><tr><td class="qo"><strong>③</strong> 즉시 1형 알레르기에 해당한다.</td><td style="text-align:center;"><strong>O</strong></td><td>옳음: IgE 매개 즉시형(1형) 알레르기 반응이다(④ IgA 치료 X).</td></tr><tr><td class="qo"><strong>④</strong> IgA로 치료한다.</td><td style="text-align:center;">X</td><td>—</td></tr><tr><td class="qo"><strong>⑤</strong> 고추, 생강, 옻닭, 인삼 등 신렬한 약재를 먹는다.</td><td style="text-align:center;">X</td><td>—</td></tr></tbody></table></div><p>• 오답 정리: ⑤ 고추·생강·인삼 등 辛熱(신열)한 약재는 少陰人(소음인)에게 적합하다.<br/>• ※ <strong>경계 사유</strong>: 소양인 결흉·식품 금기는 범위 내이나 UNICAP test·1형 알레르기 등 양방 각론이 포함되어 있다.</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_11" style="display:none;"><p><strong>정답: ②, ③</strong> <span style="opacity:0.8;font-size:0.88em;">(사상의학 20학번 3-2 기말 기출해설)</span></p><p><strong>해설</strong>:<br/>얼굴이 희고 말이 많고, 가슴이 발달하고 엉덩이는 빈약한 체질 ⇒ 소양인<br/>① X, [조문 9-12]에 근거하면 명치 아래가 그득하고 옆구리와 등에 담이 자주 걸리는 것은 '결흉증'입니다. [조문 9-17]에 근거하면 흉격열증은 명치 아래가 단단하고 그득하다고 언급되어 있으나, 옆구리와 등에 담이 걸린다는 말은 없습니다. (p.66)<br/>② O, 강아지를 키우고 더욱 심해졌기에, 회피 격리가 필요합니다. (p.36)<br/>③ O, UNICAP Test는 특정 항원에 대해 알러지가 있는지 판단하는 검사로, 이 환자는 여기서 판정을 받았고 강아지를 키우고 더 심해졌으므로 1형 알레르기가 맞습니다. (p.35)<br/>④ X, 알레르기 파트에서 IgA가 언급된 것은 없으며, 혈액 검사에서는 IgE나 IgG를 활용할 수 있습니다. (p.35)<br/>⑤ X, 고추, 생강 등의 신렬한 약재는 소양인에게 이롭지 않은 음식입니다. (p.231)</p></div>
 </div><div class="quiz-card" data-answer="0" data-max="1" data-qid="exam_12" data-type="mcq" id="quiz-exam_12">
 <div class="quiz-head">
 <div class="quiz-badges">
@@ -2617,9 +2496,7 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 <button class="quiz-btn btn-exp-one" data-qid="exam_12" type="button">📖 정답·해설</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_12" type="button">↺ 다시 풀기</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_12" style="display:none;">
-<p><strong>정답: ① (리열 동반 시 ④ 참고)</strong> <span style="opacity:0.8;font-size:0.88em;">(9~10주차 (소양인 결흉 치방))</span></p><p><strong>해설</strong>:<br/>• 가슴이 크고 방광부가 작은 체질은 <strong>少陽人(소양인)</strong>이며, 오한·발열(표병)을 동반한 알레르기 비염이므로 소양인 표병 처방인 <strong>① 荊防導赤散(형방도적산)</strong>을 사용한다.<br/>• 오답 정리: ② 八物君子湯(팔물군자탕)·⑤ 補中益氣湯(보중익기탕)은 少陰人(소음인), ③ 麻黃定喘湯(마황정천탕)은 太陰人(태음인) 처방이다.</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_12" style="display:none;"><p><strong>정답: ①</strong> <span style="opacity:0.8;font-size:0.88em;">(사상의학 20학번 3-2 기말 기출해설)</span></p><p><strong>해설</strong>:<br/>가슴이 크고 방광부가 작은 체질이다. ⇒ 소양인<br/>+ 현재 '오한발열'이라는 표증이 보이는 상황임.<br/>① O, 교과서에 적혀있는 처방은 아니나, 알레르기 반응에서 교수님께서 교과서 이외에 임상적으로 쓴 경험으로 언급하신 처방이었습니다. 다만 형방패독산이 알레르기 비염 처방으로 언급되어 있으며 [조문 9-7] 및 이어서 나오는 소양상풍증 처방표에 근거하여 보면, 형방도적산은 형방패독산의 변방으로 흉격의 열을 치료하는 역할을 하므로 가장 적합하다고 판단하였습니다. (p.60, p.36)<br/>② X, 八物君子湯(팔물군자탕)은 소음인 처방입니다. (p.51)<br/>③ X, 麻黃定喘湯(마황정천탕)은 태음인 처방입니다. (p.196)<br/>④ X, 알레르기 비염에 제시된 소양인 처방이나, 상소에 쓰며 상소는 소양인 리병에 속합니다. (p.243)<br/>⑤ X, 補中益氣湯(보중익기탕)은 소음인 처방입니다. (p.243)</p></div>
 </div></div></div>
 <div class="card" id="s1-riyul">
 <div class="card-header">
@@ -2637,7 +2514,7 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 <tr><td><strong>위경(危境) 2종</strong></td><td>① 망음증 설사 2~3일 후 <strong>♥ 대변비 1주야</strong><br/>② 위열증 대변 3주야 불통 후 <strong>한출(汗出)</strong></td><td>① ♥ 청음장망(淸陰將亡)<br/>② 청양장갈(淸陽將竭)</td><td>적극 해열·음청지기 회복</td></tr>
 <tr><td><strong>상소(上消)</strong></td><td>갈이다음(渴而多飮) · 설적순홍 · <span class="red">♥ 소아 7년 도한(盜汗)</span></td><td>대장 청양이 위국을 넘어 <strong>두면사지(頭面四肢)</strong> 미충족(경증, 양(청양) 약해 열로 발한).</td><td><span class="rx-pill">♥ 양격산화탕(凉膈散火湯)</span></td></tr>
 <tr><td><strong>중소(中消)</strong></td><td>소곡선기(消穀善飢) · 음식배상 · 체중감소 · 다뇨(단맛). 합병증: <span class="red">♥ 옹저(癰疽)·뇌저배창·수병·안병(雙目失明)</span> <em>(♥ 동맥경화·망막병증·말초신경염)</em></td><td>대장국 청양이 <strong>♥ 위국(胃局)에도 미도달</strong>(중증의 배, 험증·급치 필수).</td><td><span class="rx-pill">♥ 인동등지골피탕(忍冬藤地骨皮湯)</span></td></tr>
-<tr><td><strong>하소(下消)</strong></td><td>퇴슬고세 · 골절산동 · 음수불다 · <strong>♥ 소변다 이 탁(유고유(有膏油))</strong> <em>(♥ 당뇨병성 신증·다발성 골수종)</em></td><td>신장까지 열화·손상(중소보다 2배 험증·빈사(濱死)).</td><td><span class="rx-pill">♥ 숙지황고삼탕(熟地黃苦蔘湯)</span></td></tr>
+<tr><td><strong><span class="red">♥</span><span class="red">♥</span>하소(下消)</strong></td><td>퇴슬고세 · 골절산동 · 음수불다 · <strong>♥ 소변다 이 탁(유고유(有膏油))</strong> <em>(♥ 당뇨병성 신증·다발성 골수종)</em></td><td>신장까지 열화·손상(중소보다 2배 험증·빈사(濱死)).</td><td><span class="rx-pill">♥ 숙지황고삼탕(熟地黃苦蔘湯)</span></td></tr>
 <tr><td><strong>음허오열(陰虛午熱)</strong></td><td>오후 발열·오한 + <strong>♥ 음수 배한이구(飮水 背寒而嘔)</strong> · 두면현 <em>(+ ♥ 족부냉증 동반 가능)</em></td><td><span class="red">♥ 표리음양 구허손(表裏陰陽 俱虛損)</span> → 하소와 경중 비슷(상/중소처럼 오래 못 버팀). 섭생(재계기심·공경기신) 필수!</td><td><span class="rx-pill">♥ 독활지황탕(獨活地黃湯)</span><br/><span class="rx-pill">♥ 십이미지황탕(十二味地黃湯)</span> <em>(족부냉증 겸 시 <span class="rx-pill">♥ 형방지황탕(荊防地黃湯)</span> · 카페인 금기·하체 유산소 운동)</em></td></tr>
 </tbody>
 </table></div>
@@ -2663,140 +2540,7 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 </div>
 </div>
 </div>
-<div class="card chapter-quiz-card" data-exam="true" id="subquiz-s1-riyul"><div class="card-header"><span>📝 기출 실전 문제 · 1-2. 제10장 위수열리열병론 (9문항)</span><div class="tag-group"><span class="tag tag-exam">3-2 기말 기출 · 즉시 채점</span></div></div><div class="card-body"><div class="quiz-card" data-answer="3" data-max="1" data-qid="exam_15" data-type="mcq" id="quiz-exam_15">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">19학번 3-2 중간 3번</span>
-<span class="quiz-type-badge">객관식</span>
-<span class="quiz-status-pill" id="status-exam_15">미채점</span>
-</div>
-<a class="exam-q-jump" href="#s1-riyul">1-2. 제10장 위수열리열병론 ↗</a>
-</div>
-<div class="quiz-stem">소양인 8세 남자가 열이 많아 겨울에도 옷을 얇게 입고 하루에 한두 번 대변을 보지만 딱딱해 힘들어하며 밤에 땀을 많이 흘려 시트가 자주 젖는다. 이에 대한 사상의학적 처방을 모두 고르시오.</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_15" type="button">① 補中益氣湯</button><button class="quiz-opt" data-idx="1" data-qid="exam_15" type="button">② 熱多寒少湯</button><button class="quiz-opt" data-idx="2" data-qid="exam_15" type="button">③ 清暑益氣湯</button><button class="quiz-opt" data-idx="3" data-qid="exam_15" type="button">④ 涼膈散火湯</button><button class="quiz-opt" data-idx="4" data-qid="exam_15" type="button">⑤ 荊防導赤散</button></div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-grade-one" data-qid="exam_15" type="button">✅ 채점하기</button>
-<button class="quiz-btn btn-exp-one" data-qid="exam_15" type="button">📖 정답·해설</button>
-<button class="quiz-btn btn-reset-one" data-qid="exam_15" type="button">↺ 다시 풀기</button>
-</div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_15" style="display:none;">
-<p><strong>정답: ④</strong> <span style="opacity:0.8;font-size:0.88em;">(9주차 (소양인 리열병))</span></p><p><strong>해설</strong>:<br/>• 조문 10-24(上消(상소)의 땀) 및 9주차 TBL #6 기출: 少陽人(소양인) 소아가 평상시 더위를 타고 대변이 딱딱하며 盜汗(도한)(밤에 땀을 많이 흘림)이 있는 경우, <strong>④ 涼膈散火湯(양격산화탕)</strong>을 처방한다.<br/>• 오답 정리: ① 補中益氣湯(보중익기탕)은 少陰人(소음인), ② 熱多寒少湯(열다한소탕)은 太陰人(태음인), ③ 清暑益氣湯(청서익기탕)은 후세방(사상의학 치방 아님), ⑤ 荊防導赤散(형방도적산)은 소양인 표병 결흉 처방이다.</p>
-</div>
-</div><div class="quiz-card" data-answer="4" data-max="1" data-qid="exam_16" data-type="mcq" id="quiz-exam_16">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">19학번 3-2 중간 7번</span>
-<span class="quiz-type-badge">객관식</span>
-<span class="quiz-status-pill" id="status-exam_16">미채점</span>
-</div>
-<a class="exam-q-jump" href="#s1-riyul">1-2. 제10장 위수열리열병론 ↗</a>
-</div>
-<div class="quiz-stem">소양인의 대변에 대한 설명으로 옳은 것을 모두 고르시오.</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_16" type="button">① 크게 활리를 1, 2차례 많이 하고 그치는 것은 그 병의 병세가 더해지지 않는 것이다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_16" type="button">② 대변이 3일 밤낮을 통하지 않으면 열이 경한 것이니 지황백호탕을 선택적으로 사용한다.</button><button class="quiz-opt" data-idx="2" data-qid="exam_16" type="button">③ 늘상 1, 2차례 활변을 보는 것은 병이 풀리려는 것이다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_16" type="button">④ 하루에 3~5차례 조금씩 활리하는 것은 청양이 상승하지 못하고 가끔 상승하는 것이니 병세가 더해지지 않는 것이다.</button><button class="quiz-opt" data-idx="4" data-qid="exam_16" type="button">⑤ 망음병에 설사를 2, 3일 하다가 대변이 굳기를 하루 밤낮이 되면 청음이 장차 고갈되는 것이다.</button></div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-grade-one" data-qid="exam_16" type="button">✅ 채점하기</button>
-<button class="quiz-btn btn-exp-one" data-qid="exam_16" type="button">📖 정답·해설</button>
-<button class="quiz-btn btn-reset-one" data-qid="exam_16" type="button">↺ 다시 풀기</button>
-</div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_16" style="display:none;">
-<p><strong>정답: ⑤</strong> <span style="opacity:0.8;font-size:0.88em;">(9주차 (소양인 리열병))</span></p><p><strong>해설</strong>:<br/>• 少陽人(소양인) 대변 예후 4候(후) 및 亡陰證(망음증) 대변 조문(9-33, 10-8~11):<br/>• <strong>⑤ 옳음</strong>: 亡陰病(망음병)에 설사가 2~3일 지속되다가 1주야 대변이 굳어 통하지 않으면 <strong>淸陰(청음)</strong>이 장차 고갈되려는 흉조이다.<br/>• 오답 정리: ① 크게 滑利(활리)를 1~2차례 많이 하고 그치는 것은 <strong>병이 풀리려는 것(病將解(병장해))</strong>이다. ② 대변이 1주야 이상(2~3일) 불통하면 열이 <strong>重(중)</strong>한 것으로 지체 없이 地黃白虎湯(지황백호탕)을 쓴다. ③ 늘상(보통) 1~2차례 滑便(활변)을 보는 것은 <strong>병세가 더해지지 않는(해결되지 않고 유지되는) 것</strong>이다. ④ 하루 3~5차례 조금씩 滑利(활리)하는 것은 <strong>장차 대변이 막힐 징후(나쁜 징조)</strong>이다.</p>
-</div>
-</div><div class="quiz-card" data-answer="2" data-max="1" data-qid="exam_17" data-type="mcq" id="quiz-exam_17">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">19학번 3-2 중간 10번</span>
-<span class="quiz-type-badge">객관식</span>
-<span class="quiz-status-pill" id="status-exam_17">미채점</span>
-</div>
-<a class="exam-q-jump" href="#s1-riyul">1-2. 제10장 위수열리열병론 ↗</a>
-</div>
-<div class="quiz-stem">발이 가벼우며 날카롭고 용기를 좋아하는 체질의 69세 남성이 1년 전부터 뼈마디가 쑤시고 피로감을 느낀다. 갈증이 있지만 물을 많이 마시지는 않고 그에 비해 소변양이 많으면서 탁하다. 3개월 전 건강검진에서 단백뇨를 진단 받고 1개월 전 골수 천자 및 생검에서 다발성 골수종을 진단 받았다. 이 병증에 대한 사상학적 처방을 모두 고르시오.</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_17" type="button">① 회춘양격산</button><button class="quiz-opt" data-idx="1" data-qid="exam_17" type="button">② 형방패독산</button><button class="quiz-opt" data-idx="2" data-qid="exam_17" type="button">③ 숙지황고삼탕</button><button class="quiz-opt" data-idx="3" data-qid="exam_17" type="button">④ 오가피장척탕</button><button class="quiz-opt" data-idx="4" data-qid="exam_17" type="button">⑤ 관계부자 이중탕</button></div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-grade-one" data-qid="exam_17" type="button">✅ 채점하기</button>
-<button class="quiz-btn btn-exp-one" data-qid="exam_17" type="button">📖 정답·해설</button>
-<button class="quiz-btn btn-reset-one" data-qid="exam_17" type="button">↺ 다시 풀기</button>
-</div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_17" style="display:none;">
-<p><strong>정답: ③</strong> <span style="opacity:0.8;font-size:0.88em;">(9주차 (소양인 리열병))</span></p><p><strong>해설</strong>:<br/>• 9주차 TBL #8 기출: 少陽人(소양인) 消渴(소갈) 중 <strong>下消(하소)</strong>(물을 많이 마시지 않는데 소변양이 많고 탁함·단백뇨) 증례이므로 <strong>③ 熟地黃苦蔘湯(숙지황고삼탕)</strong>을 사용한다.<br/>• 오답 정리: ① 回春涼膈散(회춘양격산)은 후세방, ② 荊防敗毒散(형방패독산)은 표병 초기 少陽傷風病(소양상풍병), ④ 五加皮壯脊湯(오가피장척탕)은 太陽人(태양인), ⑤ 官桂附子理中湯(관계부자이중탕)은 少陰人(소음인) 처방이다.</p>
-</div>
-</div><div class="quiz-card" data-answer="3" data-max="1" data-qid="exam_18" data-type="mcq" id="quiz-exam_18">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">19학번 3-2 중간 13번</span>
-<span class="quiz-type-badge">객관식</span>
-<span class="quiz-status-pill" id="status-exam_18">미채점</span>
-</div>
-<a class="exam-q-jump" href="#s1-riyul">1-2. 제10장 위수열리열병론 ↗</a>
-</div>
-<div class="quiz-stem">소양인 리열병에 가감하는 약재를 모두 고르시오.</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_18" type="button">① 甘遂</button><button class="quiz-opt" data-idx="1" data-qid="exam_18" type="button">② 巴豆</button><button class="quiz-opt" data-idx="2" data-qid="exam_18" type="button">③ 大黃</button><button class="quiz-opt" data-idx="3" data-qid="exam_18" type="button">④ 石膏</button><button class="quiz-opt" data-idx="4" data-qid="exam_18" type="button">⑤ 巴戟天</button></div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-grade-one" data-qid="exam_18" type="button">✅ 채점하기</button>
-<button class="quiz-btn btn-exp-one" data-qid="exam_18" type="button">📖 정답·해설</button>
-<button class="quiz-btn btn-reset-one" data-qid="exam_18" type="button">↺ 다시 풀기</button>
-</div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_18" style="display:none;">
-<p><strong>정답: ④</strong> <span style="opacity:0.8;font-size:0.88em;">(9주차 (소양인 리열병))</span></p><p><strong>해설</strong>:<br/>• 9주차 TBL #1 기출: <strong>石膏(석고)</strong>는 少陽人(소양인) 裏熱病(리열병)에서 淸裏熱(청리열) 및 대변을 통하게 하는 대표 약재이다.<br/>• 오답 정리: ① 甘遂(감수)는 표병 結胸(결흉)에 사용, ② 巴豆(파두)는 소양인 미사용, ③ 大黃(대황)은 太陰人(태음인) 리열병 통대변 약재, ⑤ 巴戟天(파극천)은 少陰人(소음인) 약재이다.</p>
-</div>
-</div><div class="quiz-card" data-answer="1" data-max="1" data-qid="exam_19" data-type="mcq" id="quiz-exam_19">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">19학번 3-2 중간 14번</span>
-<span class="quiz-type-badge">객관식</span>
-<span class="quiz-status-pill" id="status-exam_19">미채점</span>
-</div>
-<a class="exam-q-jump" href="#s1-riyul">1-2. 제10장 위수열리열병론 ↗</a>
-</div>
-<div class="quiz-stem">지극히 못나더라도 사람의 지우를 판별할 줄 아는 성질의 여성이다. 열감이 있고 등이 차가우며 구역질이 났고 갱년기증후군은 58세에 소실되었고 검사상 다른 특이사항은 없다. 다음 중 옳은 것을 모두 고르시오.</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_19" type="button">① 중증이고 경중은 중소와 비슷하다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_19" type="button">② 독활지황탕, 십이미지황탕을 사용한다.</button><button class="quiz-opt" data-idx="2" data-qid="exam_19" type="button">③ 몸과 마음을 조섭하지 않아도 약을 먹으면 치료할 수 있다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_19" type="button">④ 등이 차고 구역질이 나는 것은 리병에서 표병으로 되는 것으로 병이 가벼워지려는 것이다.</button><button class="quiz-opt" data-idx="4" data-qid="exam_19" type="button">⑤ 리양이 허손하여 올라가지 못하지만 표음이 완장하여 능히 오랜 세월 버틸 수 있다.</button></div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-grade-one" data-qid="exam_19" type="button">✅ 채점하기</button>
-<button class="quiz-btn btn-exp-one" data-qid="exam_19" type="button">📖 정답·해설</button>
-<button class="quiz-btn btn-reset-one" data-qid="exam_19" type="button">↺ 다시 풀기</button>
-</div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_19" style="display:none;">
-<p><strong>정답: ②</strong> <span style="opacity:0.8;font-size:0.88em;">(9주차 (소양인 리열병))</span></p><p><strong>해설</strong>:<br/>• 9주차 TBL #1 기출 (조문 10-28): 지우(知愚)를 분별하는 성질은 <strong>少陽人(소양인)</strong>이며, 열감과 함께 <strong>背寒而嘔(배한이구)</strong>(등이 차고 구역질)가 나타나는 것은 <strong>陰虛午熱證(음허오열증)</strong>(표리겸병)이다.<br/>• <strong>② 옳음</strong>: 치방으로 <strong>獨活地黃湯(독활지황탕)</strong>, <strong>十二味地黃湯(십이미지황탕)</strong>을 쓴다.<br/>• 오답 정리: ① 상소·중소는 오랜 세월 버틸 수 있으나, 음허오열·하소는 중증으로 오래 버티기 어렵다. ③ 조섭이 필수적이다. ④ 리병에서 표병으로 전변되는 것이 아니라 <strong>표리음양이 모두 허손된 표리겸병</strong>이다.</p>
-</div>
-</div><div class="quiz-card" data-answer="0,4" data-max="2" data-qid="exam_20" data-type="mcq" id="quiz-exam_20">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">19학번 3-2 중간 16번</span>
-<span class="quiz-type-badge">복수 선택 (2개)</span>
-<span class="quiz-status-pill" id="status-exam_20">미채점</span>
-</div>
-<a class="exam-q-jump" href="#s1-riyul">1-2. 제10장 위수열리열병론 ↗</a>
-</div>
-<div class="quiz-stem">장중경의 六條辨證에서 소양병으로 나타나는 체질의 64세 여성이 1년 전부터 밥을 먹어도 배가 고프고 갈증이 나며 소변을 자주 봤다. 2달 전 건강검진에서 공복혈당이 180mg/dL, 1달 전 혈액검사에서 당화혈색소(HbA1c) 8.2%로 2형 당뇨로 진단받았다. 이 질환에 대한 사상의학적 진단으로 옳은 것을 모두 고르시오.</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_20" type="button">① 합병증으로 瘡疽, 눈병이 있다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_20" type="button">② 치방은 熟地黃苦蔘湯이다.</button><button class="quiz-opt" data-idx="2" data-qid="exam_20" type="button">③ 병리는 胃局의 清陽이 상승하여 頭面四肢에 충족되지 못해 생긴다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_20" type="button">④ 마음이 편안하고 생각이 고요하면 양기가 위로 올라는데 이것이 곧 火氣, 耗陽이다.</button><button class="quiz-opt" data-idx="4" data-qid="exam_20" type="button">⑤ 마음을 넓게 쓰고 생각을 고요하게 하며 견문을 넓게 가지고 작은 일에 집착하지 않아야 한다.</button></div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-grade-one" data-qid="exam_20" type="button">✅ 채점하기</button>
-<button class="quiz-btn btn-exp-one" data-qid="exam_20" type="button">📖 정답·해설</button>
-<button class="quiz-btn btn-reset-one" data-qid="exam_20" type="button">↺ 다시 풀기</button>
-</div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_20" style="display:none;">
-<p><strong>정답: ①, ⑤</strong> <span style="opacity:0.8;font-size:0.88em;">(9주차 (소양인 리열병))</span></p><p><strong>해설</strong>:<br/>• 9주차 TBL #9 기출: 少陽人(소양인) <strong>中消(중소)</strong>(2형 당뇨병) 증례이다.</p><div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:36%;">선지</th><th style="width:8%;">판정</th><th style="width:56%;">해설 · 근거</th></tr></thead><tbody><tr><td class="qo"><strong>①</strong> 합병증으로 瘡疽, 눈병이 있다.</td><td style="text-align:center;"><strong>O</strong></td><td>옳음: 중소가 오래되면 癰疽(옹저)·瘡疽(창저)와 안병(눈병) 등 합병증이 생긴다.</td></tr><tr><td class="qo"><strong>②</strong> 치방은 熟地黃苦蔘湯이다.</td><td style="text-align:center;">X</td><td>—</td></tr><tr><td class="qo"><strong>③</strong> 병리는 胃局의 清陽이 상승하여 頭面四肢에 충족되지 못해 생긴다.</td><td style="text-align:center;">X</td><td>—</td></tr><tr><td class="qo"><strong>④</strong> 마음이 편안하고 생각이 고요하면 양기가 위로 올라는데 이것이 곧 火氣, 耗陽이다.</td><td style="text-align:center;">X</td><td>—</td></tr><tr><td class="qo"><strong>⑤</strong> 마음을 넓게 쓰고 생각을 고요하게 하며 견문을 넓게 가지고 작은 일에 집착하지 않아야 한다.</td><td style="text-align:center;"><strong>O</strong></td><td>옳음: 소갈의 섭생으로 마음을 넓고 고요하게 가지며 작은 일에 집착하지 않아야 한다.</td></tr></tbody></table></div><p>• 오답 정리: ② 중소 치방은 <strong>忍冬藤地骨皮湯(인동등지골피탕)</strong>이다(熟地黃苦蔘湯(숙지황고삼탕)은 하소). ③ 大腸(대장)의 淸陽(청양)이 胃局(위국)에도 미치지 못해 생긴다(두면사지에 못 미치는 것은 상소). ④ 마음이 편안하고 생각이 고요하면 <strong>陰氣(음기)</strong>가 내려가 <strong>淸陰(청음)</strong>이 되며, 勞心焦思(노심초사)할 때 火氣(화기)·耗陽(모양)이 된다.</p>
-</div>
-</div><div class="quiz-card" data-answer="1,4" data-max="2" data-qid="exam_21" data-type="mcq" id="quiz-exam_21">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">19학번 3-2 중간 20번</span>
-<span class="quiz-type-badge">복수 선택 (2개)</span>
-<span class="quiz-status-pill" id="status-exam_21">미채점</span>
-</div>
-<a class="exam-q-jump" href="#s1-riyul">1-2. 제10장 위수열리열병론 ↗</a>
-</div>
-<div class="quiz-stem">두려운 마음 공포심에 이르러 건망증이 되면 위험한 체질의 42세 남성이 평상시 더위 타고 찬물을 좋아하며 성격이 급하고 오래 앉지 못한다. 1달 전 권고사직 요청받은 뒤로 얼굴 붉고 가슴이 답답하고 4-5일 몸에 열감이 지독하다가 반나절 약간 추웠다가를 반복한다. 이 병증에 대해 사상의학적으로 옳은 설명을 모두 고르시오.</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_21" type="button">① 처방은 저령탕을 쓴다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_21" type="button">② 소양인 리병 흉격열증이다.</button><button class="quiz-opt" data-idx="2" data-qid="exam_21" type="button">③ 만약 대변을 매일 보지 못한다면 지황승기탕을 쓴다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_21" type="button">④ 열감은 음이 성하여 양이 음에게 억눌리고 밖으로 방광으로 도망쳐서 생긴다.</button><button class="quiz-opt" data-idx="4" data-qid="exam_21" type="button">⑤ 초기에 가슴 답답은 기미가 심하지 않아서 약 늦게 쓰는 경우 주의해야 한다.</button></div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-grade-one" data-qid="exam_21" type="button">✅ 채점하기</button>
-<button class="quiz-btn btn-exp-one" data-qid="exam_21" type="button">📖 정답·해설</button>
-<button class="quiz-btn btn-reset-one" data-qid="exam_21" type="button">↺ 다시 풀기</button>
-</div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_21" style="display:none;">
-<p><strong>정답: ②, ⑤</strong> <span style="opacity:0.8;font-size:0.88em;">(9주차 (소양인 리열병))</span></p><p><strong>해설</strong>:<br/>• 9주차 TBL #3, #4 기출: <strong>少陽人(소양인)</strong>의 <strong>胸膈熱證(흉격열증)</strong>(陽厥(양궐): 열 4~5일 후 약간 추움) 증례이다.</p><div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:36%;">선지</th><th style="width:8%;">판정</th><th style="width:56%;">해설 · 근거</th></tr></thead><tbody><tr><td class="qo"><strong>①</strong> 처방은 저령탕을 쓴다.</td><td style="text-align:center;">X</td><td>—</td></tr><tr><td class="qo"><strong>②</strong> 소양인 리병 흉격열증이다.</td><td style="text-align:center;"><strong>O</strong></td><td>옳음: 소양인 리병 흉격열증이다.</td></tr><tr><td class="qo"><strong>③</strong> 만약 대변을 매일 보지 못한다면 지황승기탕을 쓴다.</td><td style="text-align:center;">X</td><td>—</td></tr><tr><td class="qo"><strong>④</strong> 열감은 음이 성하여 양이 음에게 억눌리고 밖으로 방광으로 도망쳐서 생긴다.</td><td style="text-align:center;">X</td><td>—</td></tr><tr><td class="qo"><strong>⑤</strong> 초기에 가슴 답답은 기미가 심하지 않아서 약 늦게 쓰는 경우 주의해야 한다.</td><td style="text-align:center;"><strong>O</strong></td><td>옳음: 흉격열증은 초기에 胸悶(흉민) 기미가 심하게 드러나지 않아 執證(집증)이 어렵고 약을 늦게 쓰는 경우(用藥怠慢(용약태만))가 잦으니 주의해야 한다.</td></tr></tbody></table></div><p>• 오답 정리: ① 대변을 매일 보면 <strong>荊防瀉白散(형방사백산)</strong>을 쓴다. ③ 대변을 매일 보지 못하면 <strong>地黃白虎湯(지황백호탕)</strong>을 쓴다(지황승기탕 X). ④ 陽(양)이 성하여 陰(음)이 억눌린 것이다.</p>
-</div>
-</div><div class="quiz-card" data-answer="1" data-max="1" data-qid="exam_22" data-type="mcq" id="quiz-exam_22">
+<div class="card chapter-quiz-card" data-exam="true" id="subquiz-s1-riyul"><div class="card-header"><span>📝 기출 실전 문제 · 1-2. 제10장 위수열리열병론 (2문항)</span><div class="tag-group"><span class="tag tag-exam">3-2 기말 기출 · 즉시 채점</span></div></div><div class="card-body"><div class="quiz-card" data-answer="1" data-max="1" data-qid="exam_22" data-type="mcq" id="quiz-exam_22">
 <div class="quiz-head">
 <div class="quiz-badges">
 <span class="exam-q-badge">19학번 3-2 기말 5번</span>
@@ -2812,9 +2556,7 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 <button class="quiz-btn btn-exp-one" data-qid="exam_22" type="button">📖 정답·해설</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_22" type="button">↺ 다시 풀기</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_22" style="display:none;">
-<p><strong>정답: ②</strong> <span style="opacity:0.8;font-size:0.88em;">(9주차 (소양인 리열병))</span></p><p><strong>해설</strong>:<br/>• 용감하고 사무에 능한 체질은 <strong>少陽人(소양인)</strong>이며, 소변이 잦고 탁하며 다리가 붓고 시큰거리는 당뇨병성 신증은 소양인 리열병 <strong>下消(하소)</strong>에 해당하므로 <strong>② 熟地黃苦蔘湯(숙지황고삼탕)</strong>을 처방한다.</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_22" style="display:none;"><p><strong>정답: ②</strong> <span style="opacity:0.8;font-size:0.88em;">(사상의학 19학번 3-2 기말 기출해설)</span></p><p><strong>해설</strong>:<br/>성격이 용감한 것이 장점이고 재간은 사무에 능하다 ⇒ 소양인<br/>&lt;소양인 하소 문제&gt; 2형 당뇨 + 소변을 자주 보는데 탁함 ⇒ 下消(하소) [조문 10-17] (p.118)<br/>① X, 鹿茸大補湯(녹용대보탕)은 태음인 처방입니다. (p.203)<br/>② O, 下消 宜用 熟地黃苦蔘湯(하소 의용 숙지황고삼탕) (p.118)<br/>③ X, 五加皮壯脊湯(오가피장척탕)은 태양인 처방 (p.23)<br/>④ X, 소음인 芎歸葱蘇理中湯(궁귀총소이중탕) (수업 X)<br/>⑤ X, 中消 宜用 忍冬藤地骨皮湯(중소 의용 인동등지골피탕) (p.118)</p></div>
 </div><div class="quiz-card" data-answer="4" data-max="1" data-qid="exam_23" data-type="mcq" id="quiz-exam_23">
 <div class="quiz-head">
 <div class="quiz-badges">
@@ -2831,9 +2573,7 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 <button class="quiz-btn btn-exp-one" data-qid="exam_23" type="button">📖 정답·해설</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_23" type="button">↺ 다시 풀기</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_23" style="display:none;">
-<p><strong>정답: ⑤</strong> <span style="opacity:0.8;font-size:0.88em;">(9주차 (소양인 리열병))</span></p><p><strong>해설</strong>:<br/>• 少陽人(소양인) 대변 예후(조문 10-8): <strong>⑤ 처음에는 단단하나 나중에는 무르고 덩치가 크며 소통이 잘 되는 것</strong>이 평상시 병이 없는(완실무병) 대변이다.<br/>• 오답 정리: ① 늘상 1~2차 보통 활변은 병세가 더하지 않는 것(유지), ② 여러 번 설사하고 몸이 차고 정신 증상이 있는 것은 위중한 징후, ③ 1~2차 시원하게 활설을 많이 하는 것은 병이 풀리려는 것, ④ 하루 3~5차 조금씩 활리하다 막히는 것은 나쁜 징후이다.</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_23" style="display:none;"><p><strong>정답: ⑤</strong> <span style="opacity:0.8;font-size:0.88em;">(사상의학 19학번 3-2 기말 기출해설)</span></p><p><strong>해설</strong>:<br/>&lt;소양인 대변 문제&gt; [조문 10-11] (p.111)<br/>① X, [조문 10-11] 一二次 尋常滑便者(일이차 심상활변자)는 병이 있는데 병세가 더하지 않는 대변(病勢不加之大便(병세불가지대변))입니다. (p.111)<br/>② X, [조문 10-11] 병이 풀리려는 대변은 大便滑 一二次 快滑泄 廣多而止者(대변활 일이차 쾌활설 광다이지자)입니다. (p.111)<br/>③ X, [조문 10-11] 1~2번 시원하게 변을 보는 것은 병이 풀리려는 대변(病快解之大便(병쾌해지대변))입니다. (p.111)<br/>④ X, [조문 10-11] 一晝夜間 三四五次 小小滑利者(일주야간 삼사오차 소소활리자)는 장차 대변이 막힐 징조(將澁之候(장삽지후))입니다. (p.111)<br/>⑤ O, [조문 10-11] 頭燥尾滑 體大而疏通者 平時無病者之大便也(두조미활 체대이소통자 평시무병자지대변야) (p.111)</p></div>
 </div></div></div>
 </div></section>
 <section class="section-block" id="sec-s2">
@@ -2855,7 +2595,7 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 <div class="table-wrap" style="margin-top:6px;"><table class="tbl tbl-flat"><thead><tr><th style="width:30%;">구분 · 항목</th><th style="width:70%;">핵심 내용 · 감별 · 처치</th></tr></thead><tbody>
 <tr><td><strong>부종(浮腫) ★11-7</strong></td><td>초발 <span class="rx-pill">목통대안탕(木通大安湯)</span> 또는 <span class="rx-pill">♥ 형방지황탕 가 목통</span> → 해후 <span class="red">100일 내 형방지황탕 가 목통(2~3돈) 매일 1~2첩 + ♥ 인기소식(忍飢小食) + ♥ 소변청(적삽 대외)</span>.</td></tr>
 <tr><td><strong>고창 vs 장결 ★11-8</strong></td><td>소음인 장결(표양온기 기절이나 <span class="red">리음온기 완장</span>) vs 소양인 고창(리양청기 기절이나 <span class="red">♥ 표음청기 완장</span>) → 수개월~1년 버티다 사망.</td></tr>
-<tr><td><strong>상한천촉</strong></td><td>선 영사(靈砂) → 후 형방도적산(과루·형방). <strong>이질</strong>: <span class="rx-pill">황련청장탕(黃連淸腸湯)</span>.</td></tr>
+<tr><td><strong>상한천촉</strong></td><td>선 <span class="red">♥</span><span class="red">♥</span>영사(靈砂) → 후 형방도적산(과루·형방). <strong>이질</strong>: <span class="rx-pill">황련청장탕(黃連淸腸湯)</span>.</td></tr>
 <tr class="grp"><td colspan="2"><strong>노학(勞瘧, 이틀 간격 발작)</strong></td></tr>
 <tr><td colspan="2"><span class="red">♥ 불발일 독활지황탕(40첩)</span></td></tr>
 <tr><td colspan="2"><span class="red">♥ 발일 오한 전 형방패독산(20첩)</span> <em>(창(瘡) 유무 기준 아님!)</em>.</td></tr>
@@ -2865,64 +2605,7 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 </div>
 </div>
 </div>
-<div class="card chapter-quiz-card" data-exam="true" id="subquiz-s2-beomron"><div class="card-header"><span>📝 기출 실전 문제 · 2-1. 소양인 범론 (4문항)</span><div class="tag-group"><span class="tag tag-exam">3-2 기말 기출 · 즉시 채점</span></div></div><div class="card-body"><div class="quiz-card" data-answer="2" data-max="1" data-qid="exam_31" data-type="mcq" id="quiz-exam_31">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">19학번 3-2 중간 15번</span>
-<span class="quiz-type-badge">객관식</span>
-<span class="quiz-status-pill" id="status-exam_31">미채점</span>
-</div>
-<a class="exam-q-jump" href="#s2-beomron">2-1. 소양인 범론 ↗</a>
-</div>
-<div class="quiz-stem">少陽人 泛論에서 같은 등속이 아닌 것은?</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_31" type="button">① 복수</button><button class="quiz-opt" data-idx="1" data-qid="exam_31" type="button">② 토혈</button><button class="quiz-opt" data-idx="2" data-qid="exam_31" type="button">③ 천촉</button><button class="quiz-opt" data-idx="3" data-qid="exam_31" type="button">④ 중풍</button><button class="quiz-opt" data-idx="4" data-qid="exam_31" type="button">⑤ 구토</button></div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-grade-one" data-qid="exam_31" type="button">✅ 채점하기</button>
-<button class="quiz-btn btn-exp-one" data-qid="exam_31" type="button">📖 정답·해설</button>
-<button class="quiz-btn btn-reset-one" data-qid="exam_31" type="button">↺ 다시 풀기</button>
-</div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_31" style="display:none;">
-<p><strong>정답: ③ (또는 ①·③ — 시험지 오기 참고)</strong> <span style="opacity:0.8;font-size:0.88em;">(10주차 전반 (소양인 범론))</span></p><p><strong>해설</strong>:<br/>• 소양인 범론(조문 11-1)에서 <strong>裏病(리병)의 같은 등속</strong> 5가지는 <strong>中風(중풍)·吐血(토혈)·嘔吐(구토)·腹痛(복통)·食滯痞滿(식체비만)</strong>이고, <strong>表病(표병)의 같은 등속</strong> 5가지는 <strong>浮腫(부종)(복수)·喘促(천촉)·結胸(결흉)·痢疾(이질)·寒熱往來胸脇滿(한열왕래흉협만)</strong>이다.<br/>• ② 吐血(토혈), ④ 中風(중풍), ⑤ 嘔吐(구토)는 리병이며, <strong>③ 喘促(천촉)</strong>과 <strong>① 복수(浮腫(부종))</strong>는 표병에 속한다(원문 상 ① '복통'이 '복수'로 오기되었을 가능성이 있으며, 단일 정답 문항이라면 표병인 ③ 천촉/① 복수가 리병과 다른 등속임).</p>
-</div>
-</div><div class="quiz-card" data-answer="0" data-max="1" data-qid="exam_32" data-type="mcq" id="quiz-exam_32">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">19학번 3-2 중간 17번</span>
-<span class="quiz-type-badge">객관식</span>
-<span class="quiz-status-pill" id="status-exam_32">미채점</span>
-</div>
-<a class="exam-q-jump" href="#s2-beomron">2-1. 소양인 범론 ↗</a>
-</div>
-<div class="quiz-stem">소양인 범론 부종으로 알맞은 설명을 고르시오.</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_32" type="button">① 치법은 형방지황탕 가 목통을 쓴다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_32" type="button">② 섭생 병이 처음 풀리고 많이 먹어야 나음.</button><button class="quiz-opt" data-idx="2" data-qid="exam_32" type="button">③ 소변이 붉으면 부종이 나으려는 것이고, 소변이 맑으면 부종이 맺히려는 것이다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_32" type="button">④ 구토는 나쁜 증인데 부종에 가까워서 그렇다.</button><button class="quiz-opt" data-idx="4" data-qid="exam_32" type="button">⑤ 고창은 리음은 완장한데 표양이 떨어져서 그렇다.</button></div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-grade-one" data-qid="exam_32" type="button">✅ 채점하기</button>
-<button class="quiz-btn btn-exp-one" data-qid="exam_32" type="button">📖 정답·해설</button>
-<button class="quiz-btn btn-reset-one" data-qid="exam_32" type="button">↺ 다시 풀기</button>
-</div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_32" style="display:none;">
-<p><strong>정답: ①</strong> <span style="opacity:0.8;font-size:0.88em;">(10주차 전반 (소양인 범론))</span></p><p><strong>해설</strong>:<br/>• 조문 11-7(少陽人(소양인) 浮腫(부종)): 초발에 木通大安湯(목통대안탕) 또는 <strong>荊防地黃湯(형방지황탕) 加(가) 木通(목통)</strong>을 쓰며, 부종이 풀린 후에도 100일 내 매일 1~2첩 복용한다.<br/>• 오답 정리: ② <strong>忍飢小食(인기소식)</strong>(배고픔을 참고 적게 먹음)해야 한다. ③ 소변이 <strong>맑으면(淸(청))</strong> 나으려는 것이고, <strong>붉고 껄끄러우면(赤澁(적삽))</strong> 크게 두려워할 징후다. ④ 부종에 가까워 중증인 것은 <strong>痢疾(이질)</strong>이다. ⑤ 鼓脹(고창)은 <strong>裏陽淸氣(리양청기)</strong>가 끊어지려 하나 <strong>表陰淸氣(표음청기)</strong>가 완장하여 수개월~1년 버티다 사망하는 것이다.</p>
-</div>
-</div><div class="quiz-card" data-answer="2" data-max="1" data-qid="exam_33" data-type="mcq" id="quiz-exam_33">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">19학번 3-2 중간 19번</span>
-<span class="quiz-type-badge">객관식</span>
-<span class="quiz-status-pill" id="status-exam_33">미채점</span>
-</div>
-<a class="exam-q-jump" href="#s2-beomron">2-1. 소양인 범론 ↗</a>
-</div>
-<div class="quiz-stem">少陽人 泛論의 병증에 대한 설명으로 옳은 것을 모두 고르시오.</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_33" type="button">① 吐血에는 七味猪苓湯을 쓴다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_33" type="button">② 가래와 침에 피가 미세하게 나오면 嘔吐다.</button><button class="quiz-opt" data-idx="2" data-qid="exam_33" type="button">③ 中風과 吐血에는 調理와 滋養이 위주고 복약은 그 다음이다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_33" type="button">④ 吐血에 調養을 1년 하면 완전히 나아서 재발해도 100일이면 다시 완전히 낫는다.</button><button class="quiz-opt" data-idx="4" data-qid="exam_33" type="button">⑤ 中風은 반신을 움직일 수 없거나 한쪽 팔을 쓸 수 없는 것으로 현대에도 치법이 없는 불치병이다.</button></div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-grade-one" data-qid="exam_33" type="button">✅ 채점하기</button>
-<button class="quiz-btn btn-exp-one" data-qid="exam_33" type="button">📖 정답·해설</button>
-<button class="quiz-btn btn-reset-one" data-qid="exam_33" type="button">↺ 다시 풀기</button>
-</div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_33" style="display:none;">
-<p><strong>정답: ③</strong> <span style="opacity:0.8;font-size:0.88em;">(10주차 전반 (소양인 범론))</span></p><p><strong>해설</strong>:<br/>• <strong>③ 옳음</strong>: 소양인 범론(11-1~3)에서 <strong>中風(중풍)</strong>과 <strong>吐血(토혈)</strong>은 <strong>調養爲主(조양위주) 服藥次之(복약차지)</strong>(조리와 자양이 위주이고 복약은 그 다음)이며, 嘔吐(구토)·腹痛(복통)·食滯痞滿(식체비만)은 복약과 조양을 병행한다.<br/>• 오답 정리: ① 토혈에는 <strong>十二味地黃湯(십이미지황탕)</strong>을 쓴다. ② 가래와 침에 피가 미세하게 나오는 것은 <strong>吐血(토혈)의 전조</strong>이다(구토의 전조는 입안에 찬 침이 고여 치밀어 오름). ⑤ 獨活地黃湯(독활지황탕) 등의 치법이 있다.</p>
-</div>
-</div><div class="quiz-card" data-answer="3" data-max="1" data-qid="exam_34" data-type="mcq" id="quiz-exam_34">
+<div class="card chapter-quiz-card" data-exam="true" id="subquiz-s2-beomron"><div class="card-header"><span>📝 기출 실전 문제 · 2-1. 소양인 범론 (1문항)</span><div class="tag-group"><span class="tag tag-exam">3-2 기말 기출 · 즉시 채점</span></div></div><div class="card-body"><div class="quiz-card" data-answer="3" data-max="1" data-qid="exam_34" data-type="mcq" id="quiz-exam_34">
 <div class="quiz-head">
 <div class="quiz-badges">
 <span class="exam-q-badge">19학번 3-2 기말 18번</span>
@@ -2938,14 +2621,12 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 <button class="quiz-btn btn-exp-one" data-qid="exam_34" type="button">📖 정답·해설</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_34" type="button">↺ 다시 풀기</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_34" style="display:none;">
-<p><strong>정답: ④</strong> <span style="opacity:0.8;font-size:0.88em;">(10주차 전반 (소양인 범론))</span></p><p><strong>해설</strong>:<br/>• <strong>④ 옳음</strong>: 소양인 부종(조문 11-7)이 처음 풀렸을 때 100일 내 荊防地黃湯(형방지황탕) 가 木通(목통)을 복용하며 <strong>忍飢小食(인기소식)</strong>(배고픔을 참고 적게 먹음)해야 한다.<br/>• 오답 정리: ① 토혈·복통은 리병, 이질은 표병 등속이다. ② 형방지황탕 혈증 가감은 玄蔘(현삼)·<strong>牧丹皮(목단피)</strong>이다(복령은 원방 약재). ③ 傷寒喘促(상한천촉)에 靈砂(영사)를 쓰나 '1달간 코에 연기' 표현은 오류. ⑤ 중풍·토혈은 조양 위주, 복약이 다음이다.</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_34" style="display:none;"><p><strong>정답: ④</strong> <span style="opacity:0.8;font-size:0.88em;">(사상의학 19학번 3-2 기말 기출해설)</span></p><p><strong>해설</strong>:<br/>① X, [조문 11-1] 토혈, 복통은 리병 / 이질은 표병입니다. (p.137)<br/>② X, 혈증에는 玄參(현삼), 牧丹皮(목단피)를 가감 (p.154)<br/>③ X, [조문 11-9] 靈砂(영사) 1푼을 따뜻한 물에 타서 먹습니다. (p.144)<br/>④ O, [조문 11-7] 浮腫 初解 飮食 尤宜忍飢而 小食(부종 초해 음식 우의인기이 소식) (p.142)<br/>⑤ X, [조문 11-5] 中風 吐血 調養爲主 服藥次之(중풍 토혈 조양위주 복약차지) : 조양이 위주이고 약을 복용하는 것은 그 다음입니다. (p.140)</p></div>
 </div></div></div>
 <div class="card" id="s2-shinjung17">
 <div class="card-header">
 <span>🌿 2-2. 소양인 신정 17방(新定 十七方) 처방 구성 · 가감 · 수치 금기</span>
-<div class="tag-group"><span class="tag tag-rx">형방지황탕 ★★★★★</span><span class="tag tag-exam">처방 구성/적응증</span></div>
+<div class="tag-group"><span class="tag tag-rx"><span class="red">♥♥</span>형방지황탕 ★★★★★</span><span class="tag tag-exam">처방 구성/적응증</span></div>
 </div>
 <div class="card-body">
 <div class="table-wrap" style="margin-top:6px;"><table class="tbl">
@@ -2955,98 +2636,21 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 <tbody>
 <tr><td><strong>1. 형방패독산(荊防敗毒散)</strong></td><td>강활·독활·시호·전호·형개·방풍·적복령·생지황·지골피·차전자 각 1전</td><td><strong>두통·한열왕래</strong> (소양상풍병, 삼신산불사약). 심한 감기엔 1.5배+현삼(현삼패독산).</td></tr>
 <tr><td><strong>2. 형방도적산(荊防導赤散)</strong></td><td>생지황 3, <strong>♥ 목통(木通) 2</strong>, 현삼·과루인 1.5, 전호·강활·독활·형개·방풍 1</td><td><strong>두통·흉격번열</strong> (결흉 다용). <em>+복령·택사 = 도적강기탕</em>.</td></tr>
-<tr><td><strong>3. 형방사백산(荊防瀉白散)</strong></td><td>생지황 3, 복령·택사 2, 지모·석고·강활·독활·형개·방풍 1 <em>(♥ 목통(木通) 없음!)</em></td><td><strong>두통·방광경조(膀胱煢躁)</strong>(자리 못 지키고 조급·열형 설사), 흉격열 대변 1주야 이내 통.</td></tr>
+<tr><td><strong>3. <span class="red">♥♥</span><span class="red">♥♥</span>형방사백산(荊防瀉白散)</strong></td><td>생지황 3, 복령·택사 2, 지모·석고·강활·독활·형개·방풍 1 <em>(♥ 목통(木通) 없음!)</em></td><td><strong>두통·방광경조(膀胱煢躁)</strong>(자리 못 지키고 조급·열형 설사), 흉격열 대변 1주야 이내 통.</td></tr>
 <tr><td><strong>4. 저령차전자탕(豬苓車前子湯)</strong></td><td>택사·복령 2, 저령·차전자 1.5, 지모·석고·강활·독활·형개·방풍 1</td><td><strong>두통·열설사</strong> (이뇨·청열 겸비, 망음병 신열두통설사).</td></tr>
 <tr><td><strong>5. 활석고삼탕(滑石苦蔘湯)</strong></td><td>택사·복령·활석·고삼 2, 천황련·황백·강활·독활·형개·방풍 1</td><td><strong>복통</strong>(신한복통설사 급성기, 대장 습열 제거).</td></tr>
-<tr><td><span class="red">6. 형방지황탕(荊防地黃湯) ★</span></td><td><strong>숙지황·산수유·복령·택사 각 2, 차전자·강활·독활·형개·방풍 각 1</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">허약자 두복통·비만·설사(신한복통망음 다용).</td></tr><tr><td class="sub-v"><strong>가감</strong>: 해수(+전호)</td></tr><tr><td class="sub-v">혈증(+♥ 현삼·목단피)</td></tr><tr><td class="sub-v">편두통(+황련·우방자)</td></tr><tr><td class="sub-v">식체비만(+♥ 목단피) <em>→ ♥ 혈증·식체비만 공통 가감약재 = 목단피(牧丹皮)</em></td></tr><tr><td class="sub-v">유화(+석고)</td></tr><tr><td class="sub-v">두통번열·혈증에 생지황+석고 시 <strong>거 산수유</strong>!</td></tr></tbody></table></td></tr>
+<tr><td><span class="red">6. <span class="red">♥♥</span>형방지황탕(荊防地黃湯) ★</span></td><td><strong>숙지황·산수유·복령·택사 각 2, 차전자·강활·독활·형개·방풍 각 1</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">허약자 두복통·비만·설사(신한복통망음 다용).</td></tr><tr><td class="sub-v"><strong>가감</strong>: 해수(+전호)</td></tr><tr><td class="sub-v">혈증(+♥ 현삼·목단피)</td></tr><tr><td class="sub-v">편두통(+황련·우방자)</td></tr><tr><td class="sub-v">식체비만(+♥ 목단피) <em>→ ♥ 혈증·식체비만 공통 가감약재 = 목단피(牧丹皮)</em></td></tr><tr><td class="sub-v">유화(+석고)</td></tr><tr><td class="sub-v">두통번열·혈증에 생지황+석고 시 <strong>거 산수유</strong>!</td></tr></tbody></table></td></tr>
 <tr><td><strong>7. 독활지황탕(獨活地黃湯)</strong></td><td>숙지황 4, 산수유 2, 복령·택사 1.5, 목단피·독활·방풍 1</td><td><strong>식체비만 · 음허오열 · 중풍·구토</strong>(음고갈 자음).</td></tr>
 <tr><td><strong>8. 십이미지황탕(十二味地黃湯)</strong></td><td>숙지황 4, 산수유 2, 백복령·택사 1.5, 목단피·지골피·현삼·구기자·복분자·차전자·형개·방풍 1</td><td><strong>음허화동(출혈·토혈) · 음허오열 · 비뇨기 화동</strong>.</td></tr>
-<tr><td><strong>9. 지황백호탕 / 10. 양독백호탕</strong></td><td>석고 5전~1냥, 생지황 4, 지모 2, 방풍·독활 1 <em>(양독: -독활 +형개·우방자)</em></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">지황백호탕(♥ 리열 성약·변비 1~2일↑·열성 아토피)</td></tr><tr><td class="sub-v">양독백호탕(♥ 양독발반·변비·가려움증/피부질환).</td></tr></tbody></table></td></tr>
+<tr><td><strong>9. <span class="red">♥</span>지황백호탕 / 10. 양독백호탕</strong></td><td>석고 5전~1냥, 생지황 4, 지모 2, 방풍·독활 1 <em>(양독: -독활 +형개·우방자)</em></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">지황백호탕(♥ 리열 성약·변비 1~2일↑·열성 아토피)</td></tr><tr><td class="sub-v">양독백호탕(♥ 양독발반·변비·가려움증/피부질환).</td></tr></tbody></table></td></tr>
 <tr><td><strong>11. 양격산화탕(凉膈散火湯)</strong></td><td>생지황·인동등·연교 2, 산치자·박하·지모·석고·방풍·형개 1</td><td><strong>상소 · 소아 도한 · 화병/불면 · 전후풍</strong>(국소 울열 해소).</td></tr>
-<tr><td><strong>12. 인동등지골피탕 / 13. 숙지황고삼탕</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">인동등4·산수유2·지골피2+황련·황백 등</td></tr><tr><td class="sub-v">숙지황4·산수유2+지모·황백·고삼</td></tr></tbody></table></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">중소(당뇨·감증)</td></tr><tr><td class="sub-v">하소(탁뇨·하초 습열).</td></tr></tbody></table></td></tr>
+<tr><td><strong>12. 인동등지골피탕 / 13. <span class="red">♥</span>숙지황고삼탕</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">인동등4·산수유2·지골피2+황련·황백 등</td></tr><tr><td class="sub-v">숙지황4·산수유2+지모·황백·고삼</td></tr></tbody></table></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">중소(당뇨·감증)</td></tr><tr><td class="sub-v">하소(탁뇨·하초 습열).</td></tr></tbody></table></td></tr>
 <tr><td><strong>14. 목통대안탕 / 15. 황련청장탕</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">목통·생지황 5, 적복령 2 등</td></tr><tr><td class="sub-v">생지황 4, 목통·복령·택사 2 등</td></tr></tbody></table></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">소양인 부종(초발)</td></tr><tr><td class="sub-v">이질 (목통 빼고 형개 1돈 가하면 림질(淋疾)).</td></tr></tbody></table></td></tr>
 <tr><td><strong>16. 주사익원산 / 17. 감수천일환</strong></td><td>감수(♥ 흉격하수(胸膈下水)) · 경분(♥ 두뇌척화(頭腦滌火)) [독약 1분 초과 금지]</td><td><span class="red">♥ 소양인 약 수치 금기</span>: ♥ 불가 포·자·초·외(不可 炮·炙·炒·煨)!</td></tr>
 </tbody>
 </table></div>
 </div>
 </div>
-<div class="card chapter-quiz-card" data-exam="true" id="subquiz-s2-shinjung17"><div class="card-header"><span>📝 기출 실전 문제 · 2-2. 소양인 신정 17방 (4문항)</span><div class="tag-group"><span class="tag tag-exam">3-2 기말 기출 · 즉시 채점</span></div></div><div class="card-body"><div class="quiz-card" data-answer="4" data-max="1" data-qid="exam_35" data-type="mcq" id="quiz-exam_35">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">19학번 3-2 중간 1번</span>
-<span class="quiz-type-badge">객관식</span>
-<span class="quiz-status-pill" id="status-exam_35">미채점</span>
-</div>
-<a class="exam-q-jump" href="#s2-shinjung17">2-2. 소양인 신정 17방 ↗</a>
-</div>
-<div class="quiz-stem">荊防地黃湯의 가감에서 血證, 食滯痞滿에 모두 加할 수 있는 약재를 모두 고르시오.</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_35" type="button">① 玄蔘</button><button class="quiz-opt" data-idx="1" data-qid="exam_35" type="button">② 石膏</button><button class="quiz-opt" data-idx="2" data-qid="exam_35" type="button">③ 前胡</button><button class="quiz-opt" data-idx="3" data-qid="exam_35" type="button">④ 生地黃</button><button class="quiz-opt" data-idx="4" data-qid="exam_35" type="button">⑤ 牧丹皮</button></div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-grade-one" data-qid="exam_35" type="button">✅ 채점하기</button>
-<button class="quiz-btn btn-exp-one" data-qid="exam_35" type="button">📖 정답·해설</button>
-<button class="quiz-btn btn-reset-one" data-qid="exam_35" type="button">↺ 다시 풀기</button>
-</div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_35" style="display:none;">
-<p><strong>정답: ⑤</strong> <span style="opacity:0.8;font-size:0.88em;">(10주차 전반 (소양인 신정 17방))</span></p><p><strong>해설</strong>:<br/>• 荊防地黃湯(형방지황탕) 구성: 熟地黃(숙지황)·山茱萸(산수유)·茯苓(복령)·澤瀉(택사) 각 2돈, 車前子(차전자)·羌活(강활)·獨活(독활)·荊芥(형개)·防風(방풍) 각 1돈.<br/>• 6대 가감법: 血證(혈증)에는 <strong>玄蔘(현삼)·牧丹皮(목단피)</strong>를 가하고, 食滯痞滿(식체비만)에는 <strong>牧丹皮(목단피)</strong>를 가한다. 따라서 두 병증에 모두 가할 수 있는 약재는 <strong>⑤ 牧丹皮(목단피)</strong>이다.<br/>• 오답 정리: ③ 前胡(전호)는 咳嗽(해수), ② 石膏(석고)는 有火(유화), ④ 生地黃(생지황)+石膏(석고)는 頭痛煩熱(두통번열) 및 血證(혈증) 시 山茱萸(산수유)를 去(거)하고 사용한다.</p>
-</div>
-</div><div class="quiz-card" data-answer="1" data-max="1" data-qid="exam_36" data-type="mcq" id="quiz-exam_36">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">19학번 3-2 중간 5번</span>
-<span class="quiz-type-badge">객관식</span>
-<span class="quiz-status-pill" id="status-exam_36">미채점</span>
-</div>
-<a class="exam-q-jump" href="#s2-shinjung17">2-2. 소양인 신정 17방 ↗</a>
-</div>
-<div class="quiz-stem">少陽人 泛論 및 新定方으로 옳은 것을 모두 고르시오.</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_36" type="button">① 羌活, 獨活은 膀胱眞陰을 大補한다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_36" type="button">② 纏喉風이 처음 가벼울 때는 陽毒白虎湯을 써야 한다.</button><button class="quiz-opt" data-idx="2" data-qid="exam_36" type="button">③ 痢疾과 喘促을 비교했을 때 痢疾이 逆證이고 喘促이 順證이다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_36" type="button">④ 甘遂天一丸에서 두뇌의 화를 끌 때 甘遂를 君藥으로 사용한다.</button><button class="quiz-opt" data-idx="4" data-qid="exam_36" type="button">⑤ 勞瘵에서 瘡이 없으면 荊防敗毒散, 瘡이 있으면 獨活地黃湯을 사용한다.</button></div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-grade-one" data-qid="exam_36" type="button">✅ 채점하기</button>
-<button class="quiz-btn btn-exp-one" data-qid="exam_36" type="button">📖 정답·해설</button>
-<button class="quiz-btn btn-reset-one" data-qid="exam_36" type="button">↺ 다시 풀기</button>
-</div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_36" style="display:none;">
-<p><strong>정답: ②</strong> <span style="opacity:0.8;font-size:0.88em;">(10주차 전반 (소양인 범론·신정 17방))</span></p><p><strong>해설</strong>:<br/>• ② 少陽人(소양인) 纏喉風(전후풍)·脣瘇(순종) 초기 경증에는 涼膈散火湯(양격산화탕)이나 <strong>陽毒白虎湯(양독백호탕)</strong>을 사용한다.<br/>• 오답 정리: ① 羌活(강활)·獨活(독활)은 표음을 내리는 약재이며, 膀胱眞陰(방광진음)을 대보하는 것은 熟地黃(숙지황)·山茱萸(산수유) 등이다. ③ 표병 경중 순서는 浮腫(부종) &gt; 喘促(천촉) &gt; 結胸(결흉) &gt; 痢疾(이질) &gt; 寒熱往來胸脇滿(한열왕래흉협만)으로, 痢疾(이질)이 喘促(천촉)보다 순증이다. ④ 甘遂天一丸(감수천일환)에서 胸膈下水(흉격하수)는 甘遂(감수), 頭腦滌火(두뇌척화)는 輕粉(경분)이다. ⑤ 勞瘧(노학)은 瘡(창) 유무가 아니라 不發日(불발일) 獨活地黃湯(독활지황탕), 發日(발일) 荊防敗毒散(형방패독산)이다.</p>
-</div>
-</div><div class="quiz-card" data-answer="3" data-max="1" data-qid="exam_37" data-type="mcq" id="quiz-exam_37">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">19학번 3-2 중간 8번</span>
-<span class="quiz-type-badge">객관식</span>
-<span class="quiz-status-pill" id="status-exam_37">미채점</span>
-</div>
-<a class="exam-q-jump" href="#s2-shinjung17">2-2. 소양인 신정 17방 ↗</a>
-</div>
-<div class="quiz-stem">형방사백산의 구성이 아닌 것은?</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_37" type="button">① 지모</button><button class="quiz-opt" data-idx="1" data-qid="exam_37" type="button">② 복령</button><button class="quiz-opt" data-idx="2" data-qid="exam_37" type="button">③ 석고</button><button class="quiz-opt" data-idx="3" data-qid="exam_37" type="button">④ 목통</button><button class="quiz-opt" data-idx="4" data-qid="exam_37" type="button">⑤ 생지황</button></div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-grade-one" data-qid="exam_37" type="button">✅ 채점하기</button>
-<button class="quiz-btn btn-exp-one" data-qid="exam_37" type="button">📖 정답·해설</button>
-<button class="quiz-btn btn-reset-one" data-qid="exam_37" type="button">↺ 다시 풀기</button>
-</div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_37" style="display:none;">
-<p><strong>정답: ④</strong> <span style="opacity:0.8;font-size:0.88em;">(10주차 전반 (소양인 신정 17방))</span></p><p><strong>해설</strong>:<br/>• <strong>荊防瀉白散(형방사백산)</strong> 구성: 生地黃(생지황) 3돈, 茯苓(복령)·澤瀉(택사) 각 2돈, 知母(지모)·石膏(석고)·羌活(강활)·獨活(독활)·荊芥(형개)·防風(방풍) 각 1돈.<br/>• <strong>④ 木通(목통)</strong>은 荊防導赤散(형방도적산)(生地黃(생지황) 3, 木通(목통) 2, 玄蔘(현삼)·瓜蔞仁(과루인) 1.5, 前胡(전호)·羌活(강활)·獨活(독활)·荊芥(형개)·防風(방풍) 1) 및 木通大安湯(목통대안탕)에 들어간다.</p>
-</div>
-</div><div class="quiz-card" data-answer="2" data-max="1" data-qid="exam_38" data-type="mcq" id="quiz-exam_38">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">19학번 3-2 중간 11번</span>
-<span class="quiz-type-badge">객관식</span>
-<span class="quiz-status-pill" id="status-exam_38">미채점</span>
-</div>
-<a class="exam-q-jump" href="#s2-shinjung17">2-2. 소양인 신정 17방 ↗</a>
-</div>
-<div class="quiz-stem">다음 중 少陽人에 대하여 옳은 것을 모두 고르시오.</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_38" type="button">① 表病에 便秘 있으면 表證이다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_38" type="button">② 火熱證에 잘 걸리지만 變化는 느리다.</button><button class="quiz-opt" data-idx="2" data-qid="exam_38" type="button">③ 약재를 만들 때 炒, 炙, 炮, 煨法을 사용 안 하는 것이 좋다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_38" type="button">④ 亡陰證은 正氣가 邪氣에 완전히 밀려 初期에는 輕證이었다가 나중에 重證이 된다.</button><button class="quiz-opt" data-idx="4" data-qid="exam_38" type="button">⑤ 裏熱證에 地黃白虎湯을 먹고 當日에 바로 泄瀉하지 않으면 凶證으로, 즉시 다른 약을 먹어야 한다.</button></div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-grade-one" data-qid="exam_38" type="button">✅ 채점하기</button>
-<button class="quiz-btn btn-exp-one" data-qid="exam_38" type="button">📖 정답·해설</button>
-<button class="quiz-btn btn-reset-one" data-qid="exam_38" type="button">↺ 다시 풀기</button>
-</div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_38" style="display:none;">
-<p><strong>정답: ③</strong> <span style="opacity:0.8;font-size:0.88em;">(9~10주차 (소양인 표리병·신정 17방))</span></p><p><strong>해설</strong>:<br/>• <strong>③ 옳음</strong>: 少陽人(소양인) 약재는 淸熱(청열) 성질을 보존하기 위해 <strong>不可 炮·炙·炒·煨(불가 포·자·초·외)</strong>가 원칙이다.<br/>• 오답 정리: ① 조문상 少陽人(소양인) 표병의 명백지증은 頭痛(두통), 리병의 명백지증은 便秘(변비)이다(임상에서 표병에 변비가 동반될 수는 있으나 선지의 명제는 원문과 다름). ② 화열증에 잘 걸리고 변화가 <strong>빠르다</strong>. ④ 亡陰證(망음증)은 처음부터 중증·험증에 속한다. ⑤ 地黃白虎湯(지황백호탕)을 복용하고 바로 설사하지 않더라도 連日服(연일복) 地黃白虎湯(지황백호탕)한다.</p>
-</div>
-</div></div></div>
 </div></section>
 <section class="section-block" id="sec-s3">
 <div class="section-header" onclick="toggleSection(this)"><span class="sec-num">03</span><h2>10주차 후반 · 제12장 — 태음인(太陰人) 위완수한표한병론(胃脘受寒表寒病論)</h2></div>
@@ -3098,7 +2702,7 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 <tr><td><strong>배추표병경증(背顀表病輕證)</strong></td><td>두통·발열·<strong>신동요통 골절개통(身疼腰痛 骨節皆痛)·오한무한(惡寒無汗)</strong>·천</td><td>혈분·표부 기액정체 (영혈불리). 한출로 해소 필요.</td><td><span class="rx-pill">마황발표탕(麻黃發表湯)</span><br/><em>길경 3돈(약성 약·다량)+마황 1.5돈(군약)</em></td></tr>
 <tr><td><strong>한궐증(寒厥證 = 장감병·사십일통·무한건병) ★</strong></td><td><strong>♥ 궐=단지 악한 부발열(수족궐역 ✕!)</strong>. 오한(무한)↔발열(유한) 6~7차 교대(약 20일). <span class="red">4일 무한=중증, 5일 무한=험증</span>, 6~7일 불발열 불한출=사(死).</td><td><span class="red">♥ 노심초사(勞心焦思)</span> 지여 → <span class="red">♥ 위완(胃脘) 쇠약·표국허박·외피 한사(寒邪) 소위·객승주약(客勝主弱)</span></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v" colspan="2"><span class="rx-pill">웅담산</span></td></tr><tr><td class="sub-v" colspan="2"><span class="rx-pill">♥ 한다열소탕(가 제조 5·7·9개)</span> <em>(열다한소탕 오답!)</em></td></tr><tr><th class="sub-k">대변활</th><td class="sub-v"><span class="red">+♥ 건율·의이인</span></td></tr><tr><th class="sub-k">대변조</th><td class="sub-v"><span class="red">+♥ 갈근·대황</span></td></tr></tbody></table></td></tr>
 <tr><td><strong>위완한증 온병 치험례 ★12-10</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">소증</th><td class="sub-v"><span class="red">♥ 정충·무한·기단·결해</span>(표병 중증) + 갑작스런 설사(♥ 표한 설사·식후비만·허로 피로감 포함)</td></tr><tr><td class="sub-v" colspan="2">이어 온병(전염)·2일 변비</td></tr></tbody></table></td><td>표부 기액정체가 위완까지 미쳐 설사 유발 + 외감 온역 겹침.</td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">설사·표한 비만·피로</th><td class="sub-v"><span class="rx-pill">♥ 태음조위탕(太陰調胃湯) 가 저근백피</span> <em>(과민성 장염·안신 가미 시 <span class="rx-pill">♥ 조위승청탕(調胃升淸湯)</span>)</em></td></tr><tr><th class="sub-k">온병 &amp; 조리</th><td class="sub-v"><span class="rx-pill">♥ 태음조위탕 가 승마·황금</span>(승금조위탕)</td></tr><tr><th class="sub-k">변비 2일</th><td class="sub-v"><span class="rx-pill">갈근승기탕</span></td></tr></tbody></table></td></tr>
-<tr><td><strong>표리구병 온역 치험례 ★12-13</strong></td><td>소증: <strong>인익건조(咽嗌乾燥=간열)</strong> + <strong>면색청백 표한혹설(胃脘寒)</strong> + 온병(어눌·이롱·호흡단천·손가락 가래 제거·죽 2사발 <em>음식기거여상</em>)</td><td>간열(리)과 위완한(표)이 모두 병든 중증(소병태중). 호산지기 발현(구토·발한)으로 회복!</td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">초용</th><td class="sub-v"><span class="rx-pill">한다열소탕(寒多熱少湯)</span></td></tr><tr><th class="sub-k">병해 후 조리</th><td class="sub-v"><span class="rx-pill">조리폐원탕(調理肺元湯)</span> (40일)</td></tr></tbody></table></td></tr>
+<tr><td><strong>표리구병 온역 치험례 ★12-13</strong></td><td>소증: <strong>인익건조(咽嗌乾燥=간열)</strong> + <strong>면색청백 표한혹설(胃脘寒)</strong> + 온병(어눌·이롱·호흡단천·손가락 가래 제거·죽 2사발 <em>음식기거여상</em>)</td><td>간열(리)과 위완한(표)이 모두 병든 중증(소병태중). 호산지기 발현(구토·발한)으로 회복!</td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">초용</th><td class="sub-v"><span class="rx-pill"><span class="red">♥♥</span>한다열소탕(寒多熱少湯)</span></td></tr><tr><th class="sub-k">병해 후 조리</th><td class="sub-v"><span class="rx-pill">조리폐원탕(調理肺元湯)</span> (40일)</td></tr></tbody></table></td></tr>
 </tbody>
 </table></div>
 <div style="margin-top:10px;">
@@ -3136,7 +2740,7 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 </div>
 </div>
 </div>
-<div class="card chapter-quiz-card" data-exam="true" id="subquiz-s3-pyobyeong"><div class="card-header"><span>📝 기출 실전 문제 · 3-2. 제12장 태음인 위완수한표한병론 (6문항)</span><div class="tag-group"><span class="tag tag-exam">3-2 기말 기출 · 즉시 채점</span></div></div><div class="card-body"><div class="quiz-card" data-answer="3" data-max="1" data-qid="exam_42" data-type="mcq" id="quiz-exam_42">
+<div class="card chapter-quiz-card" data-exam="true" id="subquiz-s3-pyobyeong"><div class="card-header"><span>📝 기출 실전 문제 · 3-2. 제12장 태음인 위완수한표한병론 (5문항)</span><div class="tag-group"><span class="tag tag-exam">3-2 기말 기출 · 즉시 채점</span></div></div><div class="card-body"><div class="quiz-card" data-answer="3" data-max="1" data-qid="exam_42" data-type="mcq" id="quiz-exam_42">
 <div class="quiz-head">
 <div class="quiz-badges">
 <span class="exam-q-badge">19학번 3-2 기말 6번</span>
@@ -3152,9 +2756,7 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 <button class="quiz-btn btn-exp-one" data-qid="exam_42" type="button">📖 정답·해설</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_42" type="button">↺ 다시 풀기</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_42" style="display:none;">
-<p><strong>정답: ④</strong> <span style="opacity:0.8;font-size:0.88em;">(10주차 후반 (태음인 표한병))</span></p><p><strong>해설</strong>:<br/>• 內守(내수)하나 外勝(외승)하지 않는 체질은 <strong>太陰人(태음인)</strong>이다. 평소 정충·기단·무한의 소증이 있는 위완한증 환자가 설사를 하여 (A) <strong>太陰調胃湯(태음조위탕)</strong>을 복용하고, 이후 온병(독감)이 나은 뒤 조리할 때 (B) <strong>升麻(승마)·黃芩(황금)</strong>을 가한 <strong>升芩調胃湯(승금조위탕)</strong>(조문 12-10 위완한증 온병 치험례)을 복용한다.</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_42" style="display:none;"><p><strong>정답: ④</strong> <span style="opacity:0.8;font-size:0.88em;">(사상의학 19학번 3-2 기말 기출해설)</span></p><p><strong>해설</strong>:<br/>안에서는 지키고자 하나 바깥에서는 지키고자 하지 않는다 ⇒ 태음인<br/>[조문 12-10] 怔忡 無汗 氣短 結咳(정충 무한 기단 결해)를 가진 여성이 설사를 하므로 위완한증으로 볼 수 있습니다. 기본 처방은 (A)太陰調胃湯(+樗根皮(저근피))이고, 이후 독감이 나으면 조리 단계에서 太陰調胃湯(태음조위탕)에 (B)升麻(승마), 黃芩(황금)을 더하여 지속적으로 복용합니다. (p.172)<br/>① X, 蠐螬(제조)는 복창부종 표한병의 乾栗蠐螬湯(건율제조탕)에 쓰입니다. (p.197)<br/>② X, 설사에는 太陰調胃湯 加 樗根皮(태음조위탕 가 저근피) (p.172)<br/>③ X, 寒多熱少湯(한다열소탕)에는 蠐螬(제조)를 가합니다. (p.171)<br/>④ O, 仍以太陰調胃湯 加升麻 黃芩(잉이태음조위탕 가승마 황금) (p.172)<br/>⑤ X, [조문 12-9] 乾栗(건율), 薏苡仁(의이인)은 한궐증에서 대변이 무를 때(大便滑者(대변활자)) 쓰는 약재입니다. (p.171)</p></div>
 </div><div class="quiz-card" data-answer="2" data-max="1" data-qid="exam_43" data-type="mcq" id="quiz-exam_43">
 <div class="quiz-head">
 <div class="quiz-badges">
@@ -3171,10 +2773,8 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 <button class="quiz-btn btn-exp-one" data-qid="exam_43" type="button">📖 정답·해설</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_43" type="button">↺ 다시 풀기</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_43" style="display:none;">
-<p><strong>정답: ③</strong> <span style="opacity:0.8;font-size:0.88em;">(10주차 후반 (태음인 표한병))</span></p><p><strong>해설</strong>:<br/>• 太陰人(태음인) 汗出(한출) 6단계 및 長感病(장감병) 예후(조문 12-6, 12-7):<br/>• <strong>③ 옳음</strong>: 장감병(한궐증)은 오한의 세기(寒之寬猛(한지관맹))가 아니라 <strong>땀의 진퇴(汗之進退(한지진퇴))</strong>로 경중을 판단한다.<br/>• 오답 정리: ① 脣頤(순이, 입술과 턱)는 <strong>病已解(병이해)</strong>(살길 활짝=顴上(권상, 광대뼈) 生路寬闊(생로관활)). ② 胸臆(흉억, 가슴)은 <strong>病大解(병대해)</strong>. ④ 額上(액상, 이마)은 <strong>僅免危(근면위)</strong>(죽음 면하기 시작=髮際(발제) 始免死(시면사)). ⑤ 手足掌心汗(수족장심한)은 少陽人(소양인)의 지표이다.</p>
-</div>
-</div><div class="quiz-card" data-answer="3" data-max="1" data-qid="exam_44" data-type="mcq" id="quiz-exam_44">
+<div class="quiz-feedback" data-exp="1" id="fb-exam_43" style="display:none;"><p><strong>정답: ③</strong> <span style="opacity:0.8;font-size:0.88em;">(사상의학 19학번 3-2 기말 기출해설)</span></p><p><strong>해설</strong>:<br/>① X, [조문 12-7] 입술과 턱에서 땀(脣頤之汗(순이지한)) ⇒ 병이 이미 풀린 것(病已解(병이해)) (p.168)<br/>② X, [조문 12-7] 가슴에서 땀(胸臆之汗(흉억지한)) ⇒ 병이 완전히 풀린 것(病大解(병대해))입니다. (p.168)<br/>③ O, [조문 12-8] 땀의 진퇴로 병의 경중을 파악합니다(當以汗之進退 占病之輕重(당이한지진퇴 점병지경중)). (p.170)<br/>④ X, [조문 12-7] 이마에서 땀(額上之汗(액상지한)) ⇒ 겨우 위험을 면한 것(僅免危(근면위))입니다. (p.168)<br/>⑤ X, [조문 12-6] 태음인의 땀은 굵고 오래 나는 게 좋지만(汗出如黍粒(한출여서립)), 수족장심의 땀은 소양인의 땀과 관련있습니다. (p.167)</p></div>
+</div><div class="quiz-card" data-answer="0" data-max="1" data-qid="exam_44" data-type="mcq" id="quiz-exam_44">
 <div class="quiz-head">
 <div class="quiz-badges">
 <span class="exam-q-badge">19학번 3-2 기말 19번</span>
@@ -3190,10 +2790,8 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 <button class="quiz-btn btn-exp-one" data-qid="exam_44" type="button">📖 정답·해설</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_44" type="button">↺ 다시 풀기</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_44" style="display:none;">
-<p><strong>정답: ④</strong> <span style="opacity:0.8;font-size:0.88em;">(10주차 후반 (태음인 표한병))</span></p><p><strong>해설</strong>:<br/>• 어깨에 侈心(치심)이 없으면 대인의 위의가 있는 체질은 <strong>太陰人(태음인)</strong>이며, 추위(무한)와 발열(유한)이 교대하는 것은 <strong>寒厥證(한궐증)(長感病(장감병))</strong>이다.<br/>• <strong>④ 옳음</strong>: 병리는 勞心焦思(노심초사)로 胃脘(위완)이 쇠약해지고 表局(표국)·裏局(리국)이 허박해져 寒邪(한사)에 에워싸인 것이다.<br/>• 오답 정리: ① 眉稜(미릉)에 땀은 <strong>快免危(쾌면위)</strong>(쾌히 위기를 면함)이나 이후 다시 무한·오한이 반복 중이므로 완전히 면한 것이 아니다(4~5일 무한이면 중험증). ② 寒之寬猛(한지관맹)이 아니라 <strong>汗之進退(한지진퇴)</strong>(무한 일수)로 경중을 판단한다. ③ 치방은 <strong>寒多熱少湯(한다열소탕)</strong>이다(열다한소탕 X). ⑤ 교대 경과(6~7차 교대)이지 전변이 아니다.</p>
-</div>
-</div><div class="quiz-card" data-answer="0" data-max="1" data-qid="exam_45" data-type="mcq" id="quiz-exam_45">
+<div class="quiz-feedback" data-exp="1" id="fb-exam_44" style="display:none;"><p><strong>정답: ①</strong> <span style="opacity:0.8;font-size:0.88em;">(사상의학 19학번 3-2 기말 기출해설)</span></p><p><strong>해설</strong>:<br/>어깨에 치심이 없으면 대인의 위의가 있게 되는 체질 ⇒ 태음인<br/>오한 발열 교대, 미릉(눈썹)까지 땀이 남 ⇒ 태음인 한궐증<br/>① O, [조문 12-7] 미릉(눈썹)에 땀이 나면 위험을 완전히 면한 것(眉稜之汗 快免危也(미릉지한 쾌면위야))입니다. (p.168)<br/>② X, [조문 12-8] 땀의 유무로 경중을 판단하며, 한증의 세기(맹렬함과 미약함)로 판단하지 않습니다(不可以寒之寬猛 占病之輕重(불가이한지관맹 점병지경중)). (p.170)<br/>③ X, [조문 12-9] 한궐증에는 寒多熱少湯(한다열소탕)을 쓰며, 변비가 있으면 葛根(갈근), 大黃(대황) 등을 가합니다. (p.171)<br/>④ X, [조문 12-5] 胃脘(위완)이 쇠약하고 '表局(표국)'이 허박해지는 것입니다. (p.165)<br/>⑤ X, 땀이 난 뒤 통증이 있는 것은 병이 전변된 것이 아니라 하나의 병에서 병정이 길어진 것입니다. 조문에서는 정확한 근거를 찾을 수 없지만, 교수님께서 9주차 TBL 퀴즈풀이 때 위와 같이 설명하셨습니다. (p.181)</p></div>
+</div><div class="quiz-card" data-answer="3" data-max="1" data-qid="exam_45" data-type="mcq" id="quiz-exam_45">
 <div class="quiz-head">
 <div class="quiz-badges">
 <span class="exam-q-badge">20학번 3-2 기말 7번 · 경계</span>
@@ -3209,9 +2807,7 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 <button class="quiz-btn btn-exp-one" data-qid="exam_45" type="button">📖 정답·해설</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_45" type="button">↺ 다시 풀기</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_45" style="display:none;">
-<p><strong>정답: ① (및 ⑤ 참고)</strong> <span style="opacity:0.8;font-size:0.88em;">(10주차 후반·13주차 (태음인 표한·암 피로감))</span></p><p><strong>해설</strong>:<br/>• 피부가 희고 추위를 타며 무른 변을 보는 <strong>太陰人(태음인)</strong> 표한증/허로 피로 환자로, <strong>① 太陰調胃湯(태음조위탕)</strong>이 적합하다.<br/>• 오답 정리: ② 燥熱(조열)이 아니라 표한증이다. ③ 암 환자도 한약 병행 치료가 가능하다. ④ 태음인은 땀을 내는 운동이 좋다(단, 질환 가이드라인 우선).<br/>• ※ <strong>경계 사유</strong>: 태음인 표한 변증·치방은 범위 내이나 암 피로감 평가척도(ESAS 등)는 양방 각론이다.</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_45" style="display:none;"><p><strong>정답: ④</strong> <span style="opacity:0.8;font-size:0.88em;">(사상의학 20학번 3-2 기말 기출해설)</span></p><p><strong>해설</strong>:<br/>피부는 희고, 추위를 많이 탄다 ⇒ 소음인<br/>① X, 太陰調胃湯(태음조위탕)은 태음인 처방입니다. (p.51)<br/>② X, [조문 13-23] 조열은 태음인 병증입니다(卽太陰人燥熱也(즉태음인조열야)). (p.192)<br/>③ X, 해당 환자는 '암성 피로'를 호소하였고, 이때 한약을 사용할 수 있습니다. (p.39)<br/>④ O, 소음인은 땀을 많이 흘리지 않아야 하며, 운동은 40% 정도만 해야 합니다. (p.226)<br/>⑤ X, 암성 피로는 FSS를 척도로 측정합니다. 암성 식욕부진 평가에 ESAS를 사용할 수 있습니다. (p.38)</p></div>
 </div><div class="quiz-card" data-answer="0" data-max="1" data-qid="exam_46" data-type="mcq" id="quiz-exam_46">
 <div class="quiz-head">
 <div class="quiz-badges">
@@ -3228,28 +2824,7 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 <button class="quiz-btn btn-exp-one" data-qid="exam_46" type="button">📖 정답·해설</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_46" type="button">↺ 다시 풀기</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_46" style="display:none;">
-<p><strong>정답: ① (또는 ④ 조위승청탕 — 기본 표한 설사는 태음조위탕)</strong> <span style="opacity:0.8;font-size:0.88em;">(10~11주차·13주차 (태음인 표한병 설사))</span></p><p><strong>해설</strong>:<br/>• 땀이 잘 나면 건강하고 居處(거처)에 능하며 피부가 희고 매끄러운 체질은 <strong>太陰人(태음인)</strong>이며, 평소 더부룩하고 추위를 타며(胃脘寒(위완한)) 설사를 하는 표한병 설사이므로 조문 13-30 및 12-10에 따라 <strong>① 太陰調胃湯(태음조위탕)</strong>(또는 안신제가 추가된 ④ 調胃升淸湯(조위승청탕))을 사용한다.</p>
-</div>
-</div><div class="quiz-card" data-answer="3" data-max="1" data-qid="exam_49" data-type="mcq" id="quiz-exam_49">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">21학번 3-2 기말 21번</span>
-<span class="quiz-type-badge">객관식</span>
-<span class="quiz-status-pill" id="status-exam_49">미채점</span>
-</div>
-<a class="exam-q-jump" href="#s3-pyobyeong">3-2. 제12장 태음인 위완수한표한병론 ↗</a>
-</div>
-<div class="quiz-stem">35세 여자가 설사로 병원에 왔다. 1년 전부터 일주일에 3, 4일 설사하고, 배변 전에는 배가 아프다가 배변 후에 없어진다. 수면 중에 설사나 복통은 없다. 1개월 전 복부 CT 및 대장내시경검사상 이상 소견은 없었다. 평소 추위를 잘 타고, 얼굴은 희고 피부는 매끈한 편이다. 땀이 잘 나면 건강한 체질이다. 치방은? (1개)</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_49" type="button">① 보폐원탕</button><button class="quiz-opt" data-idx="1" data-qid="exam_49" type="button">② 형방지황탕</button><button class="quiz-opt" data-idx="2" data-qid="exam_49" type="button">③ 향사양위탕</button><button class="quiz-opt" data-idx="3" data-qid="exam_49" type="button">④ 조위승청탕</button><button class="quiz-opt" data-idx="4" data-qid="exam_49" type="button">⑤ 미후등식장탕</button></div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-grade-one" data-qid="exam_49" type="button">✅ 채점하기</button>
-<button class="quiz-btn btn-exp-one" data-qid="exam_49" type="button">📖 정답·해설</button>
-<button class="quiz-btn btn-reset-one" data-qid="exam_49" type="button">↺ 다시 풀기</button>
-</div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_49" style="display:none;">
-<p><strong>정답: ④</strong> <span style="opacity:0.8;font-size:0.88em;">(11주차·13주차 (태음인 표한 설사))</span></p><p><strong>해설</strong>:<br/>• 땀이 잘 나면 건강하고 얼굴이 희며 추위를 타는 <strong>太陰人(태음인)</strong> 표한병 과민성대장증후군(설사) 환자이다. 11주차·13주차 TBL #7에서 보듯 표한습 설사·복만에는 太陰調胃湯(태음조위탕) 또는 안신제가 가미된 <strong>④ 調胃升淸湯(조위승청탕)</strong>을 처방한다(① 補肺元湯(보폐원탕)은 소아 설사 10여 차 만경풍 예방).</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_46" style="display:none;"><p><strong>정답: ①</strong> <span style="opacity:0.8;font-size:0.88em;">(사상의학 20학번 3-2 기말 기출해설)</span></p><p><strong>해설</strong>:<br/>피부가 흰 편이고 매끄럽다. 땀이 잘 나면 건강하고 거처(居處(거처))에 능하다 ⇒ 태음인<br/>추위를 타는 편이고 더부룩하며 설사를 한다 ⇒ [조문 13-30]에 근거하여 태음인 표한증 설사로 판단, 또는 [조문 12-13]에 근거하여 위완한증으로 볼 수 있습니다. (p.195)<br/>① O, [조문 12-13]에 근거해 위완한증으로 볼 경우 치방은 寒多熱少湯(한다열소탕)이지만 이는 선지에 존재하지 않습니다. 그래서 다른 근거인 [조문 13-30]을 보면 태음인 설사 중에서 표한증 설사에는 太陰調胃湯(태음조위탕)을 쓴다고 언급되어 있습니다. 또한 설사 부분에도 제시된 태음인 처방입니다. (p.195, p.30)<br/>② X, 설사에 제시된 소양인 처방입니다. (p.30)<br/>③ X, 설사에 제시된 소음인 처방입니다. (p.30)<br/>④ X, 설사에 제시된 태음인 처방이나 표한증 설사 처방은 太陰調胃湯(태음조위탕)입니다. (p.30)<br/>⑤ X, 설사에 제시된 태음인 처방이나, 열증에 써야하는 처방입니다. (p.30)</p></div>
 </div></div></div>
 </div></section>
 <section class="section-block" id="sec-s4">
@@ -3257,7 +2832,7 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 <div class="section-body">
 <div class="card" id="s4-riyul">
 <div class="card-header">
-<span>🔥 4-1. 태음인 리병(裏病) — 양독 · 열성 온병 · 조열증(소갈/수지초흑반창) · 음혈모갈</span>
+<span>🔥 4-1. 태음인 리병(裏病) — 양독 · 열성 온병 · <span class="red">♥♥</span>조열증(소갈/수지초흑반창) · <span class="red">♥</span>음혈모갈</span>
 <div class="tag-group"><span class="tag tag-prof">11주차 전반</span><span class="tag tag-exam">면색감별·열다한소·청폐사간 ★★</span></div>
 </div>
 <div class="card-body">
@@ -3271,7 +2846,7 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 </thead>
 <tbody>
 <tr><td><strong>양독(陽毒, 13-1~5)</strong></td><td>면적반 <span class="red">반여금문(斑如錦紋)</span>(지루성·습열 피부염)·인후통·타농혈·목동비건·불득와·조한·광섬·<strong>육맥홍대(六脈洪大)</strong></td><td>기액 과잉정체+열독(표=목동/불면 해기탕 vs 리=광섬 승기탕). 괴상한 명치 따뜻하면 흑노환.</td><td><span class="rx-pill">갈근해기탕(葛根解肌湯)</span> · <span class="rx-pill">흑노환(黑奴丸)</span></td></tr>
-<tr><td><strong>열성 온병(13-6~16)</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">척부열심 맥성조(음양구성)·<strong>음식여고 기거여상(飮食如故 起居如常)</strong>·맥세이강·담연옹성. 공신 이성구고환(조각=개규발표, 대황=사제화 통리) <em>이제마 동의!</em></td></tr><tr><td class="sub-v">치험례: <span class="red">소병 안병(눈병)</span>(13-13)</td></tr><tr><td class="sub-v">10세 소아 <span class="red">열극생풍(양수궐냉·양슬신불굴)</span>+변비(13-15)</td></tr></tbody></table></td><td>소음인(식사 불량·맥약)과 대비! 정기가 남았으면 갈근승기탕으로 사화해도 잘 회복.</td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v" colspan="2">증한장열 조삽</td></tr><tr><th class="sub-k">두면항협 적종</th><td class="sub-v"><span class="rx-pill">♥ 조각대황탕</span> · <span class="rx-pill">♥ 갈근승기탕</span> <em>(♥ 인후통·황담·항강 동반 열성 온병)</em></td></tr><tr><th class="sub-k">체열복만자리</th><td class="sub-v">열승 <span class="rx-pill">갈근해기탕</span></td></tr><tr><td class="sub-v" colspan="2">한승 <span class="rx-pill">승금조위탕</span></td></tr><tr><th class="sub-k"><strong>안병 소병 + 온병</strong></th><td class="sub-v"><span class="rx-pill">♥ 열다한소탕(熱多寒少湯)</span> <em>(♥ 태음인 만성 어지럼증·항암 피로감에도 활용 가능, 변비 시 <span class="rx-pill">갈근승기탕</span>)</em> → 조리(+대황 1돈/활설 시 거)</td></tr></tbody></table></td></tr>
+<tr><td><strong>열성 온병(13-6~16)</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v">척부열심 맥성조(음양구성)·<strong>음식여고 기거여상(飮食如故 起居如常)</strong>·맥세이강·담연옹성. 공신 이성구고환(조각=개규발표, 대황=사제화 통리) <em>이제마 동의!</em></td></tr><tr><td class="sub-v">치험례: <span class="red">소병 안병(눈병)</span>(13-13)</td></tr><tr><td class="sub-v">10세 소아 <span class="red">열극생풍(양수궐냉·양슬신불굴)</span>+변비(13-15)</td></tr></tbody></table></td><td>소음인(식사 불량·맥약)과 대비! 정기가 남았으면 <span class="red">♥</span>갈근승기탕으로 사화해도 잘 회복.</td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><td class="sub-v" colspan="2">증한장열 조삽</td></tr><tr><th class="sub-k"><span class="red">♥</span>두면항협 적종</th><td class="sub-v"><span class="rx-pill">♥ 조각대황탕</span> · <span class="rx-pill">♥ 갈근승기탕</span> <em>(♥ 인후통·황담·항강 동반 열성 온병)</em></td></tr><tr><th class="sub-k">체열복만자리</th><td class="sub-v">열승 <span class="rx-pill">갈근해기탕</span></td></tr><tr><td class="sub-v" colspan="2">한승 <span class="rx-pill">승금조위탕</span></td></tr><tr><th class="sub-k"><strong>안병 소병 + 온병</strong></th><td class="sub-v"><span class="rx-pill">♥ 열다한소탕(熱多寒少湯)</span> <em>(♥ 태음인 만성 어지럼증·항암 피로감에도 활용 가능, 변비 시 <span class="rx-pill">갈근승기탕</span>)</em> → 조리(+대황 1돈/활설 시 거)</td></tr></tbody></table></td></tr>
 <tr><td><strong>조열증(燥熱證, 13-17~25) ★</strong></td><td><span class="red">제삽고학추게(諸澁枯涸皺揭)</span>. <span class="red">면색청백 다무조증 vs 면색황적흑 다유조증(간열폐조)</span>.<br/>· <strong>수지초흑반창병</strong>(버거씨·당뇨 혈관괴사)<br/>· <strong>♥ 소갈=조열(태음인 조열(太陰人 燥熱))</strong>: 다음·다뇨(음일수이사(飮一溲二 死))·변비</td><td>간열이 심해 국소 진액 고갈. 원인: <span class="red">♥ 치락무염 욕화외치(侈樂無厭 慾火外馳) 간열대성 폐조태고(肝熱大盛 肺燥太枯)</span>.</td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k"><span class="rx-pill">열다한소탕 가 고본2·대황1</span></th><td class="sub-v"><span class="rx-pill">♥ 청폐사간탕(淸肺瀉肝湯)</span> <em>(신기환 X!)</em></td></tr><tr><th class="sub-k">섭생</th><td class="sub-v"><span class="red">♥ 공경기심·탕척욕화·안정선심</span> (100~200일)</td></tr></tbody></table></td></tr>
 <tr><td><strong>음혈모갈(13-26~28)</strong></td><td><span class="red">이롱·목암·각약·요통(耳聾 目暗 脚弱 腰痛)</span>, 품부소약</td><td>당귀·산수유 = 태음인 <span class="red">두재(蠹材)</span> (효력 미전)!</td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k">표증 한증 다</th><td class="sub-v"><span class="rx-pill">녹용대보탕(鹿茸大補湯)</span></td></tr><tr><th class="sub-k">리증 다</th><td class="sub-v"><span class="rx-pill">공진흑원단(拱辰黑元丹)</span></td></tr></tbody></table></td></tr>
 </tbody>
@@ -3294,9 +2869,7 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 <button class="quiz-btn btn-exp-one" data-qid="exam_50" type="button">📖 정답·해설</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_50" type="button">↺ 다시 풀기</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_50" style="display:none;">
-<p><strong>정답: ①, ⑤</strong> <span style="opacity:0.8;font-size:0.88em;">(11주차 (태음인 리열병))</span></p><p><strong>해설</strong>:<br/>• 사람들의 勤惰(근타)를 분별하는 성질은 <strong>太陰人(태음인)</strong>이다. 발열(38.7도), 인후통, 누런 가래, 뒷목 뻣뻣함 등 두면·항협 열성 온병/양독에는 <strong>① 葛根承氣湯(갈근승기탕)</strong>과 <strong>⑤ 皂角大黃湯(조각대황탕)</strong>을 사용한다. (②③④는 모두 少陽人(소양인) 처방이다.)</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_50" style="display:none;"><p><strong>정답: ①, ⑤</strong> <span style="opacity:0.8;font-size:0.88em;">(사상의학 19학번 3-2 기말 기출해설)</span></p><p><strong>해설</strong>:<br/>지극히 못나더라도 근타를 가려낼 줄 안다<br/>⇒ 태음인<br/>&lt;태음인 열성온병 문제&gt; 목이 아프고 가래가 성하며, 열이 나고 온몸이 아프며 뒷목이 뻣뻣하다 ⇒ 태음인 열성온병 [조문 13-10]<br/>뒷목 뻣뻣, 급성후두염 = 頭面項頰 赤腫(두면항협 적종) [조문 13-12] ⇒ 葛根承氣湯(갈근승기탕), 皂角大黃湯(조각대황탕) (p.186)<br/>① O, 頭面項頰 赤腫者 當用 皂角大黃湯 葛根承氣湯(두면항협 적종자 당용 조각대황탕 갈근승기탕) (p.186)<br/>② X, 陽毒白虎湯(양독백호탕)은 소양인 처방입니다. (p.146)<br/>③ X, 荊防地黃湯(형방지황탕)은 소양인 처방입니다. (p.154)<br/>④ X, 地黃白虎湯(지황백호탕)은 소양인 처방입니다. (p.155)<br/>⑤ O, 頭面項頰 赤腫者 當用 皂角大黃湯 葛根承氣湯(두면항협 적종자 당용 조각대황탕 갈근승기탕) (p.186)</p></div>
 </div><div class="quiz-card" data-answer="2,4" data-max="2" data-qid="exam_51" data-type="mcq" id="quiz-exam_51">
 <div class="quiz-head">
 <div class="quiz-badges">
@@ -3313,13 +2886,11 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 <button class="quiz-btn btn-exp-one" data-qid="exam_51" type="button">📖 정답·해설</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_51" type="button">↺ 다시 풀기</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_51" style="display:none;">
-<p><strong>정답: ③, ⑤</strong> <span style="opacity:0.8;font-size:0.88em;">(11주차 (태음인 조열증))</span></p><p><strong>해설</strong>:<br/>• 怯心(겁심)이 있는 체질은 <strong>太陰人(태음인)</strong>이며, 다음·다뇨·면색 붉고 피부 건조·각질·변비는 태음인 <strong>燥熱證(조열증)(消渴(소갈))</strong>이다.</p><div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:36%;">선지</th><th style="width:8%;">판정</th><th style="width:56%;">해설 · 근거</th></tr></thead><tbody><tr><td class="qo"><strong>①</strong> 치방은 양격산화탕을 써야 한다.</td><td style="text-align:center;">X</td><td>—</td></tr><tr><td class="qo"><strong>②</strong> 진단은 소양인 리열병 소갈증이다.</td><td style="text-align:center;">X</td><td>—</td></tr><tr><td class="qo"><strong>③</strong> 섭생은 욕심을 씻고 공경하고 착한 마음으로 안정해야 한다.</td><td style="text-align:center;"><strong>O</strong></td><td>옳음: 조열증 섭생으로 恭敬之心(공경기심)·蕩滌慾火(탕척욕화)·安靜善心(안정선심)을 지켜야 한다.</td></tr><tr><td class="qo"><strong>④</strong> 병리는 대장의 맑은 양기가 위국에 충족되지 못한 것이다.</td><td style="text-align:center;">X</td><td>—</td></tr><tr><td class="qo"><strong>⑤</strong> 원인은 사치와 향락으로 욕화가 밖으로 내달린 경우가 많다.</td><td style="text-align:center;"><strong>O</strong></td><td>옳음: 원인은 侈樂無厭(치락무염)으로 慾火(욕화)가 밖으로 내달려 肝熱大盛 肺燥太枯(간열대성 폐조태고)한 것이다.</td></tr></tbody></table></div><p>• 오답 정리: ① 치방은 <strong>淸肺瀉肝湯(청폐사간탕)</strong>(熱多寒少湯(열다한소탕) 가 藁本(고본)2·大黃(대황)1)이다(양격산화탕은 소양인). ② 태음인 리열병 조열증이다. ④ 대장 청양은 소양인 병리이다.</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_51" style="display:none;"><p><strong>정답: ③, ⑤</strong> <span style="opacity:0.8;font-size:0.88em;">(사상의학 19학번 3-2 기말 기출해설)</span></p><p><strong>해설</strong>:<br/>항상 겁내는 마음이 있고 심하면 두려운 마음과 함께 가슴이 두근거린다 ⇒ 태음인<br/>&lt;태음인 조열병 문제&gt; [조문 13-24] 갈증이 나서 물을 많이 마시고 소변도 자주 보며, 피부가 거칠고 각질이 잘 생기고 변비 ⇒ 태음인 조열 (p.192)<br/>① X, [조문 13-24] 치방은 熱多寒少湯(열다한소탕) + 藁本(고본) + 大黃(대황) = 淸肺瀉肝湯(청폐사간탕)입니다. 涼膈散火湯(양격산화탕)은 소양인 처방입니다. (熱多寒少湯(열다한소탕)+藁本(고본)+大黃(대황)이지만 熱多寒少湯(열다한소탕)에 이미 藁本(고본)이 있기 때문에 大黃(대황)이 더 중요한 것임) (p.192)<br/>② X, [조문 13-24] 소양인 소갈이 아니라 태음인 리열병 소갈증(조열)입니다. (p.192)<br/>③ O, [조문 13-25] 恭敬其心 蕩滌慾火 安靜善心(공경기심 탕척욕화 안정선심) : 마음을 공경하고 욕화를 씻어냅니다. (p.193)<br/>④ X, [조문 13-25] 병리는 肝熱大盛 肺燥太枯(간열대성 폐조태고)입니다. (p.193)<br/>⑤ O, [조문 13-25] 侈樂無厭 慾火外馳(치락무염 욕화외치) (육화는 욕화의 오타로 보임) (p.193)</p></div>
 </div></div></div>
 <div class="card" id="s4-japbyeong">
 <div class="card-header">
-<span>🏥 4-2. 태음인 범론(잡병 · 부종 · 몽설 · 졸중풍) &amp; 신정 24방 · 이십사방(二十四方) 핵심</span>
+<span>🏥 4-2. 태음인 범론(잡병 · 부종 · <span class="red">♥</span>몽설 · 졸중풍) &amp; 신정 24방 · 이십사방(二十四方) 핵심</span>
 <div class="tag-group"><span class="tag tag-rx">건율제조·청심연자</span><span class="tag tag-exam">부종 전조 4·졸중풍 ★★</span></div>
 </div>
 <div class="card-body">
@@ -3332,12 +2903,12 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 <tr><td colspan="2">표한증 <span class="rx-pill">태음조위탕</span></td></tr>
 <tr><td colspan="2">리열증(오타: 표열) <span class="rx-pill">갈근나복자탕</span>.</td></tr>
 <tr><td><strong><strong>해수</strong></strong></td><td>태음조위 vs 녹용대보·공진흑원단</td></tr>
-<tr><td><strong><strong>효천</strong></strong></td><td>중증 <span class="rx-pill">마황정천탕</span></td></tr>
+<tr><td><strong><strong>효천</strong></strong></td><td>중증 <span class="rx-pill"><span class="red">♥</span>마황정천탕</span></td></tr>
 <tr><td><strong><strong>흉복통</strong></strong></td><td>위험증 <span class="rx-pill">마황정통탕</span></td></tr>
 <tr><td><strong><strong>소아 설사 10여 차 만경풍 예방</strong></strong></td><td><span class="rx-pill">보폐원탕</span></td></tr>
 <tr class="grp"><td colspan="2"><strong>복창부종(腹脹浮腫) ★</strong></td></tr>
-<tr><td class="kc">발하면 10병 9사</td><td><strong>♥ 부종 전조증 4가지</strong>(<span class="red">① 노심초사 누모불성 ② 구설구리 ③ ♥ 임병 소변불리 ④ 식후비만 퇴각무력</span>) 단계에서 치료! 표한 다 <span class="rx-pill">건율제조탕</span></td></tr>
-<tr><td colspan="2">리열 다 <span class="rx-pill">갈근부평탕</span> + 탕척욕화·공경기심.</td></tr>
+<tr><td class="kc">발하면 10병 9사</td><td><strong>♥ 부종 전조증 4가지</strong>(<span class="red">① 노심초사 누모불성 ② 구설구리 ③ ♥ 임병 소변불리 ④ 식후비만 퇴각무력</span>) 단계에서 치료! 표한 다 <span class="rx-pill"><span class="red">♥</span>건율제조탕</span></td></tr>
+<tr><td colspan="2">리열 다 <span class="rx-pill"><span class="red">♥</span>갈근부평탕</span> + 탕척욕화·공경기심.</td></tr>
 <tr class="grp"><td colspan="2"><strong>몽설병(1월 3~4발=허로중증) ★</strong></td></tr>
 <tr><td class="kc">원인</td><td><span class="red">모려태다 · 사상무궁</span></td></tr>
 <tr><td class="kc">대변비 1일</td><td><span class="rx-pill">♥ 열다한소탕 가 대황1돈</span></td></tr>
@@ -3346,7 +2917,7 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 </div>
 <div class="exam-box">
 <strong>⚡ 졸중풍(13-38~39) &amp; 신정 24방(수치 포함) 핵심</strong>
-<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:21%;">구분 · 항목</th><th style="width:79%;">핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>졸중풍 목등 vs 안합</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k"><span class="red">목등(目瞪)</span> (급발 초완사)</th><td class="sub-v">소면색 황적흑·흉억 격격 질색성 → <span class="rx-pill">과체산(瓜蔕散)</span> <em>(한해천·흉복통·체식물 금기!)</em></td></tr><tr><th class="sub-k"><span class="red">안합(眼合)</span> (급발 급사)</th><td class="sub-v">소면색 청백·수족구련 → <span class="rx-pill">우황청심환(牛黃淸心丸)</span> (없으면 <span class="rx-pill">원지·석창포 각 1전 관구 + 조각말 3분 취비</span>, 웅담산)</td></tr></tbody></table></td></tr><tr><td><strong>중독토사</strong></td><td><span class="rx-pill">사향(麝香)</span>.</td></tr><tr><td><strong>특이 방제</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k"><span class="rx-pill">청심연자탕(淸心蓮子湯)</span></th><td class="sub-v">연자육·산약 2돈, 원지·석창포 등 → <span class="red">심조(心燥)</span>·노이로제·허로·몽설</td></tr><tr><th class="sub-k"><span class="rx-pill">건율저근피탕</span></th><td class="sub-v">이질</td></tr><tr><th class="sub-k"><span class="rx-pill"><span class="rc-h">♥</span> 태음조위탕(太陰調胃湯)</span></th><td class="sub-v">의이인(薏苡仁)·건율(乾栗) 각 3돈, 나복자(蘿蔔子) 2돈, <span class="rc-h">♥</span> 오미자(五味子)·맥문동(麥門冬)·석창포(石菖蒲)·길경(桔梗)·<strong>마황(麻黃)</strong> 각 1돈</td></tr></tbody></table></td></tr><tr><td><strong>대황 수치</strong></td><td>생용(사제화 강) vs 주증(사화 약·어혈지제). 행인(거피첨)·맥문동/원지(거심)·백과/황율(거각).</td></tr></tbody></table></div>
+<div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:21%;">구분 · 항목</th><th style="width:79%;">핵심 내용 · 감별 · 처치</th></tr></thead><tbody><tr><td><strong>졸중풍 목등 vs 안합</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k"><span class="red">목등(目瞪)</span> (급발 초완사)</th><td class="sub-v">소면색 황적흑·흉억 격격 질색성 → <span class="rx-pill">과체산(瓜蔕散)</span> <em>(한해천·흉복통·체식물 금기!)</em></td></tr><tr><th class="sub-k"><span class="red">안합(眼合)</span> (급발 급사)</th><td class="sub-v">소면색 청백·수족구련 → <span class="rx-pill">우황청심환(牛黃淸心丸)</span> (없으면 <span class="rx-pill">원지·석창포 각 1전 관구 + 조각말 3분 취비</span>, 웅담산)</td></tr></tbody></table></td></tr><tr><td><strong>중독토사</strong></td><td><span class="rx-pill">사향(麝香)</span>.</td></tr><tr><td><strong>특이 방제</strong></td><td class="has-sub-tbl"><table class="sub-tbl"><tbody><tr><th class="sub-k"><span class="rx-pill">청심연자탕(淸心蓮子湯)</span></th><td class="sub-v">연자육·산약 2돈, 원지·석창포 등 → <span class="red">심조(心燥)</span>·노이로제·허로·몽설</td></tr><tr><th class="sub-k"><span class="rx-pill">건율저근피탕</span></th><td class="sub-v">이질</td></tr><tr><th class="sub-k"><span class="rx-pill"><span class="rc-h">♥</span> 태음조위탕(太陰調胃湯)</span></th><td class="sub-v">의이인(薏苡仁)·건율(乾栗) 각 3돈, 나복자(蘿蔔子) 2돈, <span class="rc-h">♥</span> 오미자(五味子)·맥문동(麥門冬)·석창포(石菖蒲)·길경(桔梗)·<strong><span class="red">♥</span>마황(麻黃)</strong> 각 1돈</td></tr></tbody></table></td></tr><tr><td><strong>대황 수치</strong></td><td>생용(사제화 강) vs 주증(사화 약·어혈지제). 행인(거피첨)·맥문동/원지(거심)·백과/황율(거각).</td></tr></tbody></table></div>
 <div class="table-wrap" style="margin-top:6px;">
 <table class="tbl">
 <thead><tr><th>체질</th><th>중풍 처치 원칙 (동·정)</th><th>원문 핵심</th></tr></thead>
@@ -3361,7 +2932,7 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 </div>
 </div>
 </div>
-<div class="card chapter-quiz-card" data-exam="true" id="subquiz-s4-japbyeong"><div class="card-header"><span>📝 기출 실전 문제 · 4-2. 태음인 범론(잡병·부종·몽설·졸중풍) &amp; 신정 24방 (3문항)</span><div class="tag-group"><span class="tag tag-exam">3-2 기말 기출 · 즉시 채점</span></div></div><div class="card-body"><div class="quiz-card" data-answer="1,2" data-max="2" data-qid="exam_55" data-type="mcq" id="quiz-exam_55">
+<div class="card chapter-quiz-card" data-exam="true" id="subquiz-s4-japbyeong"><div class="card-header"><span>📝 기출 실전 문제 · 4-2. 태음인 범론(잡병·부종·몽설·졸중풍) &amp; 신정 24방 (3문항)</span><div class="tag-group"><span class="tag tag-exam">3-2 기말 기출 · 즉시 채점</span></div></div><div class="card-body"><div class="quiz-card" data-answer="2,4" data-max="2" data-qid="exam_55" data-type="mcq" id="quiz-exam_55">
 <div class="quiz-head">
 <div class="quiz-badges">
 <span class="exam-q-badge">19학번 3-2 기말 1번</span>
@@ -3377,9 +2948,7 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 <button class="quiz-btn btn-exp-one" data-qid="exam_55" type="button">📖 정답·해설</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_55" type="button">↺ 다시 풀기</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_55" style="display:none;">
-<p><strong>정답: ②, ③ (및 ④ 참고)</strong> <span style="opacity:0.8;font-size:0.88em;">(11주차·13주차 (태음인 음혈모갈·부종 전조))</span></p><p><strong>해설</strong>:<br/>• 성취에 강하고 거처에 능한 체질은 <strong>太陰人(태음인)</strong>이며, 청력·시력 저하(耳聾目暗(이롱목암))와 허리·다리 무력(脚弱腰痛(각약요통))에 심장수술력은 <strong>陰血耗竭(음혈모갈)</strong> 허로 증례(13주차 TBL #6)에 해당한다. 또한 1개월 전 배뇨통·소변불리는 태음인 <strong>부종 전조증 4가지</strong>(① 勞心焦思(노심초사) ② 久泄久痢(구설구리) ③ <strong>淋病 小便不利(임병 소변불리)</strong> ④ 食後痞滿 腿脚無力(식후비만 퇴각무력)) 중 하나이다.</p><div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:36%;">선지</th><th style="width:8%;">판정</th><th style="width:56%;">해설 · 근거</th></tr></thead><tbody><tr><td class="qo"><strong>①</strong> 태음인 裏病 음허오열이다.</td><td style="text-align:center;">X</td><td>—</td></tr><tr><td class="qo"><strong>②</strong> 1개월 전 증상의 치법으로 공진단을 줄 수 있다.</td><td style="text-align:center;"><strong>O</strong></td><td>옳음: 허로·음혈모갈에 拱辰黑元丹(공진흑원단)(공진단)·鹿茸大補湯(녹용대보탕)을 쓸 수 있다.</td></tr><tr><td class="qo"><strong>③</strong> 향후 부종이 생길 수 있으니 경과를 관찰해야 한다.</td><td style="text-align:center;"><strong>O</strong></td><td>옳음: 淋病(임병) 소변불리는 장차 부종이 될 전조이므로 경과를 주의 깊게 관찰해야 한다.</td></tr><tr><td class="qo"><strong>④</strong> 혹시 부종이 나타나면 건율제조탕을 써야 한다.</td><td style="text-align:center;">X</td><td>—</td></tr><tr><td class="qo"><strong>⑤</strong> 이미 重險證으로 욕심을 버리고 마음을 다스려야 한다.</td><td style="text-align:center;">X</td><td>—</td></tr></tbody></table></div><p>• 오답 정리: ① 陰虛午熱(음허오열)은 少陽人(소양인) 병증이다. ④ 부종이 발한 뒤에는 十病九死(십병구사)이므로 전조 단계에서 치료해야 하며, 이 환자는 더위를 잘 타는 리열 성향이 있으므로 표한 부종방인 乾栗蠐螬湯(건율제조탕)보다 리열 부종방인 葛根浮萍湯(갈근부평탕)을 우선 고려한다.</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_55" style="display:none;"><p><strong>정답: ③, ⑤</strong> <span style="opacity:0.8;font-size:0.88em;">(사상의학 19학번 3-2 기말 기출해설)</span></p><p><strong>해설</strong>:<br/>성취에 강하고 거처에 능하고 더위탐<br/>⇒ 태음인<br/>&lt;태음인 음혈모갈 문제&gt;<br/>청력·시력이 떨어지고 허리가 시큰거리며 다리에 힘이 없다 ⇒ 태음인 음혈모갈(陰血耗竭(음혈모갈)) [조문 13-26] (p.194)<br/>① X, [조문 13-26] 태음인 리병 '음허오열'이 아니라 '음혈모갈'입니다. (p.194)<br/>② X, [조문 13-35, 36] 1개월 전 증상(소변 볼 때 아프고 시원하지 않음)은 '淋病 小便不利(임병 소변불리)', 즉 부종의 전조증상 4가지 중 하나입니다. 淋病 小便不利(임병 소변불리)는 열증에 가깝고 음혈모갈도 간수열리열병이므로 치법은 공진단이 아니라 葛根浮萍湯(갈근부평탕)이 맞습니다. (p.197~198)<br/>③ O, [조문 13-36] 소변을 볼 때 아프고 시원하지 않다 = 淋病小便不利(임병소변불리) ⇒ 부종의 전조증상이므로 부종이 생길 수 있어 경과를 관찰해야 합니다. (p.198)<br/>④ X, [조문 13-35, 36] 태음인 부종은 表症寒多(표증한다) - 乾栗蠐螬湯(건율제조탕), 裏症熱多(리증열다) - 葛根浮萍湯(갈근부평탕)입니다. 淋病小便不利(임병소변불리)는 열증에 가깝고 음혈모갈이 간수열리열병이므로 葛根浮萍湯(갈근부평탕)으로 보는 것이 적당합니다. (p.197~198)<br/>⑤ O, [조문 13-36] 부종의 전조증상이 나타나면 이미 重險病(已爲重險病(이위중험병))이므로 蕩滌慾火(탕척욕화), 恭敬其心(공경기심)해야 합니다. (p.198)</p></div>
 </div><div class="quiz-card" data-answer="0" data-max="1" data-qid="exam_56" data-type="mcq" id="quiz-exam_56">
 <div class="quiz-head">
 <div class="quiz-badges">
@@ -3396,9 +2965,7 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 <button class="quiz-btn btn-exp-one" data-qid="exam_56" type="button">📖 정답·해설</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_56" type="button">↺ 다시 풀기</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_56" style="display:none;">
-<p><strong>정답: ①</strong> <span style="opacity:0.8;font-size:0.88em;">(11주차 (태음인 신정 24방))</span></p><p><strong>해설</strong>:<br/>• <strong>太陰調胃湯(태음조위탕)</strong> 구성: 薏苡仁(의이인)·乾栗(건율) 각 3돈, 蘿蔔子(나복자) 2돈, 五味子(오미자)·麥門冬(맥문동)·石菖蒲(석창포)·桔梗(길경)·<strong>麻黃(마황)</strong> 각 1돈.<br/>• 따라서 <strong>① 麻黃(마황)</strong>만 포함된다.</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_56" style="display:none;"><p><strong>정답: ①</strong> <span style="opacity:0.8;font-size:0.88em;">(사상의학 19학번 3-2 기말 기출해설)</span></p><p><strong>해설</strong>:<br/>&lt;태음인 신정 24방&gt; 太陰調胃湯(태음조위탕) 구성 : 薏苡仁 乾栗 各(의이인 건율 각)3錢(전), 蘿葍子(나복자) 2錢(전), 五味子 麥門冬 石菖蒲 桔梗 麻黃 各(오미자 맥문동 석창포 길경 마황 각)1錢(전) (p.202)<br/>① O, 麻黃(마황) (p.202)<br/>② X, 山藥(산약)은 太陰調胃湯(태음조위탕)에 없습니다. (p.202)<br/>③ X, 黃芩(황금)은 太陰調胃湯(태음조위탕)에 없습니다. (p.202)<br/>④ X, 天門冬(천문동)은 太陰調胃湯(태음조위탕) 구성 약물이 아닙니다. (p.202)<br/>⑤ X, 桑椹子(상심자)는 太陰調胃湯(태음조위탕) 구성 약물이 아닙니다. (p.202)</p></div>
 </div><div class="quiz-card" data-answer="2" data-max="1" data-qid="exam_57" data-type="mcq" id="quiz-exam_57">
 <div class="quiz-head">
 <div class="quiz-badges">
@@ -3415,9 +2982,7 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 <button class="quiz-btn btn-exp-one" data-qid="exam_57" type="button">📖 정답·해설</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_57" type="button">↺ 다시 풀기</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_57" style="display:none;">
-<p><strong>정답: ③ (임상적으로 ② 공진흑원단 참고)</strong> <span style="opacity:0.8;font-size:0.88em;">(11주차 (태음인 몽설병))</span></p><p><strong>해설</strong>:<br/>• 추워해도 찬물을 마실 수 있는 체질은 <strong>太陰人(태음인)</strong>이며, 1주일에 1~2회 夢泄(몽설)(허로중증, 조문 13-37)과 대변이 2일에 1회로 힘듦(대변비)이 동반되므로 원문 기준 <strong>③ 熱多寒少湯(열다한소탕)</strong>(가 大黃(대황) 1돈)을 사용한다(매일 불비일 경우 熱多寒少湯(열다한소탕) 가 龍骨(용골) 또는 拱辰黑元丹(공진흑원단)).</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_57" style="display:none;"><p><strong>정답: ③</strong> <span style="opacity:0.8;font-size:0.88em;">(사상의학 19학번 3-2 기말 기출해설)</span></p><p><strong>해설</strong>:<br/>&lt;태음인 몽설병 문제&gt; [조문 13-37] (p.199)<br/>몽설 + 변비 ⇒ 熱多寒少湯 加 大黃(열다한소탕 가 대황) = 淸肺瀉肝湯(청폐사간탕)<br/>선지에 熱多寒少湯 加 大黃(열다한소탕 가 대황) 또는 淸肺瀉肝湯(청폐사간탕)이 없어서 熱多寒少湯(열다한소탕)을 답으로 했습니다.<br/>가장 맞는 답은 熱多寒少湯 加 大黃(열다한소탕 가 대황) 또는 淸肺瀉肝湯(청폐사간탕)입니다.<br/>① X, 獨活地黃湯(독활지황탕)은 소양인 처방입니다. (p.155)<br/>② X, 拱辰黑元丹(공진흑원단)은 몽설에 쓸 수 있으나 대변이 막히면 熱多寒少湯 加 大黃(열다한소탕 가 대황)을 씁니다. (p.199)<br/>③ O, 大便秘一日則 宜用 熱多寒少湯 加 大黃一錢(대변비일일칙 의용 열다한소탕 가 대황일전) (p.199)<br/>④ X, 寒多熱少湯(한다열소탕)은 몽설 처방이 아님 (p.202)<br/>⑤ X, 十二味地黃湯(십이미지황탕)은 소양인 처방 (p.155)</p></div>
 </div></div></div>
 </div></section>
 <section class="section-block" id="sec-s5">
@@ -3438,8 +3003,8 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 <strong>💊 4체질 표리병 임상 처방 운용 핵심 (Step 3)</strong>
 <div class="table-wrap" style="margin-top:6px;"><table class="tbl tbl-flat"><thead><tr><th style="width:30%;">구분 · 항목</th><th style="width:70%;">핵심 내용 · 감별 · 처치</th></tr></thead><tbody>
 <tr class="grp"><td colspan="2"><strong>소음인</strong></td></tr>
-<tr><td colspan="2">표병(땀 유무에 따라 황기·인삼·부자 가감, 기허 다한증 <span class="rx-pill">♥ 보중익기탕(補中益氣湯)</span>·<span class="rx-pill">황기계지탕(黃芪桂枝湯)</span>)</td></tr>
-<tr><td class="has-sub-tbl" colspan="2"><table class="sub-tbl"><tbody><tr><th class="sub-k">리병 · 입마름 없음</th><td class="sub-v">복통·설사·식욕부진·어지럼 위주 → <span class="rx-pill">태음병: <span class="rc-h">♥</span> 향사양위탕(香砂養胃湯)·<span class="rc-h">♥</span> 팔물군자탕(八物君子湯)·십이미관중탕</span></td></tr><tr><th class="sub-k">리병 · 입마름·불쾌감 있음</th><td class="sub-v"><span class="rx-pill">소음병: 관계부자이중탕 + 인삼·부자·오수유</span></td></tr></tbody></table></td></tr>
+<tr><td colspan="2">표병(땀 유무에 따라 황기·인삼·부자 가감, 기허 <span class="red">♥♥</span>다한증 <span class="rx-pill">♥ 보중익기탕(補中益氣湯)</span>·<span class="rx-pill">황기계지탕(黃芪桂枝湯)</span>)</td></tr>
+<tr><td class="has-sub-tbl" colspan="2"><table class="sub-tbl"><tbody><tr><th class="sub-k">리병 · 입마름 없음</th><td class="sub-v">복통·설사·<span class="red">♥♥</span>식욕부진·어지럼 위주 → <span class="rx-pill">태음병: <span class="rc-h">♥</span> 향사양위탕(香砂養胃湯)·<span class="rc-h">♥</span> 팔물군자탕(八物君子湯)·십이미관중탕</span></td></tr><tr><th class="sub-k">리병 · 입마름·불쾌감 있음</th><td class="sub-v"><span class="rx-pill">소음병: 관계부자이중탕 + 인삼·부자·오수유</span></td></tr></tbody></table></td></tr>
 <tr class="grp"><td colspan="2"><strong>소양인</strong></td></tr>
 <tr><td colspan="2">표병(소양상풍·망음, <em>형방사백산은 표리 겹침</em>)</td></tr>
 <tr><td colspan="2">리병(흉격열=<span class="rx-pill">형방사백산·양격산화탕</span>, 당뇨=<span class="rx-pill">인동등지골피탕</span>, 음허오열=<span class="rx-pill">독활지황탕·십이미지황탕</span>).</td></tr>
@@ -3447,7 +3012,7 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 <tr><td colspan="2">표병(소화기 침범 여부로 위완한병 vs 위완한폐조병)</td></tr>
 <tr><td colspan="2">리병(<span class="red">조열병=간열폐조병</span> 동의어 숙지!).</td></tr>
 <tr class="grp"><td colspan="2"><strong>태양인</strong></td></tr>
-<tr><td colspan="2">해역병(解㑊病 — ♥ 기질적 이상 없는 다리 무력감: <span class="rx-pill">♥ 오가피장척탕(五加皮壯脊湯)</span>)</td></tr>
+<tr><td colspan="2"><span class="red">♥♥</span>해역병(解㑊病 — ♥ 기질적 이상 없는 다리 무력감: <span class="rx-pill">♥ 오가피장척탕(五加皮壯脊湯)</span>)</td></tr>
 <tr><td colspan="2">리병 소화기(♥ 열격(噎膈)·반위(反胃): <span class="rx-pill">♥ 미후등식장탕(獼猴藤植腸湯)</span>). (소양인 약 사용 시 생지황·석고 과량만 주의).</td></tr>
 <tr><td><strong>호전도 평가</strong></td><td><strong>현증 변화 최우선</strong> (현증 변화 미미할 땐 소증 개선으로 치료 확신 설명).</td></tr>
 </tbody></table></div>
@@ -3460,17 +3025,17 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 <tbody>
 <tr><td><strong>태양인(太陽人)</strong></td><td><strong>♥ 소변 잘 보면(맑고 자주 봄) 상쾌</strong> (기액대사 중심, 한열·수곡 영향 적음)</td><td>수면장애 잦음(급박지심), 입에 침 고임·연하곤란, <strong>변비보다 소변불리 시 불편</strong>, 다리 쉽게 피곤·장시간 보행 곤란</td></tr>
 <tr><td><strong>소양인(少陽人)</strong></td><td><strong>대변 잘 보면 상쾌</strong>, 식사속도 빠름(소나기밥)</td><td>♥ 불안 시 일 순서 잊음, <strong>설사보다 변비 시 가슴 답답</strong>, 소변불리/감소, 스트레스 쉽게 받고 풀림(신경성 폭식/거식), 말 많고 부풀림</td></tr>
-<tr><td><strong>태음인(太陰人)</strong></td><td><strong>땀 흘리면 상쾌(♥ 한액 장창(汗液 張暢))</strong>, <strong>♥ 기육 비견실(肌肉 肥堅實)</strong>, 물 잘 마심, 아파도 식욕 좋음, 체중 잘 늠</td><td>긴장 시 심계·발한, 표병(헛배·연변), 리병(모발/눈/대소변 건조·비삽), 변비↔설사 불규칙, <strong>비만 땀 억제 금지!</strong></td></tr>
+<tr><td><strong>태음인(太陰人)</strong></td><td><strong>땀 흘리면 상쾌(♥ 한액 장창(汗液 張暢))</strong>, <strong>♥ 기육 비견실(肌肉 肥堅實)</strong>, 물 잘 마심, 아파도 식욕 좋음, 체중 잘 늠</td><td>긴장 시 심계·발한, 표병(헛배·연변), 리병(모발/눈/대소변 건조·비삽), 변비↔설사 불규칙, <strong><span class="red">♥</span>비만 땀 억제 금지!</strong></td></tr>
 <tr><td><strong>소음인(少陰人)</strong></td><td><strong>소화 잘 되면 상쾌</strong>, 땀 적음(♥ 많으면 쉽게 피로), ♥ 따뜻한 물 선호</td><td>긴장 시 탈력감, 하복냉감·팽만·연변, 소식·간식 자주, 수면 부족 시 피로 큼, <strong>설사 시 탈력감으로 작업 지장</strong></td></tr>
 </tbody>
 </table></div>
 </div>
 </div>
-<div class="card chapter-quiz-card" data-exam="true" id="subquiz-s5-cpg"><div class="card-header"><span>📝 기출 실전 문제 · 5-1. 사상체질병증 CPG 4단계 &amp; 4체질 소증 (8문항)</span><div class="tag-group"><span class="tag tag-exam">3-2 기말 기출 · 즉시 채점</span></div></div><div class="card-body"><div class="quiz-card" data-answer="0,3" data-max="2" data-qid="exam_58" data-type="mcq" id="quiz-exam_58">
+<div class="card chapter-quiz-card" data-exam="true" id="subquiz-s5-cpg"><div class="card-header"><span>📝 기출 실전 문제 · 5-1. 사상체질병증 CPG 4단계 &amp; 4체질 소증 (7문항)</span><div class="tag-group"><span class="tag tag-exam">3-2 기말 기출 · 즉시 채점</span></div></div><div class="card-body"><div class="quiz-card" data-answer="1" data-max="1" data-qid="exam_58" data-type="mcq" id="quiz-exam_58">
 <div class="quiz-head">
 <div class="quiz-badges">
 <span class="exam-q-badge">19학번 3-2 기말 2번</span>
-<span class="quiz-type-badge">복수 선택 (2개)</span>
+<span class="quiz-type-badge">객관식</span>
 <span class="quiz-status-pill" id="status-exam_58">미채점</span>
 </div>
 <a class="exam-q-jump" href="#s5-cpg">5-1. 사상체질병증 CPG 4단계 &amp; 4체질 소증 ↗</a>
@@ -3482,14 +3047,12 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 <button class="quiz-btn btn-exp-one" data-qid="exam_58" type="button">📖 정답·해설</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_58" type="button">↺ 다시 풀기</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_58" style="display:none;">
-<p><strong>정답: ①, ④</strong> <span style="opacity:0.8;font-size:0.88em;">(13주차 (태음인 건강한 소증))</span></p><p><strong>해설</strong>:<br/>• 배꼽(臍(제))에 별심이 없으면 절세에 행검이 있는 체질은 <strong>太陰人(태음인)</strong>이다.<br/>• 태음인의 건강한 소증(完實無病(완실무병)): <strong>① 땀이 시원하게 잘 나고(汗液 張暢(한액 장창))</strong>, <strong>④ 살집이 두텁고 단단하며 충실하다(肌肉 肥堅實(기육 비견실))</strong>.<br/>• 오답 정리: ② 소변 다·삭은 太陽人(태양인), ③ 手足掌心汗(수족장심한)은 少陽人(소양인) 특징이다.</p>
-</div>
-</div><div class="quiz-card" data-answer="0" data-max="1" data-qid="exam_59" data-type="mcq" id="quiz-exam_59">
+<div class="quiz-feedback" data-exp="1" id="fb-exam_58" style="display:none;"><p><strong>정답: ②</strong> <span style="opacity:0.8;font-size:0.88em;">(사상의학 19학번 3-2 기말 기출해설)</span></p><p><strong>해설</strong>:<br/>[조문 3-16] 太陽之臍宜戒伐心(태양지제의계벌심), 太陽之臍若無伐心(태양지제약무벌심), 絶世之行檢 必在此也(절세지행검 필재차야) ⇒ 태양인<br/>태양인의 건강한 특징은 [조문 15-11]에 근거. (p.22)<br/>건강한 太陽人 素症(태양인 소증) (p.22)<br/>① X, 태양인의 건강한 특징으로 언급되지 않았습니다. (p.22)<br/>② O, 小便 一則 宜多也 二則 宜數也(소변 일칙 의다야 이칙 의삭야) (p.22)<br/>③ X, 태양인의 건강한 특징으로 언급되지 않았습니다. (p.22)<br/>④ X, 肌肉 宜瘦 不宜肥(기육 의수 불의비) (肥(비), 堅(견), 實(실) X) (p.22)<br/>⑤ X, 大便 一則 宜滑也 二則 宜體大而多也(대변 일칙 의활야 이칙 의체대이다야) (硬(경) X) (p.22)</p></div>
+</div><div class="quiz-card" data-answer="0,4" data-max="2" data-qid="exam_59" data-type="mcq" id="quiz-exam_59">
 <div class="quiz-head">
 <div class="quiz-badges">
 <span class="exam-q-badge">19학번 3-2 기말 9번 · 경계</span>
-<span class="quiz-type-badge">객관식</span>
+<span class="quiz-type-badge">복수 선택 (2개)</span>
 <span class="quiz-status-pill" id="status-exam_59">미채점</span>
 </div>
 <a class="exam-q-jump" href="#s5-cpg">5-1. 사상체질병증 CPG 4단계 &amp; 4체질 소증 ↗</a>
@@ -3501,14 +3064,12 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 <button class="quiz-btn btn-exp-one" data-qid="exam_59" type="button">📖 정답·해설</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_59" type="button">↺ 다시 풀기</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_59" style="display:none;">
-<p><strong>정답: ①</strong> <span style="opacity:0.8;font-size:0.88em;">(13주차 CPG 및 태양인 해역병)</span></p><p><strong>해설</strong>:<br/>• 항상 急迫之心(급박지심)이 있고 退一步(퇴일보)해야 장수하는 체질은 <strong>太陽人(태양인)</strong>이다. 기질적 이상 없이 다리에 힘이 빠지는 것은 <strong>解㑊病(해역병)</strong>이므로 <strong>① 五加皮壯脊湯(오가피장척탕)</strong>이 옳다(13주차 CPG 수록).<br/>• ※ <strong>경계 사유</strong>: ②~⑤ 선지는 태양인 원문 조문의 세부 병리·섭생(해역병은 요척병 아님, 애·노심 경계 등)에 해당하여 9~13주차 야마에 미수록되어 있으므로 경계로 분류한다.</p>
-</div>
-</div><div class="quiz-card" data-answer="1,2,3" data-max="3" data-qid="exam_60" data-type="mcq" id="quiz-exam_60">
+<div class="quiz-feedback" data-exp="1" id="fb-exam_59" style="display:none;"><p><strong>정답: ①, ⑤</strong> <span style="opacity:0.8;font-size:0.88em;">(사상의학 19학번 3-2 기말 기출해설)</span></p><p><strong>해설</strong>:<br/>항상 급박(急迫(급박))한 마음이 있어 퇴일보(退一步(퇴일보))해야 장수할 수 있다 ⇒ 태양인<br/>다리에 힘이 빠진다 ⇒ 태양인 해역증 [조문 14-3, 14-4] (p.7)<br/>① O, [조문 14-3] 태양인 해역증의 처방은 五加皮壯脊湯(오가피장척탕)입니다. (p.7)<br/>② X, [조문 14-3] 腰脊病(요척병) 중 太重證(태중증) (p.7)<br/>③ X, [조문 14-3] 슬퍼함(深哀(심애))을 경계하고 성냄(嗔怒(진노))을 멀리해야 합니다. (p.7)<br/>④ X, [조문 14-4] 발열이나 신체통이 있으면 表氣(표기)가 충실하여 치료가 쉽습니다. (p.8)<br/>⑤ O, [조문 14-4] 해역을 '弱不弱 壯不壯 寒不寒 熱不熱(약불약 장불장 한불한 열불열)'이라고 보았습니다. (p.7)</p></div>
+</div><div class="quiz-card" data-answer="2,3" data-max="2" data-qid="exam_60" data-type="mcq" id="quiz-exam_60">
 <div class="quiz-head">
 <div class="quiz-badges">
 <span class="exam-q-badge">19학번 3-2 기말 17번 · 경계</span>
-<span class="quiz-type-badge">복수 선택 (3개)</span>
+<span class="quiz-type-badge">복수 선택 (2개)</span>
 <span class="quiz-status-pill" id="status-exam_60">미채점</span>
 </div>
 <a class="exam-q-jump" href="#s5-cpg">5-1. 사상체질병증 CPG 4단계 &amp; 4체질 소증 ↗</a>
@@ -3520,10 +3081,8 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 <button class="quiz-btn btn-exp-one" data-qid="exam_60" type="button">📖 정답·해설</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_60" type="button">↺ 다시 풀기</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_60" style="display:none;">
-<p><strong>정답: ②, ③, ④</strong> <span style="opacity:0.8;font-size:0.88em;">(13주차 CPG·태양인 열격·반위 · 원문 조문 기준 판단, 경계 문항)</span></p><p><strong>해설</strong>:<br/>• 腦顀之勢(뇌추지세) 交遇(교우)는 <strong>太陽人(태양인)</strong>이며, 음식 연하곤란·구토는 태양인 <strong>噎膈(열격)·反胃(반위)</strong>(내촉소장병)에 해당한다.</p><div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:36%;">선지</th><th style="width:8%;">판정</th><th style="width:56%;">해설 · 근거</th></tr></thead><tbody><tr><td class="qo"><strong>①</strong> 처방은 도적강기탕을 사용한다.</td><td style="text-align:center;">X</td><td>導赤降氣湯(도적강기탕)은 少陽人(소양인) 처방이며, 태양인 리병 소화기 처방은 <strong>獼猴藤植腸湯(미후등식장탕)</strong>이다.</td></tr><tr><td class="qo"><strong>②</strong> 복통 설사 있으면 대장이 아직 실한 것이므로 치료가 쉽다.</td><td style="text-align:center;"><strong>O</strong></td><td>옳음: 열격·반위에 복통·설사가 있으면 대장은 아직 실(實)한 것이므로 치료가 쉽다(21학번 3-2 기말 14번에서 '복통·설사 시 험증'이 오답인 것과 같은 맥락).</td></tr><tr><td class="qo"><strong>③</strong> 섭생으로는 진노를 멀리하고 고량진미 적게 먹어야 한다.</td><td style="text-align:center;"><strong>O</strong></td><td>옳음: 섭생은 嗔怒(진노)를 멀리하고 厚味(후미, 고량진미)를 끊어야 한다.</td></tr><tr><td class="qo"><strong>④</strong> 병리는 의강조약이고, 위완의 호산지기가 과다하고 소장의 흡취지기가 약화된 것이다.</td><td style="text-align:center;"><strong>O</strong></td><td>옳음: 意强操弱(의강조약)으로 위완의 呼散之氣(호산지기)는 과다하고 소장의 吸聚之氣(흡취지기)는 약해진 것이다.</td></tr><tr><td class="qo"><strong>⑤</strong> 이 병증은 기거 생활이 변하는 게 빨리 확인이 되어서 초기에 대응할 수 있다.</td><td style="text-align:center;">X</td><td>초기에는 기거·음식이 평소와 같아 알아차리기 어렵다(21학번 3-2 기말 14번 ⑤ '초기에는 기거와 음식의 변화가 잘 없다'가 정답).</td></tr></tbody></table></div><p>• ※ <strong>경계 사유</strong>: 13주차 CPG에 태양인 리병 소화기 처방(미후등식장탕)은 수록되어 있으나, ②~⑤의 태양인 열격·반위 세부 조문(의강조약, 복통설사 동반 예후, 기거 변화 등)은 9~13주차 야마에 미수록되어 있어 원문 조문 기준으로 판단하였다.</p>
-</div>
-</div><div class="quiz-card" data-answer="2" data-max="1" data-qid="exam_61" data-type="mcq" id="quiz-exam_61">
+<div class="quiz-feedback" data-exp="1" id="fb-exam_60" style="display:none;"><p><strong>정답: ③, ④</strong> <span style="opacity:0.8;font-size:0.88em;">(사상의학 19학번 3-2 기말 기출해설)</span></p><p><strong>해설</strong>:<br/>뇌추지세(腦顀之勢(뇌추지세)), 교우(交遇(교우)) ⇒ 태양인<br/>음식을 삼키기 어렵고 1주에 1번 토한다 ⇒ 태양인 열격반위(噎膈反胃(열격반위))<br/>① X, [조문 15-4] 태양인 열격에는 獼猴藤植腸湯(미후등식장탕)을 사용해야 합니다. 導赤降氣湯(도적강기탕)은 소양인 처방입니다. (p.12)<br/>② X, [조문 15-5] 복통설사가 있으면 소장의 리기가 충실한 것입니다. (p.13)<br/>③ O, [조문 15-4] 섭생으로 진노(嗔怒(진노))를 멀리하고 후미(厚味(후미), 기름진 음식)를 끊어야 합니다. (p.12)<br/>④ O, [조문 15-7] 병리는 意强而操弱(의강이조약)으로, 위완의 호산지기 과다, 소장의 흡취지기 약화입니다. (p.15)<br/>⑤ X, [조문 15-6] 기거와 음식이 평소와 같아(如常(여상)) 병을 알기 어렵고 초기에 대응하기 어렵습니다. (p.14)</p></div>
+</div><div class="quiz-card" data-answer="3" data-max="1" data-qid="exam_61" data-type="mcq" id="quiz-exam_61">
 <div class="quiz-head">
 <div class="quiz-badges">
 <span class="exam-q-badge">20학번 3-2 기말 1번</span>
@@ -3539,9 +3098,7 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 <button class="quiz-btn btn-exp-one" data-qid="exam_61" type="button">📖 정답·해설</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_61" type="button">↺ 다시 풀기</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_61" style="display:none;">
-<p><strong>정답: ③</strong> <span style="opacity:0.8;font-size:0.88em;">(13주차 (CPG 4체질 소증))</span></p><p><strong>해설</strong>:<br/>• 항상 앞으로 나아가려 하고 후퇴하지 않는(進而不退(진이불퇴)) 체질은 <strong>太陽人(태양인)</strong>이다.<br/>• 13주차 CPG 태양인 생리적 소증(完實無病(완실무병)): <strong>③ 소변을 잘 보면(맑고 시원하게 자주 봄) 몸이 가볍고 상쾌하다</strong>.<br/>• 오답 정리: ② 손바닥 땀은 少陽人(소양인), ⑤ 땀이 기장알(黍粒(서립))같이 굵게 나는 것은 太陰人(태음인) 快汗(쾌한)이다.</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_61" style="display:none;"><p><strong>정답: ④ (③ △)</strong> <span style="opacity:0.8;font-size:0.88em;">(사상의학 20학번 3-2 기말 기출해설)</span></p><p><strong>해설</strong>:<br/>항상 앞으로 나아가려 하고 후퇴하지 않는다<br/>⇒ 태양인<br/>① X, [조문 15-11] 건강한 태양인은 얼굴빛이 흰 것이 좋고 검은 것은 좋지 않다고 말하고 있습니다(面色 宜白 不宜黑(면색 의백 불의흑)). (p.21)<br/>② X, [조문 9-10] 손바닥에 땀이 나는 것(手足掌心 有汗(수족장심 유한))은 소양인의 병이 풀리는 징조입니다. (p.65)<br/>③ △, [조문 15-11] 건강한 태양인의 소증은 소변이 많고 자주 나는 것입니다(小便 一則 宜多也 二則 宜數也(소변 일칙 의다야 이칙 의삭야)). 다만 '맑다'라는 부분에서 애매하다고 보았습니다. 아래 해설 참고해주세요. (p.21)<br/>④ O, [조문 15-11] 건강한 태양인은 살은 찌지 않고 약간 마른 게 좋다고 말하고 있습니다(肌肉 宜瘦 不宜肥(기육 의수 불의비)). (p.21)<br/>⑤ X, [조문 12-6] 땀이 기장알같이 굵은 것(汗出如黍粒(한출여서립))은 태음인의 快汗(쾌한)입니다. (p.167)<br/>문제가 '모두 고르시오'가 아니라서, 답이 1개여야 한다면 [조문 15-11]을 그대로 한글로 해석한 ④가 가장 적절한 것으로 생각됩니다.<br/>그리고 ③을 [조문 15-11]에만 근거하면, 소변은 多(다)하고 數(삭)해야 좋은 것으로 표현되어 있어 '맑다'라는 부분을 바로 판단하기 어렵다고 생각합니다. 그러나 이후 임상총론에 나오는 완실무병에도 소변을 잘 보면 몸이 가볍고 상쾌하다고 하고 있어 태양인에게 소변이 중요함을 알 수 있습니다.</p></div>
 </div><div class="quiz-card" data-answer="1" data-max="1" data-qid="exam_64" data-type="mcq" id="quiz-exam_64">
 <div class="quiz-head">
 <div class="quiz-badges">
@@ -3558,9 +3115,7 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 <button class="quiz-btn btn-exp-one" data-qid="exam_64" type="button">📖 정답·해설</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_64" type="button">↺ 다시 풀기</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_64" style="display:none;">
-<p><strong>정답: ② (또는 ①·② — 소음인 표리병 감별; ④ 태음조위탕 참고)</strong> <span style="opacity:0.8;font-size:0.88em;">(13주차 (CPG 치방 감별))</span></p><p><strong>해설</strong>:<br/>• '땀이 적고 많이 흘리면 어지럽고 피곤해지는' 소증은 13주차 CPG 기준 <strong>少陰人(소음인)</strong>의 전형적 특징이며, 먹으면 토하고 식욕부진인 소화기 증상은 소음인 리병에 해당하므로 <strong>② 香砂養胃湯(향사양위탕)</strong>(또는 표병 겸 시 ① 黃芪桂枝湯(황기계지탕))이 적합하다. (※ '잘 눕고(居處(거처))'를 太陰人(태음인) 단서로 볼 경우 ④ 太陰調胃湯(태음조위탕)과 감별이 필요하다.)</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_64" style="display:none;"><p><strong>정답: ②</strong> <span style="opacity:0.8;font-size:0.88em;">(사상의학 20학번 3-2 기말 기출해설)</span></p><p><strong>해설</strong>:<br/>① X, 황기계지탕은 소음인 처방이나 식욕부진이 아닌 다한증 처방입니다. (p.28)<br/>② O, 식욕부진에 제시된 소음인 처방입니다. (p.34)<br/>③ X, 식욕부진에 제시된(+목단피일 때) 소양인 처방입니다. (p.34)<br/>④ X, 식욕부진에 제시된 태음인 처방입니다. (p.34)<br/>⑤ X, 식욕부진에 제시된 태양인 처방입니다. (p.34)<br/>식욕부진에 제시된 소음인 처방은 보중익기탕가감, 향사육군자탕, 향사양위탕입니다. (p.34)</p></div>
 </div><div class="quiz-card" data-answer="4" data-max="1" data-qid="exam_65" data-type="mcq" id="quiz-exam_65">
 <div class="quiz-head">
 <div class="quiz-badges">
@@ -3577,9 +3132,7 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 <button class="quiz-btn btn-exp-one" data-qid="exam_65" type="button">📖 정답·해설</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_65" type="button">↺ 다시 풀기</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_65" style="display:none;">
-<p><strong>정답: ⑤ (태양인 원문 조문 기준 — ②/⑤ 확인 필요)</strong> <span style="opacity:0.8;font-size:0.88em;">(13주차 CPG·태양인 열격·반위)</span></p><p><strong>해설</strong>:<br/>• 사람들의 善惡(선악)을 잘 구별하는 체질은 <strong>太陽人(태양인)</strong>이며, 음식을 삼키기 어렵고 메스꺼우며 구토하는 것은 태양인 <strong>噎膈(열격)·反胃(반위)</strong>이다.<br/>• ① 導赤降氣湯(도적강기탕)은 少陽人(소양인) 처방이며, 태양인 리병 소화기 처방은 <strong>獼猴藤植腸湯(미후등식장탕)</strong>이다. ④ 呼散之氣(호산지기)와 吸聚之氣(흡취지기)는 太陰人(태음인) 병리 개념이다.<br/>• ※ <strong>경계 사유</strong>: 13주차 CPG에 태양인 리병 소화기 처방(미후등식장탕)은 수록되어 있으나, ②③⑤와 같은 태양인 열격·반위 세부 조문은 9~13주차 야마에 미수록되어 있다.</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_65" style="display:none;"><p><strong>정답: ⑤</strong> <span style="opacity:0.8;font-size:0.88em;">(사상의학 20학번 3-2 기말 기출해설)</span></p><p><strong>해설</strong>:<br/>항상 측은하게 여기는 마음을 가지고 사람들의 선악을 잘 구별하는 체질 ⇒ 태양인<br/>복통, 설사 없이 속이 울렁거리고 심하면 헛구역질을 동반한다 ⇒ 태양인 내촉소장병(열격반위) (p.12)<br/>① X, 導赤降氣湯(도적강기탕)은 소양인 처방입니다(荊防導赤散 加白茯苓 澤瀉(형방도적산 가백복령 택사)). 현재 상황에서는 獼猴藤植腸湯(미후등식장탕)을 사용해야 합니다. (p.69)<br/>② X, [조문 15-4] 이 병증(열격반위)은 小腸病 太重證(소장병 태중증)으로 정의됩니다. 비록 [조문 15-6]에서 해역이 병발하지 않은 경우를 '噎膈之輕證(열격지경증)'이라고 표현하기도 하지만, 이는 중증 내에서의 상대적인 분류일 뿐이며 태양인 소장병 자체는 위중한 병(태중증)에 해당하므로 틀린 설명입니다. (p.12)<br/>③ X, [조문 15-5] 태양인이 복통과 설사가 있다면 소장의 리기가 충실하여 건강하기에 쉽게 나을 수 있습니다. (p.13)<br/>④ X, [조문 15-7] 위완의 호산지기 과다, 소장의 흡취지기 약화입니다. (p.15)<br/>⑤ O, [조문 15-6] 태양인의 해역 열격은 죽기 직전까지 기거와 음식이 평소와 같습니다(起居飮食如常(기거음식여상)). (p.14)</p></div>
 </div><div class="quiz-card" data-answer="0" data-max="1" data-qid="exam_66" data-type="mcq" id="quiz-exam_66">
 <div class="quiz-head">
 <div class="quiz-badges">
@@ -3596,32 +3149,11 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 <button class="quiz-btn btn-exp-one" data-qid="exam_66" type="button">📖 정답·해설</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_66" type="button">↺ 다시 풀기</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_66" style="display:none;">
-<p><strong>정답: ①</strong> <span style="opacity:0.8;font-size:0.88em;">(13주차 (CPG 태양인 해역병))</span></p><p><strong>해설</strong>:<br/>• 腦顀(뇌추)의 기세가 웅장하고 성질이 활달(疏通(소통))한 체질은 <strong>太陽人(태양인)</strong>이며, 기질적 이상 없이 자각적으로 다리에 힘이 빠지는 병증은 <strong>① 解㑊(해역)</strong>(13주차 CPG 수록)이다.</p>
-</div>
-</div><div class="quiz-card" data-answer="1" data-max="1" data-qid="exam_69" data-type="mcq" id="quiz-exam_69">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">21학번 3-2 기말 1번</span>
-<span class="quiz-type-badge">객관식</span>
-<span class="quiz-status-pill" id="status-exam_69">미채점</span>
-</div>
-<a class="exam-q-jump" href="#s5-cpg">5-1. 사상체질병증 CPG 4단계 &amp; 4체질 소증 ↗</a>
-</div>
-<div class="quiz-stem">신체적으로 머리와 목덜미가 발달하고 심리적으로 진취적이고 적극적으로 모임을 주도하는 체질의 건강한 소증으로 옳은 것을 모두 고르시오. (2개)</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_69" type="button">① 얼굴빛이 검붉은 것</button><button class="quiz-opt" data-idx="1" data-qid="exam_69" type="button">② 소변이 맑고 자주 보는 것</button><button class="quiz-opt" data-idx="2" data-qid="exam_69" type="button">③ 땀방울이 굵고 오래 나는 것</button><button class="quiz-opt" data-idx="3" data-qid="exam_69" type="button">④ 경도 비만 정도로 살찌는 것</button><button class="quiz-opt" data-idx="4" data-qid="exam_69" type="button">⑤ 대변이 활하고 굵고 많은 것</button></div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-grade-one" data-qid="exam_69" type="button">✅ 채점하기</button>
-<button class="quiz-btn btn-exp-one" data-qid="exam_69" type="button">📖 정답·해설</button>
-<button class="quiz-btn btn-reset-one" data-qid="exam_69" type="button">↺ 다시 풀기</button>
-</div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_69" style="display:none;">
-<p><strong>정답: ② (및 ⑤ 참고 — 시험 출제 시 체질·소증 선지 확인 필요)</strong> <span style="opacity:0.8;font-size:0.88em;">(13주차 (CPG 4체질 소증))</span></p><p><strong>해설</strong>:<br/>• 머리와 목덜미(頭腦·項(두뇌·항))가 발달하고 진취적·적극적인 체질은 <strong>太陽人(태양인)</strong>이다.<br/>• 13주차 CPG 태양인 건강한 소증(完實無病(완실무병)): <strong>② 소변이 맑고 시원하게 자주 보는 것</strong>이다. (① 검붉은 면색, ③ 땀방울이 굵고 오래 남(快汗(쾌한)), ④ 살찌는 경향은 太陰人(태음인) 특징이며, ⑤ 대변이 활하고 굵고 많은 것은 少陽人(소양인)에 가깝다. 2개 선택 지침상 ② 외에 수곡대사에 무감각하고 대변이 잘 통한다는 맥락에서 ⑤를 짝지었을 가능성이 있으나, 순수 태양인 완실무병의 핵심 지표는 ②이다.)</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_66" style="display:none;"><p><strong>정답: ①</strong> <span style="opacity:0.8;font-size:0.88em;">(사상의학 20학번 3-2 기말 기출해설)</span></p><p><strong>해설</strong>:<br/>성질이 활달(소통)하고 뇌추의 기세가 웅장하다.<br/>⇒ 태양인<br/>① O, 별다른 원인 없이 다리에 힘이 빠지는 것은 해역의 전형적인 증상입니다. [조문 14-2] (p.6)<br/>② X, 하소는 소양인 병증입니다. (p.118)<br/>③ X, 망양은 소음인 병증입니다. (p.81)<br/>④ X, 조열은 태음인 병증입니다. (p.192)<br/>⑤ X, 망음은 소양인 병증입니다. (p.73)</p></div>
 </div></div></div>
 <div class="card" id="s5-care">
 <div class="card-header">
-<span>🏃 5-2. Step 4. 예방 및 관리 — 성정요법 · 체질별 운동요법 · 식사/식품 시험 포인트</span>
+<span>🏃 5-2. Step 4. 예방 및 관리 — <span class="red">♥♥</span>성정요법 · 체질별 운동요법 · 식사/식품 시험 포인트</span>
 <div class="tag-group"><span class="tag tag-prof">13주 후반</span><span class="tag tag-exam">질환 가이드라인 우선 ★</span></div>
 </div>
 <div class="card-body">
@@ -3630,9 +3162,9 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 <tr><th>체질</th><th>운동 요법 지도 전략 (단, 질환별 가이드라인 최우선!)</th><th>시험 출제 대비 적합 식품 목록 (교수 강조)</th></tr>
 </thead>
 <tbody>
-<tr><td><strong>소음인</strong></td><td>주의사항 위주 설명; 납득 못 하면 체형·생리·체력 근거를 논리적으로 설명.</td><td>따뜻한 성질·소화 돕는 식품 (찹쌀·닭고기·생강·인삼 등)</td></tr>
-<tr><td><strong>소양인</strong></td><td>귀가 얇아 남 말 듣고 무리하기 쉬우므로 체형·생리·체력 한계를 납득시켜 따라오게 함.</td><td><span class="red">♥ 보리 · 돼지고기 · 오이 · 두유 · 수박 · 참외 · 녹차</span> (+ ♥ 오리고기·배추)<br/><em>※ 오이·보리는 태양인과 겹치나 <strong>두유·돼지고기</strong>로 소양인 특정!</em></td></tr>
-<tr><td><strong>태음인</strong></td><td>게으르고 집에 박혀있는 경향 → 친구와 함께하거나 <strong>비싼 PT 등록</strong>으로 지속 유도.</td><td>잣 · 호두 · 해바라기씨 · 버터 · <strong>기름기를 뺀 쇠고기</strong> <em>(♥ 암/피로 시 자극 적은 음식)</em></td></tr>
+<tr><td><strong><span class="red">♥♥</span>소음인</strong></td><td>주의사항 위주 설명; 납득 못 하면 체형·생리·체력 근거를 논리적으로 설명.</td><td>따뜻한 성질·소화 돕는 식품 (찹쌀·닭고기·생강·인삼 등)</td></tr>
+<tr><td><strong><span class="red">♥♥</span>소양인</strong></td><td>귀가 얇아 남 말 듣고 무리하기 쉬우므로 체형·생리·체력 한계를 납득시켜 따라오게 함.</td><td><span class="red">♥ 보리 · 돼지고기 · 오이 · 두유 · 수박 · 참외 · 녹차</span> (+ ♥ 오리고기·배추)<br/><em>※ 오이·보리는 <span class="red">♥♥</span>태양인과 겹치나 <strong>두유·돼지고기</strong>로 소양인 특정!</em></td></tr>
+<tr><td><strong><span class="red">♥♥</span>태음인</strong></td><td>게으르고 집에 박혀있는 경향 → 친구와 함께하거나 <strong>비싼 PT 등록</strong>으로 지속 유도.</td><td>잣 · 호두 · 해바라기씨 · 버터 · <strong>기름기를 뺀 쇠고기</strong> <em>(♥ 암/피로 시 자극 적은 음식)</em></td></tr>
 <tr><td><strong>태양인</strong></td><td>일에 몰두해 운동 시간 부족 → 정신적 환기를 돕는 <strong>요가 · 단전호흡</strong> 추천.</td><td>♥ 메밀·해산물(게·전복)·오이·보리·가지·키위 <em>(돼지고기·두유 제외!)</em></td></tr>
 </tbody>
 </table></div>
@@ -3663,9 +3195,7 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 <button class="quiz-btn btn-exp-one" data-qid="exam_76" type="button">📖 정답·해설</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_76" type="button">↺ 다시 풀기</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_76" style="display:none;">
-<p><strong>정답: ②, ⑤</strong> <span style="opacity:0.8;font-size:0.88em;">(13주차 (CPG 정신과 협진·성정요법))</span></p><p><strong>해설</strong>:<br/>• 신경성 식욕부진증(거식증) 증례이다.</p><div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:36%;">선지</th><th style="width:8%;">판정</th><th style="width:56%;">해설 · 근거</th></tr></thead><tbody><tr><td class="qo"><strong>①</strong> 사상체질적 변증은 흉격열증에 해당한다.</td><td style="text-align:center;">X</td><td>—</td></tr><tr><td class="qo"><strong>②</strong> 섭식장애이므로 정신과 협진 치료가 권고된다.</td><td style="text-align:center;"><strong>O</strong></td><td>옳음: 13주차 성정요법 CPG에서도 정신과적 질환은 정신과 가이드라인 및 협진이 최우선임을 강조한다.</td></tr><tr><td class="qo"><strong>③</strong> 노인과 달리 초기에 개입하고 관리할 필요가 없다.</td><td style="text-align:center;">X</td><td>—</td></tr><tr><td class="qo"><strong>④</strong> 녹두, 돼지고기 등 지방질이 많은 음식을 먹어야 한다.</td><td style="text-align:center;">X</td><td>—</td></tr><tr><td class="qo"><strong>⑤</strong> 혈액검사가 필요하며 입원, 식단 교정이 필요하다.</td><td style="text-align:center;"><strong>O</strong></td><td>옳음: 심각한 저체중(144cm, 25.5kg)과 무월경 상태이므로 혈액검사와 입원·영양 교정이 필요하다.</td></tr></tbody></table></div><p>• 오답 정리: ① 胸膈熱證(흉격열증)은 少陽人(소양인) 리병이다. ③ 조기 개입이 필수적이다. ④ 녹두·돼지고기는 소양인 식품이다.</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_76" style="display:none;"><p><strong>정답: ②, ⑤</strong> <span style="opacity:0.8;font-size:0.88em;">(사상의학 20학번 3-2 기말 기출해설)</span></p><p><strong>해설</strong>:<br/>거처하길 좋아하고 ⇒ 태음인<br/>땀은 잘 나지 않지만 많이 흘리면 어지럽고 피곤해한다 ⇒ 소음인<br/>문제 복기 오류로 추정되는데, 11번 문제가 케이스가 같은 것으로 보아 '거처하길 좋아한다'라는 부분이 '눕기 좋아한다'로 바뀌어야 할 것으로 보입니다.<br/>① X, [조문 10-12] 흉격열증은 소양인 병증입니다. (p.113)<br/>② O, 체중이 정상 이하임에도 음식 섭취를 거부하는 거식증 환자로, 거식증은 섭식장애의 한 유형입니다. 이때는 정신과 협진이 필요합니다. (p.34)<br/>③ X, 노인은 조기개입 및 관리가 필요하다는 내용을 수업 내용에서 찾을 수 있지만, 이와 달리 소아는 불필요하다는 직접적인 언급은 교과서에서 찾을 수 없었습니다. 다만 '거식증'이므로 조기개입하는 것이 필요할 것으로 보입니다. (p.34)<br/>④ X, 소음인에게 녹두, 돼지고기는 이롭지 않은 음식입니다. (p.231)<br/>⑤ O, 거식증으로 신체적 합병증 평가를 위해 혈액검사가 필요하고, 입원 및 식단 교정이 필요합니다. (p.34)</p></div>
 </div></div></div>
 </div></section>
 <section class="section-block" id="sec-s6">
@@ -3714,7 +3244,7 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 </table></div>
 </div>
 </div>
-<div class="card chapter-quiz-card" data-exam="true" id="subquiz-s6-linked"><div class="card-header"><span>📝 기출 실전 문제 · 6-2. 연계 증례 세트 — 공통 증례 + 후속 문항 (32문항)</span><div class="tag-group"><span class="tag tag-exam">3-2 기말 기출 · 즉시 채점</span></div></div><div class="card-body">
+<div class="card chapter-quiz-card" data-exam="true" id="subquiz-s6-linked"><div class="card-header"><span>📝 기출 실전 문제 · 6-2. 연계 증례 세트 — 공통 증례 + 후속 문항 (10문항)</span><div class="tag-group"><span class="tag tag-exam">3-2 기말 기출 · 즉시 채점</span></div></div><div class="card-body">
 <div class="exam-box" style="margin:14px 0 8px;"><strong>🔗 20학번 3-2 기말 [2~3] 연계 증례 세트</strong> — 공통 증례는 2번 문항에 한 번 제시되고, 이어지는 3번은 같은 환자(“상기 환자”)에 대한 후속 문항입니다.</div>
 <div class="quiz-card" data-answer="4" data-max="1" data-qid="exam_75" data-type="mcq" id="quiz-exam_75">
 <div class="quiz-head">
@@ -3732,9 +3262,7 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 <button class="quiz-btn btn-exp-one" data-qid="exam_75" type="button">📖 정답·해설</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_75" type="button">↺ 다시 풀기</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_75" style="display:none;">
-<p><strong>정답: ⑤ (및 ② 참고)</strong> <span style="opacity:0.8;font-size:0.88em;">(13주차 (CPG 소양인 식품·양방 아토피))</span></p><p><strong>해설</strong>:<br/>• 가슴이 발달하고 다리가 약하며 용감한 체질은 <strong>少陽人(소양인)</strong>이다.<br/>• <strong>⑤ 옳음</strong>: 소양인 식사요법상 오리고기·배추·오이·수박 등 성질이 서늘하고 차가운 음식이 적합하다(13주차).<br/>• 오답 정리: ① 아토피피부염에서 보습제는 필수적이다. ③ IgA(면역글로불린A) 치료가 아니라 알레르기 기전은 IgE(면역글로불린E)와 관련된다. ④ 양한방 병용 가능하다.<br/>• ※ <strong>경계 사유</strong>: 소양인 변증 및 식품요법은 13주차 범위이나, 아토피피부염 평가척도(5D Itch Scale, SCORAD 등) 등 양방 질환별 각론이 포함되어 있다.</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_75" style="display:none;"><p><strong>정답: ⑤</strong> <span style="opacity:0.8;font-size:0.88em;">(사상의학 20학번 3-2 기말 기출해설)</span></p><p><strong>해설</strong>:<br/>가슴이 발달하고, 다리는 약하며 용감하다<br/>⇒ 소양인<br/>아토피를 주소증으로 하는 소양인입니다.<br/>① X, 보습제 사용을 해야 합니다. (p.26)<br/>② X, 5D Itch Scale은 가려움의 평가법이며, 아토피 피부염의 평가 척도는 SCORAD Index입니다. 주소증이 아토피피부염임을 고려할 때, SCORAD가 맞을 것으로 판단됩니다. (p.26)<br/>③ X, 가려움증 파트에서 IgA에 대한 언급은 없으며, 혈액 검사 시 IgE를 사용할 수 있습니다. (p.26)<br/>④ X, 가려움증 및 아토피 파트에서는 양한방 병용 여부에 대해 언급된 부분이 없습니다. (p.26)<br/>⑤ O, 언급된 4개(오리고기, 배추, 오이, 수박) 모두 소양인에게 적합한 음식입니다. (p.231)</p></div>
 </div>
 <div class="quiz-card" data-answer="2" data-max="1" data-qid="exam_39" data-type="mcq" id="quiz-exam_39">
 <div class="quiz-head">
@@ -3752,9 +3280,7 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 <button class="quiz-btn btn-exp-one" data-qid="exam_39" type="button">📖 정답·해설</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_39" type="button">↺ 다시 풀기</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_39" style="display:none;">
-<p><strong>정답: ③</strong> <span style="opacity:0.8;font-size:0.88em;">(9~10주차 (소양인 신정방))</span></p><p><strong>해설</strong>:<br/>• 앞 문항(20기말 2번)의 <strong>少陽人(소양인)</strong> 아토피피부염 악화(열감·진물) 증례에 대한 치방을 묻는 문항(시험지상 '어지럼증'으로 오기됨).<br/>• 소양인 열성 피부질환·陽毒(양독) 발진에는 石膏(석고)·生地黃(생지황)·知母(지모)가 중심이 된 <strong>③ 地黃白虎湯(지황백호탕)</strong>(또는 陽毒白虎湯(양독백호탕))이 적합하다.<br/>• 오답 정리: ① 皂角大黃湯(조각대황탕)은 太陰人(태음인), ④ 五加皮壯脊湯(오가피장척탕)은 太陽人(태양인), ⑤ 桂枝半夏生薑湯(계지반하생강탕)은 少陰人(소음인) 처방이다.</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_39" style="display:none;"><p><strong>정답: ③</strong> <span style="opacity:0.8;font-size:0.88em;">(사상의학 20학번 3-2 기말 기출해설)</span></p><p><strong>해설</strong>:<br/>상기 '어지러움'(X) ⇒ 상기 '아토피 피부염'(O)으로 봐주세요. 문제 복기 오류로 추정됩니다.<br/>① X, 皂角大黃湯(조각대황탕)은 태음인 처방입니다. (p.203)<br/>② X, 荊防地黃湯(형방지황탕)은 소양인 처방이나 아토피피부염 처방이 아닙니다. (p.154)<br/>③ O, 地黃白虎湯(지황백호탕)은 아토피피부염에 제시된 소양인 처방입니다. (p.242)<br/>④ X, 五加皮壯脊湯(오가피장척탕)은 태양인 처방 (p.23)<br/>⑤ X, 桂枝半夏生薑湯(계지반하생강탕)은 소음인 처방 (p.242)</p></div>
 </div>
 <div class="exam-box" style="margin:14px 0 8px;"><strong>🔗 20학번 3-2 기말 [5~6] 연계 증례 세트</strong> — 공통 증례는 5번 문항에 한 번 제시되고, 이어지는 6번은 같은 환자(“상기 환자”)에 대한 후속 문항입니다.</div>
 <div class="quiz-card" data-answer="4" data-max="1" data-qid="exam_24" data-type="mcq" id="quiz-exam_24">
@@ -3773,9 +3299,7 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 <button class="quiz-btn btn-exp-one" data-qid="exam_24" type="button">📖 정답·해설</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_24" type="button">↺ 다시 풀기</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_24" style="display:none;">
-<p><strong>정답: ⑤</strong> <span style="opacity:0.8;font-size:0.88em;">(9주차·13주차 (소양인 음허오열·족부냉증))</span></p><p><strong>해설</strong>:<br/>• 일을 벌이길 좋아하고 거두어들이지 못하는 성격은 <strong>少陽人(소양인)</strong>이며, 오후에 열감(午熱(오열))이 있고 갈증이 나나 찬물을 마시면 몸이 차가워지는 것은 <strong>陰虛午熱證(음허오열증)</strong>(표리겸병)이다(① 망음증 X).<br/>• <strong>⑤ 옳음</strong>: 말초신경염이 없으면 하체 위주의 지구성 유산소 운동을 권장한다.<br/>• 오답 정리: ③ 카페인은 혈관 수축을 유발하므로 금기이다. ④ 족부냉증 온도차 확인은 족부(태충혈-조구혈 등) 기준이다.<br/>• ※ <strong>경계 사유</strong>: 소양인 음허오열 변증·운동은 범위 내이나, 족부냉증의 일차성/이차성 감별 및 혈위 온도차 기준은 양방·임상 각론이다.</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_24" style="display:none;"><p><strong>정답: ⑤ (② △)</strong> <span style="opacity:0.8;font-size:0.88em;">(사상의학 20학번 3-2 기말 기출해설)</span></p><p><strong>해설</strong>:<br/>일을 벌리기 좋아하지만 거두어 들이지 못한다.<br/>⇒ 소양인<br/>① X, [조문 9-22] 망음증에서는 설사가 나타나야 하는데 딱딱한 변을 보고 있으므로 적절하지 않습니다. (p.73)<br/>② △, 일차성 족부냉증은 기질적 질환을 배제할 수 있어야 하는데, 동상의 병력이 없다고 하였습니다. 다만 동상 이외의 병력을 배제할 수 있다는 증거가 없기에 괄호 표시로 하였습니다. (p.31)<br/>③ X, 카페인을 제한해야 합니다. (p.32)<br/>④ X, 노궁혈(수부냉증)과 태충혈(족부냉증)의 온도차이가 아니라, 태충혈과 복토혈의 온도차이(2도 이상)를 확인해야 합니다. (p.31)<br/>⑤ O, 말초신경염은 '말초 신경에 손상이 생겨 손발 저림, 감각 이상, 통증, 근력 저하 등의 증상이 나타나는 질환'입니다. 소양인은 운동요법으로 하체운동과 지구성 유산소운동을 권장하고 있습니다. (p.227)</p></div>
 </div>
 <div class="quiz-card" data-answer="0,2" data-max="2" data-qid="exam_25" data-type="mcq" id="quiz-exam_25">
 <div class="quiz-head">
@@ -3793,9 +3317,7 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 <button class="quiz-btn btn-exp-one" data-qid="exam_25" type="button">📖 정답·해설</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_25" type="button">↺ 다시 풀기</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_25" style="display:none;">
-<p><strong>정답: ①, ③</strong> <span style="opacity:0.8;font-size:0.88em;">(9~10주차 (소양인 음허오열 치방))</span></p><p><strong>해설</strong>:<br/>• <strong>少陽人(소양인) 陰虛午熱證(음허오열증)</strong> 표리겸병 족부냉증 환자에 적합한 처방은 <strong>③ 十二味地黃湯(십이미지황탕)</strong>과 <strong>① 荊防地黃湯(형방지황탕)</strong>이다.<br/>• 오답 정리: ② 淸肺瀉肝湯(청폐사간탕)은 太陰人(태음인), ④ 五加皮壯脊湯(오가피장척탕)은 太陽人(태양인), ⑤ 吳茱萸附子理中湯(오수유부자이중탕)은 少陰人(소음인) 처방이다.</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_25" style="display:none;"><p><strong>정답: ①, ③</strong> <span style="opacity:0.8;font-size:0.88em;">(사상의학 20학번 3-2 기말 기출해설)</span></p><p><strong>해설</strong>:<br/>① O, 수족냉증에 제시되어 있는 소양인 처방입니다. (p.32)<br/>② X, 淸肺瀉肝湯(청폐사간탕)은 태음인 처방입니다. (p.193)<br/>③ O, 수족냉증에 제시되어 있는 소양인 처방입니다. (p.32)<br/>④ X, 五加皮壯脊湯(오가피장척탕)은 태양인 처방 (p.23)<br/>⑤ X, 수족냉증에 제시되어 있는 소음인 처방입니다. (p.32)</p></div>
 </div>
 <div class="exam-box" style="margin:14px 0 8px;"><strong>🔗 20학번 3-2 기말 [8~9] 연계 증례 세트</strong> — 공통 증례는 8번 문항에 한 번 제시되고, 이어지는 9번은 같은 환자(“상기 환자”)에 대한 후속 문항입니다.</div>
 <div class="quiz-card" data-answer="4" data-max="1" data-qid="exam_62" data-type="mcq" id="quiz-exam_62">
@@ -3814,9 +3336,7 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 <button class="quiz-btn btn-exp-one" data-qid="exam_62" type="button">📖 정답·해설</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_62" type="button">↺ 다시 풀기</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_62" style="display:none;">
-<p><strong>정답: ⑤</strong> <span style="opacity:0.8;font-size:0.88em;">(13주차 (소음인 소증·다한증))</span></p><p><strong>해설</strong>:<br/>• 성질이 단정하고 마른 편이며 골반이 발달하고 땀을 많이 흘리면 쉽게 피로해지는 체질은 <strong>少陰人(소음인)</strong>(13주차 CPG 소증)이다.<br/>• <strong>⑤ 옳음</strong>: 다한증 평가도구(HidroQOL 등)를 이용할 수 있다.<br/>• 오답 정리: ① 갑상선기능항진증에 동반된 <strong>이차성 다한증</strong>이다. ② 肝熱證(간열증)은 太陰人(태음인) 병증이다. ④ 소음인에게 참외·오이·냉면 등 차가운 음식은 부적합하다.<br/>• ※ <strong>경계 사유</strong>: 소음인 소증·식품요법은 13주차 범위이나 다한증 평가척도 등 양방 각론이 포함되어 있다.</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_62" style="display:none;"><p><strong>정답: ⑤</strong> <span style="opacity:0.8;font-size:0.88em;">(사상의학 20학번 3-2 기말 기출해설)</span></p><p><strong>해설</strong>:<br/>성질은 단정하며, 체형은 마르고 골반이 발달하였다 ⇒ 소음인<br/>① X, 6개월 전 갑상선 기능항진증을 진단받고 약물 치료 중인 상태이므로, 이차성 다한증입니다. (p.27)<br/>② X, 간열증은 태음인 병증입니다. (p.183)<br/>③ X, 밀착 의상을 제한해야 합니다. (p.28)<br/>④ X, 소음인은 참외, 냉면을 지양해야 합니다. 교과서상 오이에 대한 언급은 없습니다. (p.231)<br/>⑤ O, 다한증 삶의 질 척도(HidroQOL)를 이용할 수 있습니다. (p.27)</p></div>
 </div>
 <div class="quiz-card" data-answer="3" data-max="1" data-qid="exam_63" data-type="mcq" id="quiz-exam_63">
 <div class="quiz-head">
@@ -3834,12 +3354,10 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 <button class="quiz-btn btn-exp-one" data-qid="exam_63" type="button">📖 정답·해설</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_63" type="button">↺ 다시 풀기</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_63" style="display:none;">
-<p><strong>정답: ④</strong> <span style="opacity:0.8;font-size:0.88em;">(13주차 (소음인 표병 치방))</span></p><p><strong>해설</strong>:<br/>• 앞 문항(20기말 8번)의 <strong>少陰人(소음인)</strong> 다한증(땀이 나고 쉽게 피로함 = 표병 氣虛(기허) 자한)에 대한 치방은 <strong>④ 補中益氣湯(보중익기탕)</strong>(또는 黃芪桂枝湯(황기계지탕) 계열)이다.<br/>• 오답 정리: ① 荊防瀉白散(형방사백산)은 少陽人(소양인), ② 芎歸香蘇散(궁귀향소산)은 소음인 표한 감기, ③ 熱多寒少湯(열다한소탕)은 太陰人(태음인), ⑤ 官桂附子理中湯(관계부자이중탕)은 소음인 리병 소음증(설사·입마름) 처방이다.</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_63" style="display:none;"><p><strong>정답: ④</strong> <span style="opacity:0.8;font-size:0.88em;">(사상의학 20학번 3-2 기말 기출해설)</span></p><p><strong>해설</strong>:<br/>① X, 다한증 소양인 병증에 쓰이는 처방입니다. (p.28)<br/>② X, 芎歸香蘇散(궁귀향소산)은 소음인 처방이나 다한증이 아닌 알레르기 반응 처방입니다. (p.35)<br/>③ X, 熱多寒少湯(열다한소탕)은 태음인 처방입니다. (p.202)<br/>④ O, 다한증 소음인 병증에 쓰이는 처방입니다. (p.28)<br/>⑤ X, 官桂附子理中湯(관계부자이중탕)은 소음인 처방이나 다한증이 아닌 수족냉증 처방입니다. (p.32)<br/>교과서 '다한증'에 제시된 소음인 처방은 황기계지탕, 보중익기탕, 승양익기부자탕, 인삼계지부자탕, 인삼관계부자탕입니다. (p.28)</p></div>
 </div>
 <div class="exam-box" style="margin:14px 0 8px;"><strong>🔗 20학번 3-2 기말 [13~14] 연계 증례 세트</strong> — 공통 증례는 13번 문항에 한 번 제시되고, 이어지는 14번은 같은 환자(“상기 환자”)에 대한 후속 문항입니다.</div>
-<div class="quiz-card" data-answer="0" data-max="1" data-qid="exam_9" data-type="mcq" id="quiz-exam_9">
+<div class="quiz-card" data-answer="3" data-max="1" data-qid="exam_9" data-type="mcq" id="quiz-exam_9">
 <div class="quiz-head">
 <div class="quiz-badges">
 <span class="exam-q-badge">20학번 3-2 기말 13번</span>
@@ -3855,9 +3373,7 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 <button class="quiz-btn btn-exp-one" data-qid="exam_9" type="button">📖 정답·해설</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_9" type="button">↺ 다시 풀기</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_9" style="display:none;">
-<p><strong>정답: ① (또는 ② — 리열 증후 없는 소양인)</strong> <span style="opacity:0.8;font-size:0.88em;">(9~10주차·13주차 (소양인 표병·비만))</span></p><p><strong>해설</strong>:<br/>• 少陽人(소양인) 비만 환자이나 대변 보통(1~2회)·눈 충혈 없음·피부 발진/건조 없음으로 보아 리열병이나 망음·중하소 징후가 없는 상태이므로, 표병 기본방인 <strong>① 荊防敗毒散(형방패독산)</strong>(또는 보음·비만 조절 시 ② 荊防地黃湯(형방지황탕))이 적합하다.</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_9" style="display:none;"><p><strong>정답: ④</strong> <span style="opacity:0.8;font-size:0.88em;">(사상의학 20학번 3-2 기말 기출해설)</span></p><p><strong>해설</strong>:<br/>176cm 98kg ⇒ BMI 31.64, 비만 기준치인 25 초과<br/>허리둘레 92cm ⇒ 비만 기준치인 성인남성 기준 90cm 초과<br/>교과서에 제시된 소양인 비만에 쓰이는 처방은 도적강기탕, 양격산화탕, 지황백호탕, 인동등지골피탕입니다.<br/>그러나 선지로 제시된 처방들은 위에 해당하는 것이 없어서 '평소 더위를 타서 차가운 물을 먹는 편이다'라는 부분으로 위열이 있다고 판단하였습니다. ①,②번은 소양인 한증이 있을 때, ③,⑤번은 소양인 음허오열 처방이므로 열을 끌 수 있는 ④가 가장 적절하다고 판단했습니다.<br/>① X, 荊防敗毒散(형방패독산)은 소양인 한증이 있을 때 쓰는 처방입니다. (p.152)<br/>② X, 荊防地黃湯(형방지황탕)은 소양인 한증이 있을 때 쓰는 처방입니다. (p.154)<br/>③ X, 獨活地黃湯(독활지황탕)은 소양인 음허오열 처방입니다. (p.155)<br/>④ O, 열을 끌 수 있는 荊防瀉白散(형방사백산)이 가장 적절합니다. (p.152)<br/>⑤ X, 熟地黃苦蔘湯(숙지황고삼탕)은 소양인 음허오열 처방입니다. (p.156)</p></div>
 </div>
 <div class="quiz-card" data-answer="1" data-max="1" data-qid="exam_10" data-type="mcq" id="quiz-exam_10">
 <div class="quiz-head">
@@ -3875,9 +3391,7 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 <button class="quiz-btn btn-exp-one" data-qid="exam_10" type="button">📖 정답·해설</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_10" type="button">↺ 다시 풀기</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_10" style="display:none;">
-<p><strong>정답: ②</strong> <span style="opacity:0.8;font-size:0.88em;">(9~10주차 (소양인 표병 망음))</span></p><p><strong>해설</strong>:<br/>• 원래 더위를 탔으나 최근 추위를 타고(표한) 대변 횟수가 늘며 묽어졌으므로(표병 亡陰(망음)/표음 정체 허약 경향), <strong>② 荊防地黃湯(형방지황탕)</strong>을 처방한다. (①·④ 중복 오기, ③ 獨活地黃湯(독활지황탕)은 음허오열, ⑤ 涼膈散火湯(양격산화탕)은 리열 상소에 사용.)</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_10" style="display:none;"><p><strong>정답: ②</strong> <span style="opacity:0.8;font-size:0.88em;">(사상의학 20학번 3-2 기말 기출해설)</span></p><p><strong>해설</strong>:<br/>교과서에 제시된 소양인 피로 처방은 형방지황탕, 육미지황탕, 인동등지골피탕, 숙지황고삼탕, 독활지황탕입니다. (p.51)<br/>여기에 [조문 9-22]를 보면 '몸이 차고 배가 아프며 설사하는 자(身寒腹痛泄瀉(신한복통설사))는 마땅히 滑石苦蔘湯(활석고삼탕)이나 荊防地黃湯(형방지황탕)을 써야 한다'라고 나와 있습니다. 모든 조건을 만족하는 처방은 ②荊防地黃湯(형방지황탕)이 유일합니다. (p.73)<br/>① X, 荊防敗毒散(형방패독산)은 피로 처방이 아님 (p.152)<br/>② O, 피로 처방이면서 身寒腹痛泄瀉(신한복통설사)에 쓰는 처방입니다. (p.51)<br/>③ X, 獨活地黃湯(독활지황탕)은 피로 처방이나 설사 조건을 만족하지 않습니다. (p.51)<br/>④ X, 荊防敗毒散(형방패독산)은 피로 처방이 아님 (p.152)<br/>⑤ X, 涼膈散火湯(양격산화탕)은 피로 처방이 아님 (p.155)</p></div>
 </div>
 <div class="exam-box" style="margin:14px 0 8px;"><strong>🔗 20학번 3-2 기말 [19~20] 연계 증례 세트</strong> — 공통 증례는 19번 문항에 한 번 제시되고, 이어지는 20번은 같은 환자(“상기 환자”)에 대한 후속 문항입니다.</div>
 <div class="quiz-card" data-answer="4" data-max="1" data-qid="exam_67" data-type="mcq" id="quiz-exam_67">
@@ -3896,9 +3410,7 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 <button class="quiz-btn btn-exp-one" data-qid="exam_67" type="button">📖 정답·해설</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_67" type="button">↺ 다시 풀기</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_67" style="display:none;">
-<p><strong>정답: ⑤</strong> <span style="opacity:0.8;font-size:0.88em;">(13주차 (CPG Step 0 이석증))</span></p><p><strong>해설</strong>:<br/>• 누웠다 일어날 때 급격히 발생하는 이석증(BPPV) 증례이다.<br/>• <strong>⑤ 옳음</strong>: 어지럼증 평가도구로 DHI를 사용할 수 있다.<br/>• 오답 정리: ① 이석증은 <strong>회전성</strong> 어지럼증으로 나타난다. ② 13주차 CPG Step 0에서 강조하듯 <strong>이석증은 이석정복술(Epley maneuver 등)이 최우선 치료</strong>이다. ③ 반고리관(주로 후반고리관) 이석증은 회전성·상향 안진이 나타난다. ④ George’s test는 척추기저동맥 부전 감별 검사이다.<br/>• ※ <strong>경계 사유</strong>: 13주차 Step 0(이석정복술 우선)과 소음인 소증(추위 탐, 따뜻한 물 선호, 무른 변)은 범위 내이나 DHI·George's test 등 양방 어지럼증 각론이 포함되어 있다.</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_67" style="display:none;"><p><strong>정답: ⑤</strong> <span style="opacity:0.8;font-size:0.88em;">(사상의학 20학번 3-2 기말 기출해설)</span></p><p><strong>해설</strong>:<br/>어지럼증에 구토가 동반, 체위 변경 시 심해짐 ⇒ 전정계 어지럼증(Dizziness)<br/>팔다리 감각 저하나 근력저하가 나타나지 않았으며, 3일 전 MRI 촬영시 정상소견 ⇒ 중추성 배제, 말초성<br/>평소 추위를 많이 타며 오한이 있을 때 찬물을 마시지 못하고 따뜻한 물을 마셔야 한다. 변을 볼 때 하루 1~2회 무른 변을 본다 ⇒ 소음인<br/>① X, 비회전성 이석증은 중추성에서 나타납니다. (p.43)<br/>② X, 이석증 정복술을 시행해야 합니다. (p.45)<br/>③ X, 안진이 순수한 수직으로 나타나는 것은 중추성입니다. 말초성은 수평이나 회선 혼합형입니다. (p.44)<br/>④ X, George's Test는 척추기저동맥부전(VBI)을 확인하는 검사로, 이 동맥은 중추신경계에 속하는 뇌간과 소뇌에 혈액을 공급합니다. 말초성에 적합하지 않습니다. (p.44)<br/>⑤ O, 어지럼증 평가도구로 DHI를 사용할 수 있습니다. (p.45)</p></div>
 </div>
 <div class="quiz-card" data-answer="0,2" data-max="2" data-qid="exam_68" data-type="mcq" id="quiz-exam_68">
 <div class="quiz-head">
@@ -3916,460 +3428,7 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 <button class="quiz-btn btn-exp-one" data-qid="exam_68" type="button">📖 정답·해설</button>
 <button class="quiz-btn btn-reset-one" data-qid="exam_68" type="button">↺ 다시 풀기</button>
 </div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_68" style="display:none;">
-<p><strong>정답: ①, ③</strong> <span style="opacity:0.8;font-size:0.88em;">(13주차 (소음인 치방))</span></p><p><strong>해설</strong>:<br/>• 앞 문항(20기말 19번)의 환자는 추위를 타고 따뜻한 물을 마시며 평소 무른 변을 보는 <strong>少陰人(소음인)</strong>이므로 소음인 처방인 <strong>① 八物君子湯(팔물군자탕)</strong>, <strong>③ 香砂養胃湯(향사양위탕)</strong>(리병 태음병 소화기/어지럼)이 해당한다.<br/>• 오답 정리: ② 太陰調胃湯(태음조위탕)은 太陰人(태음인), ④ 黃芪桂枝湯(황기계지탕)은 소음인 표병(땀 유무), ⑤ 獼猴藤植腸湯(미후등식장탕)은 太陽人(태양인) 처방이다.</p>
-</div>
-</div>
-<div class="exam-box" style="margin:14px 0 8px;"><strong>🔗 21학번 3-2 기말 [2~3] 연계 증례 세트</strong> — 공통 증례는 2번 문항에 한 번 제시되고, 이어지는 3번은 같은 환자(“상기 환자”)에 대한 후속 문항입니다.</div>
-<div class="quiz-card" data-answer="2,4" data-max="2" data-qid="exam_77" data-type="mcq" id="quiz-exam_77">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">21학번 3-2 기말 2번 · 경계</span>
-<span class="quiz-type-badge">복수 선택 (2개)</span>
-<span class="quiz-status-pill" id="status-exam_77">미채점</span>
-</div>
-<a class="exam-q-jump" href="#s5-care">5-2. 예방 및 관리(성정·운동·식사요법) ↗</a>
-</div>
-<div class="quiz-stem">[2-3] 35세 남자가 가려움증으로 병원을 방문했다. 3개월 전부터 운동이나 온수 목욕 등으로 체온이 오르면 가렵고, 긁으면 피부가 붓는다. 대변은 3일에 1번 보며 딱딱하고 힘을 주어야 한다. 가슴이 발달하고, 다리는 가늘고 용감한 장점이 있다. 다음 중 옳은 것을 모두 고르시오. (2개)</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_77" type="button">① 피부 보습제 사용은 절대 금기이다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_77" type="button">② 진단은 원인 불명의 급성 가려움증이다.</button><button class="quiz-opt" data-idx="2" data-qid="exam_77" type="button">③ 5D Itch Scale을 통해 평가한다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_77" type="button">④ 긁으면 가려움증이 해소되므로 제한하지 않는다.</button><button class="quiz-opt" data-idx="4" data-qid="exam_77" type="button">⑤ 오리고기, 배추, 오이, 수박 등 싱싱하고 차가운 음식이 좋다.</button></div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-grade-one" data-qid="exam_77" type="button">✅ 채점하기</button>
-<button class="quiz-btn btn-exp-one" data-qid="exam_77" type="button">📖 정답·해설</button>
-<button class="quiz-btn btn-reset-one" data-qid="exam_77" type="button">↺ 다시 풀기</button>
-</div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_77" style="display:none;">
-<p><strong>정답: ③, ⑤</strong> <span style="opacity:0.8;font-size:0.88em;">(13주차 (소양인 식품·양방 가려움증))</span></p><p><strong>해설</strong>:<br/>• 가슴이 발달하고 다리가 가늘며 용감한 체질은 <strong>少陽人(소양인)</strong>이며, 체온 상승 시 가려운 콜린성 두드러기/피부묘기증 증례이다(3개월 이상 지속이므로 만성).</p><div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:36%;">선지</th><th style="width:8%;">판정</th><th style="width:56%;">해설 · 근거</th></tr></thead><tbody><tr><td class="qo"><strong>①</strong> 피부 보습제 사용은 절대 금기이다.</td><td style="text-align:center;">X</td><td>—</td></tr><tr><td class="qo"><strong>②</strong> 진단은 원인 불명의 급성 가려움증이다.</td><td style="text-align:center;">X</td><td>—</td></tr><tr><td class="qo"><strong>③</strong> 5D Itch Scale을 통해 평가한다.</td><td style="text-align:center;"><strong>O</strong></td><td>옳음: 가려움증 평가에 5D Itch Scale을 사용한다.</td></tr><tr><td class="qo"><strong>④</strong> 긁으면 가려움증이 해소되므로 제한하지 않는다.</td><td style="text-align:center;">X</td><td>—</td></tr><tr><td class="qo"><strong>⑤</strong> 오리고기, 배추, 오이, 수박 등 싱싱하고 차가운 음식이 좋다.</td><td style="text-align:center;"><strong>O</strong></td><td>옳음: 소양인은 오리고기·배추·오이·수박 등 시원한 음식이 적합하다(13주차).</td></tr></tbody></table></div><p>• ※ <strong>경계 사유</strong>: 소양인 식품요법은 13주차 범위이나 5D Itch Scale 등 양방 각론이 포함되어 있다.</p>
-</div>
-</div>
-<div class="quiz-card" data-answer="3" data-max="1" data-qid="exam_40" data-type="mcq" id="quiz-exam_40">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">21학번 3-2 기말 3번</span>
-<span class="quiz-type-badge">객관식</span>
-<span class="quiz-status-pill" id="status-exam_40">미채점</span>
-</div>
-<a class="exam-q-jump" href="#s2-shinjung17">2-2. 소양인 신정 17방 ↗</a>
-</div>
-<div class="quiz-stem">상기 가려움 환자의 치방은? (1개)</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_40" type="button">① 조각대황탕</button><button class="quiz-opt" data-idx="1" data-qid="exam_40" type="button">② 형방지황탕</button><button class="quiz-opt" data-idx="2" data-qid="exam_40" type="button">③ 승금조위탕</button><button class="quiz-opt" data-idx="3" data-qid="exam_40" type="button">④ 양독백호탕</button><button class="quiz-opt" data-idx="4" data-qid="exam_40" type="button">⑤ 계지반하생강탕</button></div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-grade-one" data-qid="exam_40" type="button">✅ 채점하기</button>
-<button class="quiz-btn btn-exp-one" data-qid="exam_40" type="button">📖 정답·해설</button>
-<button class="quiz-btn btn-reset-one" data-qid="exam_40" type="button">↺ 다시 풀기</button>
-</div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_40" style="display:none;">
-<p><strong>정답: ④</strong> <span style="opacity:0.8;font-size:0.88em;">(10주차 전반 (소양인 신정 17방))</span></p><p><strong>해설</strong>:<br/>• <strong>少陽人(소양인)</strong>이 체온 상승 시 가렵고 <strong>대변이 3일에 1번 딱딱한(리열·변비)</strong> 상태이므로, 소양인 리열 발반·피부질환 처방인 <strong>④ 陽毒白虎湯(양독백호탕)</strong>이 정답이다. (①·③은 太陰人(태음인), ⑤는 少陰人(소음인), ②는 소양인 신한복통/허약자 처방이다.)</p>
-</div>
-</div>
-<div class="exam-box" style="margin:14px 0 8px;"><strong>🔗 21학번 3-2 기말 [5~6] 연계 증례 세트</strong> — 공통 증례는 5번 문항에 한 번 제시되고, 이어지는 6번은 같은 환자(“상기 환자”)에 대한 후속 문항입니다.</div>
-<div class="quiz-card" data-answer="0,3" data-max="2" data-qid="exam_26" data-type="mcq" id="quiz-exam_26">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">21학번 3-2 기말 5번 · 경계</span>
-<span class="quiz-type-badge">복수 선택 (2개)</span>
-<span class="quiz-status-pill" id="status-exam_26">미채점</span>
-</div>
-<a class="exam-q-jump" href="#s1-riyul">1-2. 제10장 위수열리열병론 ↗</a>
-</div>
-<div class="quiz-stem">[5-6] 60세 환자가 발이 차가워서 내원하였다. 특이 기저질환은 없고, 시릴 때 발가락 마디 끝이 하얗게 변한다. 이외에 오후에 열이 오르는 느낌이 있고, 얼굴과 눈이 자주 붉어지나 찬물을 마시면 오한이 들어 미지근한 물을 마신다. 대변은 1일 1회, 항상 이기려고 하며 일을 여러 개 벌이지만 하나도 제대로 끝내지 못한다. 위 환자에 대해 옳은 것을 모두 고르시오. (답 2개)</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_26" type="button">① 사상의학적 변증은 음허오열이다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_26" type="button">② 이차성 족부냉증으로 확진할 수 있다.</button><button class="quiz-opt" data-idx="2" data-qid="exam_26" type="button">③ 혈관 자극을 위해 카페인 섭취를 권장한다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_26" type="button">④ 하체 위주의 지구성 유산소 운동을 권장한다.</button><button class="quiz-opt" data-idx="4" data-qid="exam_26" type="button">⑤ 조구혈-태충혈 간의 온도차가 2.0도 이상 나는지 확인한다.</button></div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-grade-one" data-qid="exam_26" type="button">✅ 채점하기</button>
-<button class="quiz-btn btn-exp-one" data-qid="exam_26" type="button">📖 정답·해설</button>
-<button class="quiz-btn btn-reset-one" data-qid="exam_26" type="button">↺ 다시 풀기</button>
-</div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_26" style="display:none;">
-<p><strong>정답: ①, ④</strong> <span style="opacity:0.8;font-size:0.88em;">(9주차·13주차 (소양인 음허오열·족부냉증))</span></p><p><strong>해설</strong>:<br/>• 일을 여러 개 벌이나 마무리하지 못하는 성질은 <strong>少陽人(소양인)</strong>이며, 오후에 열감이 있으나 찬물을 마시면 오한이 드는 것은 <strong>① 陰虛午熱(음허오열)</strong>(표리겸병)이다.<br/>• <strong>④ 옳음</strong>: 하체 위주의 지구성 유산소 운동을 권장한다.<br/>• 오답 정리: ② 특이 기저질환이 없으므로 일차성 레이노 현상/족부냉증에 해당한다. ③ 카페인 금기.<br/>• ※ <strong>경계 사유</strong>: 음허오열 변증·운동은 범위 내이나 레이노·혈위 온도차 기준은 양방 각론이다.</p>
-</div>
-</div>
-<div class="quiz-card" data-answer="1" data-max="1" data-qid="exam_27" data-type="mcq" id="quiz-exam_27">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">21학번 3-2 기말 6번</span>
-<span class="quiz-type-badge">객관식</span>
-<span class="quiz-status-pill" id="status-exam_27">미채점</span>
-</div>
-<a class="exam-q-jump" href="#s1-riyul">1-2. 제10장 위수열리열병론 ↗</a>
-</div>
-<div class="quiz-stem">상기 환자에 대한 올바른 치방을 고르시오. (1개)</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_27" type="button">① 형방지황탕</button><button class="quiz-opt" data-idx="1" data-qid="exam_27" type="button">② 독활지황탕</button><button class="quiz-opt" data-idx="2" data-qid="exam_27" type="button">③ 조위승청탕</button><button class="quiz-opt" data-idx="3" data-qid="exam_27" type="button">④ 십이미지황탕</button><button class="quiz-opt" data-idx="4" data-qid="exam_27" type="button">⑤ 오가피장척탕</button></div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-grade-one" data-qid="exam_27" type="button">✅ 채점하기</button>
-<button class="quiz-btn btn-exp-one" data-qid="exam_27" type="button">📖 정답·해설</button>
-<button class="quiz-btn btn-reset-one" data-qid="exam_27" type="button">↺ 다시 풀기</button>
-</div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_27" style="display:none;">
-<p><strong>정답: ② (또는 ④ 십이미지황탕 — 1개 선택 시 대표방 독활지황탕)</strong> <span style="opacity:0.8;font-size:0.88em;">(9~10주차 (소양인 음허오열 치방))</span></p><p><strong>해설</strong>:<br/>• 13주차 CPG(라인 13927): 소양인 <strong>陰虛午熱病(음허오열병)</strong>에는 <strong>② 獨活地黃湯(독활지황탕)</strong>을 메인으로 가감하여 운용하며(十二味地黃湯(십이미지황탕)은 독활지황탕의 변방), 대변이 1일 1회 정상이고 열감·안면홍조가 뚜렷하므로 <strong>② 獨活地黃湯(독활지황탕)</strong>이 가장 대표적이다.</p>
-</div>
-</div>
-<div class="exam-box" style="margin:14px 0 8px;"><strong>🔗 21학번 3-2 기말 [7~8] 연계 증례 세트</strong> — 공통 증례는 7번 문항에 한 번 제시되고, 이어지는 8번은 같은 환자(“상기 환자”)에 대한 후속 문항입니다.</div>
-<div class="quiz-card" data-answer="2,3" data-max="2" data-qid="exam_52" data-type="mcq" id="quiz-exam_52">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">21학번 3-2 기말 7번 · 경계</span>
-<span class="quiz-type-badge">복수 선택 (2개)</span>
-<span class="quiz-status-pill" id="status-exam_52">미채점</span>
-</div>
-<a class="exam-q-jump" href="#s4-riyul">4-1. 제13장 태음인 간수열리열병론 ↗</a>
-</div>
-<div class="quiz-stem">[7-8] 56세 남성이 피로감이 심해 병원에 내원했다. 1년 전 대장암 3기를 진단받고 절제술과 항암치료 도중 피로감이 발생하여, 치료 종료 후인 지금까지도 피로감이 심하다. 최근 6개월간 체중 감소는 없다. 매일 1~2회 정상 혹은 약간 무른 변을 본다. 추위를 약간 타며 얼굴색이 흰 편이다. 항상 겁내는 마음을 가지며 허리가 서있는 기세가 웅장하다. 이 환자의 병증으로 알맞은 것을 모두 고르시오. (2개)</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_52" type="button">① 사상의학적 병명은 조열증이다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_52" type="button">② 소화기계 암이므로 한약은 금기이다.</button><button class="quiz-opt" data-idx="2" data-qid="exam_52" type="button">③ 진단도구로 FSS(fatigue severity scale)을 사용한다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_52" type="button">④ 복어, 대구, 당근, 버섯, 두부, 연잎차 등 자극이 적은 음식을 섭취한다.</button><button class="quiz-opt" data-idx="4" data-qid="exam_52" type="button">⑤ 운동은 40% 정도의 약한 강도로 땀이 나지 않을 정도로 하는 것이 좋다.</button></div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-grade-one" data-qid="exam_52" type="button">✅ 채점하기</button>
-<button class="quiz-btn btn-exp-one" data-qid="exam_52" type="button">📖 정답·해설</button>
-<button class="quiz-btn btn-reset-one" data-qid="exam_52" type="button">↺ 다시 풀기</button>
-</div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_52" style="display:none;">
-<p><strong>정답: ③, ④</strong> <span style="opacity:0.8;font-size:0.88em;">(10~11주차·13주차 (태음인 암 피로감))</span></p><p><strong>해설</strong>:<br/>• 항상 겁내는 마음(怯心(겁심))이 있고 허리 기세가 웅장하며 얼굴색이 희고 추위를 타는 체질은 <strong>太陰人(태음인)</strong> 표한증/허로 상태이다(① 조열증 X).</p><div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:36%;">선지</th><th style="width:8%;">판정</th><th style="width:56%;">해설 · 근거</th></tr></thead><tbody><tr><td class="qo"><strong>①</strong> 사상의학적 병명은 조열증이다.</td><td style="text-align:center;">X</td><td>—</td></tr><tr><td class="qo"><strong>②</strong> 소화기계 암이므로 한약은 금기이다.</td><td style="text-align:center;">X</td><td>—</td></tr><tr><td class="qo"><strong>③</strong> 진단도구로 FSS(fatigue severity scale)을 사용한다.</td><td style="text-align:center;"><strong>O</strong></td><td>옳음: 암 관련 피로 평가에 FSS를 사용한다.</td></tr><tr><td class="qo"><strong>④</strong> 복어, 대구, 당근, 버섯, 두부, 연잎차 등 자극이 적은 음식을 섭취한다.</td><td style="text-align:center;"><strong>O</strong></td><td>옳음: 자극이 적은 식이요법이 권장된다.</td></tr><tr><td class="qo"><strong>⑤</strong> 운동은 40% 정도의 약한 강도로 땀이 나지 않을 정도로 하는 것이 좋다.</td><td style="text-align:center;">X</td><td>—</td></tr></tbody></table></div><p>• 오답 정리: ② 한약 치료 가능하다. ⑤ 태음인은 땀을 내는 운동이 좋다(단, 암 피로감 가이드라인 고려).<br/>• ※ <strong>경계 사유</strong>: 태음인 변증·한약·운동은 범위 내이나 FSS 척도 등 양방 각론이 포함되어 있다.</p>
-</div>
-</div>
-<div class="quiz-card" data-answer="3" data-max="1" data-qid="exam_53" data-type="mcq" id="quiz-exam_53">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">21학번 3-2 기말 8번</span>
-<span class="quiz-type-badge">객관식</span>
-<span class="quiz-status-pill" id="status-exam_53">미채점</span>
-</div>
-<a class="exam-q-jump" href="#s4-riyul">4-1. 제13장 태음인 간수열리열병론 ↗</a>
-</div>
-<div class="quiz-stem">다음 환자에 대한 치방으로 옳은 것은? (1개)</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_53" type="button">① 향사양위탕</button><button class="quiz-opt" data-idx="1" data-qid="exam_53" type="button">② 형방패독산</button><button class="quiz-opt" data-idx="2" data-qid="exam_53" type="button">③ 형방지황탕</button><button class="quiz-opt" data-idx="3" data-qid="exam_53" type="button">④ 열다한소탕</button><button class="quiz-opt" data-idx="4" data-qid="exam_53" type="button">⑤ 오가피장척탕</button></div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-grade-one" data-qid="exam_53" type="button">✅ 채점하기</button>
-<button class="quiz-btn btn-exp-one" data-qid="exam_53" type="button">📖 정답·해설</button>
-<button class="quiz-btn btn-reset-one" data-qid="exam_53" type="button">↺ 다시 풀기</button>
-</div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_53" style="display:none;">
-<p><strong>정답: ④</strong> <span style="opacity:0.8;font-size:0.88em;">(11주차·13주차 (태음인 치방))</span></p><p><strong>해설</strong>:<br/>• 선지 중 <strong>太陰人(태음인)</strong> 처방은 <strong>④ 熱多寒少湯(열다한소탕)</strong>이 유일하다. (① 香砂養胃湯(향사양위탕)=少陰人(소음인), ② 荊防敗毒散(형방패독산)·③ 荊防地黃湯(형방지황탕)=少陽人(소양인), ⑤ 五加皮壯脊湯(오가피장척탕)=太陽人(태양인))</p>
-</div>
-</div>
-<div class="exam-box" style="margin:14px 0 8px;"><strong>🔗 21학번 3-2 기말 [9~10] 연계 증례 세트</strong> — 공통 증례는 9번 문항에 한 번 제시되고, 이어지는 10번은 같은 환자(“상기 환자”)에 대한 후속 문항입니다.</div>
-<div class="quiz-card" data-answer="3,4" data-max="2" data-qid="exam_78" data-type="mcq" id="quiz-exam_78">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">21학번 3-2 기말 9번 · 경계</span>
-<span class="quiz-type-badge">복수 선택 (2개)</span>
-<span class="quiz-status-pill" id="status-exam_78">미채점</span>
-</div>
-<a class="exam-q-jump" href="#s5-care">5-2. 예방 및 관리(성정·운동·식사요법) ↗</a>
-</div>
-<div class="quiz-stem">[9-10] 14세 남아가 다한증으로 내원하였다. 조금만 움직여도 상체에 땀이 많이 나고 땀을 많이 흘리고 나면 조금 피곤하지만 활동량은 많다. 6개월 전 갑상선기능항진증을 진단받았고 약물치료 중이다. 평소 더위를 많이 타고 갈증이 나 찬 물을 많이 마시고 대변은 매일 보는데 조금 딱딱한 편이다. 날카롭고 야무지게 생기고 말이 많고 외향적이다. 옳은 것을 모두 고르시오. (2개)</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_78" type="button">① 사상의학적 변증은 울광증이다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_78" type="button">② 상기 환자의 진단명은 이차적 국소 다한증이다.</button><button class="quiz-opt" data-idx="2" data-qid="exam_78" type="button">③ 몸에 붙는 옷을 겹겹이 입는 것이 좋다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_78" type="button">④ 보리, 오이, 참외 등 시원한 음식이 좋다.</button><button class="quiz-opt" data-idx="4" data-qid="exam_78" type="button">⑤ 치료평가로 다한증 삶의 질 평가(HidroQOL)를 시행할 수 있다.</button></div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-grade-one" data-qid="exam_78" type="button">✅ 채점하기</button>
-<button class="quiz-btn btn-exp-one" data-qid="exam_78" type="button">📖 정답·해설</button>
-<button class="quiz-btn btn-reset-one" data-qid="exam_78" type="button">↺ 다시 풀기</button>
-</div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_78" style="display:none;">
-<p><strong>정답: ④, ⑤</strong> <span style="opacity:0.8;font-size:0.88em;">(13주차 (소양인 식품·다한증))</span></p><p><strong>해설</strong>:<br/>• 날카롭고 야무지며 말이 많고 외향적이며 더위를 많이 타고 찬물을 마시는 체질은 <strong>少陽人(소양인)</strong>이다.</p><div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:36%;">선지</th><th style="width:8%;">판정</th><th style="width:56%;">해설 · 근거</th></tr></thead><tbody><tr><td class="qo"><strong>①</strong> 사상의학적 변증은 울광증이다.</td><td style="text-align:center;">X</td><td>—</td></tr><tr><td class="qo"><strong>②</strong> 상기 환자의 진단명은 이차적 국소 다한증이다.</td><td style="text-align:center;">X</td><td>—</td></tr><tr><td class="qo"><strong>③</strong> 몸에 붙는 옷을 겹겹이 입는 것이 좋다.</td><td style="text-align:center;">X</td><td>—</td></tr><tr><td class="qo"><strong>④</strong> 보리, 오이, 참외 등 시원한 음식이 좋다.</td><td style="text-align:center;"><strong>O</strong></td><td>옳음: 소양인에게 보리·오이·참외 등 시원한 음식이 적합하다(13주차).</td></tr><tr><td class="qo"><strong>⑤</strong> 치료평가로 다한증 삶의 질 평가(HidroQOL)를 시행할 수 있다.</td><td style="text-align:center;"><strong>O</strong></td><td>옳음: HidroQOL을 평가도구로 사용한다.</td></tr></tbody></table></div><p>• 오답 정리: ① 鬱狂證(울광증)은 少陰人(소음인) 병증이다. ② 갑상선기능항진증에 의한 이차성 <strong>전신</strong> 다한증에 가깝다. ③ 통풍이 잘되는 시원한 옷이 좋다.<br/>• ※ <strong>경계 사유</strong>: 소양인 식품요법은 13주차 범위이나 HidroQOL 등 양방 각론이 포함되어 있다.</p>
-</div>
-</div>
-<div class="quiz-card" data-answer="1" data-max="1" data-qid="exam_28" data-type="mcq" id="quiz-exam_28">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">21학번 3-2 기말 10번</span>
-<span class="quiz-type-badge">객관식</span>
-<span class="quiz-status-pill" id="status-exam_28">미채점</span>
-</div>
-<a class="exam-q-jump" href="#s1-riyul">1-2. 제10장 위수열리열병론 ↗</a>
-</div>
-<div class="quiz-stem">상기 다한증 환자에게 맞는 처방으로 알맞은 것은? (1개)</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_28" type="button">① 보중익기탕</button><button class="quiz-opt" data-idx="1" data-qid="exam_28" type="button">② 형방사백산</button><button class="quiz-opt" data-idx="2" data-qid="exam_28" type="button">③ 형방지황탕</button><button class="quiz-opt" data-idx="3" data-qid="exam_28" type="button">④ 열다한소탕</button><button class="quiz-opt" data-idx="4" data-qid="exam_28" type="button">⑤ 녹용대보탕</button></div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-grade-one" data-qid="exam_28" type="button">✅ 채점하기</button>
-<button class="quiz-btn btn-exp-one" data-qid="exam_28" type="button">📖 정답·해설</button>
-<button class="quiz-btn btn-reset-one" data-qid="exam_28" type="button">↺ 다시 풀기</button>
-</div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_28" style="display:none;">
-<p><strong>정답: ②</strong> <span style="opacity:0.8;font-size:0.88em;">(9~10주차 (소양인 치방))</span></p><p><strong>해설</strong>:<br/>• <strong>少陽人(소양인)</strong> 열형(더위 탐, 찬물 선호, 대변 매일 보나 약간 딱딱함) 다한증 환자이므로 <strong>② 荊防瀉白散(형방사백산)</strong>이 정답이다. (①=소음, ③=소양 신한복통/허약, ④·⑤=태음)</p>
-</div>
-</div>
-<div class="exam-box" style="margin:14px 0 8px;"><strong>🔗 21학번 3-2 기말 [11~12] 연계 증례 세트</strong> — 공통 증례는 11번 문항에 한 번 제시되고, 이어지는 12번은 같은 환자(“상기 환자”)에 대한 후속 문항입니다.</div>
-<div class="quiz-card" data-answer="1,4" data-max="2" data-qid="exam_79" data-type="mcq" id="quiz-exam_79">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">21학번 3-2 기말 11번</span>
-<span class="quiz-type-badge">복수 선택 (2개)</span>
-<span class="quiz-status-pill" id="status-exam_79">미채점</span>
-</div>
-<a class="exam-q-jump" href="#s5-care">5-2. 예방 및 관리(성정·운동·식사요법) ↗</a>
-</div>
-<div class="quiz-stem">[11-12] 13세 여아가 식욕부진으로 내원했다. 영유아 때부터 많이 먹지 않았으며 11세부터는 조금만 많이 먹어도 토하고 음식을 먹이려 하면 도망가서 안 보이는 곳에서 2~3시간 운동했다. 최근 1년간 체중 증가량이 1kg가 되지 않으며 144cm, 25.5kg이다. 추위에 예민하며 명치가 답답하고 더부룩한 증상이 있다. 항상 밖에서 이기려 하는(外勝) 체질이다. 위 환자에 대한 설명으로 옳은 것을 모두 고르시오. (2개)</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_79" type="button">① 사상체질적 변증은 태음에 해당한다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_79" type="button">② 섭식장애이므로 정신과 협진치료가 권고된다.</button><button class="quiz-opt" data-idx="2" data-qid="exam_79" type="button">③ 노인과 달리 초기에 개입하고 관리할 필요가 없다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_79" type="button">④ 소고기, 뱀장어, 버터, 우유 등 중후하고 지방질이 많은 음식이 좋다.</button><button class="quiz-opt" data-idx="4" data-qid="exam_79" type="button">⑤ 혈액검사와 함께 필요시 입원, 영양교정 등의 치료가 필요하다.</button></div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-grade-one" data-qid="exam_79" type="button">✅ 채점하기</button>
-<button class="quiz-btn btn-exp-one" data-qid="exam_79" type="button">📖 정답·해설</button>
-<button class="quiz-btn btn-reset-one" data-qid="exam_79" type="button">↺ 다시 풀기</button>
-</div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_79" style="display:none;">
-<p><strong>정답: ②, ⑤</strong> <span style="opacity:0.8;font-size:0.88em;">(13주차 (소양인 식욕부진·정신과 협진))</span></p><p><strong>해설</strong>:<br/>• 外勝(외승)하는 체질은 <strong>少陽人(소양인)</strong>이다(① 태음 X, ④ 소고기·버터·우유는 太陰人(태음인) 식품).</p><div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:36%;">선지</th><th style="width:8%;">판정</th><th style="width:56%;">해설 · 근거</th></tr></thead><tbody><tr><td class="qo"><strong>①</strong> 사상체질적 변증은 태음에 해당한다.</td><td style="text-align:center;">X</td><td>—</td></tr><tr><td class="qo"><strong>②</strong> 섭식장애이므로 정신과 협진치료가 권고된다.</td><td style="text-align:center;"><strong>O</strong></td><td>옳음: 신경성 식욕부진증은 정신과 협진 치료가 권고된다(13주차 성정요법 가이드라인).</td></tr><tr><td class="qo"><strong>③</strong> 노인과 달리 초기에 개입하고 관리할 필요가 없다.</td><td style="text-align:center;">X</td><td>—</td></tr><tr><td class="qo"><strong>④</strong> 소고기, 뱀장어, 버터, 우유 등 중후하고 지방질이 많은 음식이 좋다.</td><td style="text-align:center;">X</td><td>—</td></tr><tr><td class="qo"><strong>⑤</strong> 혈액검사와 함께 필요시 입원, 영양교정 등의 치료가 필요하다.</td><td style="text-align:center;"><strong>O</strong></td><td>옳음: 심각한 저체중이므로 혈액검사 및 입원·영양 교정이 필요하다.</td></tr></tbody></table></div>
-</div>
-</div>
-<div class="quiz-card" data-answer="2" data-max="1" data-qid="exam_41" data-type="mcq" id="quiz-exam_41">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">21학번 3-2 기말 12번</span>
-<span class="quiz-type-badge">객관식</span>
-<span class="quiz-status-pill" id="status-exam_41">미채점</span>
-</div>
-<a class="exam-q-jump" href="#s2-shinjung17">2-2. 소양인 신정 17방 ↗</a>
-</div>
-<div class="quiz-stem">상기 증상에 옳은 처방은? (1개)</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_41" type="button">① 궁귀향소산</button><button class="quiz-opt" data-idx="1" data-qid="exam_41" type="button">② 향사양위탕</button><button class="quiz-opt" data-idx="2" data-qid="exam_41" type="button">③ 형방지황탕</button><button class="quiz-opt" data-idx="3" data-qid="exam_41" type="button">④ 태음조위탕</button><button class="quiz-opt" data-idx="4" data-qid="exam_41" type="button">⑤ 미후등식장탕</button></div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-grade-one" data-qid="exam_41" type="button">✅ 채점하기</button>
-<button class="quiz-btn btn-exp-one" data-qid="exam_41" type="button">📖 정답·해설</button>
-<button class="quiz-btn btn-reset-one" data-qid="exam_41" type="button">↺ 다시 풀기</button>
-</div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_41" style="display:none;">
-<p><strong>정답: ③</strong> <span style="opacity:0.8;font-size:0.88em;">(9~10주차 (소양인 치방))</span></p><p><strong>해설</strong>:<br/>• 앞 문항의 환자는 外勝(외승)하는 <strong>少陽人(소양인)</strong>이며 추위에 예민하고 명치가 답답하므로, 선지 중 소양인 처방인 <strong>③ 荊防地黃湯(형방지황탕)</strong>이 정답이다.</p>
-</div>
-</div>
-<div class="exam-box" style="margin:14px 0 8px;"><strong>🔗 21학번 3-2 기말 [13~14] 연계 증례 세트</strong> — 공통 증례는 13번 문항에 한 번 제시되고, 이어지는 14번은 같은 환자(“상기 환자”)에 대한 후속 문항입니다.</div>
-<div class="quiz-card" data-answer="1,4" data-max="2" data-qid="exam_70" data-type="mcq" id="quiz-exam_70">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">21학번 3-2 기말 13번 · 경계</span>
-<span class="quiz-type-badge">복수 선택 (2개)</span>
-<span class="quiz-status-pill" id="status-exam_70">미채점</span>
-</div>
-<a class="exam-q-jump" href="#s5-cpg">5-1. 사상체질병증 CPG 4단계 &amp; 4체질 소증 ↗</a>
-</div>
-<div class="quiz-stem">[13-14] 62세 여자가 속이 불편하여 병원에 내원하였다. 2달 전 퇴사를 준비하며 속이 울렁거리며 메스껍고 심하면 헛구역질을 동반하기도 했다. 복통이나 설사는 없고, 1달 전 시행한 전정기능 검사, 혈액 검사, 위내시경 검사, 복부 CT 검사에서도 정상이었다. 항상 급박(急迫)한 마음이 있고 사람들의 선악(善惡)을 잘 구분하는 체질에 해당하는 환자이다. 옳은 것을 모두 고르시오. (2개)</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_70" type="button">① 복통, 설사가 나타나면 험증이다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_70" type="button">② 메밀, 게, 전복, 가지, 키위가 좋다.</button><button class="quiz-opt" data-idx="2" data-qid="exam_70" type="button">③ 병리는 위완의 흡취지기 부족으로 인한 것이다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_70" type="button">④ 섭생으로 심하게 슬퍼하지 말고 기름진 것을 끊어야 한다.</button><button class="quiz-opt" data-idx="4" data-qid="exam_70" type="button">⑤ 병증 초기에는 기거와 음식의 변화가 잘 없다.</button></div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-grade-one" data-qid="exam_70" type="button">✅ 채점하기</button>
-<button class="quiz-btn btn-exp-one" data-qid="exam_70" type="button">📖 정답·해설</button>
-<button class="quiz-btn btn-reset-one" data-qid="exam_70" type="button">↺ 다시 풀기</button>
-</div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_70" style="display:none;">
-<p><strong>정답: ②, ⑤</strong> <span style="opacity:0.8;font-size:0.88em;">(13주차 CPG·태양인 열격·반위)</span></p><p><strong>해설</strong>:<br/>• 급박한 마음이 있고 선악을 잘 구분하는 체질은 <strong>太陽人(태양인)</strong>이다.</p><div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:36%;">선지</th><th style="width:8%;">판정</th><th style="width:56%;">해설 · 근거</th></tr></thead><tbody><tr><td class="qo"><strong>①</strong> 복통, 설사가 나타나면 험증이다.</td><td style="text-align:center;">X</td><td>—</td></tr><tr><td class="qo"><strong>②</strong> 메밀, 게, 전복, 가지, 키위가 좋다.</td><td style="text-align:center;"><strong>O</strong></td><td>옳음: 13주차 CPG 태양인 식품요법상 <strong>메밀·해산물(게·전복)·채소/과일(가지·키위)</strong>이 적합하다.</td></tr><tr><td class="qo"><strong>③</strong> 병리는 위완의 흡취지기 부족으로 인한 것이다.</td><td style="text-align:center;">X</td><td>—</td></tr><tr><td class="qo"><strong>④</strong> 섭생으로 심하게 슬퍼하지 말고 기름진 것을 끊어야 한다.</td><td style="text-align:center;">X</td><td>—</td></tr><tr><td class="qo"><strong>⑤</strong> 병증 초기에는 기거와 음식의 변화가 잘 없다.</td><td style="text-align:center;"><strong>O</strong></td><td>옳음: 태양인 열격·반위 초기는 기거와 음식의 변화가 잘 드러나지 않는다.</td></tr></tbody></table></div><p>• 오답 정리: ③ 吸聚之氣(흡취지기)는 太陰人(태음인) 병리이다.<br/>• ※ <strong>경계 사유</strong>: 태양인 식품요법(②)은 13주차 범위이나, 열격·반위 원문 병리/예후(①⑤)는 9~13주차 야마에 미수록되어 있다.</p>
-</div>
-</div>
-<div class="quiz-card" data-answer="3" data-max="1" data-qid="exam_71" data-type="mcq" id="quiz-exam_71">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">21학번 3-2 기말 14번</span>
-<span class="quiz-type-badge">객관식</span>
-<span class="quiz-status-pill" id="status-exam_71">미채점</span>
-</div>
-<a class="exam-q-jump" href="#s5-cpg">5-1. 사상체질병증 CPG 4단계 &amp; 4체질 소증 ↗</a>
-</div>
-<div class="quiz-stem">상기 메스꺼움 환자의 치방은? (1개)</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_71" type="button">① 조위승기탕</button><button class="quiz-opt" data-idx="1" data-qid="exam_71" type="button">② 형방지황탕</button><button class="quiz-opt" data-idx="2" data-qid="exam_71" type="button">③ 향사양위산</button><button class="quiz-opt" data-idx="3" data-qid="exam_71" type="button">④ 미후등식장탕</button><button class="quiz-opt" data-idx="4" data-qid="exam_71" type="button">⑤ 오가피장척탕</button></div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-grade-one" data-qid="exam_71" type="button">✅ 채점하기</button>
-<button class="quiz-btn btn-exp-one" data-qid="exam_71" type="button">📖 정답·해설</button>
-<button class="quiz-btn btn-reset-one" data-qid="exam_71" type="button">↺ 다시 풀기</button>
-</div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_71" style="display:none;">
-<p><strong>정답: ④</strong> <span style="opacity:0.8;font-size:0.88em;">(13주차 (CPG 태양인 리병 치방))</span></p><p><strong>해설</strong>:<br/>• 13주차 CPG(라인 13940): <strong>太陽人(태양인)</strong> 리병 소화기계통 문제에는 <strong>④ 獼猴藤植腸湯(미후등식장탕)</strong>을 처방한다. (⑤ 五加皮壯脊湯(오가피장척탕)은 태양인 해역병 처방.)</p>
-</div>
-</div>
-<div class="exam-box" style="margin:14px 0 8px;"><strong>🔗 21학번 3-2 기말 [15~16] 연계 증례 세트</strong> — 공통 증례는 15번 문항에 한 번 제시되고, 이어지는 16번은 같은 환자(“상기 환자”)에 대한 후속 문항입니다.</div>
-<div class="quiz-card" data-answer="2" data-max="1" data-qid="exam_47" data-type="mcq" id="quiz-exam_47">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">21학번 3-2 기말 15번</span>
-<span class="quiz-type-badge">객관식</span>
-<span class="quiz-status-pill" id="status-exam_47">미채점</span>
-</div>
-<a class="exam-q-jump" href="#s3-pyobyeong">3-2. 제12장 태음인 위완수한표한병론 ↗</a>
-</div>
-<div class="quiz-stem">[15-16] 36세 태음인 남성이 체중 감량을 희망하여 병원에 왔다. 10대 중반 이후로 체중이 증가하여 현재 173cm 98kg이고 허리둘레는 96cm이다. 2주 전 갑상선호르몬을 포함한 혈액검사에서 이상 소견은 없었다. 피부는 흰 편이고 식후 자주 더부룩하고 나른하다. 원래 추위를 타는 편이었는데 살찐 이후로 더위도 조금 탄다. 위 환자의 사상의학적 치방은? (1개)</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_47" type="button">① 조위승청탕</button><button class="quiz-opt" data-idx="1" data-qid="exam_47" type="button">② 마황정천탕</button><button class="quiz-opt" data-idx="2" data-qid="exam_47" type="button">③ 태음조위탕</button><button class="quiz-opt" data-idx="3" data-qid="exam_47" type="button">④ 열다한소탕</button><button class="quiz-opt" data-idx="4" data-qid="exam_47" type="button">⑤ 갈근승기탕</button></div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-grade-one" data-qid="exam_47" type="button">✅ 채점하기</button>
-<button class="quiz-btn btn-exp-one" data-qid="exam_47" type="button">📖 정답·해설</button>
-<button class="quiz-btn btn-reset-one" data-qid="exam_47" type="button">↺ 다시 풀기</button>
-</div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_47" style="display:none;">
-<p><strong>정답: ③</strong> <span style="opacity:0.8;font-size:0.88em;">(10~11주차·13주차 (태음인 표한 비만))</span></p><p><strong>해설</strong>:<br/>• 피부가 희고 원래 추위를 타며 식후 자주 더부룩하고 나른한(食後痞滿(식후비만)) <strong>太陰人(태음인)</strong> 표한병 비만 환자이므로 기본 대표방인 <strong>③ 太陰調胃湯(태음조위탕)</strong>을 처방한다.</p>
-</div>
-</div>
-<div class="quiz-card" data-answer="0,3" data-max="2" data-qid="exam_48" data-type="mcq" id="quiz-exam_48">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">21학번 3-2 기말 16번</span>
-<span class="quiz-type-badge">복수 선택 (2개)</span>
-<span class="quiz-status-pill" id="status-exam_48">미채점</span>
-</div>
-<a class="exam-q-jump" href="#s3-pyobyeong">3-2. 제12장 태음인 위완수한표한병론 ↗</a>
-</div>
-<div class="quiz-stem">상기 체중 감량을 희망했던 태음인이 감기몸살로 병원에 왔다. 1주일 전부터 전신이 아프고 춥고 땀이 나지 않다가, 3일 전부터는 덥고 땀이 났고, 오늘부터는 땀이 나지 않고 처음보다 더 추웠다. 이 환자에 대한 설명으로 옳은 것을 모두 고르시오. (2개)</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_48" type="button">① 치방으로 한다열소탕을 사용한다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_48" type="button">② 땀이 나고 열이 나는 기간이 길면 예후가 나쁘다.</button><button class="quiz-opt" data-idx="2" data-qid="exam_48" type="button">③ 한궐의 세력이 맹렬하면 예후가 나쁘다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_48" type="button">④ 눈썹가에 땀이 나면 위험을 완전히 면한 것(快免危)이다.</button><button class="quiz-opt" data-idx="4" data-qid="exam_48" type="button">⑤ 위완이 쇠약하고 표가 허박하여 열사가 에워쌌다.</button></div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-grade-one" data-qid="exam_48" type="button">✅ 채점하기</button>
-<button class="quiz-btn btn-exp-one" data-qid="exam_48" type="button">📖 정답·해설</button>
-<button class="quiz-btn btn-reset-one" data-qid="exam_48" type="button">↺ 다시 풀기</button>
-</div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_48" style="display:none;">
-<p><strong>정답: ①, ④ (원문 조문 대조 참고)</strong> <span style="opacity:0.8;font-size:0.88em;">(10주차 후반 (태음인 한궐증))</span></p><p><strong>해설</strong>:<br/>• 오한·무한과 발열·유한이 교대하는 <strong>太陰人(태음인) 寒厥證(한궐증)(長感病(장감병))</strong> 증례이다.</p><div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:36%;">선지</th><th style="width:8%;">판정</th><th style="width:56%;">해설 · 근거</th></tr></thead><tbody><tr><td class="qo"><strong>①</strong> 치방으로 한다열소탕을 사용한다.</td><td style="text-align:center;"><strong>O</strong></td><td>옳음: 한궐증 치방은 <strong>寒多熱少湯(한다열소탕)</strong>이다.</td></tr><tr><td class="qo"><strong>②</strong> 땀이 나고 열이 나는 기간이 길면 예후가 나쁘다.</td><td style="text-align:center;">X</td><td>—</td></tr><tr><td class="qo"><strong>③</strong> 한궐의 세력이 맹렬하면 예후가 나쁘다.</td><td style="text-align:center;">X</td><td>—</td></tr><tr><td class="qo"><strong>④</strong> 눈썹가에 땀이 나면 위험을 완전히 면한 것(快免危)이다.</td><td style="text-align:center;"><strong>O</strong></td><td>참고: 眉稜(미릉, 눈썹가)에 땀이 나면 <strong>快免危(쾌면위)</strong>(쾌히 위기를 면함)에 해당한다(단, 6단계 중 5단계 脣頤(순이)=病已解(병이해), 6단계 胸臆(흉억)=病大解(병대해)가 완전 해소에 가까움).</td></tr><tr><td class="qo"><strong>⑤</strong> 위완이 쇠약하고 표가 허박하여 열사가 에워쌌다.</td><td style="text-align:center;">X</td><td>—</td></tr></tbody></table></div><p>• 오답 정리: ② 땀과 열이 오래 있다 들어가는 것은 정기가 강하고 사기가 약한 <strong>快汗(쾌한)</strong>이므로 예후가 <strong>좋다</strong>. ③ 寒之寬猛(한지관맹, 오한 세기)이 아니라 <strong>汗之進退(한지진퇴)</strong>(무한 일수)로 판단한다. ⑤ 熱邪(열사)가 아니라 <strong>寒邪(한사)</strong>가 에워싼 것이다.</p>
-</div>
-</div>
-<div class="exam-box" style="margin:14px 0 8px;"><strong>🔗 21학번 3-2 기말 [17~18] 연계 증례 세트</strong> — 공통 증례는 17번 문항에 한 번 제시되고, 이어지는 18번은 같은 환자(“상기 환자”)에 대한 후속 문항입니다.</div>
-<div class="quiz-card" data-answer="2" data-max="1" data-qid="exam_72" data-type="mcq" id="quiz-exam_72">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">21학번 3-2 기말 17번</span>
-<span class="quiz-type-badge">객관식</span>
-<span class="quiz-status-pill" id="status-exam_72">미채점</span>
-</div>
-<a class="exam-q-jump" href="#s5-cpg">5-1. 사상체질병증 CPG 4단계 &amp; 4체질 소증 ↗</a>
-</div>
-<div class="quiz-stem">[17-18] 46세 남자가 피로감으로 내원했다. 6개월 전 교대근무를 시작한 후에 오후에 피로하다. 특히 다리에 힘이 없는데 통증이 있거나 저린 것이 아니라 자각적으로 다리 힘이 빠진다. 1개월 전 신경외과에서 받은 뇌-MRI와 신경 근전도검사에서는 이상 소견이 없다. 성질이 활달(疏通)하고 뇌추의 기세가 웅장하다. 사상인의 변증은? (1개)</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_72" type="button">① 하소</button><button class="quiz-opt" data-idx="1" data-qid="exam_72" type="button">② 망양</button><button class="quiz-opt" data-idx="2" data-qid="exam_72" type="button">③ 해역</button><button class="quiz-opt" data-idx="3" data-qid="exam_72" type="button">④ 망음</button><button class="quiz-opt" data-idx="4" data-qid="exam_72" type="button">⑤ 조열</button></div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-grade-one" data-qid="exam_72" type="button">✅ 채점하기</button>
-<button class="quiz-btn btn-exp-one" data-qid="exam_72" type="button">📖 정답·해설</button>
-<button class="quiz-btn btn-reset-one" data-qid="exam_72" type="button">↺ 다시 풀기</button>
-</div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_72" style="display:none;">
-<p><strong>정답: ③</strong> <span style="opacity:0.8;font-size:0.88em;">(13주차 (CPG 태양인 해역))</span></p><p><strong>해설</strong>:<br/>• 太陽人(태양인)의 기질적 이상 없는 다리 무력감은 <strong>③ 解㑊(해역)</strong>이다(13주차 CPG 수록).</p>
-</div>
-</div>
-<div class="quiz-card" data-answer="4" data-max="1" data-qid="exam_73" data-type="mcq" id="quiz-exam_73">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">21학번 3-2 기말 18번</span>
-<span class="quiz-type-badge">객관식</span>
-<span class="quiz-status-pill" id="status-exam_73">미채점</span>
-</div>
-<a class="exam-q-jump" href="#s5-cpg">5-1. 사상체질병증 CPG 4단계 &amp; 4체질 소증 ↗</a>
-</div>
-<div class="quiz-stem">상기 환자의 처방으로 옳은 것을 고르시오. (1개)</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_73" type="button">① 공진흑원단</button><button class="quiz-opt" data-idx="1" data-qid="exam_73" type="button">② 녹용대보탕</button><button class="quiz-opt" data-idx="2" data-qid="exam_73" type="button">③ 독활지황탕</button><button class="quiz-opt" data-idx="3" data-qid="exam_73" type="button">④ 독삼팔물탕</button><button class="quiz-opt" data-idx="4" data-qid="exam_73" type="button">⑤ 오가피장척탕</button></div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-grade-one" data-qid="exam_73" type="button">✅ 채점하기</button>
-<button class="quiz-btn btn-exp-one" data-qid="exam_73" type="button">📖 정답·해설</button>
-<button class="quiz-btn btn-reset-one" data-qid="exam_73" type="button">↺ 다시 풀기</button>
-</div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_73" style="display:none;">
-<p><strong>정답: ⑤</strong> <span style="opacity:0.8;font-size:0.88em;">(13주차 (CPG 태양인 해역 치방))</span></p><p><strong>해설</strong>:<br/>• 太陽人(태양인) 解㑊病(해역병) 치방은 <strong>⑤ 五加皮壯脊湯(오가피장척탕)</strong>이다(13주차 CPG 수록).</p>
-</div>
-</div>
-<div class="exam-box" style="margin:14px 0 8px;"><strong>🔗 21학번 3-2 기말 [19~20] 연계 증례 세트</strong> — 공통 증례는 19번 문항에 한 번 제시되고, 이어지는 20번은 같은 환자(“상기 환자”)에 대한 후속 문항입니다.</div>
-<div class="quiz-card" data-answer="1,2" data-max="2" data-qid="exam_13" data-type="mcq" id="quiz-exam_13">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">21학번 3-2 기말 19번 · 경계</span>
-<span class="quiz-type-badge">복수 선택 (2개)</span>
-<span class="quiz-status-pill" id="status-exam_13">미채점</span>
-</div>
-<a class="exam-q-jump" href="#s1-pyobyung">1-1. 소양인 장부생리 &amp; 비수한표한병 ↗</a>
-</div>
-<div class="quiz-stem">[19-20] 32세 여성 환자가 알러지 증상으로 내원했다. UNICAP test에서 알러지 판정을 받은 적이 있으며, 6개월 전부터 강아지를 키우고 더욱 심해졌다. 명치 아래가 그득하고 옆구리와 등에 자주 담이 걸린다. 소화는 크게 문제가 없으며, 대변은 하루에 1-2회 정상변을 본다. 얼굴이 희고 말이 많고, 가슴이 발달하고 엉덩이는 빈약한 체질에 해당하는 환자이다. 위 환자에 대해 옳은 것을 모두 고르시오. (2개)</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_13" type="button">① 흉격열증에 해당한다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_13" type="button">② 항원인 강아지털로부터 회피, 격리시킨다.</button><button class="quiz-opt" data-idx="2" data-qid="exam_13" type="button">③ 즉시형 1형 알레르기에 해당한다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_13" type="button">④ 스트레스, 온도 변화를 확인할 필요가 없다.</button><button class="quiz-opt" data-idx="4" data-qid="exam_13" type="button">⑤ 운동요법으로 저강도 유산소와 요복부 근력운동을 권장한다.</button></div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-grade-one" data-qid="exam_13" type="button">✅ 채점하기</button>
-<button class="quiz-btn btn-exp-one" data-qid="exam_13" type="button">📖 정답·해설</button>
-<button class="quiz-btn btn-reset-one" data-qid="exam_13" type="button">↺ 다시 풀기</button>
-</div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_13" style="display:none;">
-<p><strong>정답: ②, ③</strong> <span style="opacity:0.8;font-size:0.88em;">(9주차·13주차 (소양인 결흉·알레르기 비염))</span></p><p><strong>해설</strong>:<br/>• <strong>少陽人(소양인)</strong> 結胸證(결흉증)(① 흉격열증 X) 및 알레르기 비염 증례이다.</p><div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:36%;">선지</th><th style="width:8%;">판정</th><th style="width:56%;">해설 · 근거</th></tr></thead><tbody><tr><td class="qo"><strong>①</strong> 흉격열증에 해당한다.</td><td style="text-align:center;">X</td><td>—</td></tr><tr><td class="qo"><strong>②</strong> 항원인 강아지털로부터 회피, 격리시킨다.</td><td style="text-align:center;"><strong>O</strong></td><td>옳음: 항원 회피·격리가 기본이다.</td></tr><tr><td class="qo"><strong>③</strong> 즉시형 1형 알레르기에 해당한다.</td><td style="text-align:center;"><strong>O</strong></td><td>옳음: IgE 매개 즉시형(1형) 알레르기 질환이다.</td></tr><tr><td class="qo"><strong>④</strong> 스트레스, 온도 변화를 확인할 필요가 없다.</td><td style="text-align:center;">X</td><td>—</td></tr><tr><td class="qo"><strong>⑤</strong> 운동요법으로 저강도 유산소와 요복부 근력운동을 권장한다.</td><td style="text-align:center;">X</td><td>—</td></tr></tbody></table></div><p>• ※ <strong>경계 사유</strong>: 소양인 결흉 변증은 범위 내이나 1형 알레르기 등 양방 각론이 포함되어 있다.</p>
-</div>
-</div>
-<div class="quiz-card" data-answer="1" data-max="1" data-qid="exam_14" data-type="mcq" id="quiz-exam_14">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">21학번 3-2 기말 20번</span>
-<span class="quiz-type-badge">객관식</span>
-<span class="quiz-status-pill" id="status-exam_14">미채점</span>
-</div>
-<a class="exam-q-jump" href="#s1-pyobyung">1-1. 소양인 장부생리 &amp; 비수한표한병 ↗</a>
-</div>
-<div class="quiz-stem">상기 콧물, 재채기 환자의 치방은? (1개)</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_14" type="button">① 마황정천탕</button><button class="quiz-opt" data-idx="1" data-qid="exam_14" type="button">② 형방도적산</button><button class="quiz-opt" data-idx="2" data-qid="exam_14" type="button">③ 궁귀향소산</button><button class="quiz-opt" data-idx="3" data-qid="exam_14" type="button">④ 양격산화탕</button><button class="quiz-opt" data-idx="4" data-qid="exam_14" type="button">⑤ 백하오군자탕</button></div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-grade-one" data-qid="exam_14" type="button">✅ 채점하기</button>
-<button class="quiz-btn btn-exp-one" data-qid="exam_14" type="button">📖 정답·해설</button>
-<button class="quiz-btn btn-reset-one" data-qid="exam_14" type="button">↺ 다시 풀기</button>
-</div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_14" style="display:none;">
-<p><strong>정답: ②</strong> <span style="opacity:0.8;font-size:0.88em;">(9~10주차 (소양인 결흉 치방))</span></p><p><strong>해설</strong>:<br/>• 앞 문항의 <strong>少陽人(소양인) 結胸證(결흉증)</strong>(명치 그득·옆구리/등 담결림) 동반 알레르기 비염 환자이므로 소양인 결흉 대표방인 <strong>② 荊防導赤散(형방도적산)</strong>을 처방한다.</p>
-</div>
-</div>
-<div class="exam-box" style="margin:14px 0 8px;"><strong>🔗 21학번 3-2 기말 [22~23] 연계 증례 세트</strong> — 공통 증례는 22번 문항에 한 번 제시되고, 이어지는 23번은 같은 환자(“상기 환자”)에 대한 후속 문항입니다.</div>
-<div class="quiz-card" data-answer="0,4" data-max="2" data-qid="exam_74" data-type="mcq" id="quiz-exam_74">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">21학번 3-2 기말 22번 · 경계</span>
-<span class="quiz-type-badge">복수 선택 (2개)</span>
-<span class="quiz-status-pill" id="status-exam_74">미채점</span>
-</div>
-<a class="exam-q-jump" href="#s5-cpg">5-1. 사상체질병증 CPG 4단계 &amp; 4체질 소증 ↗</a>
-</div>
-<div class="quiz-stem">[22-23] 59세 여성이 3년 전부터 어지러움과 구토 증상으로 정형외과(※ 원문: 정신외과) 방문 후 수술을 받았으나, 몇 달에 1~2번씩 어지러움이 나타났다. 1주일 전부터 누웠다가 일어날 때 급격히 어지러움 증상이 나타났다. 팔다리 감각 저하나 근력 저하 증상은 나타나지 않았다. 3일 전 뇌 MRI 촬영 시 정상 소견이었다. 보수적이며 변화를 싫어하는 성격의 환자이다. 위 환자에 대한 옳은 설명을 모두 고르시오. (2개)</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_74" type="button">① 회전성으로 나타나는 경우가 많다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_74" type="button">② 초기 이석증 정복술 사용은 금기이다.</button><button class="quiz-opt" data-idx="2" data-qid="exam_74" type="button">③ 안진이 순수한 수직 방향으로 나타날 것이다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_74" type="button">④ George’s test가 필수적이고 양성일 것이다.</button><button class="quiz-opt" data-idx="4" data-qid="exam_74" type="button">⑤ 평가도구로 DHI(Dizziness Handicap Inventory)를 사용할 수 있다.</button></div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-grade-one" data-qid="exam_74" type="button">✅ 채점하기</button>
-<button class="quiz-btn btn-exp-one" data-qid="exam_74" type="button">📖 정답·해설</button>
-<button class="quiz-btn btn-reset-one" data-qid="exam_74" type="button">↺ 다시 풀기</button>
-</div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_74" style="display:none;">
-<p><strong>정답: ①, ⑤</strong> <span style="opacity:0.8;font-size:0.88em;">(13주차 (CPG Step 0 이석증))</span></p><p><strong>해설</strong>:<br/>• 보수적이며 변화를 싫어하는 성격은 <strong>太陰人(태음인)</strong>(안에서 지키려 함)이며, 체위 변동 시 발생하는 이석증 증례이다.</p><div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:36%;">선지</th><th style="width:8%;">판정</th><th style="width:56%;">해설 · 근거</th></tr></thead><tbody><tr><td class="qo"><strong>①</strong> 회전성으로 나타나는 경우가 많다.</td><td style="text-align:center;"><strong>O</strong></td><td>옳음: 이석증은 대부분 회전성 어지럼증으로 나타난다.</td></tr><tr><td class="qo"><strong>②</strong> 초기 이석증 정복술 사용은 금기이다.</td><td style="text-align:center;">X</td><td>—</td></tr><tr><td class="qo"><strong>③</strong> 안진이 순수한 수직 방향으로 나타날 것이다.</td><td style="text-align:center;">X</td><td>—</td></tr><tr><td class="qo"><strong>④</strong> George’s test가 필수적이고 양성일 것이다.</td><td style="text-align:center;">X</td><td>—</td></tr><tr><td class="qo"><strong>⑤</strong> 평가도구로 DHI(Dizziness Handicap Inventory)를 사용할 수 있다.</td><td style="text-align:center;"><strong>O</strong></td><td>옳음: DHI 평가도구를 사용한다.</td></tr></tbody></table></div><p>• 오답 정리: ② 13주차 Step 0 기준 이석정복술이 최우선 치료이다.<br/>• ※ <strong>경계 사유</strong>: Step 0 이석정복술 원칙은 13주차 범위이나 DHI·George's test 등 양방 각론이 포함되어 있다.</p>
-</div>
-</div>
-<div class="quiz-card" data-answer="3" data-max="1" data-qid="exam_54" data-type="mcq" id="quiz-exam_54">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">21학번 3-2 기말 23번</span>
-<span class="quiz-type-badge">객관식</span>
-<span class="quiz-status-pill" id="status-exam_54">미채점</span>
-</div>
-<a class="exam-q-jump" href="#s4-riyul">4-1. 제13장 태음인 간수열리열병론 ↗</a>
-</div>
-<div class="quiz-stem">상기 어지럼증 환자에 대한 처방은? (1개)</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_54" type="button">① 형방도적산</button><button class="quiz-opt" data-idx="1" data-qid="exam_54" type="button">② 마황발표탕</button><button class="quiz-opt" data-idx="2" data-qid="exam_54" type="button">③ 양격산화탕</button><button class="quiz-opt" data-idx="3" data-qid="exam_54" type="button">④ 열다한소탕</button><button class="quiz-opt" data-idx="4" data-qid="exam_54" type="button">⑤ 오가피장척탕</button></div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-grade-one" data-qid="exam_54" type="button">✅ 채점하기</button>
-<button class="quiz-btn btn-exp-one" data-qid="exam_54" type="button">📖 정답·해설</button>
-<button class="quiz-btn btn-reset-one" data-qid="exam_54" type="button">↺ 다시 풀기</button>
-</div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_54" style="display:none;">
-<p><strong>정답: ④</strong> <span style="opacity:0.8;font-size:0.88em;">(11주차·13주차 (태음인 치방))</span></p><p><strong>해설</strong>:<br/>• 앞 문항의 <strong>太陰人(태음인)</strong> 만성 어지럼증 환자이므로(② 麻黃發表湯(마황발표탕)은 오한무한 표한 감기 처방) 태음인 리열/간열 어지럼증·조열에 널리 쓰이는 <strong>④ 熱多寒少湯(열다한소탕)</strong>이 정답이다.</p>
-</div>
-</div>
-<div class="exam-box" style="margin:14px 0 8px;"><strong>🔗 21학번 3-2 기말 [24~25] 연계 증례 세트</strong> — 공통 증례는 24번 문항에 한 번 제시되고, 이어지는 25번은 같은 환자(“상기 환자”)에 대한 후속 문항입니다.</div>
-<div class="quiz-card" data-answer="2,3" data-max="2" data-qid="exam_29" data-type="mcq" id="quiz-exam_29">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">21학번 3-2 기말 24번</span>
-<span class="quiz-type-badge">복수 선택 (2개)</span>
-<span class="quiz-status-pill" id="status-exam_29">미채점</span>
-</div>
-<a class="exam-q-jump" href="#s1-riyul">1-2. 제10장 위수열리열병론 ↗</a>
-</div>
-<div class="quiz-stem">[24-25] 50세 남자가 피곤함으로 병원에 왔다. 1년 전부터 식사량이 늘고 물을 많이 마시지만 체중은 오히려 1kg 줄었고 피곤하다. 혈액검사 상 8시간 이상 공복 혈당 160mg/dL, 당화혈색소 7.5%이다. 평소 더위를 타며 대변은 매일 보지만 딱딱한 편이다. 일을 많이 벌이지만 마무리를 잘하지 못하고 긴장하면 일의 순서를 잊어버리기도 한다. 위 환자에 대한 설명으로 옳은 것을 모두 고르시오. (2개)</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_29" type="button">① 사상의학적 변증은 위완한폐조증이다.</button><button class="quiz-opt" data-idx="1" data-qid="exam_29" type="button">② 병리는 소장의 청양이 위국에 도달하지 못한 것이다.</button><button class="quiz-opt" data-idx="2" data-qid="exam_29" type="button">③ 합병증으로 동맥경화, 망막질환, 말초신경염 등이 나타난다.</button><button class="quiz-opt" data-idx="3" data-qid="exam_29" type="button">④ 혈당 지수가 낮은 보리, 돼지고기, 바나나 등이 권장된다.</button><button class="quiz-opt" data-idx="4" data-qid="exam_29" type="button">⑤ 에너지 소비가 높은 인터벌성 운동을 90% 이상 강도로 하는 것이 권장된다.</button></div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-grade-one" data-qid="exam_29" type="button">✅ 채점하기</button>
-<button class="quiz-btn btn-exp-one" data-qid="exam_29" type="button">📖 정답·해설</button>
-<button class="quiz-btn btn-reset-one" data-qid="exam_29" type="button">↺ 다시 풀기</button>
-</div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_29" style="display:none;">
-<p><strong>정답: ③, ④</strong> <span style="opacity:0.8;font-size:0.88em;">(9주차·13주차 (소양인 소증·소갈·식품))</span></p><p><strong>해설</strong>:<br/>• 긴장하면 일의 순서를 잊어버리고 일을 벌이지만 마무리하지 못하는 성질은 <strong>少陽人(소양인)</strong>(13주차 CPG 소증)이며, 다식·다음·체중 감소·공복혈당 160mg/dL·HbA1c 7.5%는 소양인 <strong>中消(중소)(2형 당뇨병)</strong>이다.</p><div class="table-wrap" style="margin-top:6px;"><table class="tbl"><thead><tr><th style="width:36%;">선지</th><th style="width:8%;">판정</th><th style="width:56%;">해설 · 근거</th></tr></thead><tbody><tr><td class="qo"><strong>①</strong> 사상의학적 변증은 위완한폐조증이다.</td><td style="text-align:center;">X</td><td>—</td></tr><tr><td class="qo"><strong>②</strong> 병리는 소장의 청양이 위국에 도달하지 못한 것이다.</td><td style="text-align:center;">X</td><td>—</td></tr><tr><td class="qo"><strong>③</strong> 합병증으로 동맥경화, 망막질환, 말초신경염 등이 나타난다.</td><td style="text-align:center;"><strong>O</strong></td><td>옳음: 당뇨(중소)의 혈관·신경 합병증(동맥경화·망막병증·말초신경염)이 나타난다.</td></tr><tr><td class="qo"><strong>④</strong> 혈당 지수가 낮은 보리, 돼지고기, 바나나 등이 권장된다.</td><td style="text-align:center;"><strong>O</strong></td><td>옳음: 소양인에게 적합한 <strong>보리·돼지고기</strong> 등 혈당 지수가 낮은 식품이 권장된다(13주차).</td></tr><tr><td class="qo"><strong>⑤</strong> 에너지 소비가 높은 인터벌성 운동을 90% 이상 강도로 하는 것이 권장된다.</td><td style="text-align:center;">X</td><td>—</td></tr></tbody></table></div><p>• 오답 정리: ① 胃脘寒肺燥證(위완한폐조증)은 太陰人(태음인) 병증이다. ② <strong>대장</strong>의 淸陽(청양)이 胃局(위국)에 도달하지 못한 것이다.</p>
-</div>
-</div>
-<div class="quiz-card" data-answer="3,4" data-max="2" data-qid="exam_30" data-type="mcq" id="quiz-exam_30">
-<div class="quiz-head">
-<div class="quiz-badges">
-<span class="exam-q-badge">21학번 3-2 기말 25번</span>
-<span class="quiz-type-badge">복수 선택 (2개)</span>
-<span class="quiz-status-pill" id="status-exam_30">미채점</span>
-</div>
-<a class="exam-q-jump" href="#s1-riyul">1-2. 제10장 위수열리열병론 ↗</a>
-</div>
-<div class="quiz-stem">상기된 환자의 피곤함을 치료하는 치방으로 옳은 것을 모두 고르시오. (2개)</div>
-<div class="quiz-options"><button class="quiz-opt" data-idx="0" data-qid="exam_30" type="button">① 팔물군자탕</button><button class="quiz-opt" data-idx="1" data-qid="exam_30" type="button">② 열다한소탕</button><button class="quiz-opt" data-idx="2" data-qid="exam_30" type="button">③ 형방패독산</button><button class="quiz-opt" data-idx="3" data-qid="exam_30" type="button">④ 양격산화탕</button><button class="quiz-opt" data-idx="4" data-qid="exam_30" type="button">⑤ 인동등지골피탕</button></div>
-<div class="quiz-actions">
-<button class="quiz-btn primary btn-grade-one" data-qid="exam_30" type="button">✅ 채점하기</button>
-<button class="quiz-btn btn-exp-one" data-qid="exam_30" type="button">📖 정답·해설</button>
-<button class="quiz-btn btn-reset-one" data-qid="exam_30" type="button">↺ 다시 풀기</button>
-</div>
-<div class="quiz-feedback" data-exp="1" id="fb-exam_30" style="display:none;">
-<p><strong>정답: ④, ⑤</strong> <span style="opacity:0.8;font-size:0.88em;">(9주차·13주차 (소양인 소갈 치방))</span></p><p><strong>해설</strong>:<br/>• <strong>少陽人(소양인) 消渴(소갈)</strong>(상소·중소) 치료에는 <strong>④ 涼膈散火湯(양격산화탕)</strong>(상소)과 <strong>⑤ 忍冬藤地骨皮湯(인동등지골피탕)</strong>(중소·당뇨)을 처방한다. (①=소음, ②=태음, ③=소양 표병 초기)</p>
-</div>
+<div class="quiz-feedback" data-exp="1" id="fb-exam_68" style="display:none;"><p><strong>정답: ①, ③</strong> <span style="opacity:0.8;font-size:0.88em;">(사상의학 20학번 3-2 기말 기출해설)</span></p><p><strong>해설</strong>:<br/>① O, 소음인 어지럼증 처방입니다. (p.45)<br/>② X, 태음인 어지럼증 처방입니다. (p.45)<br/>③ O, 소음인 어지럼증 처방입니다. (p.45)<br/>④ X, 황기계지탕은 소음인 처방이나 어지럼증이 아닌 다한증 처방입니다. (p.28)<br/>⑤ X, 獼猴藤植腸湯(미후등식장탕)은 태양인 처방 (p.23)<br/>교과서에 제시된 소음인 어지럼증 처방은 거풍산, 팔물군자탕, 보중익기탕, 곽향정기산, 향사양위탕, 인삼백하오관중탕, 정기천향탕, 관계부자이중탕, 오수유부자이중탕입니다. (p.45)</p></div>
 </div>
 </div></div>
 </div></section>
