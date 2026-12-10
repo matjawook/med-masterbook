@@ -23,7 +23,8 @@
 5. **경량 편집 파이프라인**: 대용량 base64 HTML은 반드시 `gemini_sync.py pack` → 경량 HTML 편집 → `gemini_sync.py unpack` → `verify.py` → `gemini_sync.py deploy` 순으로 반영.
 
 ## 3. 최근 변경 이력
-- `(이번 커밋)` — 폐계: RC야마와 충돌하던 해설 정정(야마 우선) — lung_85 Rhinovirus 15~40%(p79), lung_4 용골 제5~6흉추(p5), lung_26 FUO 최초 정의 38.8℃·Petersdorf-Beeson(p50), lung_137 운동유발 천식 5~10분/20~30분(p304), lung_184·192 흉수 300cc(p62)·175ml(p240) 병기 (`19/19 [PASS]`). 장별 RC야마 핵심정리 카드 신설 여부는 사용자 확인 대기
+- `(이번 커밋)` — 폐계: 장마다 맨 위에 `0N-0. RC야마 핵심정리` 표 카드 9개(80행, 나열형은 `sub-tbl` 하위표, ♥는 `rc-h`, 야마 쪽수 표기) 신설, `#tocDrawer`에 '📌 RC야마 핵심정리' 그룹 추가. 심계·산과 개인 말야마 비밀번호 변경 후 재암호화(ee6067e) (`19/19 [PASS]`)
+- `fb50de3` — 폐계: RC야마와 충돌하던 해설 정정(야마 우선) — lung_85 Rhinovirus 15~40%(p79), lung_4 용골 제5~6흉추(p5), lung_26 FUO 최초 정의 38.8℃·Petersdorf-Beeson(p50), lung_137 운동유발 천식 5~10분/20~30분(p304), lung_184·192 흉수 300cc(p62)·175ml(p240) 병기 (`19/19 [PASS]`).
 - `110b068` — 심계·산과 개인 말야마 PDF를 암호화(`pv/sim.bin`, `pv/san.bin`, DEC-025)해 비밀번호 입력한 브라우저에서만 보이게(학습필터 안 숨은 입력칸), 폐계 기출해설 추가본 반영: 5문항 정답 정정 + 122문항에 `📝 해설지(RC 쪽수)` 추가 (`19/19 [PASS]`)
 - `9f5a363` — 산과 본문 표 칸 안 🐴 inline 말야마(`div.inline-mly`) 85개 전부 삭제(사용자 요청). ♥·처방·본문 내용 변화 없음, verify 19/19 PASS.
 - `47d3dbe` — 산과 맨 아래 `06. 🐴 말야마 암기표`(`#sec-malyama`) 섹션 삭제(사용자 요청): 섹션 본문·퀵내비/`#tocDrawer` 링크·전용 CSS(`.mly-week` 등)·`#mly-toggle` JS 제거, 탕별 색인을 06으로 재번호. 본문 표 안의 🐴 inline 말야마(85개)는 유지. verify 19/19 PASS.
