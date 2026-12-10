@@ -6480,5 +6480,19 @@ table.tbl td:not(.sub-v):not(.has-sub-tbl){padding:0.6rem 0.7rem !important}
 table.sub-tbl td.sub-v,.sub-tbl td.sub-v{padding:0.5rem 0.7rem !important}
 }
 </style>
+<style>
+/* readability v2: tighter tall cells (2026-12-11) */
+table.tbl td:not(.sub-v):not(.has-sub-tbl){padding:0.45rem 0.85rem !important;line-height:1.65 !important}
+table.tbl th:not(.sub-k){padding:0.5rem 0.85rem !important}
+table.sub-tbl td.sub-v,.sub-tbl td.sub-v{padding:0.34rem 0.75rem !important;line-height:1.58 !important}
+table.sub-tbl th.sub-k,.sub-tbl th.sub-k{padding:0.34rem 0.6rem !important;line-height:1.45 !important}
+table.tbl td p,table.tbl td div{margin:0 0 0.3rem !important}
+table.tbl td.qo{width:27% !important}
+table.tbl:has(td.qo) tr>:nth-child(2){width:3.6rem !important;text-align:center}
+@media (max-width:700px){
+table.tbl td:not(.sub-v):not(.has-sub-tbl){padding:0.42rem 0.65rem !important}
+table.sub-tbl td.sub-v,.sub-tbl td.sub-v{padding:0.3rem 0.6rem !important}
+}
+</style>
 </body>
 </html>
