@@ -6,7 +6,7 @@
 - **주관 에이전트 (Primary Lead)**: **Claude Code** (HTML 편집·기출/야마 반영·검증·자동 배포 총괄) / 보조: Gemini Web(PDF 추출), Antigravity(폴백·Drive·브라우저)
 - **레포지토리**: `c:\Users\wongu\Documents\kmed-masterbook` (`origin/main` = `https://github.com/matjawook/med-masterbook.git`)
 - **라이브 포털**: `https://matjawook.github.io/med-masterbook/`
-- **검증 상태**: `python verify.py` → `15/15 [PASS]` (`index.html` + 14과목)
+- **검증 상태**: `python -X utf8 verify.py` → `19/19 [PASS]` (`index.html` + 과목 파일 18개) · 인수인계는 `HANDOFF.md`
 - **공유 Drive 루트**: `kmed-sync/` (`https://drive.google.com/drive/folders/1ufzkkeoP7GvLNd6fHP2QEi3hSfC1_Cve`)
   - `kmed-sync/editable/` (`1CnDATjsDuQeKfaNyHPpLiuam5024GCd7`): `gemini_edit/` 12과목 경량 HTML 최신본
   - `kmed-sync/inbox/` (`1zOJ3-B89WqoWX_qPpeSiOvoVC1XqxvOc`): 외부 챗(AI Studio / Gemini / Claude)이 수정한 HTML 및 작업 보고서(`.md`) 업로드 위치
@@ -14,7 +14,7 @@
   - `CLAUDE.md` Drive ID: `1ow_2zdT56ZKS3GjvbUyGePJLdq4z7en9` / `STATE.md` Drive ID: `1XS99nH_v7LoFcZrwxTpHM84tSa6Cz2bF`
 
 ## 2. 확정된 결정 사항 (Do Not Revert)
-1. **대상 14과목 유지 (제외 4과목)**: 기존 12과목 + 기출 전용 2과목(`비계내과학`, `약침학`). 피부외과학·신계내과학·폐계내과학·방사선학 4과목은 제외 유지.
+1. **대상 15과목**: 기존 12과목 + 기출 전용 2과목(`비계내과학`, `약침학`) + `폐계내과학`(12-10 편입). 피부외과학·신계내과학·방사선학은 요청 전까지 손대지 않음.
 2. **스토리지 키 불변**: 모든 과목 `STORE_KEY` 고유값 및 `침구의학김` `LS_PFX = "acu_kim_fc_"` 절대 유지.
 3. **한자 한글 병기 의무**: HTML 본문 및 JS 문자열 내 모든 한자는 괄호 한글 독음 병기 필수 (`verify.py` 자동 검사). 예외: 기출 지문·보기는 독음 없음 (DEC-009).
 4. **침구의학김 표·플래시카드 보호**:
@@ -23,7 +23,8 @@
 5. **경량 편집 파이프라인**: 대용량 base64 HTML은 반드시 `gemini_sync.py pack` → 경량 HTML 편집 → `gemini_sync.py unpack` → `verify.py` → `gemini_sync.py deploy` 순으로 반영.
 
 ## 3. 최근 변경 이력
-- `(이번 커밋)` — 추나와 같은 여백 보정 CSS(표 칸·하위표 패딩, 줄간격 1.8, 칸 안 문단 간격, 모바일 축소)를 14과목 페이지 말미에 추가 (`19/19 [PASS]`)
+- `(이번 커밋)` — 인수인계 정리: `HANDOFF.md` 신설(작업 흐름·절대 규칙·사용자 취향·개인 말야마 구조·도구·남은 작업·함정), `CLAUDE.md`·`STATE.md` 과목 범위(폐계 편입)·verify 19/19 표기 갱신, DECISIONS에 DEC-025·026 추가. 비밀번호·개인 자료 안내는 레포 밖 `kmed-private/README_인수인계.md`
+- `34dcc82` — 추나와 같은 여백 보정 CSS(표 칸·하위표 패딩, 줄간격 1.8, 칸 안 문단 간격, 모바일 축소)를 14과목 페이지 말미에 추가 (`19/19 [PASS]`)
 - `e179d5b` — 추나: 기법 카드 12개 헤더에 `📢 26-2 출제범위` 태그(내장기 5-2는 `공지 범위 밖`), 표 칸·하위표·박스 안쪽 여백/줄간격 확대(말미 CSS 오버라이드) (`19/19 [PASS]`)
 - `7beca7a` — 추나: 26-2 기말 출제 경향 공지 카드(`#c0-trend`) 맨 앞에 신설 — 출제 범위, 객관식 50문항 부위별 기법·근육(근막14·골반12·체간12·두경6·사지6, 각 장 링크), 주관식 10문항, 개요·검사법·진단 출제, 배점 20+10=30점. `#tocDrawer` 맨 위에 그룹 추가 (`19/19 [PASS]`)
 - `e244e6a` — 심계: 예전 파일 가져오기식 개인 추가(`pv-loader v1`, '🔒 … 요약본 말야마 (p.N)' 초록 점선 박스) 코드 제거, 해당 브라우저 저장값(`kmed_private_sim_v1`/`_on`)도 자동 삭제. 개인 말야마는 인라인 `.pv-mly` 방식만 유지 (`19/19 [PASS]`)
