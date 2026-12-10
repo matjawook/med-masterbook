@@ -1,0 +1,31 @@
+# 간계 p.131-180 (6~7주차, sec-m7) ♥ 보강 (2026-12-11)
+HEARTS = [
+ dict(sec='sec-m7', a='인체 혈액량', n=3),
+ dict(sec='sec-m7', a='혈구(적혈구·백혈구·혈소판)', n=1, cell='혈장(plasma)'),
+ dict(sec='sec-m7', a='혈액의 구성', n=3),
+ dict(sec='sec-m7', a='혈장은 다시', n=3),
+ dict(sec='sec-m7', a='생체에서 혈액의 역할 2가지', n=3),
+ dict(sec='sec-m7', a='정상 0.5~2.0%, 골수 조혈능 반영', n=4),
+ dict(sec='sec-m7', a='백혈구 대원칙', n=2),
+ dict(sec='sec-m7', a='호중구', n=2, cell='호중구50~70%'),
+ dict(sec='sec-m7', a='↑ 급성 세균감염', n=1),
+ dict(sec='sec-m7', a='호염기구', n=3, cell='호염기구0~1%'),
+ dict(sec='sec-m7', a='체액성 면역', n=3, cell='T세포70~75%'),
+ dict(sec='sec-m7', a='5만 이하', n=1, cell='혈소판수혈적응'),
+ dict(sec='sec-m7', a='plasmin이 피브린 용해', n=1),
+ dict(sec='sec-m7', a='만성 빈혈·산소공급 부족 시', n=2),
+ dict(sec='sec-m7', a='1단위 효과', n=3, nth=0),
+ dict(sec='sec-m7', a='출혈성빈혈, 용혈성빈혈', n=2),
+ dict(sec='sec-m7', a='신성(腎性)빈혈', n=1),
+ dict(sec='sec-m7', a='철결핍빈혈 (Iron deficiency anemia)', n=2),
+ dict(sec='sec-m7', a='재생불량빈혈 (Aplastic anemia)', n=4),
+ dict(sec='sec-m7', a='급성용혈빈혈', n=3, cell='급성용혈빈혈/출혈성빈혈'),
+ dict(sec='sec-m7', a='거대적혈모구빈혈 (거대적아구성빈혈)', n=4),
+]
+EDITS = [
+ dict(sec='sec-m7', a='기생충·알레르기·과민성·결절다발동맥염', op='rep', old='기생충', new='♥♥피부·소화관벽·기도내벽 등 외부와 접한 부위에 많이 분포하며 기생충'),
+ dict(sec='sec-m7', a='T세포70~75%', op='rep', old='체액성 면역', new='체액성 면역(항체: 독소·바이러스 중화, 식균 증강, 보체 자극; 체액과 직접 접촉 시에만 작용)'),
+ dict(sec='sec-m7', a='거대핵세포유래핵없는', op='app', new='♥혈관 손상 시 부착·방출·응집·응고작용으로 모세혈관 벽 긴밀성 유지, 혈병퇴축·섬유소용해에 관여'),
+ dict(sec='sec-m7', a='출혈시간(BT,정상6~15분', op='app', new='♥1차 지혈 결정요소: 혈소판 수 · vWF와 피브리노겐의 양 · 혈관 내피하조직(collagen)'),
+ dict(sec='sec-m7', a='응고인자·피브린→', op='app', new='♥지혈=혈소판 혈전, 응고=응고인자가 단백질을 활성화해 피브린 혈전 형성(반대작용은 섬유소용해). ♥혈액응고 = 액체 혈액이 응혈괴(coagulum)·혈병(clot)으로 변하는 과정(fibrinogen→fibrin)'),
+]
