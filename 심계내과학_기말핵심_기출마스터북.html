@@ -8600,5 +8600,24 @@ td.has-sub-tbl > .mly-line {
   });
 })();
 </script>
+<style>
+/* spacing polish: cells/sub-tables/nested blocks no longer hug borders */
+table.tbl td:not(.sub-v):not(.has-sub-tbl){padding:0.7rem 0.95rem !important;line-height:1.8 !important}
+table.tbl th:not(.sub-k){padding:0.6rem 0.9rem !important}
+table.sub-tbl td.sub-v,.sub-tbl td.sub-v{padding:0.62rem 0.95rem !important;line-height:1.8 !important}
+table.sub-tbl th.sub-k,.sub-tbl th.sub-k{padding:0.62rem 0.8rem !important;line-height:1.6 !important}
+table.tbl td p,table.tbl td div{margin:0 0 0.45rem !important}
+table.tbl td p:last-child,table.tbl td div:last-child{margin-bottom:0 !important}
+table.tbl td .rc-h{margin-right:3px}
+.card-body{padding-bottom:1rem}
+.table-wrap{margin-top:10px}
+.exam-box{padding:12px 14px}
+.exam-box-title{margin-bottom:10px !important;line-height:1.7 !important}
+.quiz-stem,.quiz-opt{line-height:1.8 !important}
+@media (max-width:700px){
+table.tbl td:not(.sub-v):not(.has-sub-tbl){padding:0.6rem 0.7rem !important}
+table.sub-tbl td.sub-v,.sub-tbl td.sub-v{padding:0.5rem 0.7rem !important}
+}
+</style>
 </body>
 </html>
