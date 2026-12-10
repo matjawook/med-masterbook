@@ -8518,53 +8518,7 @@ td.has-sub-tbl > .mly-line {
   }
 })();
 </script>
-<!-- pv-loader v1: browser-only private additions (data lives only in this browser's localStorage) -->
-<style>
-.pv-box{margin:12px 0 4px;padding:10px 12px;border:1.5px dashed #2e7d32;border-radius:8px;background:rgba(46,125,50,.06);font-size:.88rem;line-height:1.55}
-.pv-title{font-weight:700;color:#2e7d32;margin-bottom:6px;font-size:.9rem}
-.pv-gap{margin:3px 0;padding-left:2px}
-.pv-gap:before{content:"＋ ";color:#2e7d32;font-weight:700}
-.pv-mn{margin:3px 0}
-#pv-panel{position:fixed;right:12px;bottom:12px;z-index:99999;background:#fff;color:#222;border:2px solid #2e7d32;border-radius:10px;padding:12px;width:min(340px,92vw);box-shadow:0 4px 18px rgba(0,0,0,.25);font-size:.85rem}
-#pv-panel button{margin:4px 4px 0 0;padding:5px 10px;border:1px solid #2e7d32;border-radius:6px;background:#e8f5e9;cursor:pointer}
-</style>
-<script>
-(function(){
-  var K='kmed_private_sim_v1',ON='kmed_private_sim_on';
-  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');}
-  function load(){try{return JSON.parse(localStorage.getItem(K)||'null');}catch(e){return null;}}
-  function render(){
-    document.querySelectorAll('.pv-box').forEach(function(n){n.remove();});
-    var d=load();if(!d||localStorage.getItem(ON)==='0')return;
-    (d.items||[]).forEach(function(it){
-      var host=document.querySelector(it.target+' .card-body')||document.querySelector(it.target);
-      if(!host)return;
-      var h='<div class="pv-title">🔒 '+esc(it.title||'개인 추가')+'</div>';
-      (it.gap||[]).forEach(function(g){h+='<div class="pv-gap">'+esc(g)+'</div>';});
-      (it.mn||[]).forEach(function(m){h+='<div class="pv-mn mly-line"><span class="mly-tag">🐴</span> '+esc(m)+'</div>';});
-      var b=document.createElement('div');b.className='pv-box';b.innerHTML=h;host.appendChild(b);
-    });
-  }
-  window.pvImport=function(t){var o=JSON.parse(t);if(!o||!o.items)throw new Error('bad format');localStorage.setItem(K,JSON.stringify(o));localStorage.removeItem(ON);render();};
-  function panel(){
-    if(document.getElementById('pv-panel'))return;
-    var p=document.createElement('div');p.id='pv-panel';
-    var d=load();
-    p.innerHTML='<b>🔒 개인 추가 내용 (이 브라우저 전용)</b><div style="margin:6px 0">상태: '+(d?('저장됨 · '+d.items.length+'개 박스'):'없음')+'</div>'
-      +'<input type="file" id="pv-file" accept=".json,application/json"><div>'
-      +'<button id="pv-off">끄기/켜기</button><button id="pv-del">삭제</button><button id="pv-x">닫기</button></div>';
-    document.body.appendChild(p);
-    document.getElementById('pv-file').onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();
-      r.onload=function(){try{window.pvImport(r.result);alert('가져오기 완료');location.hash='';location.reload();}catch(x){alert('실패: '+x.message);}};r.readAsText(f,'utf-8');};
-    document.getElementById('pv-off').onclick=function(){localStorage.setItem(ON,localStorage.getItem(ON)==='0'?'1':'0');render();};
-    document.getElementById('pv-del').onclick=function(){if(confirm('이 브라우저에 저장된 개인 추가 내용을 삭제할까요?')){localStorage.removeItem(K);render();p.remove();}};
-    document.getElementById('pv-x').onclick=function(){p.remove();};
-  }
-  function init(){render();if(location.hash==='#pv-import')panel();}
-  window.addEventListener('hashchange',function(){if(location.hash==='#pv-import')panel();});
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
-})();
-</script>
+<script>try{localStorage.removeItem('kmed_private_sim_v1');localStorage.removeItem('kmed_private_sim_on');}catch(e){}</script>
 <style>
 /* pv-lock v1 */
 .pv-k { width: 64px; height: 20px; margin-left: 8px; padding: 0 4px; border: 0; border-bottom: 1px dotted transparent; background: transparent; color: inherit; font-size: 11px; opacity: 0.18; }
