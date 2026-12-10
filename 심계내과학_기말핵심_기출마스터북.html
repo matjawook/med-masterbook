@@ -2350,6 +2350,7 @@ table.rxs-tbl > tbody > tr > td { overflow-wrap: anywhere; }
 <button class="mode-btn" data-mode="fig" onclick="setViewMode('fig', this)" type="button">🖼️ 도판·뇌영상 포함 카드만</button>
 <button class="mode-btn" data-mode="quiz" onclick="setViewMode('quiz', this)" type="button">📝 기출 10문항만 모아풀기</button>
 </div>
+<input aria-label="메모" autocomplete="off" class="pv-k" id="pv-k" spellcheck="false" type="password"/>
 <span class="mode-stat" id="modeStatText">현재 표시: 전체 통합 마스터 뷰 (도식 클릭 시 확대 · 기출 즉시채점)</span>
 </div>
 </div>
@@ -8562,6 +8563,88 @@ td.has-sub-tbl > .mly-line {
   function init(){render();if(location.hash==='#pv-import')panel();}
   window.addEventListener('hashchange',function(){if(location.hash==='#pv-import')panel();});
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+<style>
+/* pv-lock v1 */
+.pv-k { width: 64px; height: 20px; margin-left: 8px; padding: 0 4px; border: 0; border-bottom: 1px dotted transparent; background: transparent; color: inherit; font-size: 11px; opacity: 0.18; }
+.pv-k:focus { opacity: 1; outline: none; border-bottom-color: currentColor; }
+.pv-k.pv-bad { animation: pvShake 0.3s; }
+@keyframes pvShake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+#sec-pv .pv-pg { display: block; width: 100%; max-width: 900px; margin: 0 auto 10px; border: 1px solid var(--border, #ddd); border-radius: 6px; background: #fff; }
+</style>
+<script>
+/* pv-lock v1: private notes, decrypted only in a browser that has the key */
+(function () {
+  var FILE = "pv/sim.bin";
+  var LS = "kmed_pv_key_v1";
+  var SALT = new TextEncoder().encode("kmed-pv-salt-v1!");
+  var inp = document.getElementById("pv-k");
+  if (!inp || !window.crypto || !crypto.subtle) return;
+  function b2u(b) { var s = atob(b), u = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
+  function u2b(u) { var s = ""; for (var i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s); }
+  function derive(pw) {
+    return crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveBits"]).then(function (k) {
+      return crypto.subtle.deriveBits({ name: "PBKDF2", salt: SALT, iterations: 200000, hash: "SHA-256" }, k, 256);
+    }).then(function (bits) { return new Uint8Array(bits); });
+  }
+  function open(raw) {
+    return fetch(FILE, { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (buf) {
+      var all = new Uint8Array(buf);
+      return crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]).then(function (k) {
+        return crypto.subtle.decrypt({ name: "AES-GCM", iv: all.slice(0, 12) }, k, all.slice(12));
+      });
+    }).then(function (pt) { return JSON.parse(new TextDecoder().decode(pt)); });
+  }
+  function show(d) {
+    if (document.getElementById("sec-pv")) return;
+    var sec = document.createElement("section");
+    sec.className = "section-block";
+    sec.id = "sec-pv";
+    var h = document.createElement("h2");
+    h.textContent = "\uD83D\uDD12 " + (d.title || "개인 정리");
+    sec.appendChild(h);
+    d.pages.forEach(function (p) {
+      var im = document.createElement("img");
+      im.className = "pv-pg";
+      im.loading = "lazy";
+      im.alt = "";
+      im.src = "data:image/jpeg;base64," + p;
+      sec.appendChild(im);
+    });
+    var before = document.getElementById("sec-rxindex") || document.getElementById("sec-rxsummary");
+    var main = document.querySelector("main.main-content");
+    if (before && before.parentNode) before.parentNode.insertBefore(sec, before); else if (main) main.appendChild(sec);
+    var td = document.getElementById("tocDrawer");
+    if (td && !document.getElementById("pv-toc")) {
+      var a = document.createElement("a");
+      a.id = "pv-toc"; a.href = "#sec-pv"; a.className = "toc-pv-link";
+      a.textContent = "\uD83D\uDD12 " + (d.title || "개인 정리");
+      a.style.cssText = "display:block;margin:6px 0;font-weight:600;";
+      td.insertBefore(a, td.firstChild);
+    }
+  }
+  function hide() {
+    ["sec-pv", "pv-toc"].forEach(function (id) { var n = document.getElementById(id); if (n) n.remove(); });
+  }
+  var saved = null;
+  try { saved = localStorage.getItem(LS); } catch (e) {}
+  if (saved) open(b2u(saved)).then(show).catch(function () {});
+  inp.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter") return;
+    e.preventDefault();
+    var pw = inp.value;
+    inp.value = "";
+    if (!pw) { try { localStorage.removeItem(LS); } catch (x) {} hide(); inp.blur(); return; }
+    derive(pw).then(function (raw) {
+      return open(raw).then(function (d) {
+        try { localStorage.setItem(LS, u2b(raw)); } catch (x) {}
+        show(d); inp.blur();
+      });
+    }).catch(function () {
+      inp.classList.remove("pv-bad"); void inp.offsetWidth; inp.classList.add("pv-bad");
+    });
+  });
 })();
 </script>
 </body>
