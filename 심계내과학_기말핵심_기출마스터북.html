@@ -8571,7 +8571,8 @@ td.has-sub-tbl > .mly-line {
 .pv-k:focus { opacity: 1; outline: none; border-bottom-color: currentColor; }
 .pv-k.pv-bad { animation: pvShake 0.3s; }
 @keyframes pvShake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
-#sec-pv .pv-pg { display: block; width: 100%; max-width: 900px; margin: 0 auto 10px; border: 1px solid var(--border, #ddd); border-radius: 6px; background: #fff; }
+.pv-mly { margin: 4px 0 2px; padding: 3px 7px; border-left: 3px solid #8d6e63; background: rgba(141,110,99,.10); border-radius: 4px; font-size: .86em; line-height: 1.5; color: inherit; }
+.pv-tag { margin-right: 2px; }
 </style>
 <script>
 /* pv-lock v1: private notes, decrypted only in a browser that has the key */
@@ -8596,36 +8597,34 @@ td.has-sub-tbl > .mly-line {
       });
     }).then(function (pt) { return JSON.parse(new TextDecoder().decode(pt)); });
   }
+  function strip(s) { return (s || "").replace(/\s+/g, ""); }
   function show(d) {
-    if (document.getElementById("sec-pv")) return;
-    var sec = document.createElement("section");
-    sec.className = "section-block";
-    sec.id = "sec-pv";
-    var h = document.createElement("h2");
-    h.textContent = "\uD83D\uDD12 " + (d.title || "개인 정리");
-    sec.appendChild(h);
-    d.pages.forEach(function (p) {
-      var im = document.createElement("img");
-      im.className = "pv-pg";
-      im.loading = "lazy";
-      im.alt = "";
-      im.src = "data:image/jpeg;base64," + p;
-      sec.appendChild(im);
+    if (document.querySelector(".pv-mly") || !d.items) return;
+    var todo = [];
+    d.items.forEach(function (it) {
+      var sec = document.getElementById(it.s);
+      if (!sec) return;
+      var ks = it.a.map(strip);
+      var c = Array.prototype.filter.call(sec.querySelectorAll("td,th,li,p,.sub-v"), function (e) {
+        var t = strip(e.textContent);
+        return ks.every(function (k) { return t.indexOf(k) >= 0; });
+      });
+      var deep = c.filter(function (e) { return !c.some(function (o) { return o !== e && e.contains(o); }); });
+      if (deep.length) todo.push([deep[0], it.t]);
     });
-    var before = document.getElementById("sec-rxindex") || document.getElementById("sec-rxsummary");
-    var main = document.querySelector("main.main-content");
-    if (before && before.parentNode) before.parentNode.insertBefore(sec, before); else if (main) main.appendChild(sec);
-    var td = document.getElementById("tocDrawer");
-    if (td && !document.getElementById("pv-toc")) {
-      var a = document.createElement("a");
-      a.id = "pv-toc"; a.href = "#sec-pv"; a.className = "toc-pv-link";
-      a.textContent = "\uD83D\uDD12 " + (d.title || "개인 정리");
-      a.style.cssText = "display:block;margin:6px 0;font-weight:600;";
-      td.insertBefore(a, td.firstChild);
-    }
+    todo.forEach(function (p) {
+      var div = document.createElement("div");
+      div.className = "pv-mly";
+      var tag = document.createElement("span");
+      tag.className = "pv-tag";
+      tag.textContent = "\uD83D\uDC34";
+      div.appendChild(tag);
+      div.appendChild(document.createTextNode(" " + p[1]));
+      p[0].appendChild(div);
+    });
   }
   function hide() {
-    ["sec-pv", "pv-toc"].forEach(function (id) { var n = document.getElementById(id); if (n) n.remove(); });
+    document.querySelectorAll(".pv-mly").forEach(function (n) { n.remove(); });
   }
   var saved = null;
   try { saved = localStorage.getItem(LS); } catch (e) {}
