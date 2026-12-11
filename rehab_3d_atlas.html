@@ -783,6 +783,16 @@ if (location.search.includes('embed=1') || window.self !== window.top) document.
 
   // =========================================================================
   [MATS.bone, MATS.bonePlain, MATS.boneHighlight, MATS.tooth, MATS.cartilage].forEach(m => AtlasFX.rim(m));
+
+  // anat-v1 soft-tissue materials
+  MATS.annulus = new THREE.MeshPhysicalMaterial({ color: 0xA6C9B0, roughness: 0.42, metalness: 0, transparent: true, opacity: 0.8, clearcoat: 0.35, depthWrite: false });
+  MATS.nucleus = new THREE.MeshStandardMaterial({ color: 0x085426, emissive: 0x02200e, emissiveIntensity: 0.5, roughness: 0.3 });
+  MATS.lig = new THREE.MeshStandardMaterial({ color: 0x1C5738, roughness: 0.5, transparent: true, opacity: 0.78 });
+  MATS.flavum = new THREE.MeshStandardMaterial({ color: 0xD99912, roughness: 0.42, transparent: true, opacity: 0.92 });
+  MATS.dura = new THREE.MeshPhysicalMaterial({ color: 0xE3A333, roughness: 0.32, transparent: true, opacity: 0.55, depthWrite: false, side: THREE.DoubleSide });
+  MATS.nerve = new THREE.MeshStandardMaterial({ color: 0xB02A02, emissive: 0x401000, emissiveIntensity: 0.5, roughness: 0.5 });
+  MATS.costal = new THREE.MeshStandardMaterial({ color: 0x96B59E, roughness: 0.5, transparent: true, opacity: 0.85 });
+  MATS.capBone = new THREE.MeshStandardMaterial({ color: 0xB0915E, roughness: 0.75, side: THREE.DoubleSide });
   MATS.bone.roughness = MATS.bonePlain.roughness = 0.62;
 
   // 3. DECOMPRESS 6 SCULPTED SDF BONE MESHES (Aligned safe slicing)
@@ -920,6 +930,50 @@ if (location.search.includes('embed=1') || window.self !== window.top) document.
     return new THREE.Mesh(geo, mat);
   }
 
+  // ===== anat-v1: shared anatomy helpers (discs, ligament links, landmarks) =====
+  const _lkD = new THREE.Vector3(), _lkUp = new THREE.Vector3(0, 1, 0);
+  function makeLink(geo, mat) { const m = new THREE.Mesh(geo, mat); moduleRoot.add(m); return m; }
+  function setLink(m, a, b) {
+    _lkD.subVectors(b, a); const L = _lkD.length();
+    m.position.addVectors(a, b).multiplyScalar(0.5);
+    if (L > 1e-5) m.quaternion.setFromUnitVectors(_lkUp, _lkD.divideScalar(L));
+    m.scale.y = Math.max(L, 1e-3);
+  }
+  function rootPt(obj, x, y, z) {
+    const v = new THREE.Vector3(x, y, z);
+    obj.updateWorldMatrix(true, false);
+    obj.localToWorld(v);
+    return moduleRoot.worldToLocal(v);
+  }
+  function linkGeo(r, sx, sz) {
+    const g = new THREE.CylinderGeometry(r, r, 1, 10, 1, true);
+    g.scale(sx || 1, 1, sz || 1);
+    return g;
+  }
+  // Kidney-shaped intervertebral disc (posterior concavity), unit height centred on origin
+  function makeDiscGeo(rx, rz, notch) {
+    const sh = new THREE.Shape(); const N = 56;
+    for (let i = 0; i <= N; i++) {
+      const t = i / N * Math.PI * 2;
+      const x = Math.cos(t) * rx; let y = Math.sin(t) * rz;
+      if (y < 0) y += notch * Math.exp(-(x * x) / 0.08);
+      if (i === 0) sh.moveTo(x, y); else sh.lineTo(x, y);
+    }
+    const g = new THREE.ExtrudeGeometry(sh, { depth: 1, steps: 1, bevelEnabled: true, bevelThickness: 0.14, bevelSize: 0.05, bevelSegments: 3, curveSegments: 1 });
+    g.rotateX(Math.PI / 2);
+    g.computeBoundingBox();
+    const bb = g.boundingBox, h = bb.max.y - bb.min.y;
+    g.translate(0, -(bb.max.y + bb.min.y) / 2, 0);
+    g.scale(1, 1 / h, 1);
+    g.computeVertexNormals();
+    return g;
+  }
+  function boxOfRoot() {
+    const box = new THREE.Box3();
+    moduleRoot.children.forEach(c => { if (!c.userData.noFit) box.union(new THREE.Box3().setFromObject(c)); });
+    return box;
+  }
+
   function applyXray() {
     boneMeshes.forEach(m => {
       m.material = xrayMode ? MATS.boneXray : (m.userData.overrideMat || m.userData.baseMat);
@@ -954,7 +1008,7 @@ if (location.search.includes('embed=1') || window.self !== window.top) document.
   const fitCenter = new THREE.Vector3();
   let fitDist = 0;
   function computeFit() {
-    const box = new THREE.Box3().setFromObject(moduleRoot);
+    const box = boxOfRoot();
     if (box.isEmpty()) return;
     const s = box.getBoundingSphere(new THREE.Sphere());
     const vf = THREE.MathUtils.degToRad(camera.fov);
@@ -1119,94 +1173,161 @@ if (location.search.includes('embed=1') || window.self !== window.top) document.
   // 8. ALL 5 CHUNA MODULES WITH 28 LIVE ANIMATED CHUNA TECHNIQUES!
   // =========================================================================
   function buildFullBodyRehabRig() {
+    // anat-v1: continuous S1→C1 column (5 L · 12 T · 7 C) with discs, rib cage, sternum, skull
     const rig = new THREE.Group();
 
-    // Standard Vertical Plumb Line (표준 중력선 — 귓구멍·견봉·대전자 수직 기준선!)
     const plumbLine = makeTubeLine(
-      [new THREE.Vector3(0, -2.55, 0.08), new THREE.Vector3(0, 2.95, 0.08)],
+      [new THREE.Vector3(0, -2.55, 0.08), new THREE.Vector3(0, 3.25, 0.08)],
       0.016, 0x006A3A, 0.72
     );
     rig.add(plumbLine);
 
-    // Pelvis + Femur Group
+    // Pelvis + femora (GEOS.femur is a right femur: greater trochanter toward +x)
     const pelvPivot = new THREE.Group();
     pelvPivot.position.set(0, -1.05, 0);
     const sac = makeBoneMesh(GEOS.sacrum); sac.scale.setScalar(0.55);
     const ilL = makeBoneMesh(GEOS.ilium); ilL.scale.setScalar(0.55); ilL.position.set(-0.52, 0, 0);
     const ilR = makeBoneMesh(GEOS.iliumRight); ilR.scale.setScalar(0.55); ilR.position.set(0.52, 0, 0);
-    const femL = makeBoneMesh(GEOS.femur); femL.scale.setScalar(0.52); femL.position.set(-0.98, -0.32, 0.24);
-    const femR = makeBoneMesh(mirrorGeoX(GEOS.femur)); femR.scale.setScalar(0.52); femR.position.set(0.98, -0.32, 0.24);
+    const femL = makeBoneMesh(mirrorGeoX(GEOS.femur)); femL.scale.setScalar(0.52); femL.position.set(-0.98, -0.32, 0.24);
+    const femR = makeBoneMesh(GEOS.femur); femR.scale.setScalar(0.52); femR.position.set(0.98, -0.32, 0.24);
     pelvPivot.add(sac, ilL, ilR, femL, femR);
+    const sacTop = new THREE.Object3D(); sacTop.position.set(0, 1.08 * 0.55, -0.09 * 0.55);
+    pelvPivot.add(sacTop);
 
-    // Spine Stack (L4, L2, T9, T5, C5, C2+Head)
-    const levels = [];
-    const scales = [0.46, 0.44, 0.40, 0.37, 0.33, 0.34];
-    for (let i = 0; i < 6; i++) {
+    // Vertebral column spec (bottom → top)
+    const spec = [];
+    for (let i = 5; i >= 1; i--) spec.push({ name: 'L' + i, reg: 'L', s: 0.19 - (5 - i) * 0.004, disc: 0.05 });
+    for (let i = 12; i >= 1; i--) spec.push({ name: 'T' + i, reg: 'T', s: 0.125 + (i - 1) * 0.0028, disc: 0.02 });
+    for (let i = 7; i >= 2; i--) spec.push({ name: 'C' + i, reg: 'C', s: 0.105, disc: 0.026 });
+    spec.push({ name: 'C1', reg: 'C', s: 0.105, disc: 0.02 });
+
+    const discGeo = makeDiscGeo(0.62, 0.32, 0.10);
+    const V = {};
+    const verts = spec.map((sp, idx) => {
       const g = new THREE.Group();
-      const m = makeBoneMesh(i === 5 ? GEOS.axis : GEOS.vertebra);
-      m.scale.setScalar(scales[i]);
+      let m;
+      if (sp.name === 'C2') { m = makeBoneMesh(GEOS.axis); m.position.set(0, -0.10 * sp.s, -0.45 * sp.s); }
+      else if (sp.name === 'C1') {
+        const ring = new THREE.TorusGeometry(0.62, 0.13, 10, 28); ring.rotateX(Math.PI / 2); ring.scale(1.25, 1, 1);
+        m = makeBoneMesh(ring, MATS.bonePlain); m.position.set(0, 0, -0.35 * sp.s);
+      } else { m = makeBoneMesh(GEOS.vertebra); m.position.set(0, 0, -0.68 * sp.s); }
+      m.scale.multiplyScalar(sp.s);
       g.add(m);
-      if (i === 5) {
-        const head = new THREE.Mesh(new THREE.SphereGeometry(0.42, 18, 14), MATS.wireSkull);
-        head.scale.set(0.92, 1.05, 1.12);
-        head.position.set(0, 0.52, 0.08);
-        g.add(head);
-      }
-      levels.push(g);
+      const d = new THREE.Mesh(discGeo, MATS.annulus);
+      d.scale.set(sp.s, sp.disc, sp.s);
+      const h = (sp.name === 'C1' ? 0.18 : 0.36) * sp.s;
+      d.position.set(0, -h - sp.disc / 2, 0);
+      if (idx > 0 && sp.name !== 'C1') g.add(d);
       rig.add(g);
-    }
+      const o = { g, sp, h, disc: d };
+      V[sp.name] = o;
+      return o;
+    });
+    // L5–S1 disc rides on L5 as well
+    const l5s1 = new THREE.Mesh(discGeo, MATS.annulus); verts[0].g.add(l5s1);
 
-    // Bilateral Scapulae attached to T5 (levels[3])
-    const scapL = makeBoneMesh(GEOS.scapula); scapL.scale.setScalar(0.44); scapL.position.set(-0.46, 0.14, -0.25);
-    const scapR = makeBoneMesh(mirrorGeoX(GEOS.scapula)); scapR.scale.setScalar(0.44); scapR.position.set(0.46, 0.14, -0.25);
-    levels[3].add(scapL, scapR);
+    // Rib cage: 12 rib pairs hanging off T1–T12 (+ costal cartilage), sternum on T4
+    const RW = [0.36, 0.50, 0.60, 0.68, 0.74, 0.78, 0.80, 0.80, 0.78, 0.72, 0.60, 0.46];
+    const RD = [0.40, 0.50, 0.58, 0.64, 0.68, 0.70, 0.71, 0.70, 0.66, 0.58, 0.40, 0.28];
+    for (let t = 1; t <= 12; t++) {
+      const w = RW[t - 1], dz = RD[t - 1], floating = t >= 11;
+      [-1, 1].forEach(sd => {
+        const pts = [
+          new THREE.Vector3(sd * 0.08, 0.0, -0.10),
+          new THREE.Vector3(sd * w * 0.48, -0.03, -0.30),
+          new THREE.Vector3(sd * w * 0.96, -0.13, -0.02),
+          new THREE.Vector3(sd * w * 0.88, -0.26, dz * 0.62),
+          new THREE.Vector3(sd * w * 0.42, -0.36, dz)
+        ];
+        const rp = floating ? pts.slice(0, 4).map(p => p.clone().multiplyScalar(0.92)) : pts;
+        V['T' + t].g.add(makeBoneMesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(rp), 28, 0.026, 7, false), MATS.bonePlain));
+        if (!floating) {
+          const end = t <= 7 ? new THREE.Vector3(sd * 0.07, -0.36 - (t - 1) * 0.02, 0.74) : new THREE.Vector3(sd * 0.22, -0.30, 0.74);
+          V['T' + t].g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.LineCurve3(pts[4], end), 4, 0.022, 6, false), MATS.costal));
+        }
+      });
+    }
+    const sternum = makeBoneMesh(new THREE.BoxGeometry(0.15, 0.68, 0.05, 1, 4, 1), MATS.bonePlain);
+    sternum.position.set(0, -0.62, 0.76); sternum.rotation.x = -0.22;
+    V.T4.g.add(sternum);
+
+    // Scapulae ride on T4
+    const scapL = makeBoneMesh(GEOS.scapula); scapL.scale.setScalar(0.40);
+    const scapR = makeBoneMesh(mirrorGeoX(GEOS.scapula)); scapR.scale.setScalar(0.40);
+    V.T4.g.add(scapL, scapR);
+
+    // Skull on C1
+    const head = new THREE.Group();
+    const cran = new THREE.Mesh(new THREE.SphereGeometry(0.42, 22, 16), MATS.wireSkull); cran.scale.set(0.9, 0.95, 1.1); cran.position.set(0, 0.36, 0.02);
+    const face = new THREE.Mesh(new THREE.SphereGeometry(0.26, 18, 12), MATS.wireSkull); face.scale.set(1.0, 1.05, 0.9); face.position.set(0, 0.12, 0.26);
+    head.add(cran, face);
+    V.C1.g.add(head);
 
     const fxGroup = new THREE.Group();
     rig.add(pelvPivot, fxGroup);
     moduleRoot.add(rig);
 
     setPins([
-      { label: '표준 중력선 (Plumb Line)', pos: new THREE.Vector3(0, 2.75, 0.08), color: '#006A3A',
+      { label: '표준 중력선 (Plumb Line)', pos: new THREE.Vector3(0, 3.05, 0.08), color: '#006A3A',
         info: '표준자세 수직 기준선(귓구멍 → 견봉 → 대전자 → 슬관절 약간 앞 → 외과 앞). 자세 변위 시 이 선에서 앞뒤로 벗어납니다.' },
-      { label: '경추 C4-5 (UCS)', pos: new THREE.Vector3(0, 0.05, 0.15), parent: levels[4], color: '#C03A2E',
+      { label: '경추 C4-5 (UCS)', pos: new THREE.Vector3(0, 0, 0.1), parent: V.C5.g, color: '#C03A2E',
         info: '상부교차증후군 기능부전 부위. 전방두부자세(거북목) 시 하부경추 굴곡 + 상부경추 과신전.' },
-      { label: '견갑골 (라운드숄더)', pos: new THREE.Vector3(-0.55, 0.1, -0.2), parent: levels[3], color: '#b45309',
+      { label: '견갑골 (라운드숄더)', pos: new THREE.Vector3(-0.5, -0.1, -0.35), parent: V.T4.g, color: '#b45309',
         info: '상부교차증후군·후만전만 자세에서 대소흉근 단축으로 견갑골이 전외측으로 말립니다.' },
-      { label: 'L4-5 / SI / 골반경사', pos: new THREE.Vector3(0, 0.0, 0.15), parent: levels[0], color: '#26231E',
+      { label: 'L4-5 / SI / 골반경사', pos: new THREE.Vector3(0, 0, 0.12), parent: V.L4.g, color: '#26231E',
         info: '하부교차증후군(전방경사+과전만) vs 편평등·굽은등(후방경사+일자허리) 감별 핵심!' }
     ]);
 
+    const p = new THREE.Vector3(), dir = new THREE.Vector3();
     return {
       apply(v, arrows, orbs) {
         const fhp = THREE.MathUtils.degToRad(v.fhp ?? 0);
-        const tk = THREE.MathUtils.degToRad(v.thorKyph ?? 8);
-        const ll = THREE.MathUtils.degToRad(v.lumLord ?? 10);
+        const tkDeg = v.thorKyph ?? 8, llDeg = v.lumLord ?? 10;
         const pt = THREE.MathUtils.degToRad(v.pelvTilt ?? 0);
         const sway = v.swayZ ?? 0;
         const tracC = (v.tracC ?? 0) * 0.25;
         const tracL = (v.tracL ?? 0) * 0.25;
         const slip = v.instab ?? 0;
 
-        pelvPivot.position.set(0, -1.05 - tracL * 0.6, 0);
+        pelvPivot.position.set(0, -1.05 - tracL * 0.6, -sway * 0.35);
         pelvPivot.rotation.x = pt;
 
-        levels[0].position.set(0, -0.45 + tracL * 0.2, sway * 0.25 + slip * 0.35);
-        levels[0].rotation.x = -ll * 0.5;
-        levels[1].position.set(0, 0.05 + tracL * 0.6, sway * 0.55 + ll * 0.15);
-        levels[1].rotation.x = -ll * 0.3;
+        const LL = THREE.MathUtils.degToRad(Math.max(0, 30 + (llDeg - 10) * 1.2));
+        const TK = THREE.MathUtils.degToRad(Math.max(10, 35 + (tkDeg - 8) * 1.1));
+        const CL = THREE.MathUtils.degToRad(28);
+        const nL = 5, nT = 12;
+        const th0 = pt + LL * 0.5 + sway * 0.7;
 
-        levels[2].position.set(0, 0.58 + tracL * 0.7, sway * 0.9 - tk * 0.22);
-        levels[2].rotation.x = tk * 0.45;
-        levels[3].position.set(0, 1.12 + tracL * 0.7 + tracC * 0.2, sway - tk * 0.35);
-        levels[3].rotation.x = tk * 0.72;
+        sacTop.updateWorldMatrix(true, false);
+        p.set(0, 0, 0); sacTop.localToWorld(p); rig.worldToLocal(p);
 
-        scapL.position.set(-0.46, 0.14, -0.25 + tk * 0.48);
-        scapR.position.set(0.46, 0.14, -0.25 + tk * 0.48);
+        let theta = th0;
+        verts.forEach((o, i) => {
+          const sp = o.sp;
+          if (sp.reg === 'L') theta = th0 - LL * (i + 0.5) / nL;
+          else if (sp.reg === 'T') theta = th0 - LL + TK * (i - nL + 0.5) / nT;
+          else {
+            const k = i - nL - nT;                    // 0 = C7 … 6 = C1
+            const base = th0 - LL + TK - CL * (k + 0.5) / 7;
+            theta = base + (k <= 3 ? fhp * 0.24 * (k + 1) : fhp * 0.96 - fhp * 0.42 * (k - 3));
+          }
+          let disc = sp.disc;
+          if (sp.reg === 'L') disc += tracL * 0.12;
+          if (sp.reg === 'C') disc += tracC * 0.13;
+          dir.set(0, Math.cos(theta), Math.sin(theta));
+          p.addScaledVector(dir, disc + o.h);
+          if (sp.name === 'L4') p.z += slip * 0.10;
+          o.g.position.copy(p);
+          o.g.rotation.set(theta, 0, 0);
+          if (o.disc.parent) { o.disc.scale.y = disc; o.disc.position.y = -o.h - disc / 2; }
+          if (i === 0) { l5s1.scale.set(sp.s, disc, sp.s); l5s1.position.set(0, -o.h - disc / 2, 0); }
+          p.addScaledVector(dir, o.h);
+        });
+        head.rotation.x = -fhp * 0.15;
 
-        levels[4].position.set(0, 1.65 + tracL * 0.7 + tracC * 0.85, sway * 0.65 + fhp * 0.55 - tk * 0.15);
-        levels[4].rotation.x = fhp * 0.45;
-        levels[5].position.set(0, 2.10 + tracL * 0.7 + tracC * 1.45, sway * 0.55 + fhp * 0.85);
-        levels[5].rotation.x = -fhp * 0.28;
+        const pro = THREE.MathUtils.degToRad(tkDeg) * 0.45;
+        scapL.position.set(-0.46, -0.06, -0.42 + pro); scapL.rotation.y = pro * 0.8;
+        scapR.position.set(0.46, -0.06, -0.42 + pro); scapR.rotation.y = -pro * 0.8;
 
         while (fxGroup.children.length) fxGroup.remove(fxGroup.children[0]);
         (arrows || []).forEach(a => fxGroup.add(make3DArrow(new THREE.Vector3(...a.from), new THREE.Vector3(...a.to), a.color)));
@@ -1353,10 +1474,10 @@ if (location.search.includes('embed=1') || window.self !== window.top) document.
               vals: { fhp: w * 38, thorKyph: 8 + w * 30, lumLord: 10, pelvTilt: 0, swayZ: 0, tracC: 0, tracL: 0 },
               step: w > 0.5 ? '상부교차증후군(UCS) — C4-5 과신전 + T4-5 후만 + 견갑 외전!' : '중립 ↔ 상부교차증후군 진행',
               arrows: w > 0.25 ? [
-                { from: [0, 2.3, -0.35], to: [0, 1.9, 0.78], color: 0xC03A2E },
+                { from: [0, 2.50, -0.35], to: [0, 2.10, 0.78], color: 0xC03A2E },
                 { from: [-0.5, 1.3, -0.3], to: [-0.5, 1.3, 0.55], color: 0xC03A2E }
               ] : [],
-              orbs: [{ pos: [0, 1.85, 0.25], color: 0xC03A2E }, { pos: [-0.46, 1.25, 0.0], color: 0xb45309 }]
+              orbs: [{ pos: [0, 2.05, 0.25], color: 0xC03A2E }, { pos: [-0.46, 1.25, 0.0], color: 0xb45309 }]
             };
           }
         },
@@ -1399,7 +1520,7 @@ if (location.search.includes('embed=1') || window.self !== window.top) document.
             return {
               vals: { fhp: w * 36, thorKyph: 8 + w * 28, lumLord: 10 + w * 22, pelvTilt: w * 22, swayZ: 0, tracC: 0, tracL: 0 },
               step: w > 0.5 ? '상·하부 복합 교차증후군 — 전신 S자 과만곡 진행!' : '표준 정렬 ↔ 복합 교차증후군',
-              arrows: [], orbs: [{ pos: [0, 1.85, 0.25], color: 0xC03A2E }, { pos: [0, -0.35, 0.15], color: 0xC03A2E }]
+              arrows: [], orbs: [{ pos: [0, 2.05, 0.25], color: 0xC03A2E }, { pos: [0, -0.35, 0.15], color: 0xC03A2E }]
             };
           }
         },
@@ -1419,10 +1540,10 @@ if (location.search.includes('embed=1') || window.self !== window.top) document.
               vals: { fhp: rem * 34, thorKyph: 8 + rem * 24, lumLord: 10 + rem * 20, pelvTilt: rem * 20, swayZ: 0, tracC: 0, tracL: 0 },
               step: w > 0.5 ? '턱 당기기 + 견갑 후인 + 골반 후방경사 → 녹색 중력선 정렬 복원!' : '변형 자세 → 능동 교정 운동 수축 중',
               arrows: w > 0.25 ? [
-                { from: [0, 2.15, 0.85], to: [0, 2.15, 0.05], color: 0x15803d },
+                { from: [0, 2.35, 0.85], to: [0, 2.35, 0.05], color: 0x15803d },
                 { from: [0, -1.1, 0.75], to: [0, -0.5, 0.35], color: 0x15803d }
               ] : [],
-              orbs: [{ pos: [0, 2.1, 0.1], color: 0x15803d }, { pos: [0, -0.95, 0.2], color: 0x15803d }]
+              orbs: [{ pos: [0, 2.30, 0.1], color: 0x15803d }, { pos: [0, -0.95, 0.2], color: 0x15803d }]
             };
           }
         }
@@ -1452,8 +1573,8 @@ if (location.search.includes('embed=1') || window.self !== window.top) document.
             return {
               vals: { fhp: 0, thorKyph: 8, lumLord: 10, pelvTilt: 0, swayZ: 0, tracC: w, tracL: 0 },
               step: w > 0.5 ? '경추 간헐적 두방 견인 유지 — 경추 추간공 확장 · 신경근 감압!' : '견인 셋업 ↔ 리드미컬 이완',
-              arrows: [{ from: [0, 2.45, 0.08], to: [0, 3.35, 0.08], color: 0x006A3A }],
-              orbs: [{ pos: [0, 1.85, 0.08], color: 0x006A3A }]
+              arrows: [{ from: [0, 2.65, 0.08], to: [0, 3.55, 0.08], color: 0x006A3A }],
+              orbs: [{ pos: [0, 2.05, 0.08], color: 0x006A3A }]
             };
           }
         },
@@ -1491,7 +1612,7 @@ if (location.search.includes('embed=1') || window.self !== window.top) document.
               vals: { fhp: 0, thorKyph: 6, lumLord: 8, pelvTilt: 0, swayZ: 0, tracC: w * 0.85, tracL: w * 0.95 },
               step: w > 0.5 ? '무중력 양방향 척추 감압 최대 — 전 분절 추간판 음압 형성!' : '부드러운 감압 ↔ 이완 주기',
               arrows: [
-                { from: [0, 2.45, 0.08], to: [0, 3.25, 0.08], color: 0x006A3A },
+                { from: [0, 2.65, 0.08], to: [0, 3.45, 0.08], color: 0x006A3A },
                 { from: [0, -1.35, 0.15], to: [0, -2.25, 0.15], color: 0x26231E }
               ],
               orbs: []
