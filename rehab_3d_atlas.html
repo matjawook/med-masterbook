@@ -793,6 +793,8 @@ if (location.search.includes('embed=1') || window.self !== window.top) document.
   MATS.nerve = new THREE.MeshStandardMaterial({ color: 0xB02A02, emissive: 0x401000, emissiveIntensity: 0.5, roughness: 0.5 });
   MATS.costal = new THREE.MeshStandardMaterial({ color: 0x96B59E, roughness: 0.5, transparent: true, opacity: 0.85 });
   MATS.capBone = new THREE.MeshStandardMaterial({ color: 0xB0915E, roughness: 0.75, side: THREE.DoubleSide });
+  MATS.jTight = new THREE.MeshStandardMaterial({ color: 0x9A0A06, emissive: 0x3A0200, emissiveIntensity: 0.55, roughness: 0.5, transparent: true, opacity: 0.86 });
+  MATS.jWeak = new THREE.MeshStandardMaterial({ color: 0x0A2C8C, emissive: 0x020A30, emissiveIntensity: 0.55, roughness: 0.5, transparent: true, opacity: 0.86 });
   MATS.bone.roughness = MATS.bonePlain.roughness = 0.62;
 
   // 3. DECOMPRESS 6 SCULPTED SDF BONE MESHES (Aligned safe slicing)
@@ -1252,8 +1254,9 @@ if (location.search.includes('embed=1') || window.self !== window.top) document.
     V.T4.g.add(sternum);
 
     // Scapulae ride on T4
-    const scapL = makeBoneMesh(GEOS.scapula); scapL.scale.setScalar(0.40);
-    const scapR = makeBoneMesh(mirrorGeoX(GEOS.scapula)); scapR.scale.setScalar(0.40);
+    // GEOS.scapula is a right scapula (glenoid toward +x); the left one is mirrored
+    const scapL = makeBoneMesh(mirrorGeoX(GEOS.scapula)); scapL.scale.setScalar(0.40);
+    const scapR = makeBoneMesh(GEOS.scapula); scapR.scale.setScalar(0.40);
     V.T4.g.add(scapL, scapR);
 
     // Skull on C1
@@ -1267,6 +1270,43 @@ if (location.search.includes('embed=1') || window.self !== window.top) document.
     rig.add(pelvPivot, fxGroup);
     moduleRoot.add(rig);
 
+    // anat-v1: Janda crossed-syndrome muscles (red = tight/short, blue = weak/inhibited), crossed module only
+    const jMus = [];
+    if (currentMod === 'crossed') {
+      const vs = n => V[n].sp.s;
+      const VP = (n, x, y, z) => () => rootPt(V[n].g, x, y, z);
+      const SP = (sd, x, y, z) => () => rootPt(sd > 0 ? scapR : scapL, sd * x, y, z);       // scapula mesh coords, +x = lateral
+      const PP = (x, y, z) => () => rootPt(pelvPivot, x, y, z);
+      const FP = (sd, x, y, z) => () => rootPt(sd > 0 ? femR : femL, sd * x, y, z);         // femur mesh coords, +x = lateral
+      const HP = (x, y, z) => () => rootPt(head, x, y, z);
+      const SN = (x, y, z) => () => rootPt(sternum, x, y, z);
+      const mus = (r, tight, pts) => {
+        const geo = linkGeo(r, 1.3, 1.0);
+        jMus.push({ pts, links: pts.slice(1).map(() => { const m = makeLink(geo, tight ? MATS.jTight : MATS.jWeak); m.userData.noFit = true; return m; }) });
+      };
+      [-1, 1].forEach(sd => {
+        // Upper crossed syndrome
+        mus(0.045, true, [HP(sd * 0.14, 0.22, -0.36), VP('C6', sd * 0.6 * vs('C6'), 0, -1.9 * vs('C6')), SP(sd, 0.22, 0.46, -0.05)]);   // upper trapezius
+        mus(0.035, true, [VP('C2', sd * 1.1 * vs('C2'), 0, -0.5 * vs('C2')), SP(sd, -0.50, 0.44, -0.18)]);                              // levator scapulae
+        mus(0.045, true, [SP(sd, 0.06, 0.26, 0.50), VP('T4', sd * 0.30, -0.34, 0.62)]);                                                   // pectoralis minor
+        mus(0.06, true, [SN(0, 0.05, 0.04), SP(sd, 0.22, 0.05, 0.42)]);                                                                    // pectoralis major
+        mus(0.03, false, [VP('C1', sd * 0.05, 0, 0.28 * vs('C1')), VP('C3', sd * 0.06, 0, 0.42 * vs('C3')), VP('C5', sd * 0.06, 0, 0.42 * vs('C5')),
+          VP('C7', sd * 0.06, 0, 0.42 * vs('C7')), VP('T2', sd * 0.06, 0, 0.42 * vs('T2'))]);                                             // deep neck flexors
+        mus(0.04, false, [VP('T2', sd * 0.03, 0, -2.0 * vs('T2')), SP(sd, -0.10, 0.34, -0.42)]);                                          // middle trapezius
+        mus(0.04, false, [VP('T11', sd * 0.03, 0, -2.0 * vs('T11')), SP(sd, -0.85, 0.30, -0.36)]);                                        // lower trapezius
+        mus(0.04, false, [VP('T3', sd * 0.03, 0, -2.0 * vs('T3')), SP(sd, -1.25, -0.20, -0.22)]);                                         // rhomboids
+        mus(0.045, false, [SP(sd, -1.10, -0.70, 0.02), VP('T7', sd * 0.80, -0.15, 0.05)]);                                                // serratus anterior
+        // Lower crossed syndrome
+        mus(0.06, true, [VP('L1', sd * 0.55 * vs('L1'), 0, 0.05), VP('L4', sd * 0.75 * vs('L4'), 0, 0.10), PP(sd * 0.86, -0.30, 0.50), FP(sd, 0.62, -0.80, 0.10)]); // iliopsoas
+        mus(0.05, true, [PP(sd * 0.97, -0.08, 0.40), FP(sd, 0.95, -1.6, 0.42), FP(sd, 0.95, -3.0, 0.42)]);                               // rectus femoris
+        mus(0.045, true, [PP(sd * 0.25, 0.25, -0.40), VP('L4', sd * 0.6 * vs('L4'), 0, -1.4 * vs('L4')), VP('L1', sd * 0.6 * vs('L1'), 0, -1.4 * vs('L1')),
+          VP('T10', sd * 0.7 * vs('T10'), 0, -1.4 * vs('T10'))]);                                                                         // erector spinae
+        mus(0.04, true, [PP(sd * 1.12, 0.10, 0.30), FP(sd, 1.25, -1.0, 0.10)]);                                                           // tensor fasciae latae
+        mus(0.05, false, [PP(sd * 0.08, -0.48, 0.50), VP('L3', sd * 0.12, 0, 0.62), SN(sd * 0.10, -0.34, 0.04)]);                       // rectus abdominis
+        mus(0.09, false, [PP(sd * 0.30, 0.05, -0.42), FP(sd, 0.98, -0.85, -0.22)]);                                                       // gluteus maximus
+      });
+    }
+
     setPins([
       { label: '표준 중력선 (Plumb Line)', pos: new THREE.Vector3(0, 3.05, 0.08), color: '#006A3A',
         info: '표준자세 수직 기준선(귓구멍 → 견봉 → 대전자 → 슬관절 약간 앞 → 외과 앞). 자세 변위 시 이 선에서 앞뒤로 벗어납니다.' },
@@ -1276,7 +1316,10 @@ if (location.search.includes('embed=1') || window.self !== window.top) document.
         info: '상부교차증후군·후만전만 자세에서 대소흉근 단축으로 견갑골이 전외측으로 말립니다.' },
       { label: 'L4-5 / SI / 골반경사', pos: new THREE.Vector3(0, 0, 0.12), parent: V.L4.g, color: '#26231E',
         info: '하부교차증후군(전방경사+과전만) vs 편평등·굽은등(후방경사+일자허리) 감별 핵심!' }
-    ]);
+    ].concat(currentMod === 'crossed' ? [
+      { label: '단축근(빨강) · 약화근(파랑)', pos: new THREE.Vector3(0.5, 0.25, 0.5), parent: V.T2.g, color: '#9A0A06',
+        info: '상부교차: 빨강 = 상부승모근·견갑거근·대소흉근(단축), 파랑 = 경추 심부굴곡근·중하부승모근·능형근·전거근(약화). 하부교차: 빨강 = 장요근·대퇴직근·대퇴근막장근·척추기립근(단축), 파랑 = 복직근·대둔근(약화). 자세가 나빠질수록 짧아진 근육은 굵어지고 늘어난 근육은 가늘어집니다.' }
+    ] : []));
 
     const p = new THREE.Vector3(), dir = new THREE.Vector3();
     return {
@@ -1326,8 +1369,20 @@ if (location.search.includes('embed=1') || window.self !== window.top) document.
         head.rotation.x = -fhp * 0.15;
 
         const pro = THREE.MathUtils.degToRad(tkDeg) * 0.45;
-        scapL.position.set(-0.46, -0.06, -0.42 + pro); scapL.rotation.y = pro * 0.8;
-        scapR.position.set(0.46, -0.06, -0.42 + pro); scapR.rotation.y = -pro * 0.8;
+        scapL.position.set(-0.78, -0.06, -0.40 + pro); scapL.rotation.y = pro * 0.8;
+        scapR.position.set(0.78, -0.06, -0.40 + pro); scapR.rotation.y = -pro * 0.8;
+
+        // Janda muscles: shortened (tight) muscles thicken, lengthened ones thin out
+        if (jMus.length) {
+          jMus.forEach(mu => {
+            const P = mu.pts.map(f => f());
+            let L = 0;
+            mu.links.forEach((lk, i) => { setLink(lk, P[i], P[i + 1]); L += P[i].distanceTo(P[i + 1]); });
+            if (mu.L0 === undefined) mu.L0 = L;
+            const k = THREE.MathUtils.clamp(Math.sqrt(mu.L0 / Math.max(L, 1e-3)), 0.6, 1.6);
+            mu.links.forEach(lk => { lk.scale.x = lk.scale.z = k; });
+          });
+        }
 
         while (fxGroup.children.length) fxGroup.remove(fxGroup.children[0]);
         (arrows || []).forEach(a => fxGroup.add(make3DArrow(new THREE.Vector3(...a.from), new THREE.Vector3(...a.to), a.color)));
