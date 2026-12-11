@@ -24,6 +24,7 @@
 5. **경량 편집 파이프라인**: 대용량 base64 HTML은 반드시 `gemini_sync.py pack` → 경량 HTML 편집 → `gemini_sync.py unpack` → `verify.py` → `gemini_sync.py deploy` 순으로 반영.
 
 ## 3. 최근 변경 이력
+- **2026-12-11 (Claude Code)**: 침구의학(이윤규) 3D 해부·특수검사 아틀라스 `acu_lee_3d_atlas.html` 추가(6개 부위 36종·도판 32장) — 반화면 레이아웃·카메라 자동 맞춤·병변 핀 라벨 적용, 침구의학이 정리본에 08번 챕터(빠른 이동·목차·`?embed=1` iframe·새 창 열기) 연결.
 - **2026-12-11 (Claude Code)**: 추나·재활 3D 아틀라스 — 반화면(분할 화면)에서 화면 밖으로 넘치던 레이아웃 수정(그리드 `minmax(0,1fr)`, 우측 패널 폭 가변, 좁은 폭 상단바·컨트롤 줄바꿈), 모듈별 모델 크기·화면비 기반 카메라 자동 맞춤, 시작 시/프리셋 전환 시 급회전 제거(초기 스냅·최단 경로 회전·드래그 취소 처리).
 - **2026-12-11 (Claude Code)**: iPad Safari에서 하위표(`sub-tbl`) 아래 🐴 말야마 줄이 다음 행에 겹치던 문제 수정 — 18과목에 `webkit-subtbl-fix` CSS 추가(하위표 뒤 내용이 있으면 `height:auto`).
 - `(인수인계)` — Claude Code 작업 중단, Gemini로 이관: 남은 작업 = 정답선지에만 ①~⑤ 근거가 몰린 기출 해설을 선지별 행으로 분배(방사선 제외 17과목 스캔). `shared/TASKS/GEMINI_HANDOFF_quiz_exp_per_option.md` 참조.
