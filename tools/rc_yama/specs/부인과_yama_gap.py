@@ -1,0 +1,20 @@
+# 부인과 RC야마 재대조 ♥ 보강 (2026-12-11)
+EDITS = [
+ dict(sec='sec-w10', a='♥②결혼·출산으로질·외음부손상출혈', exact=True, op='rep', old='♥ ②', new='♥♥ ②'),
+ dict(sec='sec-w11', a='피부·내장·뼈·관절', op='rep', old='♥피부', new='♥♥피부'),
+ dict(sec='sec-w11', a='Groovesign', op='rep', old=['♥ 회음부·요도입구', '<strong>Groove sign</strong>'], new=['♥♥ 회음부·요도입구', '♥♥<strong>Groove sign</strong>']),
+ dict(sec='sec-w11', a='L1~L3형1~4주', op='rep', old='<br/>1~4주', new='<br/>♥♥잠복기 1~4주'),
+ dict(sec='sec-w11', a='①해부학적', exact=True, op='set', new='♥♥<strong>① 해부학적</strong>'),
+ dict(sec='sec-w11', a='♥4대후유증', exact=True, op='rep', old='♥ 4대', new='♥♥ 4대'),
+ dict(sec='sec-w11', a='급성난관염→복막염→간표면', op='rep', old='♥ 급성 난관염', new='♥♥ 급성 난관염'),
+ dict(sec='sec-w11', a='간표면에서임균·클라미디아추출', exact=True, op='set', new='♥♥간 표면에서 임균·클라미디아 추출'),
+ dict(sec='sec-w12', a='♥腸覃(장담)(腸外(장외)', op='rep', old='♥ <strong>腸覃', new='♥♥ <strong>腸覃'),
+ dict(sec='sec-w12', a='♥②점막하(합병증', op='rep', old='♥ ② 점막하', new='♥♥♥ ② 점막하'),
+ dict(sec='sec-w12', a='압박부위별증상', op='row', new='<tr><td><strong>♥♥ 비정상 자궁출혈</strong></td><td>♥♥가장 흔한 증상 · ♥♥주로 <strong>월경과다</strong> 형태(특히 점막하근종에서 심함). 출혈 시 소파술로 샘암종·용종·자궁내막과형성 감별. 기전 가설: 자궁내막 면적 증대 · 자궁 혈류·혈관 증가 · 정상 자궁수축력 방해</td></tr>'),
+ dict(sec='sec-w12', a='桂枝茯苓丸(계지복령환)燥濕化痰軟堅湯(조습화담연견탕)', exact=True, op='rep', old='<span class="rx-pill">桂枝', new='♥♥<span class="rx-pill">桂枝'),
+ dict(sec='sec-w12', a='골반벽도달또는질하부1/3침범', op='rep', old='골반벽 도달', new='♥♥골반벽 도달'),
+ dict(sec='sec-w14', a='逍遙散(소요산)加鬱金', op='rep', old='♥ <span class="rx-pill">十六味', new='♥♥ <span class="rx-pill">十六味'),
+ dict(sec='sec-w14', a='保元湯(보원탕)補中益氣湯(보중익기탕)', exact=True, op='rep', old='<span class="rx-pill">保元湯(보원탕)</span> <span class="rx-pill">補中益氣湯', new='♥♥<span class="rx-pill">保元湯(보원탕)</span> ♥♥<span class="rx-pill">補中益氣湯'),
+ dict(sec='sec-w14', a='주저,긴장성배뇨', op='rep', old='<strong>주저</strong>', new='♥♥<strong>주저</strong>'),
+ dict(sec='sec-w14', a='요급(강한욕구)', op='rep', old='요급(강한 욕구)', new='♥♥요급(강한 욕구)'),
+]
