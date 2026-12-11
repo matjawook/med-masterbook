@@ -1,5 +1,5 @@
 # TASK: GEMINI_HANDOFF_quiz_exp_per_option
-Status: TODO
+Status: DONE
 Owner: Gemini (handed over from Claude Code, 2026-12-11)
 
 ## 현재 상태

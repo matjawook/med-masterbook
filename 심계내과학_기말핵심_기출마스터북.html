@@ -8221,7 +8221,14 @@ td.has-sub-tbl > .mly-line {
         return ks.every(function (k) { return t.indexOf(k) >= 0; });
       });
       var deep = c.filter(function (e) { return !c.some(function (o) { return o !== e && e.contains(o); }); });
-      if (deep.length) todo.push([deep[0], it.t]);
+      if (deep.length) {
+        var tgt = deep[0];
+        if ((tgt.tagName === "TD" || tgt.tagName === "TH") && tgt.parentElement && tgt.parentElement.tagName === "TR") {
+          var rc = Array.prototype.filter.call(tgt.parentElement.children, function (el) { return el.tagName === "TD" || el.tagName === "TH"; });
+          if (rc.length >= 2 && rc[0] === tgt) tgt = rc[rc.length - 1];
+        }
+        todo.push([tgt, it.t]);
+      }
     });
     todo.forEach(function (p) {
       var div = document.createElement("div");

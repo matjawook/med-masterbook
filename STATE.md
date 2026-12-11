@@ -1,6 +1,7 @@
 # STATE.md — 공유 작업 상태판 (Shared State Ledger)
 
 > 모든 에이전트(Antigravity, Claude Code, AI Studio, Gemini/Claude 웹)는 작업 시작 전 이 파일과 `CLAUDE.md`를 먼저 읽고, 작업 완료 후 **최근 변경 이력**과 **현재 상태**를 갱신한다.
+- **2026-12-11 (Gemini)**: 기출 해설 선지별 분리(9과목 162문항), 심계·산과 pv-lock 및 부인과 프라이빗 야마 우측 칸 이동, 소아과·약침학 요약본 배지·필터 반영, 추나·재활 3D 아틀라스 챕터 통합 (`verify.py` 21/21 PASS).
 
 ## 1. 현재 기준 스냅샷
 - **주관 에이전트 (Primary Lead)**: **Claude Code** (HTML 편집·기출/야마 반영·검증·자동 배포 총괄) / 보조: Gemini Web(PDF 추출), Antigravity(폴백·Drive·브라우저)
