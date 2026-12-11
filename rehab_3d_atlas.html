@@ -533,6 +533,17 @@ window.AtlasFX = (function () {
     .speed-group { display: none; }
     .phase-step { font-size: 11px; }
   }
+
+  /* exam-links-v1 */
+  .ex-list { display: flex; flex-direction: column; gap: 6px; }
+  .ex-item { display: block; text-decoration: none; padding: 7px 9px; border-radius: 7px; border: 1px solid var(--border);
+    background: rgba(255,255,255,0.55); color: var(--text-main); transition: border-color .15s, background .15s; }
+  .ex-item:hover { border-color: var(--accent); background: rgba(255,255,255,0.9); }
+  .ex-badge { display: inline-block; font-size: 10px; font-weight: 800; color: var(--accent); margin-bottom: 2px; }
+  .ex-stem { display: block; font-size: 11.4px; line-height: 1.45; }
+  .ex-none { font-size: 11.2px; color: var(--text-muted); line-height: 1.5; }
+  .ex-none a, .ex-more { color: var(--accent); font-weight: 700; text-decoration: none; }
+  .ex-more { display: inline-block; margin-top: 6px; font-size: 11px; }
 </style>
 </head>
 <body>
@@ -640,6 +651,11 @@ window.AtlasFX = (function () {
     <div class="sec-card">
       <div class="sec-title"><span>선택 기법 핵심 요약 (접촉점 · 방향 · 기출)</span></div>
       <div class="guide-grid" id="guide-grid"></div>
+    </div>
+
+    <div class="sec-card">
+      <div class="sec-title"><span>📝 관련 기출 · 정리본 바로가기</span></div>
+      <div id="exam-links"></div>
     </div>
 
     <div class="sec-card">
@@ -1537,6 +1553,22 @@ if (location.search.includes('embed=1') || window.self !== window.top) document.
     syncSlidersFromVals(frame.vals);
   }
 
+const EXAM_BOOK = "./재활의학_기말핵심_기출마스터북.html";
+  const EXAM_LINKS = {"posture:1": [["quiz-exam_8", "19학번 3-2 기말 21번", "척추 후만증-전만증 자세에 대한 설명으로 옳은 것은?"], ["quiz-exam_16", "21학번 3-2 기말 2번", "척추 후만증-전만증 자세에 대한 설명으로 옳은 것은?"]], "posture:3": [["quiz-exam_12", "20학번 3-2 기말 24번", "편평등자세에 관한 설명으로 옳은 것?"]], "crossed:0": [["quiz-exam_9", "19학번 3-2 기말 22번", "상부교차 증후군에 관한 설명 중 옳지 않은 것을 고르시오."], ["quiz-exam_13", "20학번 3-2 기말 25번", "상부교차증후군에 대한 설명으로 옳지 않은 것은?"]], "crossed:1": [["quiz-exam_18", "21학번 3-2 기말 51번", "다음 설명의 자세 이름과 특징을 쓰시오 L4-5, L5-S1, SI joint, 고관절등 관절기능부전 장요근, 대퇴…"]], "crossed:2": [["quiz-exam_9", "19학번 3-2 기말 22번", "상부교차 증후군에 관한 설명 중 옳지 않은 것을 고르시오."], ["quiz-exam_18", "21학번 3-2 기말 51번", "다음 설명의 자세 이름과 특징을 쓰시오 L4-5, L5-S1, SI joint, 고관절등 관절기능부전 장요근, 대퇴…"]]};
+  
+  function renderExamLinks(key, elId) {
+    const box = document.getElementById(elId); if (!box) return;
+    const list = EXAM_LINKS[key] || [];
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    if (!list.length) {
+      box.innerHTML = `<div class="ex-none">이 기법을 직접 묻는 기출은 아직 없어요. <a href="${EXAM_BOOK}" target="_top">정리본 전체 기출 보기 ↗</a></div>`;
+      return;
+    }
+    box.innerHTML = '<div class="ex-list">' + list.map(([id, badge, stem]) =>
+      `<a class="ex-item" href="${EXAM_BOOK}#${id}" target="_top"><span class="ex-badge">📝 ${esc(badge)}</span><span class="ex-stem">${esc(stem)}</span></a>`
+    ).join('') + `</div><a class="ex-more" href="${EXAM_BOOK}" target="_top">정리본에서 문제·해설 보기 ↗</a>`;
+  }
+  
   function selectTechnique(idx) {
     const mod = MODULES[currentMod];
     currentTechIdx = idx;
@@ -1572,6 +1604,7 @@ if (location.search.includes('embed=1') || window.self !== window.top) document.
     gGrid.innerHTML = Object.entries(tech.guide)
       .map(([k, v]) => `<div class="g-k">${k}</div><div class="g-v">${v}</div>`)
       .join('');
+    renderExamLinks(currentMod + ':' + idx, 'exam-links');
 
     // Auto-frame optimal camera view for this technique!
     if (tech.cam) setCameraPreset(tech.cam, currentMod);

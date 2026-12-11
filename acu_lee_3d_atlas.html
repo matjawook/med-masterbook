@@ -409,6 +409,20 @@ window.AtlasFX = (function () {
     .cam-btn { padding: 3px 6px; font-size: 10.5px; }
     .phase-val { min-width: 0; }
   }
+
+  /* exam-links-v1 */
+  .ex-list { display: flex; flex-direction: column; gap: 6px; }
+  .ex-item { display: block; text-decoration: none; padding: 7px 9px; border-radius: 7px; border: 1px solid var(--border);
+    background: rgba(255,255,255,0.55); color: var(--text-main); transition: border-color .15s, background .15s; }
+  .ex-item:hover { border-color: var(--accent); background: rgba(255,255,255,0.9); }
+  .ex-badge { display: inline-block; font-size: 10px; font-weight: 800; color: var(--accent); margin-bottom: 2px; }
+  .ex-stem { display: block; font-size: 11.4px; line-height: 1.45; }
+  .ex-none { font-size: 11.2px; color: var(--text-muted); line-height: 1.5; }
+  .ex-none a, .ex-more { color: var(--accent); font-weight: 700; text-decoration: none; }
+  .ex-more { display: inline-block; margin-top: 6px; font-size: 11px; }
+  .chip-step { margin-top: 5px; font-size: 11.4px; line-height: 1.45; color: var(--text-main); max-width: 420px; }
+  .chip-step:empty { display: none; }
+  .chip-step b { color: var(--accent); font-weight: 800; margin-right: 3px; }
 </style>
 </head>
 <body>
@@ -434,6 +448,7 @@ window.AtlasFX = (function () {
           <span class="chip-badge" id="hudBadge">핵심 지표</span>
         </div>
         <div class="scene-chip-title" id="hudTitle">3D 뼈 모델 로딩 중...</div>
+        <div class="chip-step" id="stepCap"></div>
       </div>
       <div class="cam-bar">
         <button class="cam-btn" type="button" onclick="setCamPreset('front')">정면</button>
@@ -479,6 +494,11 @@ window.AtlasFX = (function () {
           <div class="info-sum" id="infoSum"></div>
           <ul class="info-ul" id="infoUl"></ul>
         </div>
+      </div>
+
+      <div>
+        <div class="sec-label"><span>📝 관련 기출 · 정리본 바로가기</span></div>
+        <div class="info-card" id="exam-links"></div>
       </div>
 
       <div>
@@ -1536,6 +1556,31 @@ function renderPresets() {
   });
 }
 
+const EXAM_BOOK = "./침구의학이_기말핵심_기출마스터북.html";
+const EXAM_LINKS = {"elbow_tennis": [["quiz-exam_5", "21학번 3-2 중간 25번", "다음은 팔꿈치관절의 구조에 대한 그림이다. 부위별로 옳은 설명은? 가.E는 C의 탈구를 방지하는 역할을 한다. 나.…"], ["quiz-exam_6", "19학번 3-2 기말 9번", "팔꿈치 증상 옳은 것 고르시오 가.요골두 탈구는 후외방탈구가 많다. 나.주관증후근 Guyon’s tunnel 은 척…"], ["quiz-exam_10", "21학번 3-2 중간 20번", "팔꿈치관절의 질환에 관하여 옳은 것은? ① 가나다 ② 가다 ③ 나라 ④ 라 ⑤ 가나다라"]], "elbow_golfer": [["quiz-exam_5", "21학번 3-2 중간 25번", "다음은 팔꿈치관절의 구조에 대한 그림이다. 부위별로 옳은 설명은? 가.E는 C의 탈구를 방지하는 역할을 한다. 나.…"], ["quiz-exam_10", "21학번 3-2 중간 20번", "팔꿈치관절의 질환에 관하여 옳은 것은? ① 가나다 ② 가다 ③ 나라 ④ 라 ⑤ 가나다라"]], "elbow_cubital": [["quiz-exam_6", "19학번 3-2 기말 9번", "팔꿈치 증상 옳은 것 고르시오 가.요골두 탈구는 후외방탈구가 많다. 나.주관증후근 Guyon’s tunnel 은 척…"], ["quiz-exam_19", "19학번 3-2 기말 24번", "다음은 어떤 신경 마비 증후군에 대한 사진이다. 사진에 대해서 옳은 것은? 가.ulnar claw hand라고 한다…"], ["quiz-exam_23", "20학번 3-2 기말 28번", "다음은 어떠한 포착성 신경마비 증후군에 대한 사진이다. 사진에 대한 설명 중 옳은 것은? 가.ulnar claw h…"]], "elbow_rts": [["quiz-exam_7", "19학번 3-2 기말 10번", "48세 남성이 왼쪽 팔꿈치 통증을 호소하며 내원하였다. 팔꿈치 바깥쪽부터 아래팔까지 통증이 있었으며, 아래팔부터 손…"], ["quiz-exam_9", "20학번 3-2 기말 15번", "남성이 왼쪽 팔꿈치 통증을 호소하며 내원하였다. 팔꿈치 바깥쪽부터 아래팔까지 통증이 있었으며, 아래 팔부터 손등까지…"], ["quiz-exam_11", "21학번 3-2 중간 22번", "47세 남자가 왼쪽 팔꿈치 통증을 호소하며 내원하였다. 팔꿈치부터 아래팔까지 가만히 있어도 통증이 있고 아래팔에 힘…"]], "elbow_ligaments": [["quiz-exam_5", "21학번 3-2 중간 25번", "다음은 팔꿈치관절의 구조에 대한 그림이다. 부위별로 옳은 설명은? 가.E는 C의 탈구를 방지하는 역할을 한다. 나.…"]], "wrist_carpals": [["quiz-exam_18", "19학번 3-2 기말 22번", "다음은 손목관절의 背面(배면) 그림이다. 부위별로 옳은 설명은? 가.결절종은 D와 E 주위에서 빈발한다. 나.A의 골절은 …"], ["quiz-exam_22", "20학번 3-2 기말 26번", "다음은 완관절 수근골의 수배면 구조에 대한 그림이다. 부위별 설명 중 옳은 것은? ㄱ.Colles 골절은 a에서 발…"]], "wrist_cts": [["quiz-exam_17", "19학번 3-2 기말 12번", "52세 여자가 우측 손바닥의 작열통과 1-3지 및 4지의 요측부 감각 저하로 내원했다. 무지구의 통증과 단무지 외전…"], ["quiz-exam_21", "20학번 3-2 기말 16번", "52세 여자가 우측 손바닥의 작열통과 1-3지 및 4지의 요측부 감각 저하로 내원하였다. 또한 무지구의 통증과 단무…"], ["quiz-exam_25", "21학번 3-2 중간 23번", "52세 여자가 우측 손바닥의 작열통과 1,2,3지 및 4지의 요측부 감각 저하로 내원하였다. 또한 무지구의 통증과 …"]], "wrist_tfcc": [["quiz-exam_14", "20학번 3-2 기말 27번", "다음 완관절 단면에 대한 설명 중 옳은 것끼리 짝지어진 것을 고르시오. 가.상완골 외측 상과염은 C, D와 관련이 …"], ["quiz-exam_16", "21학번 3-2 중간 26번", "다음은 손목 관절의 횡단면에 관한 그림이다. 부위별 옳은 설명은? 가.상완골 외상과염은 c,d 와 관련이 있다 나.…"]], "wrist_colles": [["quiz-exam_22", "20학번 3-2 기말 26번", "다음은 완관절 수근골의 수배면 구조에 대한 그림이다. 부위별 설명 중 옳은 것은? ㄱ.Colles 골절은 a에서 발…"]], "wrist_deform": [["quiz-exam_24", "20학번 3-2 기말 29번", "다음은 어떠한 관절변형에 대한 그림 및 사진이다. 사진에 대한 설명 중 옳은 것은? 가.Boutonniere 변형이…"], ["quiz-exam_27", "21학번 3-2 중간 28번", "다음은 손가락의 어떠한 관절변형의 그림 및 사진이다. 추정되는 소견에 대해 옳은 것은? ㄱ. Boutonniere …"], ["quiz-exam_20", "19학번 3-2 기말 25번", "다음은 손가락의 어떠한 관절변형에 그림 및 사진이다. 추정되는 소견에 대한 옳은 것은? 가.swan neck syn…"]], "hip_osteo": [["quiz-exam_28", "21학번 3-2 기말 17번", "고관절 구조에 대해 옳은 것은? 가.장대퇴인대는 Y자 구조로 고관절 전면을 지지한다. 나.Ward triangle은…"]], "hip_ligament": [["quiz-exam_28", "21학번 3-2 기말 17번", "고관절 구조에 대해 옳은 것은? 가.장대퇴인대는 Y자 구조로 고관절 전면을 지지한다. 나.Ward triangle은…"]], "hip_special": [["quiz-exam_30", "21학번 3-2 기말 19번", "고관절 이학적 검사에 관하여 옳은 것은? 가.Allis 검사는 고관절의 골절을 확인하는 검사이다. 나.Thomas …"], ["quiz-exam_29", "21학번 3-2 기말 18번", "다음중 가장 옳은 것은? 가.중간광근은 수축 시 고관절을 굴곡한다 나.중둔근은 하둔신경의 지배를 받으며 수축시 고관…"]], "hip_onfh": [["quiz-exam_33", "21학번 3-2 기말 34번", "30대 남자가 양쪽 고관절 통증으로 병원에 왔다. 서혜부, 대퇴부에 통증이 있으며 고관절 내회전 제한이 심하다. 양…"], ["quiz-exam_34", "21학번 3-2 기말 35번", "57세 여성이 고관절 통증으로 병원에 왔다. 유년시절 수개월간 오른쪽 고관절통증과 강직의 병력이 있었고, 최근 수개…"]], "knee_itbs": [["quiz-exam_29", "21학번 3-2 기말 18번", "다음중 가장 옳은 것은? 가.중간광근은 수축 시 고관절을 굴곡한다 나.중둔근은 하둔신경의 지배를 받으며 수축시 고관…"]], "ankle_lateral": [["quiz-exam_35", "19학번 3-2 중간 29번", "20세 여성이 발목 통증으로 내원하였다. 좌측 족관절이 내번되는 염좌상 후 통증이 발생하였고, 통증과 부종, 멍이 …"], ["quiz-exam_36", "19학번 3-2 중간 31번-1", "21세 여성이 왼쪽 발목의 통증으로 내원하였다. 뛰던 중 발목관절의 내번으로 인해 외상이 발생하였고, 부종과 멍이 …"], ["quiz-exam_38", "20학번 3-2 기말 23번", "21세 여성이 왼쪽 발목의 통증으로 내원하였다. 뛰던 중 발목관절의 내번으로 인해 외상이 발생하였고, 부종과 멍이 …"]], "ankle_drawer": [["quiz-exam_40", "21학번 3-2 중간 29번", "22세 여성이 왼쪽 발목이 내번되는 염좌상으로 인하여 통증이 발생하여 내원하였다. 다음은 환자의 MRI사진(Ⓐ: A…"], ["quiz-exam_41", "19학번 3-2 중간 15번", "다음 중 Ottawa ankle rule에 맞는 것은? ㄱ. 비골두의 압통 ㄴ. 주상골의 압통 ㄷ. 제 1종족골의 …"]], "spine_cervical": [["quiz-exam_64", "21학번 3-2 기말 26번", "다음 척추 구조에 대한 설명으로 옳은 것을 모두 고르시오"], ["quiz-exam_56", "21학번 3-2 기말 3번", "경추부의 구조적 병변에 대한 설명으로 옳은 것은? ㄱ. 경추 척추증은 추골동맥의 허혈성 증상을 유발할 수 있다. ㄴ…"]], "spine_ligaments": [["quiz-exam_54", "21학번 3-2 기말 1번", "척추부 인대에 대해 옳은 것은? ㄱ. 전종인대는 추간판과 연접해있다. ㄴ. 후종인대는 경추의 과신전을 방지한다. ㄷ…"], ["quiz-exam_48", "19학번 3-2 기말 33번", "65세 남성이 경부통과 보행장애로 내원하였다. 젓가락질이나 단추를 끼우는 동작을 곤란해하는 모습이 관찰되었다. 아래…"]], "spine_spurling": [["quiz-exam_59", "21학번 3-2 기말 6번", "경추 추간판 탈출증에 대한 설명으로 옳은 것은? ㄱ. 요추 추간판탈출증에 비해 상대적으로 빈발한다. ㄴ. 요추 추간…"], ["quiz-exam_47", "19학번 3-2 기말 31번", "54세 여성이 목이 아파서 내원하였다. 목을 돌리기 힘들고 吐痰涎(토담연), 四肢逆冷(사지역냉)하였으며, 한쪽 팔 저림이 있었는데 팔저…"], ["quiz-exam_52", "20학번 3-2 기말 34번", "54세 여성이 목이 아파서 내원하였다. 목을 돌리기 힘들고 吐痰涎(토담연), 四肢厥冷(사지궐냉)하였으며, 한쪽 팔의 저림이 있었는데 팔…"]], "spine_hivd": [["quiz-exam_70", "19학번 3-2 기말 27번", "추간판 탈출증에 대한 그림이다. 옳은 것을 고르시오. 가.e는 bulging type이다. 나.a는 protrusi…"], ["quiz-exam_59", "21학번 3-2 기말 6번", "경추 추간판 탈출증에 대한 설명으로 옳은 것은? ㄱ. 요추 추간판탈출증에 비해 상대적으로 빈발한다. ㄴ. 요추 추간…"], ["quiz-exam_45", "19학번 3-2 기말 18번", "척수증에 대한 설명으로 옳은 것은? 가.연성 추간판 탈출증보다 고령에서 발생한다. 나.경추 척수증은 구추관절, 후관…"]], "spine_roots": [["quiz-exam_80", "21학번 3-2 기말 10번", "요추 추간판 탈출증에 대한 설명으로 알맞은 것을 모두 고르시오 ㄱ요통이 하지 방사통보다 선행한다 ㄴ연성 추간판 탈출…"], ["quiz-exam_71", "19학번 3-2 기말 32번", "46세 남성이 허리 통증으로 내원하였다. 허리를 굽히기 힘들고, 다리 저림이 있다. 환측 다리 SLR, Bragar…"], ["quiz-exam_76", "20학번 3-2 기말 37번", "66세 여성이 다리 한쪽 통증과 저림으로 내원했다. SLR positive, Bragards test Positiv…"]], "spine_listhesis": [["quiz-exam_73", "20학번 3-2 기말 21번", "척추분리증과 전방전위증에 관한 설명으로 옳은것은?"], ["quiz-exam_84", "21학번 3-2 기말 14번", "다음 중 척추분리증/전방전위증에 대한 설명으로 옳은 것을 모두 고른것은? 가.요추 4번에서 빈발한다. 나.보폭이 감…"], ["quiz-exam_82", "21학번 3-2 기말 12번", "척추관 협착증에 대한 설명으로 옳은 것은? 가.요추 4,5번에 호발한다. 나.신경근의 허혈을 일으킨다. 다.굴곡 시…"]]};
+
+function renderExamLinks(key, elId) {
+  const box = document.getElementById(elId); if (!box) return;
+  const list = EXAM_LINKS[key] || [];
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  if (!list.length) {
+    box.innerHTML = `<div class="ex-none">이 기법을 직접 묻는 기출은 아직 없어요. <a href="${EXAM_BOOK}" target="_top">정리본 전체 기출 보기 ↗</a></div>`;
+    return;
+  }
+  box.innerHTML = '<div class="ex-list">' + list.map(([id, badge, stem]) =>
+    `<a class="ex-item" href="${EXAM_BOOK}#${id}" target="_top"><span class="ex-badge">📝 ${esc(badge)}</span><span class="ex-stem">${esc(stem)}</span></a>`
+  ).join('') + `</div><a class="ex-more" href="${EXAM_BOOK}" target="_top">정리본에서 문제·해설 보기 ↗</a>`;
+}
+const STEP_CAPS = {"elbow_carrying": ["해부학적 자세: 전완이 상완 축에서 바깥으로 벌어진 생리적 외반 (운반각)", "굴곡 시작: 활차 내측이 더 낮아 전완이 축을 따라 안쪽으로 모임", "정상 남 5~10° · 여 10~15° — 15° 초과는 외반주 → 지연성 척골신경 마비 위험", "내반주(Gunstock)는 소아 과상부 골절 후 합병증 — 다시 신전 위치로 복귀"], "elbow_tennis": ["준비: 주먹 쥐고 전완 회내 (Cozen 자세)", "손목 저항 신전 + 요측 편위 → ECRB 기시부 긴장", "외상과(빨간 점) 통증 재현 = 양성 · Mill(수동 굴곡)·Maudsley(중지 신전)도 같은 부위", "병변 순서 ECRB → EDC — 이완 후 중립 복귀"], "elbow_golfer": ["준비: 전완 회외 + 주관절 신전", "손목 저항 굴곡 · 회내 → 원회내근 · FCR 기시부 긴장", "내상과(빨간 점) 통증 재현 = 양성", "감별: MCL 손상 · 주관증후군(4·5지 저림 동반) — 중립 복귀"], "elbow_cubital": ["시작: 팔꿈치 신전 — 척골신경이 내측상과 뒤 주관을 지남", "과굴곡 진행: 주관이 좁아지며 척골신경 압박 증가 (Elbow flexion test)", "최대 굴곡에서 4·5지 저림 재현 · Tinel · Froment 징후 확인", "Ulnar paradox: 원위(가이온관) 손상이 갈퀴손 더 심함 — 신전 복귀"], "elbow_rts": ["회외 방향: 회외근이 수축하며 Arcade of Frohse 긴장", "중립: 압통 위치 확인 — 외상과보다 3~5cm 원위·전방", "회내 방향: 회외근 신장 → PIN 압박 부위 자극", "PIN은 순수 운동신경 — 손목 처짐 없이 손가락 신전 약화 (Finger drop)"], "elbow_ligaments": ["외반 스트레스: MCL 전방다발이 저항 (투수 손상 호발)", "중립: 윤상인대가 요골두를 감싸 회내·회외 안정화", "내반·후외측 회전: LUCL이 PLRI를 방지", "윤상인대 = 소아 Pulled elbow 탈구 부위 — 중립 복귀"], "wrist_carpals": ["회전 시작: 근위열(주상·월상·삼각·두상) / 원위열(대능·소능·유두·유구) 관찰", "주상골: 수근골 최다 골절 · Snuffbox 압통 · 역행성 혈류로 AVN 주의", "반대 회전: 월상골 = 최다 탈구(정중신경 압박) · Kienböck병", "유두골이 중심축 · 두상골은 FCU 내 종자골 — 정면 복귀"], "wrist_dequervain": ["준비: 엄지를 손바닥 안으로 접어 주먹 쥠", "손목 척측 편위 시작 → 1구획 APL · EPB 건 신장", "요골 경상돌기(빨간 점) 격통 = Finkelstein 양성", "감별: 교차증후군(1·2구획 교차, 리스터 결절 근위 4~6cm) — 중립 복귀"], "wrist_cts": ["준비: 양 손등 맞대기 (Phalen 자세)", "손목 최대 굴곡 → 수근관 내압 상승", "45~60초 유지 시 1~3지 + 4지 요측 저림 = 양성", "손바닥 중앙 감각 보존 → 원회내근증후군과 감별 · 진행 시 Ape hand"], "wrist_tfcc": ["준비: 손목 중립 — TFCC가 DRUJ를 안정화", "척측 편위 시작 → 척골두-삼각골 사이 압박", "축성 압박·회전 시 척측 통증·클릭음 = TFCC 압박 검사 양성", "ECU 건초도 함께 평가 — 중립 복귀"], "wrist_colles": ["낙상 기전 ①: 손바닥 짚음(신전) → 원위 골편 배측 전위 = Colles (Dinner fork)", "중립: 원위 요골 골절 호발부 확인", "낙상 기전 ②: 손등 짚음(굴곡) → 수장측 전위 = Smith (Garden spade)", "합병증: 급성 CTS · EPL 지연 파열 · CRPS"], "wrist_deform": ["PIP · DIP 굴곡 패턴: 건 균형이 무너지면 한 관절은 굴곡, 다른 관절은 과신전", "망치수지: 원위 신전건 파열 → DIP 굴곡 (능동 신전 불가)", "반대 패턴: 단추구멍 = PIP 굴곡 + DIP 과신전 (중앙대 파열)", "백조목 = PIP 과신전 + DIP 굴곡 (수장판 이완 · RA)"], "hip_osteo": ["경체각: 정상 120~135° (평균 125°) — <120° 내반고 · >135° 외반고", "내회전 방향: 전염각 정상 10~15° — 과도하면 안짱걸음", "외회전 방향: 압박·장력 골소주 배열 관찰", "Ward 삼각 = 골소주가 성긴 곳 → 골다공증 시 가장 먼저 약해짐"], "hip_ligament": ["중립: Y인대 · 치골대퇴 · 좌골대퇴인대 배열", "신전 진행: 인대들이 나선형으로 꼬이며 관절을 잠금", "최대 신전: Y인대가 과신전 차단 — 직립 시 에너지 절약", "비구순 음압 밀봉 · MFCA 혈류 → 경부 골절 시 AVN 위험"], "hip_fai": ["준비: 앙와위 고관절 중립", "고관절 90° 굴곡 + 내전 진행", "내회전 추가 → 골두-경부 이행부가 비구연과 충돌, 서혜부 깊은 통증 = FADIR 양성", "Cam(젊은 남성) vs Pincer(중년 여성) · FABER로 SIJ 감별"], "hip_special": ["Thomas: 반대 무릎을 가슴으로 → 검사측 대퇴가 들리면 장요근 단축", "Ober: 측와위 상측 다리 외전·신전 후 놓기", "떨어지지 않고 떠 있으면 TFL/ITB 구축 양성", "Trendelenburg: 한 발 서기 시 반대쪽 골반 하강 → 디딘 쪽 중둔근 약화"], "hip_piriformis": ["준비: 이상근 아래로 좌골신경이 대좌골공을 통과", "고관절 굴곡 진행", "내전 · 내회전 추가 → 이상근 신장, 둔부·좌골신경통 재현 = FAIR 양성", "요추 운동 제한 없음 = 디스크와 감별 · 환도 심자 시 신경 손상 주의"], "hip_onfh": ["대퇴골두 상외측: 혈류 차단 시 괴사 호발 부위", "Ficat & Arlet 1기: MRI가 조기 진단 최우수", "3기: 초승달 징후(연골하 골절선) · 골두 함몰 시작", "소아 DDH: Barlow(탈구 유발) vs Ortolani(외전 정복 클릭음)"], "knee_cruciate": ["준비: 슬관절 굴곡 상태에서 경골 근위부 파지", "경골 전방 당김 → 과도한 전방 이동 = ACL 파열 (Lachman 20~30° 최고 민감도)", "중립 복귀 후 후방 밀기", "경골 후방 이동 = PCL 파열 · 계기판 손상 · Posterior sag"], "knee_collateral": ["외반 스트레스(30° 굴곡) → MCL 긴장", "MCL은 내측 반월판과 유착 → 동반 손상 흔함", "내반 스트레스(30° 굴곡) → LCL 긴장 · 비골신경 동반 확인", "강한 외반+회전 = 불행 3징후 (ACL + MCL + MM)"], "knee_meniscus": ["완전 굴곡 시작 (McMurray 준비)", "외회전+외반하며 신전 → 내측 반월판(MM) 클릭·통증", "내회전+내반하며 신전 → 외측 반월판(LM)", "Apley: 압박+회전 통증 = 반월판 / 신연+회전 통증 = 인대·관절낭"], "knee_qangle": ["Q각: ASIS-슬개골 중심선과 슬개골-경골조면 선이 이루는 각", "대퇴사두근 수축 시 슬개골이 외측으로 끌림", "정상 남 13~15° · 여 15~18° — 20° 이상이면 외측 아탈구·PFPS 위험", "VMO 약화 + 외측지지띠 긴장 → Maltracking · Clarke 검사"], "knee_itbs": ["Noble 준비: 외측상과 근위 2~3cm 압박 + 슬관절 90° 굴곡", "신전 진행 → ITB가 대퇴 외측상과 위를 미끄러짐", "30° 부근에서 외측 통증 재현 = 양성", "TFL·대둔근 → ITB → Gerdy 결절 · 취혈 풍시 · 양릉천"], "knee_pes": ["거위발 3근육: 봉공근 · 박근 · 반건양근 → 경골 근위 내측 (음릉천 부위)", "신전 마지막 20°: 경골 외회전으로 잠김 (Screw-home)", "굴곡 시작: 슬와근이 잠금 해제 (Key to unlock)", "거위발 건염은 경골 내측 압통으로 확인"], "ankle_lateral": ["준비: 발목 중립", "족저굴곡 진행", "내번 추가 → ATFL이 가장 먼저(약 80%) 손상", "손상 순서 ATFL → CFL → PTFL · Ottawa 규칙으로 X-ray 판단"], "ankle_drawer": ["준비: 발목 10~20° 족저굴곡, 경골 고정", "종골을 전방으로 당김 → 전방 이동 증가 = ATFL 파열", "Talar tilt: 거골 내번 시 10° 이상(건측 대비 5°↑) 벌어지면 CFL 파열", "내측 삼각인대는 강해서 단독 파열보다 내과 견열골절이 흔함"], "ankle_achilles": ["준비: 복와위, 발은 침상 밖으로", "비복근(장딴지) 압박 시작", "정상은 족저굴곡 발생 — 소실 시 완전 파열 = Thompson 양성", "호발: 종골 상방 2~6cm 취약대 · 'Pop' 소리 · 함몰 촉지"], "ankle_plantar": ["준비: 족저근막이 종골 내측 결절에 부착", "엄지발가락 수동 배굴 → 근막 긴장 (Windlass)", "뒤꿈치 내측 통증 재현 = 족저근막염 (기상 후 첫발 통증)", "감별: 족근관증후군 = 경골신경 압박, 발바닥 저림 · Tinel 양성"], "ankle_hallux": ["제1중족지관절 정상: HVA <15° · IMA <9°", "무지 외반 진행 → 무지외반증 (중증 HVA ≥40° · IMA ≥16°)", "통풍 감별: 제1MTP 급성 야간 극통·발적, X-ray Punch-out", "Jones 골절: 제5중족골 기저 1.5cm 원위 — 불유합 위험"], "ankle_bohler": ["종골 측면: 후방 거골하관절면을 지나는 두 선 = Böhler 각", "정상 20~40°", "추락 손상 시 납작해져 20° 미만 → 종골 압박골절", "아치 유지: 후경골근 · 스프링인대 · 족저근막 — 기능부전 시 편평족"], "spine_cervical": ["C0-1 끄덕임: 굴곡·신전 주담당", "C1-2 도리도리: 경추 전체 회전의 약 50%", "반대 방향 회전 · 끄덕임 반복", "Luschka 관절(C3~C7) 골극 → 추간공 협착 · C7 극돌기 = 대추혈 지표"], "spine_ligaments": ["굴곡: 후종인대(PLL)가 과굴곡 억제", "중립: 황색인대가 추궁판 사이 연결 — 비후 시 협착증", "신전: 전종인대(ALL)가 과신전 억제 (가장 넓고 강함)", "PLL은 하부 요추에서 좁아져 후외측 탈출 호발 · 골화 시 OPLL"], "spine_spurling": ["준비: 환측 측굴 + 신전", "두정부 축성 압박 → 추간공 좁아짐", "환측 상지 방사통 = Spurling 양성 (높은 특이도)", "Distraction: 두부 견인 시 완화 · Hoffman · Lhermitte로 척수병증 감별"], "spine_hivd": ["① 팽윤(Bulging): 수핵이 섬유륜을 밀기 시작", "② 돌출(Protrusion): 기저 > 높이", "③ 탈출(Extrusion): 높이 > 기저 → ④ 부골화(유리편)", "Nachemson 내압: 앙와위 < 기립 < 좌위 < 좌위 전굴 < 물건 들기"], "spine_roots": ["L4: 하퇴 내측 감각 · 발목 배굴 · 슬개건 반사 저하", "L5(최다, L4-5): 발등·엄지 감각 · EHL 약화 · 반사 변화 없음", "S1(L5-S1): 발 외측·발바닥 · 까치발 불가 · 아킬레스 반사 저하", "SLR 30~70° 방사통 · 발목 배굴 추가 시 악화 (Bragard)"], "spine_listhesis": ["척추분리증: 협부 결손 — Oblique X-ray에서 Scotty dog 목걸이 (L5 최다)", "전방전위증: 상위 추체가 앞으로 미끄러짐 — Meyerding 1~4단계", "척추관협착증: 걸으면 악화되는 신경인성 간헐적 파행", "허리를 굽히면 호전 (쇼핑카트 징후 · 자전거 가능)"]};
+let lastStepKey = "";
+function updateStepCap() {
+  const p = MODULES[curModIdx] && MODULES[curModIdx].presets[curPreIdx];
+  const el = document.getElementById("stepCap"); if (!p || !el) return;
+  const caps = STEP_CAPS[p.id]; if (!caps) { el.textContent = ""; return; }
+  const i = Math.min(3, Math.floor(phase * 4));
+  const key = p.id + i; if (key === lastStepKey) return; lastStepKey = key;
+  el.innerHTML = `<b>${i + 1}/4</b> ${caps[i]}`;
+}
 function selectPreset(idx) {
   curPreIdx = idx;
   phase = 0;
@@ -1547,6 +1592,8 @@ function selectPreset(idx) {
   document.getElementById("hudTitle").textContent = p.title;
   document.getElementById("infoSum").textContent = p.summary;
   document.getElementById("infoUl").innerHTML = p.points.map(pt => `<li>${pt}</li>`).join("");
+  renderExamLinks(p.id, "exam-links");
+  lastStepKey = ""; updateStepCap();
 
   const grid = document.getElementById("plateGrid");
   grid.innerHTML = "";
@@ -1676,6 +1723,7 @@ function loop(now) {
     document.getElementById("phaseVal").textContent = `모션 ${Math.round(phase * 100)}%`;
   }
   applyAnimation(phase);
+  updateStepCap();
   renderer.render(scene, camera);
   updatePinLabel();
 }

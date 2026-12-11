@@ -533,6 +533,17 @@ window.AtlasFX = (function () {
     .speed-group { display: none; }
     .phase-step { font-size: 11px; }
   }
+
+  /* exam-links-v1 */
+  .ex-list { display: flex; flex-direction: column; gap: 6px; }
+  .ex-item { display: block; text-decoration: none; padding: 7px 9px; border-radius: 7px; border: 1px solid var(--border);
+    background: rgba(255,255,255,0.55); color: var(--text-main); transition: border-color .15s, background .15s; }
+  .ex-item:hover { border-color: var(--accent); background: rgba(255,255,255,0.9); }
+  .ex-badge { display: inline-block; font-size: 10px; font-weight: 800; color: var(--accent); margin-bottom: 2px; }
+  .ex-stem { display: block; font-size: 11.4px; line-height: 1.45; }
+  .ex-none { font-size: 11.2px; color: var(--text-muted); line-height: 1.5; }
+  .ex-none a, .ex-more { color: var(--accent); font-weight: 700; text-decoration: none; }
+  .ex-more { display: inline-block; margin-top: 6px; font-size: 11px; }
 </style>
 </head>
 <body>
@@ -643,6 +654,11 @@ window.AtlasFX = (function () {
     <div class="sec-card">
       <div class="sec-title"><span>선택 기법 핵심 요약 (접촉점 · 방향 · 기출)</span></div>
       <div class="guide-grid" id="guide-grid"></div>
+    </div>
+
+    <div class="sec-card">
+      <div class="sec-title"><span>📝 관련 기출 · 정리본 바로가기</span></div>
+      <div id="exam-links"></div>
     </div>
 
     <div class="sec-card">
@@ -2759,6 +2775,22 @@ if (location.search.includes('embed=1') || window.self !== window.top) document.
     syncSlidersFromVals(frame.vals);
   }
 
+const EXAM_BOOK = "./추나의학_기말핵심_기출마스터북.html";
+  const EXAM_LINKS = {"pelvis:0": [["quiz-exam_6", "21학번 3-2 기말 2번", "왼쪽이 유각기 오른쪽이 입각기일 때 오른쪽 장골,고관절 움직임은?"]], "pelvis:1": [["quiz-exam_9", "21학번 3-2 기말 41번", "흡기시 천골기저부는 (1) 되고, 호기시 천골 기저부는 (2) 된다. 요추 5번 굴곡시 천골기저부는 (3)되고, 요…"]], "pelvis:2": [["quiz-exam_10", "21학번 3-2 기말 42번", "빈칸에 들어갈 말을 순서대로 쓰시오 치골결합은 위로는 (A), 아래로는 (B)의 불균형과 (C)습관에 의해 영향을 …"], ["quiz-exam_21", "21학번 3-2 기말 5번", "앙와위 치골결합 관절가동기법의1, 2단계에서 등척성 수축시 쓰이는 근육은?"]], "pelvis:3": [["quiz-exam_8", "21학번 3-2 기말 6번", "상방전단에 대한 설명으로 옳지 않은 것은?"], ["quiz-exam_26", "21학번 3-2 기말 43번", "앙와위 장골 상방전단 관절가동기법을 시행할 때 중요한 점과 주의해야할 점을 순서대로 서술하시오. • 중요한 점: •…"]], "pelvis:4": [["quiz-exam_27", "21학번 3-2 기말 44번", "다음 빈칸에 들어갈 단어를 쓰시오 좌위 천골 양측성 전방 점두 관절가동기법에서, 시술자는 내방수의 장근부로 환자의 …"], ["quiz-exam_20", "21학번 3-2 기말 4번", "다음 중 좌위 천골 양측성 전방접두에 대한 설명으로 옳은 것은?"], ["quiz-exam_25", "21학번 3-2 기말 10번", "좌위 천골 양측성 후방 점두 관절가동기법에서 시술자의 접촉점에 대해 아래 빈칸을 채우시오. 시술자는 외방수로 환자의…"]], "pelvis:7": [["quiz-exam_22", "21학번 3-2 기말 7번", "앙와위 장골 전방회전 가동기법을 시행할 때 주동수와 접촉점으로 알맞은 것을 고르시오."], ["quiz-exam_23", "21학번 3-2 기말 8번", "앙와위 장골 전방회전 관절가동기법에서 대퇴골을 (, )시켜 천장 관절을 열린 위치로 만들어야 한다. 괄호 안에 들어…"], ["quiz-exam_24", "21학번 3-2 기말 9번", "측와위 장골 후방회전 관절가동기법에서 교정 방향에 대한 내용이다. 다음 괄호에 들어갈 것으로 옳은 것은? 환측 하지…"]], "spine:0": [["quiz-exam_33", "19학번 3-2 기말 6번", "척추 굴곡신연 기법의 치료시 주의사항이다. 다음 중 옳지 않은 것은?"]], "spine:1": [["quiz-exam_37", "20학번 3-2 기말 5번", "측와위 요추 신전변위에 대한 설명이다. 빈칸에 들어갈 내용을 올바르게 짝지은 것을 고르시오 · 환자의 자세: 측와위…"], ["quiz-exam_42", "21학번 3-2 기말 13번", "측와위 요추 신전변위에 대한 설명이다. 빈칸에 들어갈 내용을 올바르게 짝지은 것을 고르시오 · 환자의 자세: 측와위…"], ["quiz-exam_51", "21학번 3-2 기말 20번", "좌위 상부흉추 신전변위 교정기법에서 환자의 자세와 시술자의 자세로 알맞은 것은?"]], "spine:2": [["quiz-exam_35", "19학번 3-2 기말 31번", "측와위 요추 굴곡변위 교정기법에 대한 내용이다. 빈칸에 알맞은 단어 순서대로 써 넣으시오. 환자는 추체의 회전된 쪽…"], ["quiz-exam_56", "21학번 3-2 기말 49번", "다음은 복와위 양손두상골 하부흉추 굴곡변위 교정기법에 관한 내용이다. A~D에 들어갈 내용을 순서대로 적으시오. 환…"]], "spine:6": [["quiz-exam_35", "19학번 3-2 기말 31번", "측와위 요추 굴곡변위 교정기법에 대한 내용이다. 빈칸에 알맞은 단어 순서대로 써 넣으시오. 환자는 추체의 회전된 쪽…"], ["quiz-exam_37", "20학번 3-2 기말 5번", "측와위 요추 신전변위에 대한 설명이다. 빈칸에 들어갈 내용을 올바르게 짝지은 것을 고르시오 · 환자의 자세: 측와위…"], ["quiz-exam_42", "21학번 3-2 기말 13번", "측와위 요추 신전변위에 대한 설명이다. 빈칸에 들어갈 내용을 올바르게 짝지은 것을 고르시오 · 환자의 자세: 측와위…"]], "spine:7": [["quiz-exam_56", "21학번 3-2 기말 49번", "다음은 복와위 양손두상골 하부흉추 굴곡변위 교정기법에 관한 내용이다. A~D에 들어갈 내용을 순서대로 적으시오. 환…"], ["quiz-exam_48", "20학번 3-2 기말 3번", "다음 설명에 들어갈 말로 알맞은 것을 고르시오 양손 두상골 하부흉추 교정법을 사용할때는 아래의 사항을 주의하여야 한…"], ["quiz-exam_50", "21학번 3-2 기말 19번", "양손 두상골 하부흉추 교정법을 사용할 때는 아래의 사항을 주의하여야 한다. 다음 설명에 순서대로 들어갈 말로 알맞은…"]], "spine:8": [["quiz-exam_53", "21학번 3-2 기말 22번", "좌위 상부흉추 중립성 기능장애 관절가동기법에 대한 설명으로 빈칸에 들어갈 단어는? 시술자는 측만이 있는 ( ) 발을…"], ["quiz-exam_54", "21학번 3-2 기말 23번", "좌위상부흉추 관절가동기법의 적응증으로 옳은 것을 모두 고르시오"], ["quiz-exam_55", "21학번 3-2 기말 24번", "다음 중 좌위 상부흉추 신전변위 관절가동기법을 적용할 수 있는 변위를 모두 고르시오"]], "cervical:0": [["quiz-exam_61", "19학번 3-2 기말 1번", "앙와위 경추 JS 신연 교정기법에 대한 설명 중 맞는 것을 모두 고르시오."], ["quiz-exam_62", "19학번 3-2 기말 2번", "경추 신연 기법에 대한 설명을 보고, 빈칸에 알맞은 말을 순서대로 고르시오 과소전만은, 족방에서 두방으로 ( ) 정…"], ["quiz-exam_64", "20학번 3-2 기말 2번", "경추 신연 기법에 대한 설명을 보고, 빈칸에 알맞은 말을 순서대로 고르시오. 과소전만은, 족방에서 두방으로 ( )정…"]], "cervical:1": [["quiz-exam_67", "21학번 3-2 기말 18번", "다음 경추 신연기법에 대한 설명의 빈칸을 순서대로 채우시오 경추 과소전만의 경우, 족방에서 두방으로 ( ) 정도로 …"], ["quiz-exam_62", "19학번 3-2 기말 2번", "경추 신연 기법에 대한 설명을 보고, 빈칸에 알맞은 말을 순서대로 고르시오 과소전만은, 족방에서 두방으로 ( ) 정…"]], "cervical:2": [["quiz-exam_69", "21학번 3-2 기말 48번", "앙와위 경추 신연기법의 적응증에는 과전만과 과소전만이 있다. 이 외에 적응증 세 가지를 쓰시오. (서술형)"], ["quiz-exam_62", "19학번 3-2 기말 2번", "경추 신연 기법에 대한 설명을 보고, 빈칸에 알맞은 말을 순서대로 고르시오 과소전만은, 족방에서 두방으로 ( ) 정…"]], "cervical:5": [["quiz-exam_58", "19학번 3-2 기말 30번", "George’s line의 기준과 정상소견에 대한 설명이다. 괄호에 해당하는 단어를 순서대로 적으시오. 기준 : 경…"], ["quiz-exam_59", "21학번 3-2 기말 45번", "George’s line에 대한 기준과 정상소견이다. 빈칸에 들어갈 말을 쓰시오. 기준 : 경추의 ( 1 )를 따라…"]], "cervical:8": [["quiz-exam_72", "21학번 3-2 기말 28번", "좌위 턱관절 단무지 신연기법에 대한 설명으로 틀린 것을 모두 고르시오."], ["quiz-exam_71", "21학번 3-2 기말 27번 · 경계", "턱관절 추나를 할 수 없는 경우로 알맞지 않은 것은?"]], "tmj:0": [["quiz-exam_71", "21학번 3-2 기말 27번 · 경계", "턱관절 추나를 할 수 없는 경우로 알맞지 않은 것은?"]], "tmj:1": [["quiz-exam_72", "21학번 3-2 기말 28번", "좌위 턱관절 단무지 신연기법에 대한 설명으로 틀린 것을 모두 고르시오."], ["quiz-exam_71", "21학번 3-2 기말 27번 · 경계", "턱관절 추나를 할 수 없는 경우로 알맞지 않은 것은?"]], "hip:0": [["quiz-exam_6", "21학번 3-2 기말 2번", "왼쪽이 유각기 오른쪽이 입각기일 때 오른쪽 장골,고관절 움직임은?"], ["quiz-exam_88", "19학번 3-2 기말 13번", "하지의 기능해부에 대한 설명 중 옳은 것은?"], ["quiz-exam_95", "21학번 3-2 기말 35번", "하지의 기능해부에 대한 설명으로 옳은 것은?"]], "hip:1": [["quiz-exam_90", "19학번 3-2 기말 16번", "앙와위 고관절 관절가동기법(관절놀이기법)에 대해 틀린 것은?"], ["quiz-exam_96", "21학번 3-2 기말 36번", "앙와위 고관절 관절가동기법 중 관절놀이기법에 대한 것으로 옳지 않은 것은?"]], "hip:2": [["quiz-exam_90", "19학번 3-2 기말 16번", "앙와위 고관절 관절가동기법(관절놀이기법)에 대해 틀린 것은?"], ["quiz-exam_96", "21학번 3-2 기말 36번", "앙와위 고관절 관절가동기법 중 관절놀이기법에 대한 것으로 옳지 않은 것은?"]], "hip:3": [["quiz-exam_94", "20학번 3-2 기말 15번", "앙와위 고관절 관절가동기법 중 관절순기법에 해당하는 사진을 고르시오"], ["quiz-exam_97", "21학번 3-2 기말 37번", "앙와위 고관절 관절순기법 교정방향 아닌것은?"]], "hip:6": [["quiz-exam_89", "19학번 3-2 기말 15번 · 경계", "다음은 고관절과 슬관절의 운동에 대한 내용이다. 옳은 것은? a. 대퇴골의 경간각은 성인 기준으로 135-155도이…"]], "shoulder:1": [["quiz-exam_103", "19학번 3-2 기말 20번", "다음은 견갑하근 근막기법에 대한 설명이다. 괄호에 순서대로 들어갈 말로 옳은 것은? 압통점을 찾아 촉진한 채로 환자…"], ["quiz-exam_116", "20학번 3-2 기말 25번", "견갑하근 근육이완강화기법에 대한 설명이다. 빈칸에 들어갈 알맞은 말을 쓰시오. 보조수로 어깨가 바닥에서 떨어지지 않…"]], "shoulder:2": [["quiz-exam_79", "21학번 3-2 기말 31번", "측와위 견갑흉부관절 관절가동기법에 대한 설명으로 옳은 것은?"]], "shoulder:3": [["quiz-exam_78", "21학번 3-2 기말 30번", "측와위 견완관절 관절가동기법의 단계로 옳지 않은 것은?"]], "shoulder:4": [["quiz-exam_80", "19학번 3-2 기말 29번 · 경계", "견완관절 탈구 추나기법에 대한 설명이다. 괄호 안 A B에 해당하는 단어를 순서대로 적으시오(1점). 첫 번째 단계…"]]};
+  
+  function renderExamLinks(key, elId) {
+    const box = document.getElementById(elId); if (!box) return;
+    const list = EXAM_LINKS[key] || [];
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    if (!list.length) {
+      box.innerHTML = `<div class="ex-none">이 기법을 직접 묻는 기출은 아직 없어요. <a href="${EXAM_BOOK}" target="_top">정리본 전체 기출 보기 ↗</a></div>`;
+      return;
+    }
+    box.innerHTML = '<div class="ex-list">' + list.map(([id, badge, stem]) =>
+      `<a class="ex-item" href="${EXAM_BOOK}#${id}" target="_top"><span class="ex-badge">📝 ${esc(badge)}</span><span class="ex-stem">${esc(stem)}</span></a>`
+    ).join('') + `</div><a class="ex-more" href="${EXAM_BOOK}" target="_top">정리본에서 문제·해설 보기 ↗</a>`;
+  }
+  
   function selectTechnique(idx) {
     const mod = MODULES[currentMod];
     currentTechIdx = idx;
@@ -2812,6 +2844,7 @@ if (location.search.includes('embed=1') || window.self !== window.top) document.
     gGrid.innerHTML = Object.entries(tech.guide)
       .map(([k, v]) => `<div class="g-k">${k}</div><div class="g-v">${v}</div>`)
       .join('');
+    renderExamLinks(currentMod + ':' + idx, 'exam-links');
 
     // Auto-frame optimal camera view for this technique!
     if (tech.cam) setCameraPreset(tech.cam, currentMod);

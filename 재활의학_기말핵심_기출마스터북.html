@@ -6717,5 +6717,9 @@ table.exp-tbl td.qo{width:34% !important}
 table.exp-tbl td.kc{width:18% !important;white-space:nowrap}
 .quiz-feedback p.exp-meta{font-size:12px !important;opacity:.75;margin:0.4rem 0 0 !important}
 </style>
+<script>/* hash-rescroll-v1: re-align deep links (e.g. from 3D atlas) after late layout */
+window.addEventListener("load",function(){var h=location.hash.slice(1);if(!h)return;var id;try{id=decodeURIComponent(h)}catch(e){id=h}
+[150,700].forEach(function(t){setTimeout(function(){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:"instant",block:"start"})},t)})});
+</script>
 </body>
 </html>
