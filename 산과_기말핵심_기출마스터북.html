@@ -2281,6 +2281,9 @@ td.qo { font-weight: 500; overflow-wrap: anywhere; }
 .rc-legend{background:#fff5f5;border:1px solid #ffc9c9;border-left:4px solid #c92a2a;border-radius:10px;padding:10px 14px;margin:0 0 16px;font-size:13px;color:#495057;line-height:1.55}
 .rc-legend strong{color:#c92a2a}
 </style>
+<style>/* webkit-subtbl-fix: iPad Safari stretches height:100% sub-tables to the full cell, pushing trailing yama lines into the next row */
+td.has-sub-tbl:has(> :not(table.sub-tbl)) > table.sub-tbl { height: auto !important; }
+</style>
 </head>
 <body data-view-mode="all" spellcheck="false">
 <!-- Lightbox Modal for Click-to-Zoom Figures -->

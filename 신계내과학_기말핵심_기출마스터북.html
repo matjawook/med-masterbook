@@ -2292,6 +2292,9 @@ table.rx-index-tbl > tbody > tr > td:first-child { white-space: normal; }
 .rxs-hide td.rxs-rx.rxs-on { filter: none; }
 table.rxs-tbl > tbody > tr > td { overflow-wrap: anywhere; }
 </style>
+<style>/* webkit-subtbl-fix: iPad Safari stretches height:100% sub-tables to the full cell, pushing trailing yama lines into the next row */
+td.has-sub-tbl:has(> :not(table.sub-tbl)) > table.sub-tbl { height: auto !important; }
+</style>
 </head>
 <body spellcheck="false">
 <!-- Lightbox Modal for Click-to-Zoom Figures -->

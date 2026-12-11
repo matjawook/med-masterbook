@@ -2283,6 +2283,9 @@ table.tbl-flat > tbody > tr > td { overflow-wrap: anywhere; }
 /* rc-yama cards */
 .rc-h{color:#c92a2a;font-weight:900;letter-spacing:-0.5px;margin:0 2px 0 1px;white-space:nowrap}
 </style>
+<style>/* webkit-subtbl-fix: iPad Safari stretches height:100% sub-tables to the full cell, pushing trailing yama lines into the next row */
+td.has-sub-tbl:has(> :not(table.sub-tbl)) > table.sub-tbl { height: auto !important; }
+</style>
 </head>
 <body spellcheck="false">
 <div id="fig-lightbox" onclick="closeLightbox()">

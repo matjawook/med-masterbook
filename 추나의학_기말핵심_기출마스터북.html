@@ -2296,6 +2296,9 @@ table.tbl:has(> thead > tr > th:nth-child(4)) .sub-tbl th.sub-k {
 }
 /* === END MOBILE TOC + CLEAN QUIZ-JUMP POLISH === */
 </style>
+<style>/* webkit-subtbl-fix: iPad Safari stretches height:100% sub-tables to the full cell, pushing trailing yama lines into the next row */
+td.has-sub-tbl:has(> :not(table.sub-tbl)) > table.sub-tbl { height: auto !important; }
+</style>
 </head>
 <body spellcheck="false">
 <!-- Lightbox Modal for Click-to-Zoom Figures -->
