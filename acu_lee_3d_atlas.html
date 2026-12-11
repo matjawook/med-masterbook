@@ -396,7 +396,12 @@ window.AtlasFX = (function () {
   .pin-label.show { display: block; }
   @media (max-width: 1100px) {
     .stage-hud-top { flex-wrap: wrap; }
-    .scene-chip { max-width: 100%; }
+    .scene-chip { max-width: 100%; padding: 6px 10px; }
+    .cam-bar { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
+    .cam-bar::-webkit-scrollbar { display: none; }
+    .cam-btn { white-space: nowrap; flex: 0 0 auto; }
+    .scene-chip-title { font-size: 12.5px; }
+    .chip-step { font-size: 11px; margin-top: 3px; }
   }
   @media (max-width: 860px) {
     .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(300px, 56vh) 1fr; }
@@ -636,15 +641,15 @@ const MAT = {
     color: 0xECE5D6, map: fibrousTex, roughness: 0.30, metalness: 0.06
   }),
   nerve: new THREE.MeshStandardMaterial({
-    color: 0xE6A320, map: fibrousTex, roughness: 0.32, metalness: 0.05,
-    emissive: 0xB86A06, emissiveIntensity: 0.22
+    color: 0xC96B07, map: fibrousTex, roughness: 0.36, metalness: 0.05,
+    emissive: 0x5A2A00, emissiveIntensity: 0.3
   }),
   vessel: new THREE.MeshStandardMaterial({
     color: 0xB91C1C, roughness: 0.30, metalness: 0.08, emissive: 0x7F1D1D, emissiveIntensity: 0.14
   }),
   muscle: new THREE.MeshStandardMaterial({
     vertexColors: true, map: muscleTex, roughness: 0.48, metalness: 0.04,
-    transparent: true, opacity: 0.88
+    transparent: true, opacity: 0.95
   }),
   discOuter: new THREE.MeshStandardMaterial({
     color: 0xC6A984, map: fibrousTex, roughness: 0.44, metalness: 0.02
@@ -654,6 +659,9 @@ const MAT = {
   }),
 };
 
+MAT.discShell = new THREE.MeshPhysicalMaterial({ color: 0xA6C9B0, roughness: 0.42, transparent: true, opacity: 0.8, clearcoat: 0.35, depthWrite: false });
+MAT.discNucleus = new THREE.MeshStandardMaterial({ color: 0x085426, emissive: 0x02200e, emissiveIntensity: 0.5, roughness: 0.3 });
+MAT.flavum = new THREE.MeshStandardMaterial({ color: 0xD99912, map: fibrousTex, roughness: 0.42, metalness: 0.03 });
 [MAT.sdfBone, MAT.cartilage, MAT.tendon, MAT.ligPale].forEach(m => AtlasFX.rim(m));
 [MAT.muscle, MAT.lig, MAT.nerve].forEach(m => AtlasFX.rim(m, 0xFFE2D0, 0.18));
 
@@ -761,7 +769,14 @@ function buildSweepGeo(pts, radiusFn, opts = {}) {
   const colorFn = opts.colorFn || null;
 
   const curve = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p)));
+  // anat-v1: parallel-transport frames (no Frenet flips / ribbon twisting)
   const frames = curve.computeFrenetFrames(segs, false);
+  for (let i = 1; i <= segs; i++) {
+    const T = frames.tangents[i], N = frames.normals[i - 1].clone();
+    N.addScaledVector(T, -N.dot(T)).normalize();
+    frames.normals[i].copy(N);
+    frames.binormals[i].crossVectors(T, N).normalize();
+  }
   const positions = [];
   const uvs = [];
   const colors = [];
@@ -799,6 +814,17 @@ function buildSweepGeo(pts, radiusFn, opts = {}) {
       indices.push(a, b, d, b, c, d);
     }
   }
+  // anat-v1: close both ends (no hollow tube openings)
+  [[0, 0], [segs, 1]].forEach(([ring, t]) => {
+    const c = curve.getPointAt(t);
+    const ci = positions.length / 3;
+    positions.push(c.x, c.y, c.z); uvs.push(0.5, t);
+    if (colorFn) { const col = colorFn(t); colors.push(col[0], col[1], col[2]); }
+    for (let j = 0; j < radSegs; j++) {
+      const a = ring * stride + j, b = ring * stride + j + 1;
+      if (ring === 0) indices.push(ci, b, a); else indices.push(ci, a, b);
+    }
+  });
   const geo = new THREE.BufferGeometry();
   geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
   geo.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
@@ -835,7 +861,7 @@ function makeOrganicMuscle(pts, maxR = 0.085, opts = {}) {
       0.80 + (0.20 - 0.80) * m
     ];
   };
-  const geo = buildSweepGeo(pts, rFn, { segs: opts.segs || 28, radSegs: 12, flatten, colorFn: cFn });
+  const geo = buildSweepGeo(pts, rFn, { segs: opts.segs || 40, radSegs: 18, flatten, colorFn: cFn });
   const mesh = new THREE.Mesh(geo, MAT.muscle);
   return tagLayer(mesh, "muscle");
 }
@@ -865,6 +891,38 @@ function makeOrganicNerve(pts, r0 = 0.032, r1 = 0.020, branches = []) {
     g.add(new THREE.Mesh(bGeo, MAT.nerve));
   });
   return tagLayer(g, "nerve");
+}
+
+// anat-v1: kidney-shaped intervertebral disc (unit height, posterior concavity)
+let _acuDisc = null;
+function acuDiscGeo() {
+  if (_acuDisc) return _acuDisc;
+  const sh = new THREE.Shape(); const N = 56;
+  for (let i = 0; i <= N; i++) {
+    const t = i / N * Math.PI * 2;
+    const x = Math.cos(t) * 0.62; let y = Math.sin(t) * 0.33;
+    if (y < 0) y += 0.10 * Math.exp(-(x * x) / 0.08);
+    if (i === 0) sh.moveTo(x, y); else sh.lineTo(x, y);
+  }
+  const g = new THREE.ExtrudeGeometry(sh, { depth: 1, steps: 1, bevelEnabled: true, bevelThickness: 0.16, bevelSize: 0.05, bevelSegments: 3, curveSegments: 1 });
+  g.rotateX(Math.PI / 2);
+  g.computeBoundingBox();
+  const bb = g.boundingBox, h = bb.max.y - bb.min.y;
+  g.translate(0, -(bb.max.y + bb.min.y) / 2, 0);
+  g.scale(1, 1 / h, 1);
+  g.computeVertexNormals();
+  return (_acuDisc = g);
+}
+// anat-v1: meniscus crescent lying in the tibial plateau plane; gapAt = direction of the opening
+function meniscusGeo(rOut, rIn, gapAt, gap) {
+  const a0 = gapAt + gap / 2, a1 = gapAt + Math.PI * 2 - gap / 2, N = 40;
+  const sh = new THREE.Shape();
+  for (let i = 0; i <= N; i++) { const a = a0 + (a1 - a0) * i / N; const p = [Math.cos(a) * rOut, Math.sin(a) * rOut]; i ? sh.lineTo(...p) : sh.moveTo(...p); }
+  for (let i = N; i >= 0; i--) { const a = a0 + (a1 - a0) * i / N; sh.lineTo(Math.cos(a) * rIn, Math.sin(a) * rIn); }
+  const g = new THREE.ExtrudeGeometry(sh, { depth: 0.04, bevelEnabled: true, bevelThickness: 0.025, bevelSize: 0.03, bevelSegments: 3, curveSegments: 1 });
+  g.rotateX(-Math.PI / 2);
+  g.computeVertexNormals();
+  return g;
 }
 
 // Curved crimson arterial vessel (e.g. MFCA hip supply)
@@ -1267,10 +1325,11 @@ function buildCurrentRig() {
     fib.position.set(-0.48, -0.22, -0.12);
 
     // C-shaped Medial Meniscus & O-shaped Lateral Meniscus
-    const mm = tagLayer(new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.056, 12, 26, Math.PI * 1.48), MAT.cartilage), "lig");
-    mm.rotation.x = Math.PI / 2; mm.rotation.z = -0.6; mm.position.set(0.24, -0.02, 0);
-    const lm = tagLayer(new THREE.Mesh(new THREE.TorusGeometry(0.195, 0.056, 12, 26, Math.PI * 1.82), MAT.cartilage), "lig");
-    lm.rotation.x = Math.PI / 2; lm.position.set(-0.24, -0.02, 0);
+    // anat-v1: flat wedge-like crescents — medial C (open toward the notch), lateral near-O
+    const mm = tagLayer(new THREE.Mesh(meniscusGeo(0.27, 0.12, Math.PI, Math.PI * 0.62), MAT.cartilage), "lig");
+    mm.position.set(0.24, -0.03, 0);
+    const lm = tagLayer(new THREE.Mesh(meniscusGeo(0.23, 0.10, 0, Math.PI * 0.22), MAT.cartilage), "lig");
+    lm.position.set(-0.24, -0.03, 0);
 
     // Patellar Tendon (Patella apex -> Tibial tuberosity)
     const patTendon = makeOrganicTendon(
@@ -1436,23 +1495,29 @@ function buildCurrentRig() {
       const vg = new THREE.Group();
       const y = (2 - i) * 0.72;
       vg.position.set(0, y, zCurve[i]);
-      const vm = makeSDF(i === 0 ? "axis" : "vertebra", 0.92);
+      const vm = makeSDF(i === 0 ? "axis" : "vertebra", 0.92, 0.80, 0.92);
+      vm.position.z = -0.40;
       vg.add(vm);
       rigRoot.add(vg);
       verts.push(vg);
 
       if (i < 4) {
         const dz = (zCurve[i] + zCurve[i + 1]) * 0.5;
-        const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.41, 0.41, 0.16, 26), MAT.discOuter);
-        disc.scale.set(1.06, 1.0, 0.86);
-        disc.position.set(0, y - 0.36, dz + 0.08);
+        // anat-v1: kidney-shaped disc centred on the vertebral bodies + visible nucleus pulposus
+        const disc = new THREE.Group();
+        const ann = new THREE.Mesh(acuDiscGeo(), MAT.discShell);
+        const nuc = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), MAT.discNucleus);
+        nuc.scale.set(0.22, 0.30, 0.13); nuc.position.z = -0.03;
+        disc.add(nuc, ann);
+        disc.scale.set(0.92, 0.17, 0.92);
+        disc.position.set(0, y - 0.36, dz + 0.23);
         rigRoot.add(disc);
       }
     }
 
     // Curved ALL, PLL, and Ligamentum Flavum (황색인대)
     const all = makeOrganicLigament(
-      [[0, 1.54, 0.52], [0, 0.78, 0.58], [0, 0.04, 0.60], [0, -0.70, 0.55], [0, -1.46, 0.46]],
+      [[0, 1.30, 0.52], [0, 0.78, 0.58], [0, 0.04, 0.60], [0, -0.70, 0.55], [0, -1.46, 0.46]],
       0.11, 0.24, MAT.lig
     );
     const pll = makeOrganicLigament(
@@ -1460,8 +1525,8 @@ function buildCurrentRig() {
       0.075, 0.24, MAT.ligPale
     );
     const flavum = makeOrganicLigament(
-      [[0, 1.48, -0.62], [0, 0.74, -0.56], [0, 0.00, -0.54], [0, -0.74, -0.59], [0, -1.46, -0.68]],
-      0.085, 0.26, MAT.nerve
+      [[0, 1.48, -0.86], [0, 0.74, -0.80], [0, 0.00, -0.78], [0, -0.74, -0.83], [0, -1.46, -0.92]],
+      0.085, 0.26, MAT.flavum
     );
 
     // Paired Curved Paraspinal Muscles (Multifidus / Erector Spinae along posterior laminae!)
