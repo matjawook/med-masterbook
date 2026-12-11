@@ -771,6 +771,22 @@ function buildSweepGeo(pts, radiusFn, opts = {}) {
   const curve = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p)));
   // anat-v1: parallel-transport frames (no Frenet flips / ribbon twisting)
   const frames = curve.computeFrenetFrames(segs, false);
+  // skin-v1: carry the start normal from the bound bone so flat bellies never twist while a joint moves
+  if (opts.n0) {
+    const T0 = frames.tangents[0], N0 = opts.n0.clone().addScaledVector(T0, -opts.n0.dot(T0));
+    if (N0.lengthSq() > 1e-8) { frames.normals[0].copy(N0.normalize()); frames.binormals[0].crossVectors(T0, frames.normals[0]).normalize(); }
+  }
+  // skin-v1: muscles keep their volume (thicker when shortened), nerves undulate and straighten when stretched
+  let volK = 1, waveA = 0;
+  if (opts.vol || opts.wave) {
+    const L = curve.getLength();
+    if (opts.L0 === undefined) opts.L0 = L;
+    if (opts.vol) volK = Math.max(0.84, Math.min(1.22, Math.sqrt(opts.L0 / L)));
+    if (opts.wave) {
+      if (!opts.wave.f) opts.wave.f = Math.max(2, Math.round(L / 0.42));
+      waveA = opts.wave.a * Math.min(1, Math.pow(opts.L0 / L, 4));
+    }
+  }
   for (let i = 1; i <= segs; i++) {
     const T = frames.tangents[i], N = frames.normals[i - 1].clone();
     N.addScaledVector(T, -N.dot(T)).normalize();
@@ -787,7 +803,11 @@ function buildSweepGeo(pts, radiusFn, opts = {}) {
     const p = curve.getPointAt(t);
     const N = frames.normals[i];
     const B = frames.binormals[i];
-    const r = radiusFn(t);
+    if (waveA) {
+      const e = Math.sin(Math.PI * t), f = opts.wave.f * Math.PI * 2;
+      p.addScaledVector(N, waveA * e * Math.sin(t * f)).addScaledVector(B, waveA * 0.6 * e * Math.sin(t * f * 1.37 + 1.1));
+    }
+    const r = radiusFn(t) * volK;
     const col = colorFn ? colorFn(t) : null;
 
     for (let j = 0; j <= radSegs; j++) {
@@ -825,6 +845,12 @@ function buildSweepGeo(pts, radiusFn, opts = {}) {
       if (ring === 0) indices.push(ci, b, a); else indices.push(ci, a, b);
     }
   });
+  if (opts.target) {
+    const pa = opts.target.attributes.position;
+    pa.array.set(positions); pa.needsUpdate = true;
+    opts.target.computeVertexNormals();
+    return opts.target;
+  }
   const geo = new THREE.BufferGeometry();
   geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
   geo.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
@@ -832,6 +858,13 @@ function buildSweepGeo(pts, radiusFn, opts = {}) {
   geo.setIndex(indices);
   geo.computeVertexNormals();
   return geo;
+}
+
+// skin-v1: mesh that remembers how it was swept
+function sweepMesh(pts, rFn, so, mat) {
+  const m = new THREE.Mesh(buildSweepGeo(pts, rFn, so), mat);
+  m.userData.sweep = { pts, rFn, opts: so };
+  return m;
 }
 
 // Curved fusiform/pennate muscle belly with glossy ivory tendons at origin & insertion!
@@ -861,34 +894,29 @@ function makeOrganicMuscle(pts, maxR = 0.085, opts = {}) {
       0.80 + (0.20 - 0.80) * m
     ];
   };
-  const geo = buildSweepGeo(pts, rFn, { segs: opts.segs || 40, radSegs: 18, flatten, colorFn: cFn });
-  const mesh = new THREE.Mesh(geo, MAT.muscle);
+  const mesh = sweepMesh(pts, rFn, { segs: opts.segs || 44, radSegs: 18, flatten, colorFn: cFn, vol: true }, MAT.muscle);
   return tagLayer(mesh, "muscle");
 }
 
 // Curved pearly-white tendon / aponeurosis / IT band / plantar fascia
 function makeOrganicTendon(pts, r0 = 0.036, r1 = 0.030, flatten = 0.55) {
-  const geo = buildSweepGeo(pts, (t) => r0 + (r1 - r0) * t, { segs: 22, radSegs: 10, flatten });
-  return tagLayer(new THREE.Mesh(geo, MAT.tendon), "muscle");
+  return tagLayer(sweepMesh(pts, (t) => r0 + (r1 - r0) * t, { segs: 32, radSegs: 10, flatten }, MAT.tendon), "muscle");
 }
 
 // Curved anatomical ligament ribbon wrapping around condyles/joints
 function makeOrganicLigament(pts, width = 0.055, flatten = 0.40, mat = MAT.lig) {
-  const geo = buildSweepGeo(pts, (t) => width * (0.92 + 0.16 * Math.sin(t * Math.PI)), { segs: 20, radSegs: 10, flatten });
-  return tagLayer(new THREE.Mesh(geo, mat), "lig");
+  return tagLayer(sweepMesh(pts, (t) => width * (0.92 + 0.16 * Math.sin(t * Math.PI)), { segs: 24, radSegs: 10, flatten }, mat), "lig");
 }
 
 // Curved golden-amber nerve trunk with optional branching rami & DRG swelling!
 function makeOrganicNerve(pts, r0 = 0.032, r1 = 0.020, branches = []) {
   const g = new THREE.Group();
-  const geo = buildSweepGeo(pts, (t) => r0 + (r1 - r0) * t, { segs: 26, radSegs: 10, flatten: 0.92 });
-  g.add(new THREE.Mesh(geo, MAT.nerve));
+  g.add(sweepMesh(pts, (t) => r0 + (r1 - r0) * t, { segs: 48, radSegs: 10, flatten: 0.92, wave: { a: r0 * 0.38 } }, MAT.nerve));
   branches.forEach(b => {
     const bPts = b.pts || b;
     const br0 = b.r0 || r1 * 0.85;
     const br1 = b.r1 || br0 * 0.55;
-    const bGeo = buildSweepGeo(bPts, (t) => br0 + (br1 - br0) * t, { segs: 16, radSegs: 8, flatten: 0.92 });
-    g.add(new THREE.Mesh(bGeo, MAT.nerve));
+    g.add(sweepMesh(bPts, (t) => br0 + (br1 - br0) * t, { segs: 28, radSegs: 8, flatten: 0.92, wave: { a: br0 * 0.45 } }, MAT.nerve));
   });
   return tagLayer(g, "nerve");
 }
@@ -927,8 +955,72 @@ function meniscusGeo(rOut, rIn, gapAt, gap) {
 
 // Curved crimson arterial vessel (e.g. MFCA hip supply)
 function makeOrganicVessel(pts, r0 = 0.022, r1 = 0.015) {
-  const geo = buildSweepGeo(pts, (t) => r0 + (r1 - r0) * t, { segs: 22, radSegs: 8, flatten: 1.0 });
-  return tagLayer(new THREE.Mesh(geo, MAT.vessel), "nerve");
+  return tagLayer(sweepMesh(pts, (t) => r0 + (r1 - r0) * t, { segs: 32, radSegs: 8, flatten: 1.0, wave: { a: r0 * 0.30 } }, MAT.vessel), "nerve");
+}
+
+// skin-v1: soft tissue crossing a joint is bound point-by-point to the bones on both sides (weights),
+// and re-swept every frame so it bends with the joint instead of sticking out of one segment.
+let skinPending = [], skinPendingObj = [], skinSweeps = [], skinObjs = [];
+const _skA = new THREE.Vector3(), _skB = new THREE.Vector3(), _skInv = new THREE.Matrix4(), _skM = new THREE.Matrix4();
+const _skP = new THREE.Vector3(), _skQ = new THREE.Quaternion(), _skS = new THREE.Vector3(), _skPP = new THREE.Vector3(), _skQQ = new THREE.Quaternion();
+function sstep(x, a, b) { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
+function skin(obj, wFn) { skinPending.push([obj, wFn]); }
+function skinObj(obj, wFn) { skinPendingObj.push([obj, wFn]); }
+// weight of `high` rises from 0 to 1 as the authored y goes from lo to hi; `low` takes the rest
+function yW(low, high, lo, hi) { return p => { const w = sstep(p[1], lo, hi); return [[high, w], [low, 1 - w]]; }; }
+function skinY(obj, low, high, lo, hi) { skin(obj, yW(low, high, lo, hi)); }
+function normW(list) {
+  const l = list.filter(e => e[0] && e[1] > 1e-3), tot = l.reduce((a, e) => a + e[1], 0) || 1;
+  return l.map(e => [e[0], e[1] / tot]);
+}
+function resolveSkins() {
+  rigRoot.updateMatrixWorld(true);
+  skinPending.forEach(([obj, wFn]) => obj.traverse(m => {
+    const sw = m.userData && m.userData.sweep;
+    if (!sw) return;
+    const binds = sw.pts.map(p => {
+      const w = new THREE.Vector3(...p).applyMatrix4(m.matrixWorld);
+      return normW(wFn(p)).map(([f, wt]) => [f, wt, w.clone().applyMatrix4(_skInv.copy(f.matrixWorld).invert())]);
+    });
+    const fr = new THREE.CatmullRomCurve3(sw.pts.map(p => new THREE.Vector3(...p))).computeFrenetFrames(sw.opts.segs || 28, false);
+    const nf = binds[0].reduce((a, e) => (e[1] > a[1] ? e : a))[0];
+    const n0l = fr.normals[0].clone().transformDirection(m.matrixWorld).transformDirection(_skInv.copy(nf.matrixWorld).invert());
+    m.frustumCulled = false;
+    skinSweeps.push({ m, sw, binds, nf, n0l });
+  }));
+  skinPendingObj.forEach(([obj, wFn]) => {
+    const binds = normW(wFn(obj.position.toArray())).map(([f, wt]) => [f, wt, _skM.copy(f.matrixWorld).invert().multiply(obj.matrixWorld).clone()]);
+    skinObjs.push({ obj, binds });
+  });
+  skinPending = []; skinPendingObj = [];
+}
+function updateSkins() {
+  if (!skinSweeps.length && !skinObjs.length) return;
+  rigRoot.updateMatrixWorld(true);
+  skinSweeps.forEach(s => {
+    const minv = _skInv.copy(s.m.matrixWorld).invert();
+    const pts = s.binds.map(b => {
+      _skA.set(0, 0, 0);
+      b.forEach(([f, w, l]) => _skA.addScaledVector(_skB.copy(l).applyMatrix4(f.matrixWorld), w));
+      _skA.applyMatrix4(minv);
+      return [_skA.x, _skA.y, _skA.z];
+    });
+    const n0 = s.n0l.clone().transformDirection(s.nf.matrixWorld).transformDirection(minv);
+    buildSweepGeo(pts, s.sw.rFn, Object.assign({}, s.sw.opts, { target: s.m.geometry, n0 }));
+  });
+  skinObjs.forEach(({ obj, binds }) => {
+    _skPP.set(0, 0, 0); let acc = 0;
+    binds.forEach(([f, w, rel], i) => {
+      _skM.multiplyMatrices(f.matrixWorld, rel).decompose(_skP, _skQ, _skS);
+      _skPP.addScaledVector(_skP, w);
+      acc += w;
+      if (i === 0) _skQQ.copy(_skQ); else _skQQ.slerp(_skQ, w / acc);
+    });
+    const par = obj.parent;
+    obj.position.copy(par.worldToLocal(_skPP));
+    par.matrixWorld.decompose(_skP, _skQ, _skS);
+    obj.quaternion.copy(_skQ.invert().multiply(_skQQ));
+  });
 }
 
 // Organic lesion pulse marker with subtle translucent anatomical halo ring
@@ -989,6 +1081,7 @@ function computeFit() {
 function fitToRig() {
   if (!sdfReady) return;
   applyAnimation(0);
+  updateSkins();
   AtlasFX.shadows(rigRoot);
   if (computeFit()) { orbit.radius = fitR; updateCamera(); }
 }
@@ -1011,6 +1104,7 @@ function clearRig() {
   rigRefs = {};
   boneMeshes = [];
   layerGroups = { muscle: [], lig: [], nerve: [] };
+  skinPending = []; skinPendingObj = []; skinSweeps = []; skinObjs = [];
 }
 
 function buildCurrentRig() {
@@ -1095,6 +1189,9 @@ function buildCurrentRig() {
     const marker = makePulseMarker([-0.48, 0.14, 0.15], 0.12);
     forearm.add(ulna, radius, mclAnt, mclPost, lucl, annular, ecrb, brachiorad, pronator, fcr, supinator, ulnarN, radialN, medianN, marker);
     rigRoot.add(forearm);
+    // skin: everything above the joint line rides the humerus, below it the forearm
+    [biceps, triceps, mclAnt, mclPost, lucl, ecrb, brachiorad, pronator, fcr, supinator, ulnarN, radialN, medianN]
+      .forEach(o => skinY(o, forearm, rigRoot, -0.12, 0.30));
     rigRefs = { forearm, radius, marker };
 
   } else if (id === "wrist") {
@@ -1188,13 +1285,15 @@ function buildCurrentRig() {
       0.024, 0.020, 0.62
     );
     // Flexor tendons arching through the carpal tunnel
+    const flexT = [];
     [-0.14, -0.04, 0.06, 0.16].forEach((tx, idx) => {
       const fx = [-0.34, -0.06, 0.20, 0.46][idx];
-      hand.add(makeOrganicTendon(
+      flexT.push(makeOrganicTendon(
         [[tx, -0.95, 0.14], [tx * 0.8, 0.18, 0.15], [fx * 0.7, 0.85, 0.12], [fx, 1.55, 0.08]],
         0.022, 0.017, 0.70
       ));
     });
+    flexT.forEach(t => hand.add(t));
 
     // 5. Branching Median Nerve (through Carpal Tunnel -> Recurrent Thenar + 3.5 Digital Nerves!) & Ulnar Nerve (Guyon Canal)
     const medianN = makeOrganicNerve(
@@ -1219,6 +1318,17 @@ function buildCurrentRig() {
     const marker = makePulseMarker([-0.36, 0.12, 0.24], 0.12);
     hand.add(tcl, thenar, hypothenar, apl, epb, medianN, ulnarN, marker);
     rigRoot.add(hand);
+    // skin: forearm below the radiocarpal line, hand above it, and the digital ends follow each proximal phalanx
+    let fp = null;
+    const wristW = p => {
+      if (!fp) fp = fingers.map(f => hand.worldToLocal(f.p1.getWorldPosition(new THREE.Vector3())));
+      const wh = sstep(p[1], -0.30, 0.12);
+      let bi = -1, bd = 1e9;
+      fp.forEach((q, i) => { const d = Math.abs(p[0] - q.x); if (d < bd) { bd = d; bi = i; } });
+      const wf = bd < 0.22 ? sstep(p[1] - fp[bi].y, -0.12, 0.06) : 0;
+      return [[rigRoot, 1 - wh], [hand, wh * (1 - wf)], [fingers[bi].p1, wh * wf]];
+    };
+    [apl, epb, medianN, ulnarN, ...flexT].forEach(o => skin(o, wristW));
     rigRefs = { hand, fingers, marker };
 
   } else if (id === "hip") {
@@ -1291,6 +1401,9 @@ function buildCurrentRig() {
 
     const marker = makePulseMarker([0.04, 0.12, 0.28], 0.13);
     rigRoot.add(femur, ySup, yInf, piri, glutMed, psoas, rectFem, tfl, sciatic, femoralN, mfca, marker);
+    // skin: pelvis above the joint, femur below; the circumflex artery lives on the femoral neck
+    [ySup, yInf, piri, glutMed, psoas, rectFem, tfl, sciatic, femoralN].forEach(o => skinY(o, femur, rigRoot, -0.16, 0.30));
+    skin(mfca, () => [[femur, 1]]);
     rigRefs = { femur, marker };
 
   } else if (id === "knee") {
@@ -1385,6 +1498,9 @@ function buildCurrentRig() {
     const marker = makePulseMarker([0, 0.04, 0.28], 0.12);
     tibGroup.add(tib, fib, mm, lm, patTendon, acl, pcl, mcl, lcl, itb, pes1, pes2, popliteus, gastrocM, gastrocL, peronealN, tibialN, marker);
     rigRoot.add(tibGroup);
+    // skin: femur above the joint line, tibia below
+    [acl, pcl, mcl, lcl, itb, pes1, pes2, popliteus, gastrocM, gastrocL, peronealN, tibialN].forEach(o => skinY(o, tibGroup, rigRoot, -0.12, 0.25));
+    skinY(patTendon, tibGroup, rigRoot, -0.32, 0.10);
     rigRefs = { tibGroup, patella, marker };
 
   } else if (id === "ankle") {
@@ -1485,11 +1601,17 @@ function buildCurrentRig() {
     const marker = makePulseMarker([-0.30, -0.05, 0.16], 0.12);
     foot.add(atfl, cfl, ptfl, deltoid1, deltoid2, fascia, tibialN, deepPerN, marker);
     rigRoot.add(foot);
+    // skin: leg above the ankle mortise, foot below; the plantar fascia's distal end winds round the big toe (windlass)
+    const ankW = p => {
+      const wl = sstep(p[1], -0.16, 0.04), wt = toe1 ? sstep(p[2], 1.05, 1.32) * (1 - wl) : 0;
+      return [[rigRoot, wl], [foot, 1 - wl - wt], [toe1, wt]];
+    };
+    [achilles, tibAnt, tibPost, peroneus, atfl, cfl, ptfl, deltoid1, deltoid2, fascia, tibialN, deepPerN].forEach(o => skin(o, ankW));
     rigRefs = { foot, toe1, marker };
 
   } else {
     // 06 척추: Sculpted Axis + 4 Vertebrae with physiological lordotic curve + Discs + Spinal Cord + 5 Bilateral Curved Nerve Roots + DRG + Paraspinal Muscles!
-    const verts = [];
+    const verts = [], discs = [], drgs = [], paras = [];
     const zCurve = [0.04, 0.10, 0.12, 0.07, -0.02];
     for (let i = 0; i < 5; i++) {
       const vg = new THREE.Group();
@@ -1511,7 +1633,7 @@ function buildCurrentRig() {
         disc.add(nuc, ann);
         disc.scale.set(0.92, 0.17, 0.92);
         disc.position.set(0, y - 0.36, dz + 0.23);
-        rigRoot.add(disc);
+        rigRoot.add(disc); discs.push(disc);
       }
     }
 
@@ -1531,11 +1653,12 @@ function buildCurrentRig() {
 
     // Paired Curved Paraspinal Muscles (Multifidus / Erector Spinae along posterior laminae!)
     [-0.36, 0.36].forEach(sx => {
-      rigRoot.add(makeOrganicMuscle(
+      paras.push(makeOrganicMuscle(
         [[sx * 0.85, 1.55, -0.78], [sx, 0.78, -0.76], [sx * 1.05, 0.02, -0.76], [sx, -0.74, -0.80], [sx * 0.9, -1.52, -0.88]],
         0.115, { peakShift: 0.50, tStart: 0.12, tEnd: 0.86, tendonR: 0.042, flatten: 0.72 }
       ));
     });
+    paras.forEach(m => rigRoot.add(m));
 
     // Curved Spinal Cord + 5 Bilateral Pairs of Curved Exiting Nerve Roots with Dorsal Root Ganglion (DRG) bulges!
     const rootBranches = [];
@@ -1556,7 +1679,7 @@ function buildCurrentRig() {
         const drg = tagLayer(new THREE.Mesh(new THREE.SphereGeometry(0.055, 14, 12), MAT.nerve), "nerve");
         drg.scale.set(1.25, 0.85, 0.85);
         drg.position.set(dir * 0.46, y0 - 0.26, z0 + 0.11);
-        rigRoot.add(drg);
+        rigRoot.add(drg); drgs.push(drg);
       });
     }
     const cord = makeOrganicNerve(
@@ -1570,8 +1693,16 @@ function buildCurrentRig() {
     herniation.position.set(0.20, -0.36, -0.26);
 
     rigRoot.add(all, pll, flavum, cord, herniation);
+    // skin: each point follows the two vertebrae it lies between (cord, roots, ligaments, paraspinals, discs, DRG)
+    const spW = p => {
+      const f = Math.max(0, Math.min(4, (1.44 - p[1]) / 0.72)), i0 = Math.min(3, Math.floor(f)), t = f - i0;
+      return [[verts[i0], 1 - t], [verts[i0 + 1], t]];
+    };
+    [all, pll, flavum, cord, ...paras].forEach(o => skin(o, spW));
+    [...discs, ...drgs].forEach(o => skinObj(o, spW));
     rigRefs = { verts, herniation, zCurve };
   }
+  resolveSkins();
 }
 
 // === App State & UI ===
@@ -1788,6 +1919,7 @@ function loop(now) {
     document.getElementById("phaseVal").textContent = `모션 ${Math.round(phase * 100)}%`;
   }
   applyAnimation(phase);
+  updateSkins();
   updateStepCap();
   renderer.render(scene, camera);
   updatePinLabel();
