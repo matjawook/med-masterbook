@@ -24,6 +24,7 @@
 5. **경량 편집 파이프라인**: 대용량 base64 HTML은 반드시 `gemini_sync.py pack` → 경량 HTML 편집 → `gemini_sync.py unpack` → `verify.py` → `gemini_sync.py deploy` 순으로 반영.
 
 ## 3. 최근 변경 이력
+- 2026-12-13 [Claude Code] 피부외과학 문제은행: 행 아무 곳 클릭 시 해설이 접히던 문제 수정 → 행 클릭 토글 제거, 54문항 각 칸에 `.bank-ans-hint` 열기/닫기 버튼으로만 토글
 - 2026-12-12 [Claude Code] 침구김 별도 말야마 버튼 제거 → `#acuHideBtn` "혈자리·말야마 가리기"로 통합: 혈자리 칸 밖 `.inline-mly`에도 `mly-solo` 덮개 적용, 클릭 시 개별 보기 (키 `acu_kim_body_hide` 유지)
 - 2026-12-12 [Claude Code] 침구김 `#mlyHideBtn` "🐴 말야마 가리기" 추가: `.inline-mly` 134줄 덮개 처리, 줄 클릭 시 개별 보기/가리기 (localStorage `acu_kim_mly_hide`, 혈자리 가리기와 병행 가능)
 - 2026-12-12 [Claude Code] 침구김 비뇨기(c4-uro) 필기툴 텍스트 메모 4개(冷淋(냉림)·赤白濁(적백탁)·相火妄動(상화망동)·사암 노극)를 해당 치료혈 칸 🐴 말야마 줄로 이전.
