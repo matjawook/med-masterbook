@@ -6037,7 +6037,7 @@ const FIG_DATA = {};
     e.preventDefault();
     saveY();
     history.pushState({ __y: null }, "", "#" + raw);
-    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (window.toggleTocDrawer) window.toggleTocDrawer(false); var _sb = el.closest && el.closest(".section-block"); if (_sb) _sb.classList.remove("collapsed"); el.scrollIntoView({ behavior: "instant", block: "start" });
   });
   window.addEventListener("popstate", function (e) {
     var y = e.state && typeof e.state.__y === "number" ? e.state.__y : null;
