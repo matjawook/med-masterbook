@@ -1378,7 +1378,7 @@ body { letter-spacing: 0.003em; word-break: keep-all; }
 
 .tag-core{background:#fff1e6;color:#c2410c;border:1px solid #fdba74;font-weight:800}details.core-only>summary{cursor:pointer;list-style:none}details.core-only>summary::-webkit-details-marker{display:none}details.core-only>summary::before{content:"▸ ";color:#c2410c}details.core-only[open]>summary::before{content:"▾ "}.core-hint{font-weight:600;font-size:.85em;opacity:.75}.core-head{margin:10px 0 6px;font-weight:800;color:#9a3412}
 .rc-or{color:#e8590c;font-weight:700}html.dark .rc-or,body.dark .rc-or{color:#ff922b}
-body.acu-hide td.acu-cell:not(.show){visibility:hidden;position:relative;cursor:pointer}body.acu-hide td.acu-cell:not(.show)::after{content:"👆 혈자리 (눌러서 보기)";visibility:visible;position:absolute;inset:3px;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(135deg,#efe6d8 0 10px,#e8dccb 10px 20px);border:1px dashed #c9b79c;border-radius:6px;color:#7a6a55;font-size:.82em;font-weight:700}body.dark.acu-hide td.acu-cell:not(.show)::after,html.dark body.acu-hide td.acu-cell:not(.show)::after{background:#2b2620;border-color:#5a4d3c;color:#bfae93}body.acu-hide td.acu-cell.show{outline:2px solid #fdba74;outline-offset:-2px;cursor:pointer}#acuHideBtn.on{background:#fff1e6;border-color:#fdba74;color:#c2410c}body.mly-hide .inline-mly:not(.show){visibility:hidden;position:relative;cursor:pointer;min-height:1.9em}body.mly-hide .inline-mly:not(.show)::after{content:"🐴 말야마 (눌러서 보기)";visibility:visible;position:absolute;inset:0;display:flex;align-items:center;padding-left:10px;background:repeating-linear-gradient(135deg,#fdf3e3 0 10px,#f8ead3 10px 20px);border:1px dashed #e0c08f;border-left:2.5px solid #d97706;border-radius:0 5px 5px 0;color:#92400e;font-size:.76rem;font-weight:700}body.dark.mly-hide .inline-mly:not(.show)::after,html.dark body.mly-hide .inline-mly:not(.show)::after{background:#2b2620;border-color:#5a4d3c;color:#d6b98c}body.mly-hide .inline-mly.show{cursor:pointer;outline:1.5px solid #fdba74;outline-offset:-1px}#mlyHideBtn.on{background:#fff1e6;border-color:#fdba74;color:#c2410c}
+body.acu-hide td.acu-cell:not(.show){visibility:hidden;position:relative;cursor:pointer}body.acu-hide td.acu-cell:not(.show)::after{content:"👆 혈자리 (눌러서 보기)";visibility:visible;position:absolute;inset:3px;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(135deg,#efe6d8 0 10px,#e8dccb 10px 20px);border:1px dashed #c9b79c;border-radius:6px;color:#7a6a55;font-size:.82em;font-weight:700}body.dark.acu-hide td.acu-cell:not(.show)::after,html.dark body.acu-hide td.acu-cell:not(.show)::after{background:#2b2620;border-color:#5a4d3c;color:#bfae93}body.acu-hide td.acu-cell.show{outline:2px solid #fdba74;outline-offset:-2px;cursor:pointer}#acuHideBtn.on{background:#fff1e6;border-color:#fdba74;color:#c2410c}body.acu-hide .inline-mly.mly-solo:not(.show){visibility:hidden;position:relative;cursor:pointer;min-height:1.9em}body.acu-hide .inline-mly.mly-solo:not(.show)::after{content:"🐴 말야마 (눌러서 보기)";visibility:visible;position:absolute;inset:0;display:flex;align-items:center;padding-left:10px;background:repeating-linear-gradient(135deg,#fdf3e3 0 10px,#f8ead3 10px 20px);border:1px dashed #e0c08f;border-left:2.5px solid #d97706;border-radius:0 5px 5px 0;color:#92400e;font-size:.76rem;font-weight:700}body.dark.acu-hide .inline-mly:not(.show)::after,html.dark body.acu-hide .inline-mly.mly-solo:not(.show)::after{background:#2b2620;border-color:#5a4d3c;color:#d6b98c}body.acu-hide .inline-mly.mly-solo.show{cursor:pointer;outline:1.5px solid #fdba74;outline-offset:-1px}
 </style>
 <style id="fc-style">
 .fc-wrap{width:100%;font-family:inherit;color:var(--text);}
@@ -2488,8 +2488,7 @@ td.has-sub-tbl:has(> :not(table.sub-tbl)) > table.sub-tbl { height: auto !import
 <button class="btn-ctrl" onclick="toggleAllSections(false)" type="button">📁 전체 접기</button>
 <button class="btn-ctrl" onclick="adjustFont(1)" type="button">가+</button>
 <button class="btn-ctrl" onclick="adjustFont(-1)" type="button">가-</button>
-<button class="btn-ctrl" id="acuHideBtn" onclick="toggleAcuHide()" type="button">🙈 혈자리 가리기</button>
-<button class="btn-ctrl" id="mlyHideBtn" onclick="toggleMlyHide()" type="button">🐴 말야마 가리기</button>
+<button class="btn-ctrl" id="acuHideBtn" onclick="toggleAcuHide()" type="button">🙈 혈자리·말야마 가리기</button>
 <button class="btn-ctrl" onclick="toggleTheme()" type="button">🌙 다크모드</button>
 <button class="btn-ctrl" onclick="window.print()" type="button">🖨️ 인쇄/PDF</button>
 </div>
@@ -7659,42 +7658,24 @@ table.exp-tbl td.kc{width:18% !important;white-space:nowrap}
   function apply(on){
     document.body.classList.toggle("acu-hide", on);
     var b = document.getElementById("acuHideBtn");
-    if (b){ b.classList.toggle("on", on); b.textContent = on ? "👀 혈자리 보기" : "🙈 혈자리 가리기"; }
-    if (!on) document.querySelectorAll("td.acu-cell.show").forEach(function(e){ e.classList.remove("show"); });
+    if (b){ b.classList.toggle("on", on); b.textContent = on ? "👀 혈자리·말야마 보기" : "🙈 혈자리·말야마 가리기"; }
+    document.querySelectorAll(".inline-mly").forEach(function(e){ if (!e.closest("td.acu-cell")) e.classList.add("mly-solo"); });
+    if (!on) document.querySelectorAll("td.acu-cell.show, .inline-mly.show").forEach(function(e){ e.classList.remove("show"); });
   }
   window.toggleAcuHide = function(){
     var on = !document.body.classList.contains("acu-hide");
     try { localStorage.setItem(KEY, on ? "1" : "0"); } catch(e){}
     apply(on);
   };
-  var MKEY = "acu_kim_mly_hide";
-  function applyM(on){
-    document.body.classList.toggle("mly-hide", on);
-    var b = document.getElementById("mlyHideBtn");
-    if (b){ b.classList.toggle("on", on); b.textContent = on ? "🐴 말야마 보기" : "🐴 말야마 가리기"; }
-    if (!on) document.querySelectorAll(".inline-mly.show").forEach(function(e){ e.classList.remove("show"); });
-  }
-  window.toggleMlyHide = function(){
-    var on = !document.body.classList.contains("mly-hide");
-    try { localStorage.setItem(MKEY, on ? "1" : "0"); } catch(e){}
-    applyM(on);
-  };
   document.addEventListener("click", function(ev){
-    var m = document.body.classList.contains("mly-hide") && ev.target.closest && ev.target.closest(".inline-mly");
-    if (m){
-      var c = m.closest("td.acu-cell");
-      if (!(document.body.classList.contains("acu-hide") && c && !c.classList.contains("show"))){
-        m.classList.toggle("show"); ev.preventDefault(); ev.stopPropagation(); return;
-      }
-    }
     if (!document.body.classList.contains("acu-hide")) return;
+    var m = ev.target.closest && ev.target.closest(".inline-mly.mly-solo");
+    if (m){ m.classList.toggle("show"); ev.preventDefault(); ev.stopPropagation(); return; }
     var a = ev.target.closest && ev.target.closest("td.acu-cell");
     if (a){ a.classList.toggle("show"); ev.preventDefault(); ev.stopPropagation(); }
   }, true);
   var init = false; try { init = localStorage.getItem(KEY) === "1"; } catch(e){}
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ apply(init); }); else apply(init);
-  var minit = false; try { minit = localStorage.getItem(MKEY) === "1"; } catch(e){}
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ applyM(minit); }); else applyM(minit);
 })();
 </script>
 </body>
