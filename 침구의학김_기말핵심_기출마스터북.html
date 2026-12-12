@@ -5629,8 +5629,14 @@ const FIG_DATA = {};
       if (scope.startsWith("hot")) return isHot(c) && ("hot" + c.w) === scope;
       if (scope === "★") return stars.has(c.k);
       if (scope.startsWith("★")) return stars.has(c.k) && ("★" + c.w) === scope;
-      if (scope === "unk") return statusMap[c.k] === "unk";
-      if (scope === "knw") return statusMap[c.k] === "knw";
+      if (scope.startsWith("unk")) return statusMap[c.k] === "unk" && (scope === "unk" || ("unk" + c.w) === scope);
+      if (scope.startsWith("knw")) return statusMap[c.k] === "knw" && (scope === "knw" || ("knw" + c.w) === scope);
+      if (scope.includes("|")) {
+        const [wk, st] = scope.split("|");
+        if ((c.w + "주차") !== wk) return false;
+        const s = statusMap[c.k];
+        return st === "new" ? !s : s === st;
+      }
       return (c.w + "주차") === scope;
     });
   }
@@ -5651,7 +5657,22 @@ const FIG_DATA = {};
     const knwC = FC_CARDS.filter(c => statusMap[c.k] === "knw").length;
     const hotC = FC_CARDS.filter(isHot).length;
     const supC = FC_CARDS.filter(c => c.sup).length;
-    const topScope = scope.startsWith("★") ? "★" : scope.startsWith("hot") ? "hot" : scope;
+    const topScope = scope.startsWith("★") ? "★" : scope.startsWith("hot") ? "hot" : scope.startsWith("unk") ? "unk" : scope.startsWith("knw") ? "knw" : scope.split("|")[0];
+    const sw = $("fc-sw");
+    const pick = v => { scope = v; lsSet("scope", v); pos = 0; flipped = false; memoOpen = false; render(); };
+    const subChips = (label, items) => {
+      sw.style.display = "flex";
+      sw.innerHTML = '<span class="fc-sw-lbl">' + label + '</span>';
+      items.forEach(([v, t]) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "fc-chip" + (v === scope ? " on" : "");
+        b.textContent = t;
+        b.onclick = () => pick(v);
+        sw.appendChild(b);
+      });
+    };
+    const WEEKS = [9, 10, 11, 12, 13, 14];
     mk($("fc-scope"), [
       ["전체", "전체 (" + FC_CARDS.length + ")"],
       ["hot", "🔥 무조건출제 (" + hotC + ")"],
@@ -5667,8 +5688,21 @@ const FIG_DATA = {};
       ["knw", "알겠음 " + knwC]
     ], topScope, v => { scope = v; lsSet("scope", v); pos = 0; flipped = false; memoOpen = false; render(); });
 
-    const sw = $("fc-sw");
-    if (scope.startsWith("hot")) {
+    if (scope.startsWith("unk") || scope.startsWith("knw")) {
+      const p = scope.slice(0, 3), nm = p === "unk" ? "모르겠음" : "알겠음";
+      const items = [[p, nm + " 전체 (" + (p === "unk" ? unkC : knwC) + ")"]];
+      WEEKS.forEach(w => items.push([p + w, w + "주 (" + FC_CARDS.filter(c => c.w === w && statusMap[c.k] === p).length + ")"]));
+      subChips(nm + " 주차", items);
+    } else if (/^\d+주차/.test(scope)) {
+      const wk = scope.split("|")[0], w = parseInt(wk, 10);
+      const wc = FC_CARDS.filter(c => c.w === w);
+      subChips(w + "주차 분류", [
+        [wk, w + "주 전체 (" + wc.length + ")"],
+        [wk + "|unk", "모르겠음 (" + wc.filter(c => statusMap[c.k] === "unk").length + ")"],
+        [wk + "|knw", "알겠음 (" + wc.filter(c => statusMap[c.k] === "knw").length + ")"],
+        [wk + "|new", "미분류 (" + wc.filter(c => !statusMap[c.k]).length + ")"]
+      ]);
+    } else if (scope.startsWith("hot")) {
       sw.style.display = "flex";
       sw.innerHTML = '<span class="fc-sw-lbl">🔥 무조건출제 주차</span>';
       const hotWeeks = [["hot", "무조건출제 전체 (" + hotC + ")"]];
@@ -5803,7 +5837,7 @@ const FIG_DATA = {};
   function render() {
     renderChips();
     const d = deck();
-    $("fc-empty").textContent = scope === "unk" ? "모르겠음으로 표시한 카드가 없습니다." : scope === "knw" ? "알겠음으로 표시한 카드가 없습니다." : scope.startsWith("hot") ? "해당 주차에 출제예고 카드가 없습니다." : scope.startsWith("★") ? "별표한 카드가 없습니다. 오른쪽 위 ☆를 눌러 추가하세요." : "조건에 해당하는 카드가 없습니다.";
+    $("fc-empty").textContent = scope.startsWith("unk") || scope.endsWith("|unk") ? "모르겠음으로 표시한 카드가 없습니다." : scope.startsWith("knw") || scope.endsWith("|knw") ? "알겠음으로 표시한 카드가 없습니다." : scope.startsWith("hot") ? "해당 주차에 출제예고 카드가 없습니다." : scope.startsWith("★") ? "별표한 카드가 없습니다. 오른쪽 위 ☆를 눌러 추가하세요." : "조건에 해당하는 카드가 없습니다.";
     $("fc-empty").hidden = d.length > 0;
     $("fc-cv").hidden = view !== "card" || !d.length;
     $("fc-lv").hidden = view !== "list" || !d.length;
@@ -5828,7 +5862,7 @@ const FIG_DATA = {};
     if (!d.length) return;
     statusMap[d[pos].k] = st;
     lsSet("status", JSON.stringify(statusMap));
-    if (scope === "unk" || scope === "knw") { flipped = false; memoOpen = false; render(); }
+    if (/^(unk|knw)/.test(scope) || scope.includes("|")) { flipped = false; memoOpen = false; render(); }
     else go(1);
   }
   function go(dl) {
