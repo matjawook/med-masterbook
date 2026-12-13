@@ -24,6 +24,7 @@
 5. **경량 편집 파이프라인**: 대용량 base64 HTML은 반드시 `gemini_sync.py pack` → 경량 HTML 편집 → `gemini_sync.py unpack` → `verify.py` → `gemini_sync.py deploy` 순으로 반영.
 
 ## 3. 최근 변경 이력
+- 2026-12-13 Claude Code: 🔒 시험장 최종 점검(챕터별 ♥야마 핵심 + 기출분석 표, 20~30분 분량) 신설 — `tools/sum_build.py`가 `pv/sum_<code>.bin`으로 암호화(말야마와 같은 키), `tools/sum_lock.py`가 페이지 맨 아래 잠금 카드 삽입. 시험 순서대로 진행: 부인과·산과 완료
 - 2026-12-13 Claude Code: 폐계(장 9)·신계(주차 5, 기출 문항을 점프 링크로 주차별 분류) 기출분석 카드 추가, ♥ 불변, verify 21 PASS
 - 2026-12-13 Claude Code: 산과·부인과·소아 줄글 목록(ul.bullet) 전부 표로 전환(산과 산후 소변빈삭·실금은 표 행에 병합, 셀 안 목록은 sub-tbl), ♥ 불변, verify 21 PASS
 - 2026-12-13 Claude Code: 간계(47) 챕터별 기출분석 카드 추가 — 기출분석 카드 확산 작업 완료(폐계·신계·피부 제외), ♥ 불변, verify 21 PASS
