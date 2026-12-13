@@ -24,6 +24,7 @@
 5. **경량 편집 파이프라인**: 대용량 base64 HTML은 반드시 `gemini_sync.py pack` → 경량 HTML 편집 → `gemini_sync.py unpack` → `verify.py` → `gemini_sync.py deploy` 순으로 반영.
 
 ## 3. 최근 변경 이력
+- 2026-12-13 (Claude Code): 신계 기출해설 답지(9-14주차) 대조 — 기존 19·20·21학번 106문항 정답 전부 일치(변경 없음), 해설 20여 곳 보강(십전류기음 = 담기교조로 정정 등), 본문 ♥ 5 추가(353→358), 19학번 시험지 원문이 없는 문항(중간 2·9·12, 기말 19·41~52)은 답지로 확인되는 내용만 `#subquiz-shin-19k` 표로 정리 → **원문을 구하면 문항으로 추가할 것**. `pv/sum_shin.bin` 재생성. spec `신계_기출해설_update.py`. verify 22/0/0.
 - 2026-12-13 Claude Code: 합본 정리본(`core_obgyn`)에 챕터 이동 추가 — 위에 고정된 "📑 챕터 이동" 버튼(현재 소단원 표시)으로 10개 챕터·41개 소단원 목차 열기, 소단원별 OX 푼 개수 표시, ◀ ▶ 이전·다음 소단원. 목차 글자는 `core_build.py with_toc`가 암호화본에 넣고 공개 HTML에는 동작 코드만 둠. verify 22/0/0.
 - 2026-12-13 Claude Code: 부인과·산과 합본 정리본(`core_obgyn`)에 소단원 41개별 개념 확인 OX 272문항(기출 포인트 위주, 소단원당 5~9개) 추가 — 즉시 채점·해설, "OX만 풀기"·"틀린 문제만 다시"·기록 저장(localStorage `core_ox_v1`). 원문은 레포 밖 `kmed-private/core_ox_bu.txt`·`core_ox_san.txt`, `core_build.py`가 암호화본에 삽입. verify 22/0/0.
 - 2026-12-13 Claude Code: 산과 탕치기 🃏 플래시카드 바로가기 — `산과…html#san-fc` 링크로 들어오면 비밀번호 없이 카드가 바로 열림(`tools/san_rxsummary.py`), 포털 DAY 01에 카드 추가, 산과 상단 이동 바 첫 칸·합본 정리본에 링크, 휴대폰에서 질환 칩 한 줄 가로 스크롤. 산과·부인과 목차 링크를 누르면 목차 창이 닫히지 않고 본문을 가리던 버그 수정. 말야마는 계속 잠금. verify 22/0/0.
