@@ -170,6 +170,8 @@ for ci, ch in enumerate(chapters):
     out.append('</tbody></table></div>')
 html = '\n'.join(out)
 plain = len(re.sub(r'<[^>]+>', '', html))
+html = ('<div class="card-header" style="background:rgba(245,158,11,0.12);"><span>🔒 시험장 최종 점검 — 챕터별 핵심 정리 · 기출 체크 '
+        f'(약 {plain // 550}분)</span></div><div class="card-body">' + html + '</div>')
 print(a.code, 'chapters', len(chapters), 'yama rows', len(sel), 'ana', sum(len(c['anas']) for c in chapters),
       'chars', plain, f'~{plain // 550}분')
 if a.dump:

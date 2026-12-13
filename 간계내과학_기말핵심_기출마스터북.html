@@ -8363,25 +8363,26 @@ td.has-sub-tbl:has(> :not(table.sub-tbl)) > table.sub-tbl { height: auto !import
 </div>
 </section>
 <!-- pv-sum:start -->
-<div class="card" data-exam="true" id="pv-sum" style="margin-top:28px;border:1.5px solid #f59e0b !important;">
-<div class="card-header" style="background:rgba(245,158,11,0.12);"><span>🔒 시험장 최종 점검 — 챕터별 핵심 정리 · 기출 체크 (약 34분)</span></div>
-<div class="card-body">
-<div id="pv-sum-lock" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-<input aria-label="비밀번호" autocomplete="off" id="pv-sum-k" placeholder="비밀번호" spellcheck="false" style="flex:0 1 220px;padding:7px 10px;border:1px solid rgba(127,127,127,0.45);border-radius:8px;background:transparent;color:inherit;font:inherit;" type="password"/>
-<button id="pv-sum-go" style="padding:7px 14px;border-radius:8px;border:1px solid #f59e0b;background:rgba(245,158,11,0.15);color:inherit;font:inherit;cursor:pointer;" type="button">열기</button>
-<span id="pv-sum-msg" style="font-size:0.88em;opacity:0.75;">비밀번호를 넣으면 이 기기에서 계속 열린다.</span>
-</div>
-<div id="pv-sum-body"></div>
-</div>
-</div>
+<div id="pv-sum" style="margin-top:28px;"></div>
 <script>
-/* pv-sum v1: locked exam-room summary, decrypted only with the key */
+/* pv-sum v2 */
 (function () {
   var FILE = "pv/sum_gan.bin", LS = "kmed_pv_key_v1";
   var SALT = new TextEncoder().encode("kmed-pv-salt-v1!");
-  var inp = document.getElementById("pv-sum-k"), btn = document.getElementById("pv-sum-go");
-  var msg = document.getElementById("pv-sum-msg"), body = document.getElementById("pv-sum-body"), lock = document.getElementById("pv-sum-lock");
-  if (!inp || !window.crypto || !crypto.subtle) return;
+  var box = document.getElementById("pv-sum");
+  if (!box || !window.crypto || !crypto.subtle) return;
+  var inp = document.getElementById("pv-k");
+  if (!inp) {
+    inp = document.createElement("input");
+    inp.type = "password"; inp.id = "pv-k"; inp.autocomplete = "off"; inp.spellcheck = false;
+    inp.setAttribute("aria-label", "메모");
+    inp.style.cssText = "width:64px;height:20px;margin-left:8px;padding:0 4px;border:0;border-bottom:1px dotted transparent;background:transparent;color:inherit;font-size:11px;opacity:0.18;";
+    inp.addEventListener("focus", function () { inp.style.opacity = "1"; inp.style.outline = "none"; inp.style.borderBottomColor = "currentColor"; });
+    inp.addEventListener("blur", function () { inp.style.opacity = "0.18"; inp.style.borderBottomColor = "transparent"; });
+    var at = document.getElementById("modeStatText");
+    if (at && at.parentNode) at.parentNode.insertBefore(inp, at);
+    else { var h = document.querySelector(".header-controls") || document.querySelector("header") || document.body; h.appendChild(inp); }
+  }
   function b2u(b) { var s = atob(b), u = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
   function u2b(u) { var s = ""; for (var i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s); }
   function derive(pw) {
@@ -8397,20 +8398,23 @@ td.has-sub-tbl:has(> :not(table.sub-tbl)) > table.sub-tbl { height: auto !import
       });
     }).then(function (pt) { return JSON.parse(new TextDecoder().decode(pt)); });
   }
-  function show(d) { body.innerHTML = d.html; lock.style.display = "none"; }
+  function show(d) {
+    box.className = "card"; box.setAttribute("data-exam", "true");
+    box.style.border = "1.5px solid #f59e0b"; box.innerHTML = d.html;
+  }
+  function hide() { box.className = ""; box.removeAttribute("data-exam"); box.style.border = ""; box.innerHTML = ""; }
   var saved = null;
   try { saved = localStorage.getItem(LS); } catch (e) {}
   if (saved) open(b2u(saved)).then(show).catch(function () {});
-  function go() {
-    var pw = inp.value; inp.value = "";
-    if (!pw) return;
-    msg.textContent = "여는 중…";
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" || e.target !== inp) return;
+    var pw = inp.value, own = !inp.classList.contains("pv-k");
+    if (own) { e.preventDefault(); inp.value = ""; inp.blur(); }
+    if (!pw) { if (own) { try { localStorage.removeItem(LS); } catch (x) {} } hide(); return; }
     derive(pw).then(function (raw) {
       return open(raw).then(function (d) { try { localStorage.setItem(LS, u2b(raw)); } catch (x) {} show(d); });
-    }).catch(function () { msg.textContent = "비밀번호가 맞지 않아요."; });
-  }
-  btn.addEventListener("click", go);
-  inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); go(); } });
+    }).catch(function () {});
+  }, true);
 })();
 </script>
 <!-- pv-sum:end -->
