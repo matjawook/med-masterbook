@@ -237,7 +237,38 @@ bu_html = with_ox(body_of(bu_dump), '../kmed-private/core_ox_bu.txt')
 san_html = with_ox(body_of(san_dump), '../kmed-private/core_ox_san.txt')
 ox_n = sum(ox_total.values())
 
+
+def with_toc(body, subj, anchor):
+    """give chapters / sub-topics ids and return (body, its part of the jump menu)"""
+    out, n = [f'<a class="toc-s" href="#{anchor}">{subj}</a>'], 0
+
+    def add(m):
+        nonlocal n
+        if m[1] is not None:
+            n += 1
+            out.append(f'<a class="toc-c" href="#{anchor}-{n}">{m[1]}</a>')
+            return f'<div class="cc-ch" id="{anchor}-{n}">{m[1]}</div>'
+        t = re.sub('<[^>]+>', '', m[3])
+        out.append(f'<a href="#{m[2]}"><span>{t}</span><small></small></a>')
+        return f'<section class="cc" id="{m[2]}" data-n="{subj} {t.split(".")[0]}"><h3>{m[3]}</h3>'
+    body = re.sub(r'<div class="cc-ch">(.*?)</div>|<section class="cc" data-id="([^"]+)"><h3>(.*?)</h3>', add, body)
+    return body, '<div class="toc-col">' + ''.join(out) + '</div>'
+
+
+bu_html, bu_toc = with_toc(bu_html, '부인과', 'cb-bu')
+san_html, san_toc = with_toc(san_html, '산과', 'cb-san')
+
 CSS = '''<style>
+.cc, .cc-ch { scroll-margin-top: 60px; } .cb-nav { align-items: center; }
+.cb-nav button { font: inherit; font-size: 0.84em; font-weight: 700; color: inherit; padding: 6px 13px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); cursor: pointer; }
+.cb-nav button:hover { border-color: var(--accent); } .cb-nav .cb-open { background: var(--accent); border-color: var(--accent); color: #fff; } .cb-where:not(:empty)::before { content: " · "; } .cb-step { margin-left: auto; display: flex; gap: 6px; }
+@media (prefers-color-scheme: dark) { .cb-nav .cb-open { color: #1a1714; } }
+.toc { position: absolute; top: 100%; left: 0; right: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; max-height: min(74vh, 640px); overflow-y: auto; overscroll-behavior: contain; padding: 4px 14px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18); } .toc[hidden] { display: none; }
+.cb-nav .toc a { display: flex; gap: 8px; justify-content: space-between; align-items: baseline; padding: 7px 8px; border: 0; border-radius: 8px; background: none; box-shadow: none; font-size: 0.86em; font-weight: 500; line-height: 1.45; }
+.cb-nav .toc a:hover, .cb-nav .toc a.cur { background: var(--accent-soft); color: var(--accent); } .cb-nav .toc a.cur { font-weight: 700; }
+.cb-nav .toc a.toc-s { position: sticky; top: -4px; background: var(--card); font-size: 1em; font-weight: 800; color: var(--accent); border-bottom: 2px solid var(--line); border-radius: 0; padding: 10px 8px 7px; }
+.cb-nav .toc a.toc-c { margin-top: 8px; font-weight: 800; background: var(--soft); } .toc small { flex: none; color: var(--muted); font-size: 0.88em; } .toc small.full { color: #2b8a3e; font-weight: 700; } .toc small.full::before { content: "✓ "; }
+@media (max-width: 620px) { .toc { grid-template-columns: 1fr; max-height: 72vh; } .cb-nav > a { display: none; } .cb-nav .toc a { padding: 9px 8px; } }
 .ox-set { margin-top: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 2px 14px 6px; }
 .ox-h { display: flex; align-items: center; gap: 8px; } .ox-again { margin-left: auto; font: inherit; font-size: 0.86em; font-weight: 600; color: var(--muted); background: none; border: 0; padding: 6px 2px; cursor: pointer; text-decoration: underline; }
 .ox { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
@@ -279,13 +310,17 @@ CSS = '''<style>
 </style>'''
 parts = [CSS, '<h1 class="cb-title">부인과 · 산과 핵심 정리본</h1>',
          '<div class="cb-sub">① 마인드맵으로 흐름 잡기 → ② 소단원마다 💡 이해하기 → 📌 외울 것 → 🔎 기출 체크 → ✅ OX 순으로 읽기. ♥는 RC야마 강조, ⚠️는 실제 오답 선지다.</div>',
+         '<nav class="cb-nav" aria-label="챕터 이동"><button type="button" class="cb-open" data-nav="open" aria-expanded="false">📑 챕터 이동<span class="cb-where"></span></button>'
+         '<a href="#cb-map">한눈에 보기</a><a href="#cb-bu">부인과</a><a href="#cb-san">산과</a>'
+         '<span class="cb-step"><button type="button" data-nav="prev" aria-label="이전 소단원">◀</button><button type="button" data-nav="next" aria-label="다음 소단원">▶</button></span>'
+         f'<div class="toc" hidden>{bu_toc}{san_toc}</div></nav>',
          '<label class="cc-sw"><input type="checkbox" id="cc-min"/>설명 숨기고 외울 것만 보기 (두 번째 볼 때)</label>',
          '<p class="cc-fc"><a href="./산과_기말핵심_기출마스터북.html#san-fc">🃏 산과 탕치기 플래시카드 열기 →</a></p>',
          f'<div class="ox-bar"><span class="ox-sum">✅ OX <span data-ox="sum">0 / {ox_n}</span></span>'
          '<button type="button" data-ox="only">OX만 풀기</button><button type="button" data-ox="redo">틀린 문제만 다시</button><button type="button" data-ox="reset">기록 지우기</button></div>',
-         '<h2 class="cb-h ox-off">🗺️ 한눈에 보는 흐름</h2>', '<div class="ox-off">' + '\n'.join(mm) + '</div>',
-         '<div class="sj sj-gyn"><h2 class="cb-h">부인과 — 소단원별 이해 · 핵심 · 기출</h2>', bu_html, '</div>',
-         '<div class="sj sj-obs"><h2 class="cb-h">산과 — 소단원별 이해 · 핵심 · 기출</h2>', san_html, '</div>']
+         '<h2 class="cb-h ox-off" id="cb-map">🗺️ 한눈에 보는 흐름</h2>', '<div class="ox-off">' + '\n'.join(mm) + '</div>',
+         '<div class="sj sj-gyn"><h2 class="cb-h" id="cb-bu">부인과 — 소단원별 이해 · 핵심 · 기출</h2>', bu_html, '</div>',
+         '<div class="sj sj-obs"><h2 class="cb-h" id="cb-san">산과 — 소단원별 이해 · 핵심 · 기출</h2>', san_html, '</div>']
 html = '\n'.join(parts)
 
 
@@ -297,7 +332,7 @@ def chars(drop):
 
 
 # the hangul reading line repeats the hanja line above it, so it is not counted
-DUP = 'style, .ox-set, .ox-bar, div[style*="dashed #ccc"]'
+DUP = 'style, .cb-nav, .ox-set, .ox-bar, div[style*="dashed #ccc"]'
 plain = chars(DUP)
 mins, quick = plain // 550, chars(DUP + ', .cc-why') // 550
 
