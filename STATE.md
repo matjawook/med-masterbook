@@ -24,6 +24,7 @@
 5. **경량 편집 파이프라인**: 대용량 base64 HTML은 반드시 `gemini_sync.py pack` → 경량 HTML 편집 → `gemini_sync.py unpack` → `verify.py` → `gemini_sync.py deploy` 순으로 반영.
 
 ## 3. 최근 변경 이력
+- 2026-12-13 (Claude Code): 🔒 시험장 최종 점검 요약(pv-sum) 피부외과 제외 전 17과목 적용 완료 — 시험 순서대로 부인과·산과(재생성)·간계·추나·소아·신계·폐계·약침·침구김·비계·심계·방사선·안이비·재활·신경정신·침구이·사상, 과목당 약 15~31분 분량 표, `pv/sum_<code>.bin` 암호화(말야마 비밀번호 공유), `tools/sum_build.py` ♥ 텍스트 카운트·볼드 행 보충 개선, DEC-030 번호 정정. verify 21/0/0, ♥ 개수 불변.
 - 2026-12-13 Claude Code: 🔒 시험장 최종 점검(챕터별 ♥야마 핵심 + 기출분석 표, 20~30분 분량) 신설 — `tools/sum_build.py`가 `pv/sum_<code>.bin`으로 암호화(말야마와 같은 키), `tools/sum_lock.py`가 페이지 맨 아래 잠금 카드 삽입. 시험 순서대로 진행: 부인과·산과 완료
 - 2026-12-13 Claude Code: 폐계(장 9)·신계(주차 5, 기출 문항을 점프 링크로 주차별 분류) 기출분석 카드 추가, ♥ 불변, verify 21 PASS
 - 2026-12-13 Claude Code: 산과·부인과·소아 줄글 목록(ul.bullet) 전부 표로 전환(산과 산후 소변빈삭·실금은 표 행에 병합, 셀 안 목록은 sub-tbl), ♥ 불변, verify 21 PASS

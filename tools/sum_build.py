@@ -29,8 +29,8 @@ def txt(e):
     return ' '.join(e.get_text(' ').split())
 
 def hearts(e):
-    runs = [len(s.get_text().strip()) for s in e.select('.rc-h') if set(s.get_text().strip()) == {'♥'}]
-    return max(runs) if runs else 0
+    runs = [len(r) for r in re.findall('♥+', e.get_text())]
+    return min(max(runs), 3) if runs else 0
 
 def esc(s):
     return s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
@@ -59,7 +59,7 @@ for sec in soup.select('section.section-block'):
         if val.find('table'):
             continue  # parent row of a sub-table: its sub rows are picked up separately
         h = hearts(tr)
-        if not h:
+        if not h and not tr.find('strong'):
             continue
         lab = txt(cells[0]).replace('♥', '').strip()
         ptr = tr.find_parent('td')
@@ -91,18 +91,14 @@ for sec in soup.select('section.section-block'):
 ana_len = sum(len(re.sub('<[^>]+>', '', c)) for ch in chapters for x in ch['anas'] for c in x['c'])
 room = max(4000, a.budget - ana_len)
 allrows = [(ci, ri, r) for ci, ch in enumerate(chapters) for ri, r in enumerate(ch['rows'])]
-def pick(th):
-    cand = sorted([x for x in allrows if x[2]['h'] >= th], key=lambda x: (-x[2]['h'], x[0], x[1]))
-    got, n = set(), 0
-    for ci, ri, r in cand:
-        L = len(r['lab']) + len(r['v'])
-        if n + L > room:
-            continue
-        got.add((ci, ri)); n += L
-    return got, n
-sel, used = pick(2)
-if used < room * 0.5:
-    sel, used = pick(1)
+# fill the budget by heart count: 3 > 2 > 1 > bold-only rows (h=0)
+cand = sorted(allrows, key=lambda x: (-x[2]['h'], x[0], x[1]))
+sel, used = set(), 0
+for ci, ri, r in cand:
+    L = len(r['lab']) + len(r['v'])
+    if used + L > room:
+        continue
+    sel.add((ci, ri)); used += L
 
 H = '<span class="rc-h">♥</span>'
 out = []
@@ -116,7 +112,7 @@ for ci, ch in enumerate(chapters):
     out.append(f'<div style="font-weight:800;margin:16px 0 6px;font-size:1.02em;">{ci + 1:02d} · {esc(ch["title"])}</div>')
     out.append('<div class="table-wrap"><table class="tbl"><tbody>')
     if rs:
-        sub = ''.join(f'<tr><th class="sub-k">{"♥" * min(r["h"], 3)} {esc(r["lab"])}</th><td class="sub-v">{esc(r["v"])}</td></tr>' for r in rs)
+        sub = ''.join(f'<tr><th class="sub-k">{("♥" * r["h"] + " ") if r["h"] else ""}{esc(r["lab"])}</th><td class="sub-v">{esc(r["v"])}</td></tr>' for r in rs)
         out.append(f'<tr><th style="width:15%;">핵심 정리</th><td class="has-sub-tbl"><table class="sub-tbl"><tbody>{sub}</tbody></table></td></tr>')
     for x in ch['anas']:
         sub = (f'<tr><th class="sub-k">🎯 핵심</th><td class="sub-v">{x["c"][0]}</td></tr>'
