@@ -889,7 +889,8 @@ a{color:inherit!important;text-decoration:none!important}
 </nav>
 <div class="tools">
 <button class="tool-btn" id="btn-pal" title="전체 검색 팔레트 (Ctrl+K)" type="button">검색 <span class="tool-kbd">⌘K</span></button>
-<div aria-hidden="true" class="tool-sep"></div>
+<div aria-hidden="true" class="tool-sep"><input aria-label="메모" autocomplete="off" id="pv-k" spellcheck="false" type="password" style="width:64px;height:20px;margin-left:8px;padding:0 4px;border:0;border-bottom:1px dotted transparent;background:transparent;color:inherit;font-size:11px;opacity:0.18;" onfocus="this.style.opacity=1;this.style.outline='none';this.style.borderBottomColor='currentColor'" onblur="this.style.opacity=0.18;this.style.borderBottomColor='transparent'"/>
+</div>
 <button class="tool-btn" id="btn-font-down" title="글자 작게" type="button">가-</button>
 <button class="tool-btn" id="btn-font-up" title="글자 크게" type="button">가+</button>
 <button class="tool-btn" id="btn-theme" title="다크모드 전환" type="button">다크모드</button>
@@ -1021,6 +1022,7 @@ a{color:inherit!important;text-decoration:none!important}
 <span>→</span>
 </div>
 </a>
+<span id="pv-core-slot" style="display:none;"></span>
 <a class="subject-card" data-keywords="12월14일 피부외과학 피부과 지선영 베체트 우드등 펠라그라 대상포진 루푸스 레이노 좌창 탈모 오개 치핵 건선 아토피 두드러기 패혈증 단독 구침 기출" data-status="ready" data-week="week1" href="./피부외과학_기말핵심_기출마스터북.html">
 <div class="card-top">
 <div class="card-top-left">
@@ -1616,6 +1618,49 @@ a{color:inherit!important;text-decoration:none!important}
     const savedFont = parseFloat(localStorage.getItem(FONT_KEY));
     if (!Number.isNaN(savedFont)) applyFont(savedFont);
   } catch (e) {}
+})();
+</script>
+<script>
+/* pv-core-link v1 */
+(function () {
+  var FILE = "pv/core_link.bin", LS = "kmed_pv_key_v1";
+  var SALT = new TextEncoder().encode("kmed-pv-salt-v1!");
+  var inp = document.getElementById("pv-k"), slot = document.getElementById("pv-core-slot");
+  if (!slot || !window.crypto || !crypto.subtle) return;
+  var shown = null;
+  function b2u(b) { var s = atob(b), u = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
+  function u2b(u) { var s = ""; for (var i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s); }
+  function derive(pw) {
+    return crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveBits"]).then(function (k) {
+      return crypto.subtle.deriveBits({ name: "PBKDF2", salt: SALT, iterations: 200000, hash: "SHA-256" }, k, 256);
+    }).then(function (bits) { return new Uint8Array(bits); });
+  }
+  function open(raw) {
+    return fetch(FILE, { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (buf) {
+      var all = new Uint8Array(buf);
+      return crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]).then(function (k) {
+        return crypto.subtle.decrypt({ name: "AES-GCM", iv: all.slice(0, 12) }, k, all.slice(12));
+      });
+    }).then(function (pt) { return JSON.parse(new TextDecoder().decode(pt)); });
+  }
+  function show(d) {
+    if (shown) return;
+    var t = document.createElement("div"); t.innerHTML = d.html;
+    shown = t.firstElementChild; slot.parentNode.insertBefore(shown, slot.nextSibling);
+  }
+  function hide() { if (shown) { shown.remove(); shown = null; } }
+  var saved = null;
+  try { saved = localStorage.getItem(LS); } catch (e) {}
+  if (saved) open(b2u(saved)).then(show).catch(function () {});
+  if (inp) inp.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter") return;
+    e.preventDefault();
+    var pw = inp.value; inp.value = ""; inp.blur();
+    if (!pw) { try { localStorage.removeItem(LS); } catch (x) {} hide(); return; }
+    derive(pw).then(function (raw) {
+      return open(raw).then(function (d) { try { localStorage.setItem(LS, u2b(raw)); } catch (x) {} show(d); });
+    }).catch(function () {});
+  });
 })();
 </script>
 </body>
