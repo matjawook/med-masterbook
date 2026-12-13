@@ -24,6 +24,7 @@
 5. **경량 편집 파이프라인**: 대용량 base64 HTML은 반드시 `gemini_sync.py pack` → 경량 HTML 편집 → `gemini_sync.py unpack` → `verify.py` → `gemini_sync.py deploy` 순으로 반영.
 
 ## 3. 최근 변경 이력
+- 2026-12-13 Claude Code: 산과 탕치기 🃏 플래시카드를 침구의학김 카드 스타일로 개편 — 3D 뒤집기 카드(앞: 핵심 증상[임상증상·舌脈(설맥) 줄 구분], 뒤: 변증·치법·처방), 질환별 칩 필터, ❌모름/⭕앎(localStorage `san_rxfc_status_v1`)·모름만·★기출만·섞기, 힌트 버튼, Space/←→. `tools/san_rxsummary.py`, verify 22/0/0
 - 2026-12-13 Claude Code: 산과에 공개 `#sec-rxsummary`「📋 변증 → 처방 한눈에 정리(탕치기)」 73행 추가 — 잠금 핵심 정리 카드 바로 밑(`<!-- rxs-san -->`), 처방 가리기 + 🃏 플래시카드(핵심 증상 → 탕 맞추기, 힌트·섞기·Space/←→), 세부목차 링크. 생성기 `tools/san_rxsummary.py`. 잠금 카드의 탕치기 표는 말야마 있는 줄만 남긴 「🐴 탕치기 말야마」로 축소(`sum_build.py --mly`), verify 22/0/0
 - 2026-12-13 Claude Code: 산과 「💊 탕치기 모음」 각 처방 줄에 🐴 말야마 연결(개인 말야마 87개 중 69개 매칭 + 본문 공개 말야마) — `tools/sum_build.py --mly <kmed-private json>`, 결과는 `pv/sum_san.bin`·`pv/core_obgyn.bin` 암호화본에만 포함
 - 2026-12-13 Claude Code: 산과 잠금 핵심 정리 카드 밑에 「💊 탕치기 모음」 추가(변증 → 치법 → 처방 73행, ♥·★기출 표시, 본문 변증표에서 자동 취합) — `tools/sum_build.py --rx` 옵션, `pv/sum_san.bin` 재빌드, 부인과·산과 핵심 정리본(`pv/core_obgyn.bin`)에도 반영

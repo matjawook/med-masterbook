@@ -5669,56 +5669,139 @@ td.has-sub-tbl:has(> :not(table.sub-tbl)) > table.sub-tbl { height: auto !import
 <div class="card-header"><span>08-1. 변증 → 처방 한눈에 정리 — 탕치기 대비</span><div class="tag-group"><span class="tag tag-rx">73개 변증</span><button class="rxs-btn" onclick="sanFc.open()" type="button" style="font-weight:700;">🃏 플래시카드</button><button class="rxs-btn" onclick="var c=this.closest('.card');c.classList.toggle('rxs-hide');c.querySelectorAll('.rxs-on').forEach(function(e){e.classList.remove('rxs-on')});this.textContent=c.classList.contains('rxs-hide')?'👁 처방 보이기':'🙈 처방 가리기'" type="button">🙈 처방 가리기</button></div></div>
 <div class="card-body">
 <p class="rx-note">산과 본문 변증표의 <strong>변증 → 치법 → 처방</strong>을 질환별로 한 장에 모았습니다. 처방 가리기를 누르면 처방 칸이 흐려지고, 칸을 누르면 하나씩 확인할 수 있어요. ♥ = RC야마 강조, ★기출 = 실제 출제. (본문 표에서 자동 취합) <strong>🃏 플래시카드</strong>: 핵심 증상만 보고 탕 맞추기.</p>
-<div id="san-fc" style="display:none;margin:4px 0 12px;border:1.5px solid #e8590c;border-radius:10px;padding:12px 14px;background:rgba(232,89,12,0.05);">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-<span class="fc-g" style="font-size:0.85em;color:#a3401c;font-weight:700;"></span>
-<span style="display:flex;gap:6px;flex-wrap:wrap;"><button class="rxs-btn" type="button" onclick="sanFc.shuffle()">🔀 섞기</button><button class="rxs-btn" type="button" onclick="sanFc.close()">✕ 닫기</button></span>
-</div>
-<div style="font-size:0.78em;color:#888;margin:8px 0 2px;">핵심 증상</div>
-<div class="fc-q" style="font-size:1.08em;line-height:1.55;font-weight:600;min-height:2.2em;"></div>
-<div class="fc-h" style="display:none;margin-top:8px;font-size:0.92em;color:#7a4a2e;background:rgba(245,158,11,0.12);border-radius:6px;padding:4px 8px;"></div>
-<div class="fc-a" style="display:none;margin-top:8px;border-top:1px dashed #e8a37a;padding-top:8px;line-height:1.6;"></div>
-<div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;">
-<button class="rxs-btn" type="button" onclick="sanFc.prev()">◀ 이전</button>
-<button class="rxs-btn" type="button" onclick="sanFc.hint()">💡 힌트(변증·치법)</button>
-<button class="rxs-btn" type="button" onclick="sanFc.flip()" style="font-weight:700;">👀 정답 (Space)</button>
-<button class="rxs-btn" type="button" onclick="sanFc.next()">다음 ▶</button>
-</div>
-<div style="font-size:0.75em;color:#999;margin-top:6px;">증상 보고 탕을 떠올린 뒤 정답 확인 · 키보드: Space 정답, ← → 이동</div>
+<style>
+#san-fc{display:none;margin:6px 0 14px;}
+#san-fc .sfc-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;}
+#san-fc .sfc-cnt{font-weight:700;font-size:0.95rem;color:#c2410c;background:#fff4e6;padding:4px 12px;border-radius:999px;border:1px solid #f3c9a3;}
+#san-fc .sfc-row{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;align-items:center;}
+#san-fc .sfc-chip{border:1px solid #e9d8c4;background:#fbf7f1;color:inherit;border-radius:999px;padding:5px 11px;font-size:0.8rem;font-weight:600;cursor:pointer;transition:all .15s;}
+#san-fc .sfc-chip:hover{background:#f6eadb;}
+#san-fc .sfc-chip.on{background:#e8590c;border-color:#e8590c;color:#fff;}
+#san-fc .sfc-scene{perspective:1600px;margin-top:6px;}
+#san-fc .sfc-card{position:relative;min-height:330px;transition:transform .48s;transform-style:preserve-3d;cursor:pointer;}
+#san-fc .sfc-card.fl{transform:rotateY(180deg);}
+#san-fc .sfc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;padding:20px 22px 16px;display:flex;flex-direction:column;overflow:auto;border:1px solid #ecd9c3;box-shadow:0 6px 18px rgba(122,74,46,0.10);background:#fffdf9;}
+#san-fc .sfc-back{transform:rotateY(180deg);background:#fdf3e7;}
+#san-fc .sfc-lab{font-size:0.8rem;font-weight:700;color:#c2410c;margin-bottom:4px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;}
+#san-fc .sfc-hot{display:inline-block;background:#fff0f0;color:#c92a2a;border:1px solid #f5c2c2;border-radius:6px;padding:1px 8px;font-size:0.72rem;font-weight:800;}
+#san-fc .sfc-st{display:inline-block;border-radius:6px;padding:1px 8px;font-size:0.72rem;font-weight:700;}
+#san-fc .sfc-st.unk{background:#fff0f0;color:#c92a2a;}
+#san-fc .sfc-st.knw{background:#ebfbee;color:#2b8a3e;}
+#san-fc .sfc-sub{font-size:0.76rem;font-weight:700;color:#9a8572;margin-top:10px;}
+#san-fc .sfc-qt{font-size:1.1rem;font-weight:600;line-height:1.75;margin:6px 0 auto;}
+#san-fc .sfc-qt .rxs-k{display:inline-block;min-width:4.6em;font-size:0.78rem;color:#9a8572;font-weight:700;margin-right:6px;}
+.rxs-tbl .rxs-k{color:#9a8572;font-size:0.85em;margin-right:3px;}
+#san-fc .sfc-hint{margin-top:10px;font-size:0.9rem;line-height:1.6;color:#7a4a2e;background:#fff4e0;border-left:3px solid #f08c00;border-radius:6px;padding:6px 10px;}
+#san-fc .sfc-hbtn{align-self:flex-start;margin-top:10px;border:1px dashed #e8590c;background:transparent;color:#c2410c;border-radius:8px;padding:5px 12px;font-size:0.82rem;font-weight:600;cursor:pointer;}
+#san-fc .sfc-tip{text-align:right;font-size:0.76rem;color:#a8998a;margin-top:auto;padding-top:10px;}
+#san-fc .sfc-nm{font-size:1.05rem;font-weight:700;color:#7a4a2e;margin:4px 0 2px;}
+#san-fc .sfc-fa{font-size:0.92rem;color:#8a7461;font-weight:600;margin-bottom:8px;}
+#san-fc .sfc-rx{font-size:1.32rem;font-weight:800;line-height:1.7;color:#c2410c;border-top:1px solid #ecd9c3;padding-top:10px;}
+#san-fc .sfc-rx .rc-h{font-size:0.9em;}
+#san-fc .sfc-judge,#san-fc .sfc-nav{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;}
+#san-fc .sfc-judge button,#san-fc .sfc-nav button{flex:1;min-width:90px;padding:10px 0;border-radius:10px;font-size:0.93rem;font-weight:700;cursor:pointer;transition:all .15s;}
+#san-fc .sfc-unk{border:1.5px solid #e03131;background:#fff0f0;color:#c92a2a;}
+#san-fc .sfc-knw{border:1.5px solid #2f9e44;background:#ebfbee;color:#2b8a3e;}
+#san-fc .sfc-unk.on{background:#e03131;color:#fff;}
+#san-fc .sfc-knw.on{background:#2f9e44;color:#fff;}
+#san-fc .sfc-nav button{border:1px solid #e9d8c4;background:#fbf7f1;color:inherit;font-weight:600;}
+#san-fc .sfc-nav .sfc-main{background:#e8590c;border-color:#e8590c;color:#fff;font-weight:700;}
+#san-fc .sfc-empty{padding:40px 14px;text-align:center;color:#9a8572;background:#fbf7f1;border-radius:12px;border:1px solid #ecd9c3;}
+html.dark #san-fc .sfc-face,body.dark #san-fc .sfc-face{background:#2a2420;border-color:#4a3c30;color:#eee;}
+html.dark #san-fc .sfc-back,body.dark #san-fc .sfc-back{background:#33291f;}
+@media (max-width:600px){#san-fc .sfc-face{padding:16px 14px;}#san-fc .sfc-card{min-height:380px;}}
+</style>
+<div id="san-fc">
+<div class="sfc-head"><span class="sfc-cnt">0 / 0</span>
+<span class="sfc-row" style="margin:0;"><button class="sfc-chip" type="button" data-act="shuffle">🔀 섞기</button><button class="sfc-chip" type="button" data-act="unk">❌ 모름만</button><button class="sfc-chip" type="button" data-act="hot">★ 기출만</button><button class="sfc-chip" type="button" data-act="close">✕ 닫기</button></span></div>
+<div class="sfc-row sfc-grps"></div>
+<div class="sfc-body"></div>
 </div>
 <script>
-/* san-fc: 핵심 증상 → 탕 맞추기 flashcards built from the table below */
+/* san-fc v2: 핵심 증상 → 탕 맞추기, styled after the 침구의학김 flashcards */
 var sanFc = (function () {
-  var cards = [], order = [], i = 0, box = null;
+  var LS = "san_rxfc_status_v1";
+  var all = [], list = [], i = 0, box = null, grp = "", onlyUnk = false, onlyHot = false, shuffled = false;
+  var st = {}; try { st = JSON.parse(localStorage.getItem(LS) || "{}"); } catch (e) {}
+  function save() { try { localStorage.setItem(LS, JSON.stringify(st)); } catch (e) {} }
+  function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  function shortG(g) { return g.split(" · ")[0].replace(/\s*변증.*$/, ""); }
   function build() {
-    cards = []; var g = "";
+    all = []; var g = "";
     document.querySelectorAll("#card-rxsummary table.rxs-tbl > tbody > tr").forEach(function (tr) {
       if (tr.classList.contains("grp")) { g = tr.textContent.trim(); return; }
       var td = tr.children; if (td.length < 4) return;
-      cards.push({ g: g, b: td[0].innerHTML, s: td[1].textContent.trim(), f: td[2].textContent.trim(), r: td[3].innerHTML });
+      var b = td[0].cloneNode(true), hot = !!b.querySelector(".tag-exam");
+      b.querySelectorAll(".tag-exam").forEach(function (x) { x.remove(); });
+      var name = b.textContent.trim();
+      all.push({ k: g + "|" + name, g: g, b: name, hot: hot, s: td[1].innerHTML.trim(), f: td[2].textContent.trim(), r: td[3].innerHTML });
     });
-    order = cards.map(function (_, k) { return k; }); i = 0;
+    var seen = {}, html = '<button class="sfc-chip on" type="button" data-g="">전체</button>';
+    all.forEach(function (c) { if (!seen[c.g]) { seen[c.g] = 1; html += '<button class="sfc-chip" type="button" data-g="' + esc(c.g).replace(/"/g, "&quot;") + '">' + esc(shortG(c.g)) + "</button>"; } });
+    box.querySelector(".sfc-grps").innerHTML = html;
   }
-  function show() {
-    var c = cards[order[i]]; if (!c) return;
-    box.querySelector(".fc-g").textContent = (i + 1) + " / " + order.length + " · " + c.g;
-    box.querySelector(".fc-q").innerHTML = c.s ? c.s.replace(/&/g, "&amp;").replace(/</g, "&lt;") : "<span style='color:#999'>(증상 칸 없음 — 변증 보고 맞추기)</span> " + c.b;
-    var h = box.querySelector(".fc-h"); h.style.display = "none"; h.innerHTML = "<b>변증</b> " + c.b + (c.f ? " · <b>치법</b> " + c.f : "");
-    var a = box.querySelector(".fc-a"); a.style.display = "none";
-    a.innerHTML = "<div><b>변증</b> " + c.b + (c.f ? " · <b>치법</b> " + c.f : "") + "</div><div style='font-size:1.1em;margin-top:4px;'><b>처방</b> " + c.r + "</div>";
+  function filter() {
+    list = all.filter(function (c) { return (!grp || c.g === grp) && (!onlyUnk || st[c.k] === "unk") && (!onlyHot || c.hot); });
+    if (shuffled) for (var k = list.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var t = list[k]; list[k] = list[j]; list[j] = t; }
+    i = 0; render();
+  }
+  function render() {
+    var body = box.querySelector(".sfc-body");
+    box.querySelector(".sfc-cnt").textContent = list.length ? (i + 1) + " / " + list.length : "0 / 0";
+    box.querySelectorAll(".sfc-grps .sfc-chip").forEach(function (b) { b.classList.toggle("on", b.dataset.g === grp); });
+    box.querySelector('[data-act="unk"]').classList.toggle("on", onlyUnk);
+    box.querySelector('[data-act="hot"]').classList.toggle("on", onlyHot);
+    box.querySelector('[data-act="shuffle"]').classList.toggle("on", shuffled);
+    if (!list.length) { body.innerHTML = '<div class="sfc-empty">해당하는 카드가 없어요.</div>'; return; }
+    var c = list[i], s = st[c.k];
+    var badge = (c.hot ? '<span class="sfc-hot">★기출</span>' : "") + (s ? '<span class="sfc-st ' + s + '">' + (s === "unk" ? "모름" : "앎") + "</span>" : "");
+    var q = c.s ? c.s : '<span style="color:#a8998a">(증상 칸 없음 — 변증 보고 맞추기)</span> ' + esc(c.b);
+    body.innerHTML =
+      '<div class="sfc-scene"><div class="sfc-card">' +
+      '<div class="sfc-face sfc-front"><div class="sfc-lab">' + esc(shortG(c.g)) + badge + '</div><div class="sfc-sub">핵심 증상</div><div class="sfc-qt">' + q + '</div>' +
+      (c.s ? '<button class="sfc-hbtn" type="button">💡 힌트: 변증 · 치법</button>' : "") + '<div class="sfc-tip">카드를 누르면 정답 (Space)</div></div>' +
+      '<div class="sfc-face sfc-back"><div class="sfc-lab">' + esc(shortG(c.g)) + badge + '</div><div class="sfc-nm">' + esc(c.b) + '</div>' +
+      (c.f ? '<div class="sfc-fa">치법 · ' + esc(c.f) + "</div>" : "") + '<div class="sfc-rx">' + c.r + '</div><div class="sfc-tip">다시 누르면 앞면</div></div>' +
+      "</div></div>" +
+      '<div class="sfc-judge"><button class="sfc-unk' + (s === "unk" ? " on" : "") + '" type="button" data-st="unk">❌ 모름</button><button class="sfc-knw' + (s === "knw" ? " on" : "") + '" type="button" data-st="knw">⭕ 앎</button></div>' +
+      '<div class="sfc-nav"><button type="button" data-act="prev">◀ 이전</button><button class="sfc-main" type="button" data-act="flip">뒤집기</button><button type="button" data-act="next">다음 ▶</button></div>';
+    var card = body.querySelector(".sfc-card");
+    card.onclick = function (e) {
+      if (e.target.closest(".sfc-hbtn")) {
+        var h = document.createElement("div"); h.className = "sfc-hint";
+        h.textContent = "변증 " + c.b + (c.f ? " · 치법 " + c.f : ""); e.target.replaceWith(h); return;
+      }
+      card.classList.toggle("fl");
+    };
+    body.querySelectorAll(".sfc-judge button").forEach(function (b) {
+      b.onclick = function () { st[c.k] = st[c.k] === b.dataset.st ? undefined : b.dataset.st; if (!st[c.k]) delete st[c.k]; save(); api.next(); };
+    });
   }
   function key(e) {
     if (!box || box.style.display === "none" || /INPUT|TEXTAREA|SELECT/.test((e.target || {}).tagName || "")) return;
     if (e.key === " ") { e.preventDefault(); api.flip(); } else if (e.key === "ArrowRight") api.next(); else if (e.key === "ArrowLeft") api.prev();
   }
   var api = {
-    open: function () { box = document.getElementById("san-fc"); if (!cards.length) build(); box.style.display = "block"; show(); box.scrollIntoView({ block: "nearest" }); },
+    open: function () {
+      box = document.getElementById("san-fc");
+      if (!all.length) {
+        build();
+        box.addEventListener("click", function (e) {
+          var b = e.target.closest("button"); if (!b || !box.contains(b)) return;
+          if (b.dataset.g !== undefined && b.closest(".sfc-grps")) { grp = b.dataset.g; filter(); return; }
+          var a = b.dataset.act;
+          if (a === "shuffle") { shuffled = !shuffled; filter(); } else if (a === "unk") { onlyUnk = !onlyUnk; filter(); }
+          else if (a === "hot") { onlyHot = !onlyHot; filter(); } else if (a === "close") api.close();
+          else if (a === "prev") api.prev(); else if (a === "next") api.next(); else if (a === "flip") api.flip();
+        });
+        filter();
+      }
+      box.style.display = "block"; render(); box.scrollIntoView({ block: "start", behavior: "smooth" });
+    },
     close: function () { if (box) box.style.display = "none"; },
-    flip: function () { var a = box.querySelector(".fc-a"); a.style.display = a.style.display === "none" ? "block" : "none"; },
-    hint: function () { box.querySelector(".fc-h").style.display = "block"; },
-    next: function () { i = (i + 1) % order.length; show(); },
-    prev: function () { i = (i - 1 + order.length) % order.length; show(); },
-    shuffle: function () { for (var k = order.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var t = order[k]; order[k] = order[j]; order[j] = t; } i = 0; show(); }
+    flip: function () { var c = box && box.querySelector(".sfc-card"); if (c) c.classList.toggle("fl"); },
+    next: function () { if (list.length) { i = (i + 1) % list.length; render(); } },
+    prev: function () { if (list.length) { i = (i - 1 + list.length) % list.length; render(); } }
   };
   document.addEventListener("keydown", key);
   return api;
@@ -5728,85 +5811,85 @@ var sanFc = (function () {
 <thead><tr><th style="width:19%;">변증</th><th style="width:34%;">핵심 증상</th><th style="width:17%;">치법</th><th style="width:30%;">처방</th></tr></thead>
 <tbody>
 <tr class="grp"><td colspan="4"><a href="#card-w9-dystocia">難産(난산) 변증치료 3형 · 滯産(체산)</a></td></tr>
-<tr><td><strong>氣虛型(기허형)</strong></td><td>임상증상 자궁수축 규칙적이나 연약·무력, 수축 짧고 간헐 길어 지연 舌脈(설맥) 舌淡胖(설담반)·苔薄(태박)·脈虛軟無力(맥허연무력)</td><td>大補元氣(대보원기)</td><td class="rxs-rx">獨蔘湯(독삼탕), 催生如意散(최생여의산)</td></tr>
-<tr><td><strong>血虛型(혈허형)</strong></td><td>임상증상 조기양막파수·분만 전 출혈 동반 (기허와 감별 포인트!), 어지럼·심계 (교수: 기허형과 구분이 어렵고 실혈이 동반된 상황 — 조기파수·양수과소…</td><td>養血補氣(양혈보기)</td><td class="rxs-rx"><span class="rc-h">♥♥</span>蔡松汀難産方(채송정난산방), <span class="rc-h">♥♥</span>保産無憂散(보산무우산)</td></tr>
-<tr><td><strong>氣滯型(기체형)</strong></td><td>임상증상 긴장·억울, 복부 팽창·拒按(거안), 자궁수축 강하나 극성·대칭성·규칙성 결여(=부조화성 자궁수축) (병리적 수축륜·자궁파열 가능성도 의심)…</td><td>理氣活血(이기활혈) 行滯催生(행체최생)</td><td class="rxs-rx">舒氣散 合 催生飮(서기산 합 최생음), 催生順氣飮(최생순기음)</td></tr>
+<tr><td><strong>氣虛型(기허형)</strong></td><td><b class="rxs-k">임상증상</b> 자궁수축 규칙적이나 연약·무력, 수축 짧고 간헐 길어 지연<br/><b class="rxs-k">舌脈(설맥)</b> 舌淡胖(설담반)·苔薄(태박)·脈虛軟無力(맥허연무력)</td><td>大補元氣(대보원기)</td><td class="rxs-rx">獨蔘湯(독삼탕), 催生如意散(최생여의산)</td></tr>
+<tr><td><strong>血虛型(혈허형)</strong></td><td><b class="rxs-k">임상증상</b> 조기양막파수·분만 전 출혈 동반 (기허와 감별 포인트!), 어지럼·심계 (교수: 기허형과 구분이 어렵고 실혈이 동반된 상황 — 조기파수…<br/><b class="rxs-k">舌脈(설맥)</b> 舌淡(설담)·脈細數無力(맥세삭무력, 보상성)</td><td>養血補氣(양혈보기)</td><td class="rxs-rx"><span class="rc-h">♥♥</span>蔡松汀難産方(채송정난산방), <span class="rc-h">♥♥</span>保産無憂散(보산무우산)</td></tr>
+<tr><td><strong>氣滯型(기체형)</strong></td><td><b class="rxs-k">임상증상</b> 긴장·억울, 복부 팽창·拒按(거안), 자궁수축 강하나 극성·대칭성·규칙성 결여(=부조화성 자궁수축) (병리적 수축륜·자궁파열 가능성도 의심)<br/><b class="rxs-k">舌脈(설맥)</b> 脈弦(맥현)</td><td>理氣活血(이기활혈) 行滯催生(행체최생)</td><td class="rxs-rx">舒氣散 合 催生飮(서기산 합 최생음), 催生順氣飮(최생순기음)</td></tr>
 <tr class="grp"><td colspan="4"><a href="#card-w9-placenta">胞衣不下(포의불하: 태반체류) 변증치료 3형</a></td></tr>
-<tr><td><strong>氣虛不運型(기허불운형) (치료하며 관찰 가능)</strong></td><td>임상증상 복부 팽창 통증 없음, 오로 아주 많고 묽고 연함, 피곤 舌脈(설맥) 舌淡不華(설담불화)·脈細軟無力(맥세연무력)</td><td>補中益氣(보중익기) 行瘀下胞(행어하포)</td><td class="rxs-rx"><span class="rc-h">♥♥♥</span>補中益氣湯 合 生化湯(보중익기탕 합 생화탕), 加蔘生化湯(가삼생화탕)</td></tr>
-<tr><td><strong>寒凝血滯型(한응혈체형)</strong></td><td>임상증상 배가 아파 拒按(거안), 오로 암홍색 덩어리 (병기: 만출 후 열린 胞宮(포궁)에 寒邪(한사) 감촉 → 寒凝血滯(한응혈체)) 舌脈(설맥) 舌黯(설암)…</td><td>溫經散寒(온경산한) 活血化瘀(활혈화어)</td><td class="rxs-rx"><span class="rc-h">♥</span>黑神散 合 桃紅四物湯(흑신산 합 도홍사물탕)</td></tr>
-<tr><td><strong>敗血壅滯型(패혈옹체형)</strong> <span class="tag tag-exam" style="font-size:0.72em;padding:0 5px;">★기출</span></td><td>임상증상 아랫배 팽창·단단· 拒按(거안) , 가슴·옆구리 그득·답답 , 얼굴 푸른 자색 (병기: 만출 후 敗血(패혈)이 태반에 유입 → 血脹(혈창), 감염과…</td><td>活血祛瘀(활혈거어)</td><td class="rxs-rx">奪命散 合 生化湯(탈명산 합 생화탕)</td></tr>
+<tr><td><strong>氣虛不運型(기허불운형) (치료하며 관찰 가능)</strong></td><td><b class="rxs-k">임상증상</b> 복부 팽창 통증 없음, 오로 아주 많고 묽고 연함, 피곤<br/><b class="rxs-k">舌脈(설맥)</b> 舌淡不華(설담불화)·脈細軟無力(맥세연무력)</td><td>補中益氣(보중익기) 行瘀下胞(행어하포)</td><td class="rxs-rx"><span class="rc-h">♥♥♥</span>補中益氣湯 合 生化湯(보중익기탕 합 생화탕), 加蔘生化湯(가삼생화탕)</td></tr>
+<tr><td><strong>寒凝血滯型(한응혈체형)</strong></td><td><b class="rxs-k">임상증상</b> 배가 아파 拒按(거안), 오로 암홍색 덩어리 (병기: 만출 후 열린 胞宮(포궁)에 寒邪(한사) 감촉 → 寒凝血滯(한응혈체))<br/><b class="rxs-k">舌脈(설맥)</b> 舌黯(설암)·脈弦緊(맥현긴)</td><td>溫經散寒(온경산한) 活血化瘀(활혈화어)</td><td class="rxs-rx"><span class="rc-h">♥</span>黑神散 合 桃紅四物湯(흑신산 합 도홍사물탕)</td></tr>
+<tr><td><strong>敗血壅滯型(패혈옹체형)</strong> <span class="tag tag-exam" style="font-size:0.72em;padding:0 5px;">★기출</span></td><td><b class="rxs-k">임상증상</b> 아랫배 팽창·단단· 拒按(거안) , 가슴·옆구리 그득·답답 , 얼굴 푸른 자색 (병기: 만출 후 敗血(패혈)이 태반에 유입 → 血脹(혈창)…<br/><b class="rxs-k">舌脈(설맥)</b> 舌黯滯(설암체)·苔薄(태박)·脈弦澁(맥현삽)</td><td>活血祛瘀(활혈거어)</td><td class="rxs-rx">奪命散 合 生化湯(탈명산 합 생화탕)</td></tr>
 <tr class="grp"><td colspan="4"><a href="#card-w10-lochia">산후 오로부절(惡露不絶(오로부절))</a></td></tr>
-<tr><td><strong>氣虛型(기허형)</strong></td><td>임상증상 양 많고 담홍·묽음·무취, 아랫배 텅 비어 내려앉음 舌脈(설맥) 舌淡胖 齒痕(설담반 치흔)·脈緩弱(맥완약)</td><td>補氣攝血(보기섭혈) 固攝衝任(고섭충임)</td><td class="rxs-rx"><span class="rc-h">♥♥♥</span>補中益氣湯 加 鹿角膠·艾葉炭(보중익기탕 가 녹각교·애엽탄), 當歸生薑羊肉湯(당귀생강양육탕), 擧元煎(거원전)</td></tr>
-<tr><td><strong>血熱型(혈열형)</strong></td><td>임상증상 양 많고 자홍·끈적·냄새, 열감·구건·변비·도한 舌脈(설맥) 舌紅(설홍)·脈細數(맥세삭)</td><td>養陰淸熱止血(양음청열지혈)</td><td class="rxs-rx"><span class="rc-h">♥♥</span>保陰煎 去 黃芩·黃柏 加 阿膠·旱蓮草·烏賊骨(보음전 거 황금·황백 가 아교·한련초·오적골), <span class="rc-h">♥♥♥</span>兩地湯 合 二至丸(양지탕 합 이지환)</td></tr>
-<tr><td><strong>血瘀型(혈어형)</strong></td><td>임상증상 자암색·혈괴·복통 拒按(거안)(혈괴 배출 시 완화) 舌脈(설맥) 舌紫暗(설자암)·脈沈弦(맥침현)</td><td>化瘀止血(화어지혈)</td><td class="rxs-rx"><span class="rc-h">♥♥</span>生化湯 加 蒲黃·花蕊石·益母草·三七根(생화탕 가 포황·화예석·익모초·삼칠근), <span class="rc-h">♥♥</span>佛手散 合 失笑散(불수산 합 실소산)</td></tr>
+<tr><td><strong>氣虛型(기허형)</strong></td><td><b class="rxs-k">임상증상</b> 양 많고 담홍·묽음·무취, 아랫배 텅 비어 내려앉음<br/><b class="rxs-k">舌脈(설맥)</b> 舌淡胖 齒痕(설담반 치흔)·脈緩弱(맥완약)</td><td>補氣攝血(보기섭혈) 固攝衝任(고섭충임)</td><td class="rxs-rx"><span class="rc-h">♥♥♥</span>補中益氣湯 加 鹿角膠·艾葉炭(보중익기탕 가 녹각교·애엽탄), 當歸生薑羊肉湯(당귀생강양육탕), 擧元煎(거원전)</td></tr>
+<tr><td><strong>血熱型(혈열형)</strong></td><td><b class="rxs-k">임상증상</b> 양 많고 자홍·끈적·냄새, 열감·구건·변비·도한<br/><b class="rxs-k">舌脈(설맥)</b> 舌紅(설홍)·脈細數(맥세삭)</td><td>養陰淸熱止血(양음청열지혈)</td><td class="rxs-rx"><span class="rc-h">♥♥</span>保陰煎 去 黃芩·黃柏 加 阿膠·旱蓮草·烏賊骨(보음전 거 황금·황백 가 아교·한련초·오적골), <span class="rc-h">♥♥♥</span>兩地湯 合 二至丸(양지탕 합 이지환)</td></tr>
+<tr><td><strong>血瘀型(혈어형)</strong></td><td><b class="rxs-k">임상증상</b> 자암색·혈괴·복통 拒按(거안)(혈괴 배출 시 완화)<br/><b class="rxs-k">舌脈(설맥)</b> 舌紫暗(설자암)·脈沈弦(맥침현)</td><td>化瘀止血(화어지혈)</td><td class="rxs-rx"><span class="rc-h">♥♥</span>生化湯 加 蒲黃·花蕊石·益母草·三七根(생화탕 가 포황·화예석·익모초·삼칠근), <span class="rc-h">♥♥</span>佛手散 合 失笑散(불수산 합 실소산)</td></tr>
 <tr class="grp"><td colspan="4"><a href="#card-w10-lochia-ret">산후 오로불하(惡露不下(오로불하)) 변증 3형</a></td></tr>
-<tr><td><strong>氣滯型(기체형)</strong> <span class="tag tag-exam" style="font-size:0.72em;padding:0 5px;">★기출</span></td><td>임상증상 통증보다 그득한 느낌 심함 , 흉협 그득, 정서 억압·분노 舌脈(설맥) 舌質(설질) 정상·苔薄白(태박백)·脈弦(맥현)</td><td>理氣解鬱(이기해울) 佐以活血(좌이활혈)</td><td class="rxs-rx"><span class="rc-h">♥</span>香艾芎歸飮 加 烏藥·枳殼(향애궁귀음 가 오약·지각)</td></tr>
-<tr><td><strong>血瘀型(혈어형)</strong></td><td>임상증상 소량 어두운 자색, 아랫배 통증·拒按(거안)·덩어리 촉지 舌脈(설맥) 舌紫黯(설자암)·脈澁(맥삽)</td><td>活血行瘀(활혈행어)</td><td class="rxs-rx">生化湯 加 蒲黃·益母草(생화탕 가 포황·익모초)</td></tr>
-<tr><td><strong>血虛型(혈허형)</strong></td><td>임상증상 소량 연한 색, 아랫배 은통, 창백·어지럼·이명·심계 舌脈(설맥) 舌淡(설담)·脈虛細(맥허세)</td><td>養血益氣(양혈익기)</td><td class="rxs-rx">聖愈湯(성유탕)</td></tr>
+<tr><td><strong>氣滯型(기체형)</strong> <span class="tag tag-exam" style="font-size:0.72em;padding:0 5px;">★기출</span></td><td><b class="rxs-k">임상증상</b> 통증보다 그득한 느낌 심함 , 흉협 그득, 정서 억압·분노<br/><b class="rxs-k">舌脈(설맥)</b> 舌質(설질) 정상·苔薄白(태박백)·脈弦(맥현)</td><td>理氣解鬱(이기해울) 佐以活血(좌이활혈)</td><td class="rxs-rx"><span class="rc-h">♥</span>香艾芎歸飮 加 烏藥·枳殼(향애궁귀음 가 오약·지각)</td></tr>
+<tr><td><strong>血瘀型(혈어형)</strong></td><td><b class="rxs-k">임상증상</b> 소량 어두운 자색, 아랫배 통증·拒按(거안)·덩어리 촉지<br/><b class="rxs-k">舌脈(설맥)</b> 舌紫黯(설자암)·脈澁(맥삽)</td><td>活血行瘀(활혈행어)</td><td class="rxs-rx">生化湯 加 蒲黃·益母草(생화탕 가 포황·익모초)</td></tr>
+<tr><td><strong>血虛型(혈허형)</strong></td><td><b class="rxs-k">임상증상</b> 소량 연한 색, 아랫배 은통, 창백·어지럼·이명·심계<br/><b class="rxs-k">舌脈(설맥)</b> 舌淡(설담)·脈虛細(맥허세)</td><td>養血益氣(양혈익기)</td><td class="rxs-rx">聖愈湯(성유탕)</td></tr>
 <tr class="grp"><td colspan="4"><a href="#card-w10-afterpain">아침통(兒枕痛(아침통)) · 산후복통 변증 2형 · 어혈의 현대적 개념</a></td></tr>
-<tr><td><strong>血虛型(혈허형)</strong> <span class="tag tag-exam" style="font-size:0.72em;padding:0 5px;">★기출</span></td><td>임상증상 아랫배 은은히 아프고 무르며 문지르면 편안(喜按(희안)) , 오로 적고 묽음, 두통·심계·대변 건조 舌脈(설맥) 舌淡紅(설담홍)·苔薄(태박)…</td><td>補血益氣(보혈익기)</td><td class="rxs-rx">腸寧湯(장녕탕), 聖愈湯(성유탕), 十全大補湯(십전대보탕), 當歸建中湯(당귀건중탕)</td></tr>
-<tr><td><strong>血瘀型(혈어형)</strong></td><td>임상증상 아랫배 아프고 拒按(거안) (따뜻하면 감소), 오로 적고 거무스레·덩어리, 흉협 그득 舌脈(설맥) 舌黯(설암)·脈沈弦(맥침현)</td><td>活血祛瘀(활혈거어)</td><td class="rxs-rx">生化湯 加 益母草(생화탕 가 익모초), <span class="rc-h">♥</span>散結定痛湯(산결정통탕), <span class="rc-h">♥</span>香桂散 合 失笑散(향계산 합 실소산)</td></tr>
+<tr><td><strong>血虛型(혈허형)</strong> <span class="tag tag-exam" style="font-size:0.72em;padding:0 5px;">★기출</span></td><td><b class="rxs-k">임상증상</b> 아랫배 은은히 아프고 무르며 문지르면 편안(喜按(희안)) , 오로 적고 묽음, 두통·심계·대변 건조<br/><b class="rxs-k">舌脈(설맥)</b> 舌淡紅(설담홍)·苔薄(태박)·脈細弱(맥세약)</td><td>補血益氣(보혈익기)</td><td class="rxs-rx">腸寧湯(장녕탕), 聖愈湯(성유탕), 十全大補湯(십전대보탕), 當歸建中湯(당귀건중탕)</td></tr>
+<tr><td><strong>血瘀型(혈어형)</strong></td><td><b class="rxs-k">임상증상</b> 아랫배 아프고 拒按(거안) (따뜻하면 감소), 오로 적고 거무스레·덩어리, 흉협 그득<br/><b class="rxs-k">舌脈(설맥)</b> 舌黯(설암)·脈沈弦(맥침현)</td><td>活血祛瘀(활혈거어)</td><td class="rxs-rx">生化湯 加 益母草(생화탕 가 익모초), <span class="rc-h">♥</span>散結定痛湯(산결정통탕), <span class="rc-h">♥</span>香桂散 合 失笑散(향계산 합 실소산)</td></tr>
 <tr class="grp"><td colspan="4"><a href="#card-w10-fever">산후발열</a></td></tr>
-<tr><td><strong>感染邪毒型(감염사독형)</strong> <span class="tag tag-exam" style="font-size:0.72em;padding:0 5px;">★기출</span></td><td>임상증상 산후 24시간~10일, 고열(≥38℃)·오한전율 , 하복 拒按(거안), 어두운 자색 악취 오로 , 구갈·변비 (고열로 의식 혼탁·경련·의식 소실 =…</td><td>淸熱解毒(청열해독) 凉血化瘀(양혈화어)</td><td class="rxs-rx">五味消毒飮 合 失笑散(오미소독음 합 실소산), 淸營湯(청영탕), 解毒活血湯(해독활혈탕), 銀花解毒湯(은화해독탕)</td></tr>
-<tr><td><strong>血瘀發熱型(혈어발열형)</strong></td><td>임상증상 간헐적 오한·발열, 오로 적고 어두움·혈괴, 拒按(거안), 口乾不欲飮(구건불욕음) 舌脈(설맥) 脈弦澁(맥현삽)</td><td>活血祛瘀(활혈거어) 佐以淸熱解毒(좌이청열해독)</td><td class="rxs-rx">桃紅消瘀湯(도홍소어탕), 生化湯(생화탕), <span class="rc-h">♥</span>活絡效靈丹(활락효령단)</td></tr>
-<tr><td><strong>外感發熱型(외감발열형)</strong></td><td>임상증상 오로 정상·하복통 없음 , 감기 증상(두통·신체통·기침·콧물) 舌脈(설맥) 脈浮(맥부)</td><td>風寒(풍한) 養血祛風解表(양혈거풍해표) 風熱(풍열) 辛凉解表(신량해표)</td><td class="rxs-rx">荊防四物湯(형방사물탕), 銀翹散(은교산)</td></tr>
-<tr><td><strong>血虛發熱型(혈허발열형)</strong></td><td>임상증상 지속적 미열(고열 X)·오후/야간 심화 , 땀(오한 X), 오로 적고 연함, 은통 舌脈(설맥) 脈虛微數(맥허미삭)</td><td>補血益氣(보혈익기)</td><td class="rxs-rx">加減一陰煎(가감일음전), 地骨皮飮(지골피음), 聖愈湯(성유탕)</td></tr>
+<tr><td><strong>感染邪毒型(감염사독형)</strong> <span class="tag tag-exam" style="font-size:0.72em;padding:0 5px;">★기출</span></td><td><b class="rxs-k">임상증상</b> 산후 24시간~10일, 고열(≥38℃)·오한전율 , 하복 拒按(거안), 어두운 자색 악취 오로 , 구갈·변비 (고열로 의식 혼탁·경련·의식…<br/><b class="rxs-k">舌脈(설맥)</b> 舌紅(설홍)·脈弦數有力(맥현삭유력)</td><td>淸熱解毒(청열해독) 凉血化瘀(양혈화어)</td><td class="rxs-rx">五味消毒飮 合 失笑散(오미소독음 합 실소산), 淸營湯(청영탕), 解毒活血湯(해독활혈탕), 銀花解毒湯(은화해독탕)</td></tr>
+<tr><td><strong>血瘀發熱型(혈어발열형)</strong></td><td><b class="rxs-k">임상증상</b> 간헐적 오한·발열, 오로 적고 어두움·혈괴, 拒按(거안), 口乾不欲飮(구건불욕음)<br/><b class="rxs-k">舌脈(설맥)</b> 脈弦澁(맥현삽)</td><td>活血祛瘀(활혈거어) 佐以淸熱解毒(좌이청열해독)</td><td class="rxs-rx">桃紅消瘀湯(도홍소어탕), 生化湯(생화탕), <span class="rc-h">♥</span>活絡效靈丹(활락효령단)</td></tr>
+<tr><td><strong>外感發熱型(외감발열형)</strong></td><td><b class="rxs-k">임상증상</b> 오로 정상·하복통 없음 , 감기 증상(두통·신체통·기침·콧물)<br/><b class="rxs-k">舌脈(설맥)</b> 脈浮(맥부)</td><td>風寒(풍한) 養血祛風解表(양혈거풍해표) 風熱(풍열) 辛凉解表(신량해표)</td><td class="rxs-rx">荊防四物湯(형방사물탕), 銀翹散(은교산)</td></tr>
+<tr><td><strong>血虛發熱型(혈허발열형)</strong></td><td><b class="rxs-k">임상증상</b> 지속적 미열(고열 X)·오후/야간 심화 , 땀(오한 X), 오로 적고 연함, 은통<br/><b class="rxs-k">舌脈(설맥)</b> 脈虛微數(맥허미삭)</td><td>補血益氣(보혈익기)</td><td class="rxs-rx">加減一陰煎(가감일음전), 地骨皮飮(지골피음), 聖愈湯(성유탕)</td></tr>
 <tr class="grp"><td colspan="4"><a href="#card-w11-neuro">산후경증(産後痙症(산후경증)) · 산후탄탄(産後癱瘓(산후탄탄))</a></td></tr>
 <tr><td><strong>산후경증 · 陰血虧虛型(음혈휴허형)</strong></td><td>산후 실혈 과다 + 대량 발한 → 갑작스러운 사지 경련, 얼굴 창백 (병세 가벼워 대부분 완치)</td><td>滋陰養血·熄風鎭痙(자음양혈·식풍진경)</td><td class="rxs-rx">三甲復脈湯(삼갑복맥탕), 八珍湯(팔진탕)</td></tr>
-<tr><td><strong>산후경증 · 感染邪毒型(감염사독형)</strong></td><td>임상증상 경련 발작, 비웃는 듯한 표정, 뒷목 강직, 입 굳게 다묾, 角弓反張(각궁반장), 오한·발열,  감염에 의해 발생하는 경우는 국소에 창상 병소가 있음…</td><td>祛風鎭痙·解毒(거풍진경·해독)</td><td class="rxs-rx">玉眞散(옥진산), 撮風散(촬풍산), 獨蔘湯(독삼탕)</td></tr>
-<tr><td><strong>산후탄탄 (血瘀(혈어) 아님) · 血虛型(혈허형)</strong></td><td>임상증상 산후 반신불수, 手足麻木不仁(수족마목불인), 拘攣(구련), 통증 못 느낌, 頭暈心悸(두훈심계) (  血虛(혈허)로 발생 — 분만 시 실혈과다 관련…</td><td>補氣養血·佐以通絡(보기양혈·좌이통락)</td><td class="rxs-rx">黃芪桂枝五物湯(황기계지오물탕)</td></tr>
+<tr><td><strong>산후경증 · 感染邪毒型(감염사독형)</strong></td><td><b class="rxs-k">임상증상</b> 경련 발작, 비웃는 듯한 표정, 뒷목 강직, 입 굳게 다묾, 角弓反張(각궁반장), 오한·발열,  감염에 의해 발생하는 경우는 국소에 창상…<br/><b class="rxs-k">실체</b> 산후 파상풍(창상에 Clostridium tetani 감염), 병원 분만 보편화로 드묾<br/><b class="rxs-k">감별 ① 陰血虛(음혈허)</b> 경련 = 산후강직증(tetany: 저칼슘·전해질 불균형)<br/><b class="rxs-k">감별 ② 産後癲癎(산후전간)</b> 흰 거품·이상한 소리, 깨면 정상, 角弓反張(각궁반장) X</td><td>祛風鎭痙·解毒(거풍진경·해독)</td><td class="rxs-rx">玉眞散(옥진산), 撮風散(촬풍산), 獨蔘湯(독삼탕)</td></tr>
+<tr><td><strong>산후탄탄 (血瘀(혈어) 아님) · 血虛型(혈허형)</strong></td><td><b class="rxs-k">임상증상</b> 산후 반신불수, 手足麻木不仁(수족마목불인), 拘攣(구련), 통증 못 느낌, 頭暈心悸(두훈심계) (  血虛(혈허)로 발생 — 분만 시 실혈과다…<br/><b class="rxs-k">舌脈(설맥)</b> 舌質淡紅(설질담홍)·少苔(소태)·脈細緩無力(맥세완무력)</td><td>補氣養血·佐以通絡(보기양혈·좌이통락)</td><td class="rxs-rx">黃芪桂枝五物湯(황기계지오물탕)</td></tr>
 <tr class="grp"><td colspan="4"><a href="#card-w11-psych">산후 정신이상(우울감·우울증·정신병) · 산후실면(産後失眠(산후실면))</a></td></tr>
-<tr><td><strong>心氣虛弱型(심기허약형)</strong></td><td>임상증상 잘 두근거림·불안·정서 억압·속 갑갑·열감 불편·불면·슬퍼서 울고 싶음·어지럼·건망·피곤·무기력·식은땀·식욕부진 舌脈(설맥) 舌淡(설담)…</td><td>益氣補血·養心安神(익기보혈·양심안신)</td><td class="rxs-rx"><span class="rc-h">♥♥</span>滋榮益氣茯神湯(자영익기복신탕)</td></tr>
-<tr><td><strong>心陰虧損型(심음휴손형)</strong></td><td>임상증상 속 갑갑·근심걱정/두려움·정신 맑지 않음·건망·불면· 손발바닥 뜨거움(五心煩熱(오심번열))·입/입술 건조·광대뼈 붉음·도한·변비 舌脈(설맥)…</td><td>滋陰安神(자음안신)</td><td class="rxs-rx"><span class="rc-h">♥♥</span>二陰煎 加 石菖蒲·龍骨·牡蠣(이음전 가 석창포·용골·모려)</td></tr>
-<tr><td><strong>瘀血乘心型(어혈승심형)</strong></td><td>임상증상 오로(瘀血(어혈)) 배출 안 되거나 적고 어둡고 끈적함 ·정신 혼란/광기 불안정·울고 웃음 일정치 않음· 아랫배 팽만·통증 舌脈(설맥) 舌暗·瘀斑(설암…</td><td>行氣活血·寧心安神(행기활혈·영심안신)</td><td class="rxs-rx"><span class="rc-h">♥♥</span>安神生化湯 加 鬱金·石菖蒲(안신생화탕 가 울금·석창포)</td></tr>
-<tr><td><strong>痰火上擾型(담화상요형) (중증도↑·산후정신병)</strong></td><td>임상증상 성격 급해짐·화 잘 냄·광기 불안정·물건 훼손/사람 위해 ·불면·두통·얼굴/눈 붉음·황색 소변·변비 舌脈(설맥) 舌紅(설홍)·苔黃膩(태황니)…</td><td>滌痰瀉火·鎭心安神(척담사화·진심안신)</td><td class="rxs-rx"><span class="rc-h">♥♥</span>生鐵落飮(생철락음)</td></tr>
+<tr><td><strong>心氣虛弱型(심기허약형)</strong></td><td><b class="rxs-k">임상증상</b> 잘 두근거림·불안·정서 억압·속 갑갑·열감 불편·불면·슬퍼서 울고 싶음·어지럼·건망·피곤·무기력·식은땀·식욕부진<br/><b class="rxs-k">舌脈(설맥)</b> 舌淡(설담)·苔薄白(태박백)·脈細弱(맥세약)</td><td>益氣補血·養心安神(익기보혈·양심안신)</td><td class="rxs-rx"><span class="rc-h">♥♥</span>滋榮益氣茯神湯(자영익기복신탕)</td></tr>
+<tr><td><strong>心陰虧損型(심음휴손형)</strong></td><td><b class="rxs-k">임상증상</b> 속 갑갑·근심걱정/두려움·정신 맑지 않음·건망·불면· 손발바닥 뜨거움(五心煩熱(오심번열))·입/입술 건조·광대뼈 붉음·도한·변비<br/><b class="rxs-k">舌脈(설맥)</b> 舌紅(설홍)·少苔(소태)·脈細數無力(맥세삭무력)</td><td>滋陰安神(자음안신)</td><td class="rxs-rx"><span class="rc-h">♥♥</span>二陰煎 加 石菖蒲·龍骨·牡蠣(이음전 가 석창포·용골·모려)</td></tr>
+<tr><td><strong>瘀血乘心型(어혈승심형)</strong></td><td><b class="rxs-k">임상증상</b> 오로(瘀血(어혈)) 배출 안 되거나 적고 어둡고 끈적함 ·정신 혼란/광기 불안정·울고 웃음 일정치 않음· 아랫배 팽만·통증<br/><b class="rxs-k">舌脈(설맥)</b> 舌暗·瘀斑(설암·어반)·脈澁(맥삽)</td><td>行氣活血·寧心安神(행기활혈·영심안신)</td><td class="rxs-rx"><span class="rc-h">♥♥</span>安神生化湯 加 鬱金·石菖蒲(안신생화탕 가 울금·석창포)</td></tr>
+<tr><td><strong>痰火上擾型(담화상요형) (중증도↑·산후정신병)</strong></td><td><b class="rxs-k">임상증상</b> 성격 급해짐·화 잘 냄·광기 불안정·물건 훼손/사람 위해 ·불면·두통·얼굴/눈 붉음·황색 소변·변비<br/><b class="rxs-k">舌脈(설맥)</b> 舌紅(설홍)·苔黃膩(태황니)·脈弦滑數(맥현활삭)</td><td>滌痰瀉火·鎭心安神(척담사화·진심안신)</td><td class="rxs-rx"><span class="rc-h">♥♥</span>生鐵落飮(생철락음)</td></tr>
 <tr class="grp"><td colspan="4"><a href="#card-w11-psych">산후 정신이상(우울감·우울증·정신병) · 산후실면(産後失眠(산후실면))</a></td></tr>
-<tr><td><strong>血虛型(혈허형)</strong></td><td>임상증상 두근거림·불면·다몽·자주 깸·피곤·사지 나른·얼굴 화색 없음·식욕부진 舌脈(설맥) 舌淡(설담)·苔薄(태박)·脈細弱(맥세약)</td><td>益氣補血·養心安神(익기보혈·양심안신)</td><td class="rxs-rx">養心湯 加 夜交藤·眞珠母(양심탕 가 야교등·진주모)</td></tr>
-<tr><td><strong>痰熱型(담열형)</strong></td><td>임상증상 불면/편히 못 잠·속 불편·가슴 답답·머리 무거움·속 열감· 입 씀 ·어지럽고 눈앞 아찔 舌脈(설맥) 舌紅(설홍)·苔黃膩(태황니)·脈滑數(맥활삭)</td><td>化痰淸熱·佐以安神(화담청열·좌이안신)</td><td class="rxs-rx">溫膽湯(온담탕)</td></tr>
-<tr><td><strong>肝鬱型(간울형)</strong></td><td>임상증상 감정 표현 못 함·불면· 가슴/옆구리 그득·잦은 한숨 ·불안정·겁/잘 놀람·식욕부진 舌脈(설맥) 舌淡(설담)·苔薄白(태박백)·脈弦(맥현)</td><td>舒肝解鬱·寧心安神(서간해울·영심안신)</td><td class="rxs-rx"><span class="rc-h">♥</span>逍遙散(소요산)</td></tr>
+<tr><td><strong>血虛型(혈허형)</strong></td><td><b class="rxs-k">임상증상</b> 두근거림·불면·다몽·자주 깸·피곤·사지 나른·얼굴 화색 없음·식욕부진<br/><b class="rxs-k">舌脈(설맥)</b> 舌淡(설담)·苔薄(태박)·脈細弱(맥세약)</td><td>益氣補血·養心安神(익기보혈·양심안신)</td><td class="rxs-rx">養心湯 加 夜交藤·眞珠母(양심탕 가 야교등·진주모)</td></tr>
+<tr><td><strong>痰熱型(담열형)</strong></td><td><b class="rxs-k">임상증상</b> 불면/편히 못 잠·속 불편·가슴 답답·머리 무거움·속 열감· 입 씀 ·어지럽고 눈앞 아찔<br/><b class="rxs-k">舌脈(설맥)</b> 舌紅(설홍)·苔黃膩(태황니)·脈滑數(맥활삭)</td><td>化痰淸熱·佐以安神(화담청열·좌이안신)</td><td class="rxs-rx">溫膽湯(온담탕)</td></tr>
+<tr><td><strong>肝鬱型(간울형)</strong></td><td><b class="rxs-k">임상증상</b> 감정 표현 못 함·불면· 가슴/옆구리 그득·잦은 한숨 ·불안정·겁/잘 놀람·식욕부진<br/><b class="rxs-k">舌脈(설맥)</b> 舌淡(설담)·苔薄白(태박백)·脈弦(맥현)</td><td>舒肝解鬱·寧心安神(서간해울·영심안신)</td><td class="rxs-rx"><span class="rc-h">♥</span>逍遙散(소요산)</td></tr>
 <tr class="grp"><td colspan="4"><a href="#card-w11-gi">산후대변난(産後三病(산후삼병)) · 산후설사(産後三急(산후삼급))</a></td></tr>
-<tr><td><strong>대변난 · 血虛津虧型(혈허진휴형)</strong></td><td>임상증상 건조 변비, 복부 창통 없음, 식욕 정상, 얼굴 누렇고 피부 윤기↓·어지럼·두근거림 舌脈(설맥) 舌淡紅(설담홍)·苔薄(태박)·脈細弱(맥세약)</td><td>養血潤燥(양혈윤조)</td><td class="rxs-rx"><span class="rc-h">♥</span>四物湯 加 肉蓗蓉·柏子仁·生何首烏·火麻仁(사물탕 가 육종용·백자인·생하수오·화마인), <span class="rc-h">♥♥</span>麻子仁丸(마자인환), 滋腸五仁丸(자장오인환), <span class="rc-h">♥♥</span>養正通幽湯(양정통유탕)</td></tr>
-<tr><td><strong>대변난 · 氣虛失運型(기허실운형)</strong></td><td>임상증상 힘만 쓰고 못 봄, 굳지 않은 변, 배변 후 피로·숨 가쁨·식은땀 舌脈(설맥) 舌淡(설담)·苔薄白(태박백)·脈虛緩(맥허완)</td><td>益氣潤腸(익기윤장)</td><td class="rxs-rx"><span class="rc-h">♥</span>黃芪湯(황기탕), <span class="rc-h">♥</span>潤燥湯(윤조탕), 聖愈湯(성유탕)</td></tr>
-<tr><td><strong>대변난 · 陽明腑實型(양명부실형)</strong></td><td>임상증상 단단한 변, 미열·복부 창통·고약한 방귀·구취·입안/입술 헐기도 舌脈(설맥) 舌紅(설홍)·苔黃/黃燥(태황/황조)·脈弦數(맥현삭)</td><td>通腑瀉熱(통부사열) 兼以養血(겸이양혈)</td><td class="rxs-rx">玉燭散(옥촉산)</td></tr>
-<tr><td><strong>설사 · 脾胃虛弱型(비위허약형)</strong></td><td>임상증상 물 같은 설사, 소화 안 된 변, 식후 답답, 얼굴 누렇고 피곤·사지 나른 舌脈(설맥) 舌淡(설담)·苔白(태백)·脈緩弱(맥완약)</td><td>健脾滲濕(건비삼습)</td><td class="rxs-rx">蔘苓白朮散(삼령백출산)</td></tr>
-<tr><td><strong>설사 · 寒濕內盛型(한습내성형)</strong></td><td>임상증상 묽은 설사, 복명·오한발열·두통신통·식사량↓·가슴 답답 舌脈(설맥) 苔白膩(태백니)·脈浮濡緩(맥부유완)</td><td>散寒燥濕(산한조습)</td><td class="rxs-rx"><span class="rc-h">♥</span>藿香正氣散(곽향정기산)</td></tr>
-<tr><td><strong>설사 · 濕熱下注型(습열하주형)</strong></td><td>임상증상 황색 악취 설사, 항문 작열감, 갈증·속 탐·입 마름·소변 적고 붉음 舌脈(설맥) 苔黃厚膩(태황후니)·脈數(맥삭)</td><td>淸熱利濕(청열이습)</td><td class="rxs-rx"><span class="rc-h">♥</span>葛根芩連湯(갈근금련탕)</td></tr>
-<tr><td><strong>설사 · 食傷胃腸型(식상위장형)</strong></td><td>임상증상 썩은 계란 냄새 분변, 설사 후 복통 완화, 부패 트림·속 더부룩·식욕↓ 舌脈(설맥) 苔垢膩(태구니)·脈滑數/沈弦(맥활삭/침현)</td><td>消食導滯(소식도체)</td><td class="rxs-rx"><span class="rc-h">♥</span>保和丸(보화환)</td></tr>
-<tr><td><strong>설사 · 腎虛火衰型(신허화쇠형)</strong></td><td>임상증상 새벽 설사(오경설) , 설사 후 편함·복부 팽창·배 시림·하지 냉 舌脈(설맥) 舌淡(설담)·苔白(태백)·脈沈遲細(맥침지세)</td><td>溫腎暖土(온신난토) 澁腸止瀉(삽장지사)</td><td class="rxs-rx">四神丸(사신환)</td></tr>
+<tr><td><strong>대변난 · 血虛津虧型(혈허진휴형)</strong></td><td><b class="rxs-k">임상증상</b> 건조 변비, 복부 창통 없음, 식욕 정상, 얼굴 누렇고 피부 윤기↓·어지럼·두근거림<br/><b class="rxs-k">舌脈(설맥)</b> 舌淡紅(설담홍)·苔薄(태박)·脈細弱(맥세약)</td><td>養血潤燥(양혈윤조)</td><td class="rxs-rx"><span class="rc-h">♥</span>四物湯 加 肉蓗蓉·柏子仁·生何首烏·火麻仁(사물탕 가 육종용·백자인·생하수오·화마인), <span class="rc-h">♥♥</span>麻子仁丸(마자인환), 滋腸五仁丸(자장오인환), <span class="rc-h">♥♥</span>養正通幽湯(양정통유탕)</td></tr>
+<tr><td><strong>대변난 · 氣虛失運型(기허실운형)</strong></td><td><b class="rxs-k">임상증상</b> 힘만 쓰고 못 봄, 굳지 않은 변, 배변 후 피로·숨 가쁨·식은땀<br/><b class="rxs-k">舌脈(설맥)</b> 舌淡(설담)·苔薄白(태박백)·脈虛緩(맥허완)</td><td>益氣潤腸(익기윤장)</td><td class="rxs-rx"><span class="rc-h">♥</span>黃芪湯(황기탕), <span class="rc-h">♥</span>潤燥湯(윤조탕), 聖愈湯(성유탕)</td></tr>
+<tr><td><strong>대변난 · 陽明腑實型(양명부실형)</strong></td><td><b class="rxs-k">임상증상</b> 단단한 변, 미열·복부 창통·고약한 방귀·구취·입안/입술 헐기도<br/><b class="rxs-k">舌脈(설맥)</b> 舌紅(설홍)·苔黃/黃燥(태황/황조)·脈弦數(맥현삭)</td><td>通腑瀉熱(통부사열) 兼以養血(겸이양혈)</td><td class="rxs-rx">玉燭散(옥촉산)</td></tr>
+<tr><td><strong>설사 · 脾胃虛弱型(비위허약형)</strong></td><td><b class="rxs-k">임상증상</b> 물 같은 설사, 소화 안 된 변, 식후 답답, 얼굴 누렇고 피곤·사지 나른<br/><b class="rxs-k">舌脈(설맥)</b> 舌淡(설담)·苔白(태백)·脈緩弱(맥완약)</td><td>健脾滲濕(건비삼습)</td><td class="rxs-rx">蔘苓白朮散(삼령백출산)</td></tr>
+<tr><td><strong>설사 · 寒濕內盛型(한습내성형)</strong></td><td><b class="rxs-k">임상증상</b> 묽은 설사, 복명·오한발열·두통신통·식사량↓·가슴 답답<br/><b class="rxs-k">舌脈(설맥)</b> 苔白膩(태백니)·脈浮濡緩(맥부유완)</td><td>散寒燥濕(산한조습)</td><td class="rxs-rx"><span class="rc-h">♥</span>藿香正氣散(곽향정기산)</td></tr>
+<tr><td><strong>설사 · 濕熱下注型(습열하주형)</strong></td><td><b class="rxs-k">임상증상</b> 황색 악취 설사, 항문 작열감, 갈증·속 탐·입 마름·소변 적고 붉음<br/><b class="rxs-k">舌脈(설맥)</b> 苔黃厚膩(태황후니)·脈數(맥삭)</td><td>淸熱利濕(청열이습)</td><td class="rxs-rx"><span class="rc-h">♥</span>葛根芩連湯(갈근금련탕)</td></tr>
+<tr><td><strong>설사 · 食傷胃腸型(식상위장형)</strong></td><td><b class="rxs-k">임상증상</b> 썩은 계란 냄새 분변, 설사 후 복통 완화, 부패 트림·속 더부룩·식욕↓<br/><b class="rxs-k">舌脈(설맥)</b> 苔垢膩(태구니)·脈滑數/沈弦(맥활삭/침현)</td><td>消食導滯(소식도체)</td><td class="rxs-rx"><span class="rc-h">♥</span>保和丸(보화환)</td></tr>
+<tr><td><strong>설사 · 腎虛火衰型(신허화쇠형)</strong></td><td><b class="rxs-k">임상증상</b> 새벽 설사(오경설) , 설사 후 편함·복부 팽창·배 시림·하지 냉<br/><b class="rxs-k">舌脈(설맥)</b> 舌淡(설담)·苔白(태백)·脈沈遲細(맥침지세)</td><td>溫腎暖土(온신난토) 澁腸止瀉(삽장지사)</td><td class="rxs-rx">四神丸(사신환)</td></tr>
 <tr class="grp"><td colspan="4"><a href="#card-w12-uro">산후 소변임통 · 산후 소변불통 · 산후 소변빈삭/실금</a></td></tr>
-<tr><td><strong>소변임통 · 濕熱蘊結型(습열온결형)</strong></td><td>임상증상 빈뇨·깔깔·방울짐·작열감/찌르는 통증, 적황색·혼탁뇨, 입 건조하나 물 많이 안 마심, 오한발열/얼굴 붉고 속 열감·갑갑 舌脈(설맥) 舌紅(설홍)…</td><td>淸熱利濕通淋(청열이습통림)</td><td class="rxs-rx"><span class="rc-h">♥♥</span>加味五淋散 加 益母草(가미오림산 가 익모초), <span class="rc-h">♥♥</span>八正散(팔정산)</td></tr>
-<tr><td><strong>소변임통 · 腎陰虧虛型(신음휴허형)</strong></td><td>임상증상 빈뇨·방울짐·찌르는 통증·작열감, 짙은 황색뇨, 허리/무릎 시큰·손발바닥 뜨거움·어지럼·이명 舌脈(설맥) 舌紅(설홍)·少苔(소태)·脈細數(맥세삭)</td><td>滋腎養陰通淋(자신양음통림)</td><td class="rxs-rx">化陰煎(화음전)</td></tr>
-<tr><td><strong>소변임통 · 肝鬱氣滯型(간울기체형)</strong></td><td>임상증상 배뇨 곤란·깔깔·잔뇨감, 아랫배 그득·정신 우울/긴장·양 옆구리 그득/통증·잦은 한숨 , 변비·붉은 소변·입 쓰고 건조 舌脈(설맥) 舌紅(설홍)…</td><td>疏肝解鬱通淋(소간해울통림)</td><td class="rxs-rx"><span class="rc-h">♥♥</span>沈香散(침향산)</td></tr>
-<tr><td><strong>소변불통 · 氣虛型(기허형)</strong></td><td>임상증상 소변불통·아랫배 팽창 통증 + 피곤·무기력·숨 참·말소리 힘 없음·얼굴 화색 적음 舌脈(설맥) 舌淡胖·齒痕(설담반·치흔)·脈緩弱(맥완약)</td><td>補氣升淸·化氣行水(보기승청·화기행수)</td><td class="rxs-rx"><span class="rc-h">♥♥♥</span>補中益氣湯 加減(보중익기탕 가감)</td></tr>
-<tr><td><strong>소변불통 · 腎虛型(신허형)</strong></td><td>임상증상 소변불통·아랫배 팽창 통증 + 얼굴 윤기 없이 검음·허리/무릎 시큰·힘 없음 舌脈(설맥) 舌淡(설담)·苔薄白(태박백)·脈沈遲(맥침지)</td><td>補腎溫陽·化氣行水(보신온양·화기행수)</td><td class="rxs-rx"><span class="rc-h">♥</span>濟生腎氣丸(제생신기환)</td></tr>
-<tr><td><strong>소변불통 · 肝鬱型(간울형)</strong></td><td>임상증상 소변불통·아랫배 팽창 통증 + 정신 긴장 시 양 옆구리 그득/통증·속 갑갑 舌脈(설맥) 舌(설) 정상·脈弦(맥현)</td><td>疏肝理氣·利尿行滯(소간이기·이뇨행체)</td><td class="rxs-rx">木通散(목통산)</td></tr>
-<tr><td><strong>소변불통 · 熱瘀型(열어형)</strong></td><td>임상증상 소변불통/방울짐·화끈거림, 아랫배 팽팽, 황적색·혼탁뇨·갈증·속 열감/갑갑 舌脈(설맥) 舌紅(설홍)·苔薄黃(태박황)·脈數(맥삭)</td><td>淸熱瀉火·化瘀利水(청열사화·화어이수)</td><td class="rxs-rx">化陰煎(화음전)</td></tr>
-<tr><td><strong>소변빈삭/실금 · 氣虛型(기허형)</strong></td><td>임상증상 소변빈삭/실금 + 아랫배 그득·내려앉는 느낌(下墜(하추))·피곤·힘 없음·목소리 나른·얼굴 화색 없음 舌脈(설맥) 舌淡(설담)·苔薄白(태박백)…</td><td>益氣升提·擧陷固澁(익기승제·거함고삽)</td><td class="rxs-rx"><span class="rc-h">♥♥♥</span>補中益氣湯 加 益智仁·金櫻子(보중익기탕 가 익지인·금앵자)</td></tr>
-<tr><td><strong>소변빈삭/실금 · 腎虛型(신허형)</strong></td><td>임상증상 소변빈삭/실금 + 허리 시큰·다리 힘 없음·몸/사지 차가움·어지럼·이명 舌脈(설맥) 舌淡(설담)·苔薄白(태박백)·脈沈細無力(맥침세무력)</td><td>補腎固澁(보신고삽)</td><td class="rxs-rx">鞏提丸(공제환), 桑螵蛸散(상표소산), 腎氣丸 加減(신기환 가감)</td></tr>
-<tr><td><strong>소변빈삭/실금 · 産傷型(산상형)</strong></td><td>난산/수술로 방광 손상 소변 조금씩 그치지 않고 새어 나옴 舌脈(설맥) 舌(설) 정상·脈緩滑/緩弱(맥완활/완약)</td><td>補氣益血固脬(보기익혈고포)</td><td class="rxs-rx"><span class="rc-h">♥</span>黃芪當歸散 加 白芨(황기당귀산 가 백급)</td></tr>
+<tr><td><strong>소변임통 · 濕熱蘊結型(습열온결형)</strong></td><td><b class="rxs-k">임상증상</b> 빈뇨·깔깔·방울짐·작열감/찌르는 통증, 적황색·혼탁뇨, 입 건조하나 물 많이 안 마심, 오한발열/얼굴 붉고 속 열감·갑갑<br/><b class="rxs-k">舌脈(설맥)</b> 舌紅(설홍)·苔黃膩(태황니)·脈滑數(맥활삭)</td><td>淸熱利濕通淋(청열이습통림)</td><td class="rxs-rx"><span class="rc-h">♥♥</span>加味五淋散 加 益母草(가미오림산 가 익모초), <span class="rc-h">♥♥</span>八正散(팔정산)</td></tr>
+<tr><td><strong>소변임통 · 腎陰虧虛型(신음휴허형)</strong></td><td><b class="rxs-k">임상증상</b> 빈뇨·방울짐·찌르는 통증·작열감, 짙은 황색뇨, 허리/무릎 시큰·손발바닥 뜨거움·어지럼·이명<br/><b class="rxs-k">舌脈(설맥)</b> 舌紅(설홍)·少苔(소태)·脈細數(맥세삭)</td><td>滋腎養陰通淋(자신양음통림)</td><td class="rxs-rx">化陰煎(화음전)</td></tr>
+<tr><td><strong>소변임통 · 肝鬱氣滯型(간울기체형)</strong></td><td><b class="rxs-k">임상증상</b> 배뇨 곤란·깔깔·잔뇨감, 아랫배 그득·정신 우울/긴장·양 옆구리 그득/통증·잦은 한숨 , 변비·붉은 소변·입 쓰고 건조<br/><b class="rxs-k">舌脈(설맥)</b> 舌紅(설홍)·苔黃(태황)·脈弦數(맥현삭)</td><td>疏肝解鬱通淋(소간해울통림)</td><td class="rxs-rx"><span class="rc-h">♥♥</span>沈香散(침향산)</td></tr>
+<tr><td><strong>소변불통 · 氣虛型(기허형)</strong></td><td><b class="rxs-k">임상증상</b> 소변불통·아랫배 팽창 통증 + 피곤·무기력·숨 참·말소리 힘 없음·얼굴 화색 적음<br/><b class="rxs-k">舌脈(설맥)</b> 舌淡胖·齒痕(설담반·치흔)·脈緩弱(맥완약)</td><td>補氣升淸·化氣行水(보기승청·화기행수)</td><td class="rxs-rx"><span class="rc-h">♥♥♥</span>補中益氣湯 加減(보중익기탕 가감)</td></tr>
+<tr><td><strong>소변불통 · 腎虛型(신허형)</strong></td><td><b class="rxs-k">임상증상</b> 소변불통·아랫배 팽창 통증 + 얼굴 윤기 없이 검음·허리/무릎 시큰·힘 없음<br/><b class="rxs-k">舌脈(설맥)</b> 舌淡(설담)·苔薄白(태박백)·脈沈遲(맥침지)</td><td>補腎溫陽·化氣行水(보신온양·화기행수)</td><td class="rxs-rx"><span class="rc-h">♥</span>濟生腎氣丸(제생신기환)</td></tr>
+<tr><td><strong>소변불통 · 肝鬱型(간울형)</strong></td><td><b class="rxs-k">임상증상</b> 소변불통·아랫배 팽창 통증 + 정신 긴장 시 양 옆구리 그득/통증·속 갑갑<br/><b class="rxs-k">舌脈(설맥)</b> 舌(설) 정상·脈弦(맥현)</td><td>疏肝理氣·利尿行滯(소간이기·이뇨행체)</td><td class="rxs-rx">木通散(목통산)</td></tr>
+<tr><td><strong>소변불통 · 熱瘀型(열어형)</strong></td><td><b class="rxs-k">임상증상</b> 소변불통/방울짐·화끈거림, 아랫배 팽팽, 황적색·혼탁뇨·갈증·속 열감/갑갑<br/><b class="rxs-k">舌脈(설맥)</b> 舌紅(설홍)·苔薄黃(태박황)·脈數(맥삭)</td><td>淸熱瀉火·化瘀利水(청열사화·화어이수)</td><td class="rxs-rx">化陰煎(화음전)</td></tr>
+<tr><td><strong>소변빈삭/실금 · 氣虛型(기허형)</strong></td><td><b class="rxs-k">임상증상</b> 소변빈삭/실금 + 아랫배 그득·내려앉는 느낌(下墜(하추))·피곤·힘 없음·목소리 나른·얼굴 화색 없음<br/><b class="rxs-k">舌脈(설맥)</b> 舌淡(설담)·苔薄白(태박백)·脈虛弱(맥허약)</td><td>益氣升提·擧陷固澁(익기승제·거함고삽)</td><td class="rxs-rx"><span class="rc-h">♥♥♥</span>補中益氣湯 加 益智仁·金櫻子(보중익기탕 가 익지인·금앵자)</td></tr>
+<tr><td><strong>소변빈삭/실금 · 腎虛型(신허형)</strong></td><td><b class="rxs-k">임상증상</b> 소변빈삭/실금 + 허리 시큰·다리 힘 없음·몸/사지 차가움·어지럼·이명<br/><b class="rxs-k">舌脈(설맥)</b> 舌淡(설담)·苔薄白(태박백)·脈沈細無力(맥침세무력)</td><td>補腎固澁(보신고삽)</td><td class="rxs-rx">鞏提丸(공제환), 桑螵蛸散(상표소산), 腎氣丸 加減(신기환 가감)</td></tr>
+<tr><td><strong>소변빈삭/실금 · 産傷型(산상형)</strong></td><td><b class="rxs-k">난산/수술로 방광 손상</b> 소변 조금씩 그치지 않고 새어 나옴<br/><b class="rxs-k">舌脈(설맥)</b> 舌(설) 정상·脈緩滑/緩弱(맥완활/완약)</td><td>補氣益血固脬(보기익혈고포)</td><td class="rxs-rx"><span class="rc-h">♥</span>黃芪當歸散 加 白芨(황기당귀산 가 백급)</td></tr>
 <tr class="grp"><td colspan="4"><a href="#card-w13-pain">산후신통(産後身痛(산후신통)) · 산후요통(産後腰痛(산후요통))</a></td></tr>
-<tr><td><strong>산후신통 · 血虛型(혈허형)</strong></td><td>임상증상 전신관절 동통·사지/체간 시큰·마비감·어지럼·두근거림·얼굴 누렇음 舌脈(설맥) 舌淡紅(설담홍)·苔少(태소)·脈細弱(맥세약)</td><td>養血益氣·溫經通絡(양혈익기·온경통락)</td><td class="rxs-rx"><span class="rc-h">♥♥</span>黃芪桂枝五物湯 加 當歸·牛膝·防風·鷄血藤·秦芃(황기계지오물탕 가 당귀·우슬·방풍·계혈등·진교), 四物湯 加減(사물탕 가감), <span class="rc-h">♥</span>八珍湯(팔진탕)</td></tr>
-<tr><td><strong>산후신통 · 外感型(외감형 · 風寒型(풍한형))</strong></td><td>임상증상 굴신 불편· 통증 부위 이동(유주성) ·찌르는 극렬통·부종/저림/무겁고 뻣뻣· 찬 것/바람 싫음 ·초기 오한발열두통 舌脈(설맥) 舌淡(설담)…</td><td>養血祛風·散寒除濕(양혈거풍·산한제습)</td><td class="rxs-rx"><span class="rc-h">♥</span>五積散(오적산, 麻黃(마황) 去(거)), <span class="rc-h">♥♥</span>趁痛散(진통산), <span class="rc-h">♥</span>獨活寄生湯(독활기생탕)</td></tr>
-<tr><td><strong>산후신통 · 腎虛型(신허형)</strong></td><td>임상증상 허리·무릎 시큰(腰(요) 이하)·발뒤꿈치 통증 ·어지럼·이명·야뇨 舌脈(설맥) 舌淡黯(설담암)·苔薄白(태박백)·脈沈細(맥침세)</td><td>補腎·强腰·壯筋骨(보신·강요·장근골)</td><td class="rxs-rx"><span class="rc-h">♥♥</span>養榮壯腎湯 加 秦芃·熟地黃(양영장신탕 가 진교·숙지황)</td></tr>
-<tr><td><strong>산후신통 · 血瘀型(혈어형)</strong></td><td>임상증상 몸 쑤심·굴신 불편· 만지면 통증 악화(拒按(거안)) ·피부 어두운 자색·하복통· 오로 배출 불량/지속·자색 血塊(혈괴) 舌脈(설맥) 舌黯紅(설암홍)…</td><td>養血活血·化瘀通絡(양혈활혈·화어통락)</td><td class="rxs-rx">四物湯 加 炮乾薑·紅花·桃仁·澤蘭(사물탕 가 포건강·홍화·도인·택란), 生化湯(생화탕), 身痛逐瘀湯(신통축어탕)</td></tr>
-<tr><td><strong>산후요통(4대 변증 · 肝鬱氣滯(간울기체) 제외) · 肝腎虛損型(간신허손형)</strong></td><td>임상증상 허리/등 시큰· 발뒤꿈치 통증 ·어지럼/눈앞 아찔·이명·건망· 손발바닥 뜨거움·입/목 건조 舌脈(설맥) 舌紅(설홍)·無苔(무태)·脈細數(맥세삭)</td><td>滋補肝腎(자보간신)</td><td class="rxs-rx"><span class="rc-h">♥</span>左歸丸(좌귀환), 六味地黃湯 加 龜板·牛膝·白芍藥(육미지황탕 가 귀판·우슬·백작약)</td></tr>
-<tr><td><strong>산후요통(4대 변증 · 肝鬱氣滯(간울기체) 제외) · 血滯經絡型(혈체경락형)</strong></td><td>임상증상 찌르는 듯한 요통·옆으로 돌아눕기 어려움·낮보다 밤에 심함 , 오로 배출 불량·어두운 자색 , 얼굴/입술 자색 舌脈(설맥) 舌暗紅(설암홍)…</td><td>活血通絡(활혈통락)</td><td class="rxs-rx"><span class="rc-h">♥</span>桃仁湯(도인탕)</td></tr>
-<tr><td><strong>산후요통(4대 변증 · 肝鬱氣滯(간울기체) 제외) · 氣血虛弱型(기혈허약형)</strong></td><td>임상증상 요통 + 온몸 시큰·두근거림·숨 가쁨·활동 시 땀 , 얼굴 화색 없음, 오로 적고 연하고 묽음 舌脈(설맥) 舌淡潤(설담윤)·苔薄白(태박백)…</td><td>補氣養血(보기양혈)</td><td class="rxs-rx">八珍湯 加 玄胡索·羌活·防風·獨活(팔진탕 가 현호색·강활·방풍·독활), 十全大補湯(십전대보탕)</td></tr>
-<tr><td><strong>산후요통(4대 변증 · 肝鬱氣滯(간울기체) 제외) · 風寒侵襲型(풍한침습형)</strong></td><td>임상증상 허리/무릎 시리고 아픔·찬 기운 노출 시 악화 , 사지 냉·얼굴 창백·몸 차고 찬 것 싫음 舌脈(설맥) 舌紅(설홍)·苔白滑(태백활)·脈沈緊(맥침긴)</td><td>溫經散寒通絡(온경산한통락)</td><td class="rxs-rx">五積散(오적산)</td></tr>
+<tr><td><strong>산후신통 · 血虛型(혈허형)</strong></td><td><b class="rxs-k">임상증상</b> 전신관절 동통·사지/체간 시큰·마비감·어지럼·두근거림·얼굴 누렇음<br/><b class="rxs-k">舌脈(설맥)</b> 舌淡紅(설담홍)·苔少(태소)·脈細弱(맥세약)</td><td>養血益氣·溫經通絡(양혈익기·온경통락)</td><td class="rxs-rx"><span class="rc-h">♥♥</span>黃芪桂枝五物湯 加 當歸·牛膝·防風·鷄血藤·秦芃(황기계지오물탕 가 당귀·우슬·방풍·계혈등·진교), 四物湯 加減(사물탕 가감), <span class="rc-h">♥</span>八珍湯(팔진탕)</td></tr>
+<tr><td><strong>산후신통 · 外感型(외감형 · 風寒型(풍한형))</strong></td><td><b class="rxs-k">임상증상</b> 굴신 불편· 통증 부위 이동(유주성) ·찌르는 극렬통·부종/저림/무겁고 뻣뻣· 찬 것/바람 싫음 ·초기 오한발열두통<br/><b class="rxs-k">舌脈(설맥)</b> 舌淡(설담)·苔白(태백)·脈浮緊/細緩(맥부긴/세완)</td><td>養血祛風·散寒除濕(양혈거풍·산한제습)</td><td class="rxs-rx"><span class="rc-h">♥</span>五積散(오적산, 麻黃(마황) 去(거)), <span class="rc-h">♥♥</span>趁痛散(진통산), <span class="rc-h">♥</span>獨活寄生湯(독활기생탕)</td></tr>
+<tr><td><strong>산후신통 · 腎虛型(신허형)</strong></td><td><b class="rxs-k">임상증상</b> 허리·무릎 시큰(腰(요) 이하)·발뒤꿈치 통증 ·어지럼·이명·야뇨<br/><b class="rxs-k">舌脈(설맥)</b> 舌淡黯(설담암)·苔薄白(태박백)·脈沈細(맥침세)</td><td>補腎·强腰·壯筋骨(보신·강요·장근골)</td><td class="rxs-rx"><span class="rc-h">♥♥</span>養榮壯腎湯 加 秦芃·熟地黃(양영장신탕 가 진교·숙지황)</td></tr>
+<tr><td><strong>산후신통 · 血瘀型(혈어형)</strong></td><td><b class="rxs-k">임상증상</b> 몸 쑤심·굴신 불편· 만지면 통증 악화(拒按(거안)) ·피부 어두운 자색·하복통· 오로 배출 불량/지속·자색 血塊(혈괴)<br/><b class="rxs-k">舌脈(설맥)</b> 舌黯紅(설암홍)·苔白(태백)·脈細弦/澁(맥세현/삽)</td><td>養血活血·化瘀通絡(양혈활혈·화어통락)</td><td class="rxs-rx">四物湯 加 炮乾薑·紅花·桃仁·澤蘭(사물탕 가 포건강·홍화·도인·택란), 生化湯(생화탕), 身痛逐瘀湯(신통축어탕)</td></tr>
+<tr><td><strong>산후요통(4대 변증 · 肝鬱氣滯(간울기체) 제외) · 肝腎虛損型(간신허손형)</strong></td><td><b class="rxs-k">임상증상</b> 허리/등 시큰· 발뒤꿈치 통증 ·어지럼/눈앞 아찔·이명·건망· 손발바닥 뜨거움·입/목 건조<br/><b class="rxs-k">舌脈(설맥)</b> 舌紅(설홍)·無苔(무태)·脈細數(맥세삭)</td><td>滋補肝腎(자보간신)</td><td class="rxs-rx"><span class="rc-h">♥</span>左歸丸(좌귀환), 六味地黃湯 加 龜板·牛膝·白芍藥(육미지황탕 가 귀판·우슬·백작약)</td></tr>
+<tr><td><strong>산후요통(4대 변증 · 肝鬱氣滯(간울기체) 제외) · 血滯經絡型(혈체경락형)</strong></td><td><b class="rxs-k">임상증상</b> 찌르는 듯한 요통·옆으로 돌아눕기 어려움·낮보다 밤에 심함 , 오로 배출 불량·어두운 자색 , 얼굴/입술 자색<br/><b class="rxs-k">舌脈(설맥)</b> 舌暗紅(설암홍)·苔薄白(태박백)·脈弦澁(맥현삽)</td><td>活血通絡(활혈통락)</td><td class="rxs-rx"><span class="rc-h">♥</span>桃仁湯(도인탕)</td></tr>
+<tr><td><strong>산후요통(4대 변증 · 肝鬱氣滯(간울기체) 제외) · 氣血虛弱型(기혈허약형)</strong></td><td><b class="rxs-k">임상증상</b> 요통 + 온몸 시큰·두근거림·숨 가쁨·활동 시 땀 , 얼굴 화색 없음, 오로 적고 연하고 묽음<br/><b class="rxs-k">舌脈(설맥)</b> 舌淡潤(설담윤)·苔薄白(태박백)·脈沈細無力(맥침세무력)</td><td>補氣養血(보기양혈)</td><td class="rxs-rx">八珍湯 加 玄胡索·羌活·防風·獨活(팔진탕 가 현호색·강활·방풍·독활), 十全大補湯(십전대보탕)</td></tr>
+<tr><td><strong>산후요통(4대 변증 · 肝鬱氣滯(간울기체) 제외) · 風寒侵襲型(풍한침습형)</strong></td><td><b class="rxs-k">임상증상</b> 허리/무릎 시리고 아픔·찬 기운 노출 시 악화 , 사지 냉·얼굴 창백·몸 차고 찬 것 싫음<br/><b class="rxs-k">舌脈(설맥)</b> 舌紅(설홍)·苔白滑(태백활)·脈沈緊(맥침긴)</td><td>溫經散寒通絡(온경산한통락)</td><td class="rxs-rx">五積散(오적산)</td></tr>
 <tr class="grp"><td colspan="4"><a href="#card-w13-qi">산후혈훈 · 산후허로(蓐勞(욕로)) · 산후자한/도한 · 산후부종</a></td></tr>
-<tr><td><strong>산후혈훈 · 血虛氣脫型(혈허기탈형)</strong></td><td>분만 직후 자궁출혈량 많음 , 돌연 정신 흐림·눈앞 아찔·얼굴 창백·두근거림·답답 → 의식 소실( 눈 감고 입 벌림·손 늘어뜨림·싸늘해지며 땀 ) 舌淡(설담)…</td><td>益氣固脫(익기고탈)</td><td class="rxs-rx">獨蔘湯(독삼탕), 補氣解暈湯(보기해훈탕), 補中益氣湯(보중익기탕)</td></tr>
-<tr><td><strong>산후혈훈 · 瘀阻氣閉型(어조기폐형)</strong></td><td>분만 직후 오로 불출/극소, 아랫배 주기적 격통·拒按(거안) , 가슴 답답·헐떡임·얼굴 암자색 → 의식 소실( 입 굳게 다물고 두 손 움켜쥠·턱 굳게 다묾 )…</td><td>活血化瘀(활혈화어)</td><td class="rxs-rx">奪命散 合 佛手散(탈명산 합 불수산), 加味生化湯 加 五靈脂·益母草·牛膝(가미생화탕 가 오령지·익모초·우슬)</td></tr>
-<tr><td><strong>산후허로 · 氣虛型(기허형)</strong></td><td>임상증상 얼굴 창백·피곤·목소리 나른·활동 시 숨 참(심하면 천식·기침)· 風寒(풍한) 잘 감촉·오한발열 교대·식은땀 ·식욕부진·식후 복만·부종/묽은 변…</td><td>健脾補肺益氣(건비보폐익기)</td><td class="rxs-rx"><span class="rc-h">♥</span>補肺湯(보폐탕), 蔘苓白朮散(삼령백출산), 六君子湯(육군자탕)</td></tr>
-<tr><td><strong>산후허로 · 血虛型(혈허형)</strong></td><td>임상증상 두근거림·잘 놀람·불면·다몽·어지럼·건망·이명· 근육 긴장/쥐 잘 남 ·얼굴 윤기 없이 누렇음·입술/손톱 창백 舌脈(설맥) 舌淡白(설담백)…</td><td>補血養肝·寧心安神(보혈양간·영심안신)</td><td class="rxs-rx">補肝湯(보간탕), 歸脾湯(귀비탕), <span class="rc-h">♥</span>加味逍遙散(가미소요산), 芎歸調血飮(궁귀조혈음)</td></tr>
-<tr><td><strong>산후허로 · 氣血兩虛型(기혈양허형)</strong></td><td>얼굴 창백/누렇게 뜸·어지럼·눈앞 아찔·무기력·목소리 기운 없음·식은땀·두근거려 불면 脣舌淡(순설담)·脈細弱(맥세약)</td><td>補氣養血(보기양혈)</td><td class="rxs-rx">八珍湯(팔진탕), 人蔘養營湯(인삼양영탕), 十全大補湯(십전대보탕)</td></tr>
-<tr><td><strong>산후허로 · 陰虛型(음허형)</strong></td><td>임상증상 현훈·이명·두통·입/목 건조·광대뼈 붉음·도한·규칙적 미열·허리/무릎 시큰· 마른 기침/소량 끈적한 가래/객혈 ·조급/화·속 열감·불면·소변 소량 황색…</td><td>補益肺腎·滋陰降火·滋腎柔肝(보익폐신·자음강화·자신유간)</td><td class="rxs-rx"><span class="rc-h">♥</span>百合固金湯(백합고금탕), 淸離滋坎湯(청리자감탕), 滋陰降火湯(자음강화탕, 桔梗(길경) 去(거)), 大造丸(대조환)</td></tr>
-<tr><td><strong>산후허로 · 陽虛型(양허형)</strong></td><td>임상증상 피곤·무기력· 한기·사지 냉 ·식욕부진·허리/무릎 시림· 대변 무름/뱃속 차가움/미소화 설사 ·소변 빈삭/실금/부종· 맑고 차가운 대하 다량…</td><td>溫補脾腎(온보비신)</td><td class="rxs-rx"><span class="rc-h">♥</span>拯陽理勞湯(증양이로탕), <span class="rc-h">♥</span>腎氣丸(신기환)</td></tr>
-<tr><td><strong>자한·도한 · 氣虛型(기허형, 自汗(자한))</strong></td><td>임상증상 땀이 비 오듯 지속· 움직이면 악화 ·머리 땀·惡風(악풍)·몸 참·얼굴 창백·숨 가쁨·목소리 낮고 힘 없음 舌脈(설맥) 舌淡(설담)·苔薄白(태박백)…</td><td>補氣固表·和營止汗·佐以養血(보기고표·화영지한·좌이양혈)</td><td class="rxs-rx">黃芪湯(황기탕), 麻黃根湯(마황근탕)</td></tr>
-<tr><td><strong>자한·도한 · 陰虛型(음허형, 盜汗(도한))</strong></td><td>임상증상 수면 중 목욕한 듯 발한·깨면 멎음 , 얼굴 주기적 홍조·어지럼·이명·입/목 건조·五心煩熱(오심번열)·허리/무릎 시큰 舌脈(설맥) 舌紅(설홍)…</td><td>益氣養陰·生津斂汗(익기양음·생진렴한)</td><td class="rxs-rx">生脈散 加 牡蠣·浮小麥(생맥산 가 모려·부소맥)</td></tr>
-<tr><td><strong>산후부종 · 脾虛型(비허형)</strong></td><td>임상증상 사지 부종· 피부 팽창 얇고 광택·누르면 함몰 ·식욕부진·피곤·소변 적음 舌脈(설맥) 舌淡(설담)·苔白膩(태백니)·脈細緩(맥세완)</td><td>健脾利水(건비리수)</td><td class="rxs-rx">四君子湯 加 蒼朮(사군자탕 가 창출), 利水益氣湯(이수익기탕), 補中利水湯(보중이수탕)</td></tr>
-<tr><td><strong>산후부종 · 腎虛型(신허형)</strong></td><td>임상증상 사지/전신 부종· 특히 다리 현저·누르면 진흙에 빠진 듯 함몰되어 안 올라옴 ·허리 시큰·다리 힘 없음·소변 불리·간혹 기침/헐떡임 舌脈(설맥)…</td><td>溫補腎陽·化氣行水(온보신양·화기행수)</td><td class="rxs-rx"><span class="rc-h">♥</span>腎氣丸(신기환)</td></tr>
-<tr><td><strong>산후부종 · 血虛氣滯型(혈허기체형)</strong></td><td>임상증상 부종 심하지 않음 , 어지럼·면색 담황·식욕감소· 胸脘脹滿(흉완창만) , 오로 적고 淡/暗(담/암) 舌脈(설맥) 舌淡(설담)·苔薄白(태박백)…</td><td>益血理氣·行滯利水(익혈이기·행체리수)</td><td class="rxs-rx"><span class="rc-h">♥</span>小調中湯(소조중탕) 加 枳殼·益母草(가 지각·익모초)</td></tr>
-<tr><td><strong>산후부종 · 敗血流注型(패혈유주형)</strong></td><td>임상증상 사지/얼굴/눈꺼풀·눈두덩 부종· 누르면 팽팽하고 아픔 , 얼굴 윤기 없이 누렇음, 오로 배출 불량(어두운 적색·끈적/혈괴)·아랫배 주기적 통증…</td><td>和血化瘀·溫經通絡(화혈화어·온경통락)</td><td class="rxs-rx"><span class="rc-h">♥</span>小調經散(소조경산) 加 益母草·枳殼·車前子(가 익모초·지각·차전자)</td></tr>
+<tr><td><strong>산후혈훈 · 血虛氣脫型(혈허기탈형)</strong></td><td>분만 직후 자궁출혈량 많음 , 돌연 정신 흐림·눈앞 아찔·얼굴 창백·두근거림·답답 → 의식 소실( 눈 감고 입 벌림·손 늘어뜨림·싸늘해지며 땀…<br/>舌淡(설담)·無苔(무태)·脈微欲絶/浮大虛(맥미욕절/부대허)<br/>(陰虧陽盛(음휴양성): 출혈 다량·얼굴 붉음·식은땀·현훈이명·갈증)</td><td>益氣固脫(익기고탈)</td><td class="rxs-rx">獨蔘湯(독삼탕), 補氣解暈湯(보기해훈탕), 補中益氣湯(보중익기탕)</td></tr>
+<tr><td><strong>산후혈훈 · 瘀阻氣閉型(어조기폐형)</strong></td><td>분만 직후 오로 불출/극소, 아랫배 주기적 격통·拒按(거안) , 가슴 답답·헐떡임·얼굴 암자색 → 의식 소실( 입 굳게 다물고 두 손 움켜쥠…<br/>脣舌紫暗(순설자암)·少苔(소태)·脈細澁(맥세삽)</td><td>活血化瘀(활혈화어)</td><td class="rxs-rx">奪命散 合 佛手散(탈명산 합 불수산), 加味生化湯 加 五靈脂·益母草·牛膝(가미생화탕 가 오령지·익모초·우슬)</td></tr>
+<tr><td><strong>산후허로 · 氣虛型(기허형)</strong></td><td><b class="rxs-k">임상증상</b> 얼굴 창백·피곤·목소리 나른·활동 시 숨 참(심하면 천식·기침)· 風寒(풍한) 잘 감촉·오한발열 교대·식은땀 ·식욕부진·식후 복만·부종/묽은 변<br/><b class="rxs-k">舌脈(설맥)</b> 舌淡(설담)·苔白(태백)·脈虛弱(맥허약)</td><td>健脾補肺益氣(건비보폐익기)</td><td class="rxs-rx"><span class="rc-h">♥</span>補肺湯(보폐탕), 蔘苓白朮散(삼령백출산), 六君子湯(육군자탕)</td></tr>
+<tr><td><strong>산후허로 · 血虛型(혈허형)</strong></td><td><b class="rxs-k">임상증상</b> 두근거림·잘 놀람·불면·다몽·어지럼·건망·이명· 근육 긴장/쥐 잘 남 ·얼굴 윤기 없이 누렇음·입술/손톱 창백<br/><b class="rxs-k">舌脈(설맥)</b> 舌淡白(설담백)·脈細弱(맥세약)</td><td>補血養肝·寧心安神(보혈양간·영심안신)</td><td class="rxs-rx">補肝湯(보간탕), 歸脾湯(귀비탕), <span class="rc-h">♥</span>加味逍遙散(가미소요산), 芎歸調血飮(궁귀조혈음)</td></tr>
+<tr><td><strong>산후허로 · 氣血兩虛型(기혈양허형)</strong></td><td>얼굴 창백/누렇게 뜸·어지럼·눈앞 아찔·무기력·목소리 기운 없음·식은땀·두근거려 불면<br/>脣舌淡(순설담)·脈細弱(맥세약)</td><td>補氣養血(보기양혈)</td><td class="rxs-rx">八珍湯(팔진탕), 人蔘養營湯(인삼양영탕), 十全大補湯(십전대보탕)</td></tr>
+<tr><td><strong>산후허로 · 陰虛型(음허형)</strong></td><td><b class="rxs-k">임상증상</b> 현훈·이명·두통·입/목 건조·광대뼈 붉음·도한·규칙적 미열·허리/무릎 시큰· 마른 기침/소량 끈적한 가래/객혈 ·조급/화·속 열감·불면·소변…<br/><b class="rxs-k">舌脈(설맥)</b> 舌紅(설홍)·少苔(소태)·脈細數(맥세삭)</td><td>補益肺腎·滋陰降火·滋腎柔肝(보익폐신·자음강화·자신유간)</td><td class="rxs-rx"><span class="rc-h">♥</span>百合固金湯(백합고금탕), 淸離滋坎湯(청리자감탕), 滋陰降火湯(자음강화탕, 桔梗(길경) 去(거)), 大造丸(대조환)</td></tr>
+<tr><td><strong>산후허로 · 陽虛型(양허형)</strong></td><td><b class="rxs-k">임상증상</b> 피곤·무기력· 한기·사지 냉 ·식욕부진·허리/무릎 시림· 대변 무름/뱃속 차가움/미소화 설사 ·소변 빈삭/실금/부종· 맑고 차가운 대하 다량<br/><b class="rxs-k">舌脈(설맥)</b> 舌淡白胖嫩(설담백반눈)·苔白滑(태백활)·脈沈遲弱(맥침지약)</td><td>溫補脾腎(온보비신)</td><td class="rxs-rx"><span class="rc-h">♥</span>拯陽理勞湯(증양이로탕), <span class="rc-h">♥</span>腎氣丸(신기환)</td></tr>
+<tr><td><strong>자한·도한 · 氣虛型(기허형, 自汗(자한))</strong></td><td><b class="rxs-k">임상증상</b> 땀이 비 오듯 지속· 움직이면 악화 ·머리 땀·惡風(악풍)·몸 참·얼굴 창백·숨 가쁨·목소리 낮고 힘 없음<br/><b class="rxs-k">舌脈(설맥)</b> 舌淡(설담)·苔薄白(태박백)·脈虛弱(맥허약)</td><td>補氣固表·和營止汗·佐以養血(보기고표·화영지한·좌이양혈)</td><td class="rxs-rx">黃芪湯(황기탕), 麻黃根湯(마황근탕)</td></tr>
+<tr><td><strong>자한·도한 · 陰虛型(음허형, 盜汗(도한))</strong></td><td><b class="rxs-k">임상증상</b> 수면 중 목욕한 듯 발한·깨면 멎음 , 얼굴 주기적 홍조·어지럼·이명·입/목 건조·五心煩熱(오심번열)·허리/무릎 시큰<br/><b class="rxs-k">舌脈(설맥)</b> 舌紅(설홍)·少苔(소태)·脈細數(맥세삭)</td><td>益氣養陰·生津斂汗(익기양음·생진렴한)</td><td class="rxs-rx">生脈散 加 牡蠣·浮小麥(생맥산 가 모려·부소맥)</td></tr>
+<tr><td><strong>산후부종 · 脾虛型(비허형)</strong></td><td><b class="rxs-k">임상증상</b> 사지 부종· 피부 팽창 얇고 광택·누르면 함몰 ·식욕부진·피곤·소변 적음<br/><b class="rxs-k">舌脈(설맥)</b> 舌淡(설담)·苔白膩(태백니)·脈細緩(맥세완)</td><td>健脾利水(건비리수)</td><td class="rxs-rx">四君子湯 加 蒼朮(사군자탕 가 창출), 利水益氣湯(이수익기탕), 補中利水湯(보중이수탕)</td></tr>
+<tr><td><strong>산후부종 · 腎虛型(신허형)</strong></td><td><b class="rxs-k">임상증상</b> 사지/전신 부종· 특히 다리 현저·누르면 진흙에 빠진 듯 함몰되어 안 올라옴 ·허리 시큰·다리 힘 없음·소변 불리·간혹 기침/헐떡임<br/><b class="rxs-k">舌脈(설맥)</b> 舌淡(설담)·苔薄(태박)·脈沈遲(맥침지)</td><td>溫補腎陽·化氣行水(온보신양·화기행수)</td><td class="rxs-rx"><span class="rc-h">♥</span>腎氣丸(신기환)</td></tr>
+<tr><td><strong>산후부종 · 血虛氣滯型(혈허기체형)</strong></td><td><b class="rxs-k">임상증상</b> 부종 심하지 않음 , 어지럼·면색 담황·식욕감소· 胸脘脹滿(흉완창만) , 오로 적고 淡/暗(담/암)<br/><b class="rxs-k">舌脈(설맥)</b> 舌淡(설담)·苔薄白(태박백)·脈細弦(맥세현)</td><td>益血理氣·行滯利水(익혈이기·행체리수)</td><td class="rxs-rx"><span class="rc-h">♥</span>小調中湯(소조중탕) 加 枳殼·益母草(가 지각·익모초)</td></tr>
+<tr><td><strong>산후부종 · 敗血流注型(패혈유주형)</strong></td><td><b class="rxs-k">임상증상</b> 사지/얼굴/눈꺼풀·눈두덩 부종· 누르면 팽팽하고 아픔 , 얼굴 윤기 없이 누렇음, 오로 배출 불량(어두운 적색·끈적/혈괴)·아랫배 주기적 통증…<br/><b class="rxs-k">舌脈(설맥)</b> 舌暗紅(설암홍)·苔薄白(태박백)·脈細澁(맥세삽)</td><td>和血化瘀·溫經通絡(화혈화어·온경통락)</td><td class="rxs-rx"><span class="rc-h">♥</span>小調經散(소조경산) 加 益母草·枳殼·車前子(가 익모초·지각·차전자)</td></tr>
 <tr class="grp"><td colspan="4"><a href="#card-w13-breast">산후 유방 병증</a></td></tr>
 <tr><td><strong>缺乳(결유) (vs 漏乳(누유)=자출 / 乳泣(유읍)=임신 중 / 蒸乳(증유)=발열) · 氣血虛弱型(기혈허약형)</strong></td><td>유즙 적거나 없음· 유즙 묽음·유방 부드럽고 팽창/통증 없음 , 얼굴 화색 적음·피곤·무기력·식욕부진·두근거림·어지럼</td><td>補氣養血·增液通絡(보기양혈·증액통락)</td><td class="rxs-rx"><span class="rc-h">♥♥</span>通乳丹(통유단, 木通(목통)→通草(통초)), <span class="rc-h">♥</span>猪蹄湯(저제탕)</td></tr>
 <tr><td><strong>缺乳(결유) (vs 漏乳(누유)=자출 / 乳泣(유읍)=임신 중 / 蒸乳(증유)=발열) · 肝鬱氣滯型(간울기체형)</strong></td><td>유즙 극소/없음· 유즙 진함·유방 불어 단단·결절·동통 , 정서 우울/억압·미열·식욕부진 (치료효과 더 좋음, 방치 시 乳癰(유옹) 진행)</td><td>疏肝解鬱·通絡下乳(소간해울·통락하유)</td><td class="rxs-rx"><span class="rc-h">♥</span>下乳通泉散(하유통천산), <span class="rc-h">♥</span>通肝生乳湯(통간생유탕), 逍遙散(소요산)</td></tr>
