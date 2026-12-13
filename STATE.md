@@ -24,6 +24,7 @@
 5. **경량 편집 파이프라인**: 대용량 base64 HTML은 반드시 `gemini_sync.py pack` → 경량 HTML 편집 → `gemini_sync.py unpack` → `verify.py` → `gemini_sync.py deploy` 순으로 반영.
 
 ## 3. 최근 변경 이력
+- 2026-12-13 Claude Code: 간계(47) 챕터별 기출분석 카드 추가 — 기출분석 카드 확산 작업 완료(폐계·신계·피부 제외), ♥ 불변, verify 21 PASS
 - 2026-12-13 Claude Code: 심계(27) 챕터별 기출분석 카드 추가, ♥ 불변, verify 21 PASS
 - 2026-12-13 Claude Code: 소아(19) 챕터별 기출분석 카드 추가, ♥ 불변, verify 21 PASS
 - 2026-12-13 Claude Code: 안이비(14) 챕터별 기출분석 카드 추가, ♥ 불변, verify 21 PASS
