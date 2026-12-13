@@ -19,7 +19,8 @@ kmed-masterbook 레포(C:\Users\wongu\Documents\kmed-masterbook) 이어서 작�
    (합본 정리본은 위 dump가 아니라 아래 --core dump로 만든다. --core는 pv/에 쓰지 않는다)
    python -X utf8 tools/sum_build.py 부인과_기말핵심_기출마스터북.html bu --core ../kmed-private/core_notes_bu.json --dump <scratch>/bu_core.html
    python -X utf8 tools/sum_build.py 산과_기말핵심_기출마스터북.html san --budget 12520 --rx --mly ../kmed-private/pv_san.json --core ../kmed-private/core_notes_san.json --dump <scratch>/san_core.html
-   python -X utf8 tools/core_build.py <scratch>/bu_core.html <scratch>/san_core.html
+   python -X utf8 tools/core_build.py obgyn <scratch>/bu_core.html <scratch>/san_core.html
+   (간계·추나 정리본 = core_build.py gan|chuna, 명령은 ../kmed-private/README_인수인계.md 맨 끝. 이 두 과목의 pv/sum_*.bin은 버튼이므로 sum_build 기본 출력으로 덮어쓰지 않는다)
    unset KMED_PV_PW
 3. python -X utf8 verify.py → 22 PASS / 0 WARN / 0 FAIL 필수
 4. 개수 불변 확인: 산과 class="qo 615, quiz-card 212, <img 20

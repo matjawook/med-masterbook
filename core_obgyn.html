@@ -102,7 +102,8 @@ strong { font-weight: 700; color: inherit; }
 <script>
 /* pv-core v1 */
 (function () {
-  var FILE = "pv/core_obgyn.bin", LS = "kmed_pv_key_v1";
+  var BOOK = (/[?&]b=([a-z]+)/.exec(location.search) || [0, "obgyn"])[1];
+  var FILE = "pv/core_" + BOOK + ".bin", LS = "kmed_pv_key_v1";
   var SALT = new TextEncoder().encode("kmed-pv-salt-v1!");
   var inp = document.getElementById("pv-k"), box = document.getElementById("pv-core");
   if (!window.crypto || !crypto.subtle) return;
@@ -160,7 +161,7 @@ strong { font-weight: 700; color: inherit; }
     track();
   }
   function quiz() {
-    var KEY = "core_ox_v1", st = {}, all = Array.prototype.slice.call(box.querySelectorAll(".ox"));
+    var KEY = BOOK === "obgyn" ? "core_ox_v1" : "core_ox_" + BOOK + "_v1", st = {}, all = Array.prototype.slice.call(box.querySelectorAll(".ox"));
     if (!all.length) return;
     try { st = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) {}
     function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }

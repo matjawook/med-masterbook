@@ -1,13 +1,15 @@
-"""Build the hidden combined core book for 부인과 + 산과 (pv/core_obgyn.bin) and its portal link (pv/core_link.bin).
+"""Build one hidden core book (pv/core_<book>.bin) plus the encrypted link card that opens it.
 
-The book opens with a mind map (subject -> chapter flow -> sub-topics with top-heart keywords and
-key formulas), then the per-subject sub-topic summaries built by tools/sum_build.py --core
-(💡 why -> 📌 what to memorise -> 🔎 exam checks). Reading notes live outside the repo.
-Everything is AES-GCM encrypted with the shared pv key (KMED_PV_PW); nothing readable is committed.
+A book has one or more parts (부인과 + 산과, 간계 기말 + 중간, 추나). It opens with a mind map per part
+(subject -> chapter flow -> sub-topics with top-heart keywords and key formulas), then the sub-topic
+summaries built by tools/sum_build.py --core (💡 why -> 📌 what to memorise -> 🔎 exam checks -> ✅ OX).
+Reading notes and OX text live outside the repo. Everything is AES-GCM encrypted with the shared pv key
+(KMED_PV_PW); nothing readable is committed. core_obgyn.html?b=<book> shows the book; the link card is
+pv/core_link.bin on the portal (obgyn) or pv/sum_<book>.bin at the bottom of the subject page (gan, chuna).
 
-usage: python -X utf8 tools/core_build.py <bu_core_dump.html> <san_core_dump.html> [plain_preview.html]
+usage: python -X utf8 tools/core_build.py <obgyn|gan|chuna> <part_dump.html>... [--plain preview.html]
 """
-import hashlib, json, os, re, sys
+import argparse, hashlib, html as html_, json, os, re, sys
 from bs4 import BeautifulSoup
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
@@ -16,28 +18,79 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 pw = os.environ.get('KMED_PV_PW', '')
 if not pw:
     sys.exit('KMED_PV_PW required')
-bu_dump, san_dump = sys.argv[1], sys.argv[2]
+ap = argparse.ArgumentParser()
+ap.add_argument('book'); ap.add_argument('dumps', nargs='+'); ap.add_argument('--plain', default='')
+a = ap.parse_args()
 
-SUBJ = [
-    ('부인과', '부인과_기말핵심_기출마스터북.html', '#7a4a2e', {
-        'sec-w10': '외음부 증상 4가지: 陰痛(음통) → 陰瘡(음창) → 陰痒(음양) → 陰冷(음냉)',
-        'sec-w11': '감염: STI 역학·원인체 → 박테리아(매독) → 바이러스·원충 → 급성 PID(후유증·진단·감별·항생제)',
-        'sec-w12': '만성 PID → 덩어리 癥瘕(징가) → 자궁근종 → 자궁목암(CIN·병기)',
-        'sec-w13': '부인암: 자궁내막암·육종 → 난소종양(낭종·상피성·병기) → GTD/GTT → 완화의료·냉증',
-        'sec-w14': '유방(해부·감별 → 종양·乳癖(유벽)) → 비뇨부인과(해부 → 과민성방광·요실금·UTI → 陰挺(음정))',
-    }),
-    ('산과', '산과_기말핵심_기출마스터북.html', '#d9480f', {
-        'sec-w9': '분만이 막힘(골반·연조직) → 難産(난산) 변증 3형 → 胞衣不下(포의불하) → 산후병 총론(삼병·삼충·삼급·삼심·삼금)',
-        'sec-w10': '출산 직후: 오로가 안 멈춤 / 안 나옴 → 아침통(산후복통) → 산욕기 감염 → 산후발열',
-        'sec-w11': '신경·정신: 경증·탄탄 → 정신이상·실면 → 장: 대변난·설사',
-        'sec-w12': '비뇨기: 임통 vs 불통 vs 빈삭·실금 → 산후풍(3대 계통·진단기준)',
-        'sec-w13': '몸 전체: 신통·요통 → 혈훈·허로·자한도한·부종 → 유방 병증(결유·유즙자출·유옹)',
-    }),
-]
+# part = (mind-map name, page, colour, {section id: '[short map label | ]chapter flow'}, menu label, anchor, OX file, theme, palette)
+BROWN = ['#c0582f', '#8d5a3b', '#b7791f', '#a3401c', '#9c6644']
+ORANGE = ['#e8590c', '#b7791f', '#c0582f', '#f08c00', '#a3401c']
+GAN, CHUNA = '간계내과학_기말핵심_기출마스터북.html', '추나의학_기말핵심_기출마스터북.html'
+BOOKS = {
+    'obgyn': ('부인과 · 산과', 'pv/core_link.bin', '<a href="./산과_기말핵심_기출마스터북.html#san-fc">🃏 산과 탕치기 플래시카드 열기 →</a>', [
+        ('부인과', '부인과_기말핵심_기출마스터북.html', '#7a4a2e', {
+            'sec-w10': '외음부 증상 4가지: 陰痛(음통) → 陰瘡(음창) → 陰痒(음양) → 陰冷(음냉)',
+            'sec-w11': '감염: STI 역학·원인체 → 박테리아(매독) → 바이러스·원충 → 급성 PID(후유증·진단·감별·항생제)',
+            'sec-w12': '만성 PID → 덩어리 癥瘕(징가) → 자궁근종 → 자궁목암(CIN·병기)',
+            'sec-w13': '부인암: 자궁내막암·육종 → 난소종양(낭종·상피성·병기) → GTD/GTT → 완화의료·냉증',
+            'sec-w14': '유방(해부·감별 → 종양·乳癖(유벽)) → 비뇨부인과(해부 → 과민성방광·요실금·UTI → 陰挺(음정))',
+        }, '부인과', 'cb-bu', 'bu', 'sj-gyn', BROWN),
+        ('산과', '산과_기말핵심_기출마스터북.html', '#d9480f', {
+            'sec-w9': '분만이 막힘(골반·연조직) → 難産(난산) 변증 3형 → 胞衣不下(포의불하) → 산후병 총론(삼병·삼충·삼급·삼심·삼금)',
+            'sec-w10': '출산 직후: 오로가 안 멈춤 / 안 나옴 → 아침통(산후복통) → 산욕기 감염 → 산후발열',
+            'sec-w11': '신경·정신: 경증·탄탄 → 정신이상·실면 → 장: 대변난·설사',
+            'sec-w12': '비뇨기: 임통 vs 불통 vs 빈삭·실금 → 산후풍(3대 계통·진단기준)',
+            'sec-w13': '몸 전체: 신통·요통 → 혈훈·허로·자한도한·부종 → 유방 병증(결유·유즙자출·유옹)',
+        }, '산과', 'cb-san', 'san', 'sj-obs', ORANGE),
+    ]),
+    'gan': ('간계내과', 'pv/sum_gan.bin', f'<a href="./{GAN}">← 간계내과 기출마스터북으로</a>', [
+        ('간계 기말', GAN, '#d9480f', {
+            'sec-ch1': '철결핍빈혈 | 빈혈 정의·Hb 기준 → 철이 들어와 저장되는 길 → 철결핍빈혈 검사 → 변증 2형',
+            'sec-ch2': '거대·재생불량 | DNA 재료 부족(B₁₂·엽산) → 크기만 큰 피 → 골수가 빈 재생불량빈혈 → 범혈구감소 감별',
+            'sec-ch3': '용혈빈혈 | 혈관 안에서 깨지나, 밖에서 깨지나 → 타고난 것(HS·G6PD) → 얻은 것(PNH·AIHA) → 변증 3형',
+            'sec-ch4': '출혈·적혈구증가 | 피를 잃은 병(급성·만성 실혈) ↔ 피가 넘치는 병(진성적혈구증가증, Hct 45%)',
+            'sec-ch5': '백혈병 | 급성·만성 × 골수성·림프성 4칸 → MPO·필라델피아 염색체 → 관해 기준 → 변증 5형',
+            'sec-ch6': '림프종·골수종 | Reed-Sternberg 세포가 있나(HD/NHL) → 병기 → 뼈에 구멍(골수종) → MCV로 빈혈 총정리',
+            'sec-ch7': '출혈질환 | 호중구 부족(ANC) → MF·MDS → 출혈 검사 4종 → ITP → HSP → 혈우병 → DIC',
+        }, '기말 범위', 'cb-fin', 'gan1', 'sj-obs', ORANGE + ['#8d5a3b', '#d9480f']),
+        ('간계 중간', GAN, '#7a4a2e', {
+            'sec-m1': '지방간·알코올 | 지방간 이름 바뀜(MASLD) → 알코올 흡수·대사 → 지방간 → 간염 → 간경변 → 금주·금주침',
+            'sec-m2': '간경변 | 간경변 원인·형태 → Child-Pugh 점수 계산 → 한방 4형 → 식이·섭생',
+            'sec-m3': '간경변 합병증 | 문맥압이 오르면: 토혈(정맥류) · 발열 복통(SBP) · 소변 감소(간신증후군) · 헛소리(간성뇌병증)',
+            'sec-m4': '간암 | 누구를 검진하나 → 영상으로 확진 → 병기 → 치료 고르기 → 변증',
+            'sec-m5': '감염·자가면역 | 감염(농양·흡충·매독) → 자가면역(항체) → 쌓이는 병(구리·철·단백)',
+            'sec-m6': '담도 | 담도 구조·초음파 → 돌(담석) → 염증(담낭염) → 암 → 자가면역(PBC·PSC)',
+            'sec-m7': '혈액 기초 | 어디서 만드나 → 적혈구·백혈구·혈소판 → 지혈 1차·2차 → 비타민 K → 수혈 부작용',
+        }, '중간 범위 (기말에도 출제)', 'cb-mid', 'gan2', 'sj-gyn', BROWN + ['#7a4a2e', '#c0582f']),
+    ]),
+    'chuna': ('추나의학', 'pv/sum_chuna.bin', f'<a href="./{CHUNA}">← 추나의학 기출마스터북으로</a>', [
+        ('추나의학', CHUNA, '#d9480f', {
+            'sec-ch1': '골반부 | 골반 검사로 돌아간 쪽 찾기 → 치료 순서 → 치골 → 장골 → 천골',
+            'sec-ch2': '체간부 | X-ray 계측 → 비중위·중위 움직임 → 요추 측와위 3기법 비교 → COX → 흉추',
+            'sec-ch3': '두경부 | 경추 각도·X-ray → 경추 신연(45°·15°) → JS 신연 → 턱관절 단무지',
+            'sec-ch4': '상지 | 견완관절 7단계 → 견갑흉부 → 요수근관절 3단계(고정하는 손 vs 움직이는 손)',
+            'sec-ch5': '하지 | 고관절 각도 → 관절놀이 vs 관절순 → 족근중족관절 4단계',
+            'sec-ch6': '근막 | 공통 순서(장벽 → 복귀 → 등척성 → 스트레칭) → 근육마다 자세·주동수·보조수만 바꿔 끼우기',
+        }, '추나의학', 'cb-chu', 'chuna', 'sj-obs', ORANGE + ['#8d5a3b']),
+    ]),
+}
+BOOK, LINK_FILE, EXTRA, SUBJ = BOOKS[a.book]
+# map labels for cards whose title is too long to shorten by rule
+LEAF = {'c1-ida-km': '철결핍빈혈 변증', 'c2-megalo-km': '거대적혈모구 변증', 'c4-bleed': '출혈성 빈혈', 'c6-myeloma': '다발성 골수종', 'c7-neutropenia': '호중구감소증', 'c7-hsp': 'IgA 혈관염(HSP)',
+        'm3-2': '간성뇌병증', 'c3-tmj': '턱관절(TMJ)', 'c4-wrist': '완관절',
+        'c1-anemia-intro': '빈혈 기준·기전', 'c1-iron-meta': '철대사·TIBC', 'c1-ida-clinic': '철결핍빈혈 검사', 'c2-aplastic': '재생불량빈혈',
+        'c3-hemo-basic': '혈관내·외 용혈', 'c3-pnh-aiha': 'PNH·AIHA', 'c3-hemo-km': '용혈빈혈 변증', 'c4-pv': '적혈구증가증(PV)', 'c4-pv-km': 'PV 변증',
+        'c5-leukemia-tx': '관해 기준·변증', 'c6-lymphoma': '호지킨 vs 비호지킨', 'c6-lymphoma-km': '림프종 변증', 'c7-mf-mds': 'MF·MDS', 'c7-bleed-purpura': 'vWD·자반증 분류',
+        'c7-itp': 'ITP', 'c7-hemophilia': '혈우병·응고검사', 'c7-vascular-dic': 'DIC·혈관질환',
+        'm1-1': '지방간 새 이름(MASLD)', 'm1-2': '알코올 약리', 'm1-3': '알코올 대사', 'm1-4': '알코올 간질환·금주침', 'm2-1': '간경변 분류', 'm2-2': 'Child-Pugh',
+        'm2-3': '간경변 변증 4형', 'm2-4': '식이·섭생', 'm3-1': '정맥류·SBP·간신증후군', 'm4-1': '간암 검진·진단', 'm4-2': '간암 치료·변증', 'm5-1': '농양·흡충·매독',
+        'm5-2': '자가면역·윌슨병', 'm6-1': '담도 구조·초음파', 'm6-2': '담석 종류', 'm6-3': '담낭염 변증 3형', 'm6-5': 'PBC vs PSC', 'm7-1': '조혈·혈구', 'm7-2': '지혈·응고', 'm7-3': '빈혈·수혈·검사',
+        'c1-pelvis-dx': '골반 진단·치료 순서', 'c1-pelvis-tech': '치골·장골·천골 기법', 'c2-lumbar-dx': 'X-ray·움직임 검사', 'c2-lumbar-cox': '요추 기법·COX', 'c2-thoracic': '흉추 기법',
+        'c3-cervical-dx': '경추 각도·X-ray', 'c3-cervical-tech': '경추 신연·JS', 'c4-shoulder': '견완·견갑흉부', 'c5-hip-ankle': '고관절·족관절', 'c6-myofascial': '이완강화기법 9종'}
+if len(a.dumps) != len(SUBJ):
+    sys.exit(f'{a.book} needs {len(SUBJ)} dumps')
+DUMPS = [open(x, encoding='utf-8').read() for x in a.dumps]
 STOP = {'정의', '제외', '검사', '치료', '기전', '임상증상', '위험요인', '병기', '진단', '원인', '증상', '급성', '만성', '요실금', '해부·발생', '발달·위험', '수술·항호르몬요법'}
-PALS = {'부인과': ['#c0582f', '#8d5a3b', '#b7791f', '#a3401c', '#9c6644'],
-        '산과': ['#e8590c', '#b7791f', '#c0582f', '#f08c00', '#a3401c']}
-PAL = PALS['부인과']
 
 
 def txt(e):
@@ -92,7 +145,7 @@ import math
 
 
 def short(t, n):
-    t = re.sub(r'^\d+(-\d+)?\.\s*', '', t)
+    t = re.sub(r'^M?\d+(-\d+)?\.\s*', '', t)
     t = re.split(r' · | — |: | \(', t)[0].strip()
     t += ')' * (t.count('(') - t.count(')'))  # '陰痒(음양: …)' split at ':' -> close the paren
     if len(t) > n and '(' in t:  # drop a trailing parenthetical rather than cutting inside it
@@ -125,7 +178,7 @@ def radial(name, col, chs):
         cx, cy = RX1 * math.cos(ca), RY1 * math.sin(ca)
         out.append(f'<path d="M0,0 Q{cx * 0.45:.0f},{cy * 0.9:.0f} {cx:.0f},{cy:.0f}" stroke="{c}" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.85"/>')
         for t, lv in zip(angs, lvs):
-            lx, ly = RX2 * math.cos(t), RY2 * math.sin(t)
+            lx, ly = RX2 * math.cos(t), (RY2 + (24 if abs(math.cos(t)) < 0.2 else 0)) * math.sin(t)  # lift the crowded poles
             mx, my = (cx + lx) / 2 + (cy - ly) * 0.08, (cy + ly) / 2 - (cx - lx) * 0.08
             out.append(f'<path d="M{cx:.0f},{cy:.0f} Q{mx:.0f},{my:.0f} {lx:.0f},{ly:.0f}" stroke="{c}" stroke-width="1.8" fill="none" opacity="0.55"/>')
             right = math.cos(t) >= -0.05
@@ -144,42 +197,44 @@ def radial(name, col, chs):
 
 
 mm = ['<div class="mm">']
-for si, (name, page, col, flows) in enumerate(SUBJ):
+for (name, page, col, flows, _, _, _, theme, PAL), dump in zip(SUBJ, DUMPS):
+    shown = {i: html_.unescape(re.sub('<[^>]+>', '', t)) for i, t in re.findall(r'<section class="cc" data-id="([^"]+)"><h3>(.*?)</h3>', dump)}
     soup = BeautifulSoup(open(page, encoding='utf-8').read(), 'html.parser')
-    PAL = PALS[name]
     secs = [sec for sec in soup.select('section.section-block') if sec.get('id') in flows]
-    chs, detail = [], []
+    chs, detail, steps = [], [], []
     for ci, sec in enumerate(secs):
         c = PAL[ci % len(PAL)]
         h2 = re.sub(r'^\d{1,2}\s+', '', txt(sec.find('h2')))
+        lab, flow = ([''] + flows[sec['id']].split(' | '))[-2:]
         lvs = []
         detail.append(f'<div class="mm-ch" style="--c:{c};"><div class="mm-ch-h"><span class="mm-no" style="background:{c};">{ci + 1:02d}</span>{esc(h2)}</div>')
-        detail.append(f'<div class="mm-flow">🧭 {esc(flows[sec["id"]])}</div><div class="mm-leaves">')
+        detail.append(f'<div class="mm-flow">🧭 {esc(flow)}</div><div class="mm-leaves">')
         for card in sec.select('div.card'):
             if card.find_parent('div', class_='card') or 'exam-ana-card' in card.get('class', []):
                 continue
             if card.get('class') and any('quiz' in x for x in card.get('class')):
                 continue
             title, rx, kws = leaves(card)
-            if not re.match(r'^\d', title):  # only numbered sub-topic cards (1-1., 2-3. ...)
+            if card.get('id') not in shown:
                 continue
-            lvs.append(short(title, 13))
+            title = shown[card['id']]
+            lvs.append(LEAF.get(card['id']) or short(title, 13))
             kw = ''.join(f'<span class="mm-kw">{esc(k)}</span>' for k in kws)
             detail.append(f'<div class="mm-leaf"><div class="mm-leaf-t">{esc(clip(title, 46))}</div>'
                           + (f'<div class="mm-kws">{kw}</div>' if kw else '')
                           + (f'<div class="mm-rx">💊 {esc(clip(rx, 70))}</div>' if rx else '') + '</div>')
         detail.append('</div></div>')
-        chs.append((short(h2, 10), c, lvs))
+        chs.append((lab or short(h2, 10), c, lvs))
+        steps.append(lab or clip(re.split(r' · | — ', h2)[0], 22))
     strip = ' <span class="mm-arr">→</span> '.join(
-        f'<span class="mm-step" style="border-color:{PAL[i % len(PAL)]};">{i + 1:02d} {esc(clip(re.split(r" · | — ", re.sub(r"^\d{1,2}\s+", "", txt(sec.find("h2"))))[0], 22))}</span>'
-        for i, sec in enumerate(secs))
-    mm.append(f'<div class="mm-subj {"sj-gyn" if name == "부인과" else "sj-obs"}">{radial(name, col, chs)}<div class="mm-strip">🧭 흐름 · {strip}</div>'
+        f'<span class="mm-step" style="border-color:{PAL[i % len(PAL)]};">{i + 1:02d} {esc(x)}</span>'
+        for i, x in enumerate(steps))
+    mm.append(f'<div class="mm-subj {theme}">{radial(name, col, chs)}<div class="mm-strip">🧭 흐름 · {strip}</div>'
               f'<details class="mm-det"><summary>가지별 상세 (♥ 키워드 · 💊 처방)</summary>{"".join(detail)}</details></div>')
 mm.append('</div>')
 
 
-def body_of(path):
-    h = open(path, encoding='utf-8').read()
+def body_of(h):
     i = h.index('<div class="card-body">') + len('<div class="card-body">')
     return h[i:h.rindex('</div>')]
 
@@ -192,7 +247,7 @@ for _s in SUBJ:
             FORM.setdefault(_k, {}).setdefault(_h, 0)
             FORM[_k][_h] += 1
 FORM = {k: max(v, key=v.get) for k, v in FORM.items()}
-FORM_RE = re.compile(r'(?<![가-힣(])(' + '|'.join(sorted(FORM, key=len, reverse=True)) + r')')
+FORM_RE = re.compile(r'(?<![가-힣(])(' + '|'.join(sorted(FORM, key=len, reverse=True) or ['(?!)']) + r')')
 ox_total = {'O': 0, 'X': 0}
 
 
@@ -233,8 +288,7 @@ def with_ox(body, path):
     return re.sub(r'<section class="cc" data-id="([^"]+)">.*?</section>', add, body, flags=re.S)
 
 
-bu_html = with_ox(body_of(bu_dump), '../kmed-private/core_ox_bu.txt')
-san_html = with_ox(body_of(san_dump), '../kmed-private/core_ox_san.txt')
+bodies = [with_ox(body_of(d), f'../kmed-private/core_ox_{p[6]}.txt') for p, d in zip(SUBJ, DUMPS)]
 ox_n = sum(ox_total.values())
 
 
@@ -250,20 +304,19 @@ def with_toc(body, subj, anchor):
             return f'<div class="cc-ch" id="{anchor}-{n}">{m[1]}</div>'
         t = re.sub('<[^>]+>', '', m[3])
         out.append(f'<a href="#{m[2]}"><span>{t}</span><small></small></a>')
-        return f'<section class="cc" id="{m[2]}" data-n="{subj} {t.split(".")[0]}"><h3>{m[3]}</h3>'
+        return f'<section class="cc" id="{m[2]}" data-n="{subj.split(" (")[0]} {t.split(".")[0]}"><h3>{m[3]}</h3>'
     body = re.sub(r'<div class="cc-ch">(.*?)</div>|<section class="cc" data-id="([^"]+)"><h3>(.*?)</h3>', add, body)
     return body, '<div class="toc-col">' + ''.join(out) + '</div>'
 
 
-bu_html, bu_toc = with_toc(bu_html, '부인과', 'cb-bu')
-san_html, san_toc = with_toc(san_html, '산과', 'cb-san')
+bodies, tocs = zip(*(with_toc(b, p[4], p[5]) for p, b in zip(SUBJ, bodies)))
 
 CSS = '''<style>
 .cc, .cc-ch { scroll-margin-top: 60px; } .cb-nav { align-items: center; }
 .cb-nav button { font: inherit; font-size: 0.84em; font-weight: 700; color: inherit; padding: 6px 13px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); cursor: pointer; }
 .cb-nav button:hover { border-color: var(--accent); } .cb-nav .cb-open { background: var(--accent); border-color: var(--accent); color: #fff; } .cb-where:not(:empty)::before { content: " · "; } .cb-step { margin-left: auto; display: flex; gap: 6px; }
 @media (prefers-color-scheme: dark) { .cb-nav .cb-open { color: #1a1714; } }
-.toc { position: absolute; top: 100%; left: 0; right: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; max-height: min(74vh, 640px); overflow-y: auto; overscroll-behavior: contain; padding: 4px 14px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18); } .toc[hidden] { display: none; }
+.toc { position: absolute; top: 100%; left: 0; right: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; max-height: min(74vh, 640px); overflow-y: auto; overscroll-behavior: contain; padding: 4px 14px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18); } .toc[hidden] { display: none; } .toc:not(:has(.toc-col + .toc-col)) { grid-template-columns: 1fr; }
 .cb-nav .toc a { display: flex; gap: 8px; justify-content: space-between; align-items: baseline; padding: 7px 8px; border: 0; border-radius: 8px; background: none; box-shadow: none; font-size: 0.86em; font-weight: 500; line-height: 1.45; }
 .cb-nav .toc a:hover, .cb-nav .toc a.cur { background: var(--accent-soft); color: var(--accent); } .cb-nav .toc a.cur { font-weight: 700; }
 .cb-nav .toc a.toc-s { position: sticky; top: -4px; background: var(--card); font-size: 1em; font-weight: 800; color: var(--accent); border-bottom: 2px solid var(--line); border-radius: 0; padding: 10px 8px 7px; }
@@ -308,19 +361,19 @@ CSS = '''<style>
 #pv-core:has(#cc-min:checked) .cc-why { display: none; }
 @media (max-width: 520px) { .cc-key th, .cc-key td { display: block; width: auto; } .cc-key td { border-top: 0; padding-top: 0; } }
 </style>'''
-parts = [CSS, '<h1 class="cb-title">부인과 · 산과 핵심 정리본</h1>',
+parts = [CSS, f'<h1 class="cb-title">{BOOK} 핵심 정리본</h1>',
          '<div class="cb-sub">① 마인드맵으로 흐름 잡기 → ② 소단원마다 💡 이해하기 → 📌 외울 것 → 🔎 기출 체크 → ✅ OX 순으로 읽기. ♥는 RC야마 강조, ⚠️는 실제 오답 선지다.</div>',
          '<nav class="cb-nav" aria-label="챕터 이동"><button type="button" class="cb-open" data-nav="open" aria-expanded="false">📑 챕터 이동<span class="cb-where"></span></button>'
-         '<a href="#cb-map">한눈에 보기</a><a href="#cb-bu">부인과</a><a href="#cb-san">산과</a>'
+         '<a href="#cb-map">한눈에 보기</a>' + ''.join(f'<a href="#{p[5]}">{p[4].split(" (")[0]}</a>' for p in SUBJ) +
          '<span class="cb-step"><button type="button" data-nav="prev" aria-label="이전 소단원">◀</button><button type="button" data-nav="next" aria-label="다음 소단원">▶</button></span>'
-         f'<div class="toc" hidden>{bu_toc}{san_toc}</div></nav>',
+         f'<div class="toc" hidden>{"".join(tocs)}</div></nav>',
          '<label class="cc-sw"><input type="checkbox" id="cc-min"/>설명 숨기고 외울 것만 보기 (두 번째 볼 때)</label>',
-         '<p class="cc-fc"><a href="./산과_기말핵심_기출마스터북.html#san-fc">🃏 산과 탕치기 플래시카드 열기 →</a></p>',
+         f'<p class="cc-fc">{EXTRA}</p>',
          f'<div class="ox-bar"><span class="ox-sum">✅ OX <span data-ox="sum">0 / {ox_n}</span></span>'
          '<button type="button" data-ox="only">OX만 풀기</button><button type="button" data-ox="redo">틀린 문제만 다시</button><button type="button" data-ox="reset">기록 지우기</button></div>',
-         '<h2 class="cb-h ox-off" id="cb-map">🗺️ 한눈에 보는 흐름</h2>', '<div class="ox-off">' + '\n'.join(mm) + '</div>',
-         '<div class="sj sj-gyn"><h2 class="cb-h" id="cb-bu">부인과 — 소단원별 이해 · 핵심 · 기출</h2>', bu_html, '</div>',
-         '<div class="sj sj-obs"><h2 class="cb-h" id="cb-san">산과 — 소단원별 이해 · 핵심 · 기출</h2>', san_html, '</div>']
+         '<h2 class="cb-h ox-off" id="cb-map">🗺️ 한눈에 보는 흐름</h2>', '<div class="ox-off">' + '\n'.join(mm) + '</div>']
+for p, b in zip(SUBJ, bodies):
+    parts += [f'<div class="sj {p[7]}"><h2 class="cb-h" id="{p[5]}">{p[4]} — 소단원별 이해 · 핵심 · 기출</h2>', b, '</div>']
 html = '\n'.join(parts)
 
 
@@ -336,17 +389,22 @@ DUP = 'style, .cb-nav, .ox-set, .ox-bar, div[style*="dashed #ccc"]'
 plain = chars(DUP)
 mins, quick = plain // 550, chars(DUP + ', .cc-why') // 550
 
-link = ('<a class="subject-card" data-keywords="부인과 산과 핵심 정리본 마인드맵" data-status="ready" data-week="week1" href="./core_obgyn.html">'
-        '<div class="card-top"><div class="card-top-left"><span class="card-idx">★</span><span class="slot-time">시험 직전</span></div>'
-        '<span class="card-cat">🔒</span></div><h4 class="card-title">부인과 · 산과 핵심 정리본</h4>'
-        '<div class="card-prof">마인드맵 + 소단원별 이해 · 핵심 · 기출</div>'
-        f'<div class="card-badges"><span class="meta-badge">약 {mins}분 · 설명 숨기면 {quick}분</span><span class="meta-badge">OX {ox_n}문제</span></div>'
-        '<div class="card-footer"><span>정리본 열기</span><span>→</span></div></a>')
+if a.book == 'obgyn':  # portal card
+    link = ('<a class="subject-card" data-keywords="부인과 산과 핵심 정리본 마인드맵" data-status="ready" data-week="week1" href="./core_obgyn.html">'
+            '<div class="card-top"><div class="card-top-left"><span class="card-idx">★</span><span class="slot-time">시험 직전</span></div>'
+            '<span class="card-cat">🔒</span></div><h4 class="card-title">부인과 · 산과 핵심 정리본</h4>'
+            '<div class="card-prof">마인드맵 + 소단원별 이해 · 핵심 · 기출</div>'
+            f'<div class="card-badges"><span class="meta-badge">약 {mins}분 · 설명 숨기면 {quick}분</span><span class="meta-badge">OX {ox_n}문제</span></div>'
+            '<div class="card-footer"><span>정리본 열기</span><span>→</span></div></a>')
+else:  # bottom of the subject page: it has no core-book CSS, so the button is styled inline
+    link = (f'<div class="card-body" style="text-align:center;padding:22px 16px;"><div style="font-weight:800;font-size:1.1em;">📖 {BOOK} 핵심 정리본</div>'
+            f'<div style="margin:6px 0 14px;font-size:0.92em;line-height:1.6;opacity:0.8;">마인드맵 → 소단원마다 이해 · 외울 것 · 기출 · OX {ox_n}문제<br/>약 {mins}분 · 설명 숨기면 {quick}분</div>'
+            f'<a href="./core_obgyn.html?b={a.book}" style="display:inline-block;padding:12px 26px;border-radius:999px;background:#d9480f;color:#fff;font-weight:800;text-decoration:none;">정리본 열기 →</a></div>')
 
 key = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=b'kmed-pv-salt-v1!', iterations=200000).derive(pw.encode())
-for fn, obj in (('pv/core_obgyn.bin', {'html': html, 'title': '부인과 · 산과 핵심 정리본'}), ('pv/core_link.bin', {'html': link})):
+for fn, obj in ((f'pv/core_{a.book}.bin', {'html': html, 'title': f'{BOOK} 핵심 정리본'}), (LINK_FILE, {'html': link})):
     iv = os.urandom(12)
     open(fn, 'wb').write(iv + AESGCM(key).encrypt(iv, json.dumps(obj, ensure_ascii=False).encode(), None))
 print('core chars', plain, f'~{mins}분 / {quick}분', 'ox', ox_total, 'mindmap chars', len(re.sub(r'<[^>]+>', '', '\n'.join(mm))))
-if len(sys.argv) > 3:
-    open(sys.argv[3], 'w', encoding='utf-8').write(html)
+if a.plain:
+    open(a.plain, 'w', encoding='utf-8').write(html)

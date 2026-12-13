@@ -20,7 +20,10 @@ ap.add_argument('--dump', default='')
 ap.add_argument('--mly', default='', help='private mnemonic json (outside the repo) shown under matching formula rows; output stays encrypted')
 ap.add_argument('--rx', action='store_true', help='append a formula-drill card (변증 → 치법 → 처방) under the summary')
 ap.add_argument('--core', default='', help='private notes json (outside the repo): dump a per-sub-topic layout for tools/core_build.py; never writes pv/')
+ap.add_argument('--secs', default='', help='regex: only these section ids (a core book part)')
 a = ap.parse_args()
+NOTES = json.load(open(a.core, encoding='utf-8')) if a.core else {}
+OFF = NOTES.pop('_skip', [])  # card ids left out of the core book
 pw = '' if a.core else os.environ.get('KMED_PV_PW', '')
 if a.core and not a.dump:
     sys.exit('--core needs --dump')
@@ -46,8 +49,11 @@ def clip(s, n):
 chapters = []
 for sec in soup.select('section.section-block'):
     sid = sec.get('id', '')
-    if sid in SKIP:
+    if sid in SKIP or (a.secs and not re.fullmatch(a.secs, sid)):
         continue
+    for x in OFF:
+        for c in sec.select(f'#{x}, #ana-card-{x}, #ana-{x}, #subquiz-{x}'):
+            c.decompose()
     h2 = sec.find('h2')
     title = re.sub(r'\s*\(\d+문항\)\s*$', '', txt(h2)) if h2 else sid
     title = re.sub(r'^\d{1,2}\s+', '', title)
@@ -158,7 +164,7 @@ def core_html():
 
     Same selected rows as the plain summary, but every row keeps its disease / pattern name and its column headings.
     """
-    notes = json.load(open(a.core, encoding='utf-8'))
+    notes = NOTES
     used, res = set(), []
 
     def md(t):
@@ -182,13 +188,20 @@ def core_html():
             b = [x for x in dict.fromkeys(b) if len(x) > 1]
             if len(''.join(b)) >= 12:  # a lone keyword says too little: fall back to the full line
                 return esc(' · '.join(b)), tips
+        for t in c.select('table tr'):  # a table inside the cell: one line per row, its name first
+            t.insert_before('\ue002')
+            if len(cells(t)) > 1:
+                cells(t)[0].append('\ue003')
+            for x in cells(t)[1:-1]:
+                x.append(' /')
         for x in c.find_all('strong'):
             x.insert_before('\ue000'); x.insert_after('\ue001')
         v = esc(txt(c).replace('♥', '').replace('🔥', '').strip())
         v = re.sub(r'\ue000\s*', '<strong>', v); v = re.sub(r'\s*\ue001', '</strong>', v)
         v = v.replace('<strong></strong>', '')
         v = re.sub(r'\s+((?:</strong>)?[,.)])', r'\1', v)
-        return fix(re.sub(r'\(\s*\)|^치법: ', '', v).replace('( ', '(')), tips
+        v = re.sub(r'^(\s*<br/>)+', '', re.sub(r'\s*\ue002\s*', '<br/>', re.sub(r'\s*\ue003', ' —', v)))
+        return fix(re.sub(r'\(\s*\)|^치법: ', '', re.sub(r'\(\s+', '(', v))), tips
 
     def cells(tr):
         return tr.find_all(['th', 'td'], recursive=False)
@@ -219,7 +232,7 @@ def core_html():
         for m in c.select('.mly-inl, .pv-mly, .inline-mly'):
             m.decompose()
         t = re.sub(r'\s*·?\s*\d차 Q\d+(?: 출제)?', '', re.sub('[♥🔥★]', '', txt(c)))
-        return re.sub(r'\s+([,.)])', r'\1', re.sub(r'\(\s*·\s*', '(', re.sub(r'\s*\(\s*\)', '', t))).strip().replace('( ', '(')
+        return re.sub(r'\s+([,.)])', r'\1', re.sub(r'\(\s*(?:·\s*)?', '(', re.sub(r'\s*\(\s*\)', '', t))).strip()
 
     def row(lab, h, body, tips=(), ind=False):
         t = ''.join(f'<div class="cc-tip">🐴 {esc(x)}</div>' for x in dict.fromkeys(tips) if x)
@@ -332,7 +345,17 @@ def core_html():
 
     for ci, ch in enumerate(chapters):
         res.append(f'<div class="cc-ch">{ci + 1:02d} · {esc(ch["title"])}</div>' + why(ch['id']).replace('cc-why', 'cc-why cc-flow'))
-        left = {x['id']: x for x in ch['anas']}
+        left, prev = {}, ''
+        tops = [c for c in ch['sec'].select('div.card') if not c.find_parent('div', class_='card')]
+        ids = {c.get('id', '') for c in tops}
+        for c in tops:  # an exam card belongs to the sub-topic it names, else to the one right above it
+            if 'exam-ana-card' not in c.get('class', []):
+                prev = prev if c.get('id', 'subquiz').startswith('subquiz') else c['id']
+                continue
+            aid = c.get('id', '').replace('ana-', '', 1)
+            x = next((x for x in ch['anas'] if x['id'] == aid), None)
+            if x:
+                left.setdefault(next((i for i in (aid, aid.replace('card-', '', 1)) if i in ids), prev), []).append(x)
         chosen = [r for ri, r in enumerate(ch['rows']) if (ci, ri) in sel]
         seen = 0
         for card in ch['sec'].select('div.card'):
@@ -341,17 +364,23 @@ def core_html():
                 continue
             rs = [r for r in chosen if r['tr'].find_parent('div', id=cid) is card]
             seen += len(rs)
-            x = left.pop(cid, None)
-            if not rs and not x and cid not in notes:
+            xs = left.pop(cid, [])
+            if not rs and not xs and cid not in notes:
                 continue
             hd = card.select_one('.card-header span')
-            t = re.sub(r'\s+', ' ', re.sub('[♥★🔥]', '', txt(hd))).strip()
+            t = notes.get(cid, {}).get('title') or re.sub(r'\s+', ' ', re.sub('[♥★🔥]', '', txt(hd))).strip().replace(' )', ')')
             res.append(f'<section class="cc" data-id="{cid}"><h3>{esc(t)}</h3>' + why(cid))
-            rows_html = ''.join(block(card, rs))
+            rows_html, said = '', ''
+            for x in block(card, rs):  # a nested sub-table is also printed inside its parent row: keep the first
+                v = re.sub(r'<[^>]+>|[\s—]', '', x.split('<td>', 1)[-1])
+                if v in said and ('cc-g' not in x or len(v) > 40):
+                    continue
+                rows_html += x; said += v
             if rows_html:
                 res.append('<div class="cc-h">📌 외울 것</div><div class="table-wrap"><table class="tbl cc-t"><tbody>' + rows_html + '</tbody></table></div>')
-            if x:
-                res.append(f'<div class="cc-h">🔎 기출 체크 <small>{esc(x["tag"])}</small></div><div class="table-wrap"><table class="tbl cc-t"><tbody>')
+            for x in xs:
+                sub = ' · ' + re.sub(r'^제\d+장 ', '', x['t']) if len(xs) > 1 else ''
+                res.append(f'<div class="cc-h">🔎 기출 체크 <small>{esc(x["tag"] + sub)}</small></div><div class="table-wrap"><table class="tbl cc-t"><tbody>')
                 for k, c in zip(('🎯 핵심', '⚖️ 감별', '⚠️ 함정'), x['c']):
                     its = [i for i in items(c) if not re.fullmatch(r'[^.]{0,12}\d+문항이다\.', re.sub('<[^>]+>', '', i[1]).strip())]
                     res.append(f'<tr><th>{k}</th><td>' + ''.join(
