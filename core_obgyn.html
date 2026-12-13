@@ -94,6 +94,25 @@ strong { font-weight: 700; color: inherit; }
 .mm-det > summary { cursor: pointer; font-weight: 700; font-size: 0.9em; color: var(--muted); padding: 4px 0; }
 .mm-det[open] > summary { color: var(--accent); }
 @media (max-width: 520px) { body { font-size: 15px; } .tbl th, .tbl td { padding: 8px 9px; } .mm-subj { padding: 14px 12px; } }
+/* highlighter */
+mark.hl { color: inherit; border-radius: 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+mark.hl[data-c="yellow"] { background: rgba(254, 226, 90, 0.75); } mark.hl[data-c="pink"] { background: rgba(251, 182, 218, 0.75); }
+mark.hl[data-c="mint"] { background: rgba(140, 233, 190, 0.75); } mark.hl[data-c="sky"] { background: rgba(160, 216, 253, 0.8); }
+mark.hl[data-c="redpen"] { background: none; color: #dc2626; font-weight: 700; text-decoration: underline 2px #dc2626; text-underline-offset: 3px; }
+.hl-bar { position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 25; display: flex; align-items: center; gap: 6px; padding: 5px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16); user-select: none; -webkit-user-select: none; }
+.hl-bar button { font: inherit; font-size: 17px; line-height: 1; width: 40px; height: 40px; padding: 0; border: 2px solid transparent; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+.hl-bar button.on { border-color: var(--accent); background: var(--accent-soft); }
+.hl-bar button[data-c] { width: 34px; height: 34px; background: var(--sw); background-clip: content-box; padding: 3px; }
+.hl-bar button.sure { background: #dc2626; }
+.hl-bar:not(.open) button:not([data-h="toggle"]) { display: none; }
+.hl-ink, .hl-rub { touch-action: pan-y; } .hl-ink { cursor: text; } .hl-rub mark.hl { cursor: pointer; } .hl-rub { user-select: none; -webkit-user-select: none; }
+@media (prefers-color-scheme: dark) {
+  mark.hl[data-c="yellow"] { background: rgba(234, 179, 8, 0.42); } mark.hl[data-c="pink"] { background: rgba(236, 72, 153, 0.4); }
+  mark.hl[data-c="mint"] { background: rgba(16, 185, 129, 0.4); } mark.hl[data-c="sky"] { background: rgba(14, 165, 233, 0.4); }
+  mark.hl[data-c="redpen"] { color: #f87171; text-decoration-color: #f87171; }
+}
+@media (max-width: 380px) { .hl-bar { gap: 2px; } .hl-bar button { width: 36px; height: 36px; } }
+@media print { .hl-bar { display: none; } }
 </style>
 </head>
 <body>
@@ -125,7 +144,7 @@ strong { font-weight: 700; color: inherit; }
   function show(d) {
     box.innerHTML = d.html; if (d.title) document.title = d.title;
     Array.prototype.forEach.call(box.querySelectorAll(".mm-svg"), function (m) { m.scrollLeft = (m.scrollWidth - m.clientWidth) / 2; });
-    quiz(); toc();
+    quiz(); toc(); pen.start();
   }
   function toc() {
     var nav = box.querySelector(".cb-nav"); if (!nav) return;
@@ -208,6 +227,135 @@ strong { font-weight: 700; color: inherit; }
       save(); count();
     };
   }
+  // Highlighter: each mark is saved as section id + text offset + text, so it survives a rebuild of the book
+  var pen = (function () {
+    var KEY = "core_hl_" + BOOK + "_v1", H = [], past = [], mode = "", color = "yellow", from = null, rub = null, kind = "", timer = 0, bar = null;
+    var SKIP = "nav, button, svg, summary, .ox-c, .ox-bar, .cb-title";
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(H)); } catch (e) {} }
+    function nodes(root) {
+      var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n, out = [];
+      while ((n = w.nextNode())) if (!n.parentElement.closest(SKIP) && (root !== box || !n.parentElement.closest(".cc"))) out.push(n);
+      return out;
+    }
+    function rootOf(h) { return h.s ? document.getElementById(h.s) : box; }
+    function paint(h) {
+      var root = rootOf(h); if (!root) return;
+      var ns = nodes(root), all = ns.map(function (n) { return n.data; }).join(""), at = h.o, i, pos = 0;
+      if (all.substr(at, h.q.length) !== h.q) {  // the book was edited: take the nearest copy of the same text
+        at = -1;
+        for (i = all.indexOf(h.q); i >= 0; i = all.indexOf(h.q, i + 1)) if (at < 0 || Math.abs(i - h.o) < Math.abs(at - h.o)) at = i;
+        if (at < 0) return;
+      }
+      ns.forEach(function (n) {
+        var a = Math.max(0, at - pos), b = Math.min(n.data.length, at + h.q.length - pos); pos += n.data.length;
+        if (b <= a || !n.data.slice(a, b).trim()) return;
+        if (a) n = n.splitText(a);
+        if (b - a < n.data.length) n.splitText(b - a);
+        var m = document.createElement("mark"); m.className = "hl"; m.dataset.c = h.c; m.dataset.h = h.i;
+        n.parentNode.insertBefore(m, n); m.appendChild(n);
+      });
+    }
+    function wipe(id) {
+      Array.prototype.forEach.call(box.querySelectorAll(id ? 'mark.hl[data-h="' + id + '"]' : "mark.hl"), function (m) {
+        var p = m.parentNode; while (m.firstChild) p.insertBefore(m.firstChild, m); p.removeChild(m); p.normalize();
+      });
+    }
+    function keep() { past.push(JSON.stringify(H)); if (past.length > 50) past.shift(); }
+    function ink() {
+      var sel = window.getSelection(); if (mode !== "ink" || !sel.rangeCount || sel.isCollapsed) return;
+      var r = sel.getRangeAt(0), add = []; if (!r.intersectsNode(box)) return;
+      [box].concat(Array.prototype.slice.call(box.querySelectorAll(".cc"))).forEach(function (root) {
+        if (!r.intersectsNode(root)) return;
+        var pos = 0, o = -1, q = "";
+        nodes(root).forEach(function (n) {
+          if (r.intersectsNode(n)) {
+            var a = n === r.startContainer ? r.startOffset : 0, b = n === r.endContainer ? r.endOffset : n.data.length;
+            if (b > a) { if (o < 0) o = pos + a; q += n.data.slice(a, b); }
+          }
+          pos += n.data.length;
+        });
+        if (!q.trim()) return;
+        o += q.length - q.trimStart().length; q = q.trim();
+        add.push({ i: "h" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), s: root === box ? "" : root.id, o: o, q: q, c: color });
+      });
+      sel.removeAllRanges(); if (!add.length) return;
+      keep();
+      add.forEach(function (h) {
+        H = H.filter(function (x) { var under = x.s === h.s && x.o >= h.o && x.o + x.q.length <= h.o + h.q.length; if (under) wipe(x.i); return !under; });
+        H.push(h); paint(h);
+      });
+      save();
+    }
+    function erase(x, y) {
+      var el = document.elementFromPoint(x, y), m = el && el.closest("mark.hl"); if (!m) return;
+      if (!rub.cut) { keep(); rub.cut = 1; }
+      H = H.filter(function (h) { return h.i !== m.dataset.h; }); wipe(m.dataset.h); save();
+    }
+    function caret(x, y) {
+      if (document.caretPositionFromPoint) { var p = document.caretPositionFromPoint(x, y); return p && [p.offsetNode, p.offset]; }
+      var r = document.caretRangeFromPoint && document.caretRangeFromPoint(x, y); return r && [r.startContainer, r.startOffset];
+    }
+    function set(m) {
+      mode = m; from = rub = null; box.classList.toggle("hl-ink", m === "ink"); box.classList.toggle("hl-rub", m === "rub");
+      bar.classList.toggle("open", !!m);
+      Array.prototype.forEach.call(bar.children, function (b) {
+        var on = b.dataset.c ? m === "ink" && b.dataset.c === color : b.dataset.h === "rub" ? m === "rub" : b.dataset.h === "toggle" && !!m;
+        b.classList.toggle("on", on); if (b.dataset.c || b.dataset.h === "rub" || b.dataset.h === "toggle") b.setAttribute("aria-pressed", on);
+      });
+    }
+    function build() {
+      bar = document.createElement("div"); bar.className = "hl-bar"; bar.setAttribute("role", "toolbar"); bar.setAttribute("aria-label", "형광펜");
+      [["yellow", "#fde25a", "노랑"], ["pink", "#fbb6da", "분홍"], ["mint", "#8ce9be", "민트"], ["sky", "#a0d8fd", "하늘"], ["redpen", "#ef4444", "빨간펜 밑줄"]].forEach(function (c) {
+        bar.insertAdjacentHTML("beforeend", '<button type="button" data-c="' + c[0] + '" style="--sw:' + c[1] + '" title="' + c[2] + '" aria-label="' + c[2] + '"></button>');
+      });
+      [["rub", "🧹", "지우개"], ["undo", "↩️", "되돌리기"], ["clear", "🗑️", "전체 지우기 (두 번 누르기)"], ["toggle", "🖍️", "형광펜 켜기·끄기"]].forEach(function (c) {
+        bar.insertAdjacentHTML("beforeend", '<button type="button" data-h="' + c[0] + '" title="' + c[2] + '" aria-label="' + c[2] + '">' + c[1] + "</button>");
+      });
+      bar.addEventListener("click", function (e) {
+        var b = e.target.closest("button"); if (!b) return;
+        var act = b.dataset.h;
+        if (b.dataset.c) { color = b.dataset.c; set("ink"); }
+        else if (act === "toggle") set(mode ? "" : "ink");
+        else if (act === "rub") set(mode === "rub" ? "ink" : "rub");
+        else if (act === "undo") { if (past.length) { H = JSON.parse(past.pop()); wipe(); H.forEach(paint); save(); } }
+        else if (!H.length) return;
+        else if (!b.classList.contains("sure")) { b.classList.add("sure"); setTimeout(function () { b.classList.remove("sure"); }, 3000); }
+        else { b.classList.remove("sure"); keep(); H = []; wipe(); save(); }
+      });
+      document.body.appendChild(bar);
+      // mouse: normal text selection. finger / stylus: a sideways drag draws, an up-down drag still scrolls.
+      box.addEventListener("pointerdown", function (e) {
+        kind = e.pointerType; clearTimeout(timer); if (!mode || !e.isPrimary || e.target.closest("button, a, summary, label")) return;
+        if (mode === "rub") { rub = {}; erase(e.clientX, e.clientY); }
+        else if (kind !== "mouse") from = { x: e.clientX, y: e.clientY, at: caret(e.clientX, e.clientY) };
+      });
+      box.addEventListener("pointermove", function (e) {
+        if (rub) { erase(e.clientX, e.clientY); return; }
+        if (!from || !from.at || (!from.go && Math.hypot(e.clientX - from.x, e.clientY - from.y) < 6)) return;
+        var to = caret(e.clientX, e.clientY); from.go = true;
+        if (to && box.contains(to[0])) window.getSelection().setBaseAndExtent(from.at[0], from.at[1], to[0], to[1]);
+      });
+      document.addEventListener("pointerup", function (e) {
+        var drew = from && from.go; from = rub = null;
+        if (mode === "ink" && (drew || e.pointerType === "mouse") && !bar.contains(e.target)) setTimeout(ink, 10);
+      });
+      document.addEventListener("pointercancel", function () { from = rub = null; });
+      document.addEventListener("selectionchange", function () {  // long-press selection with the phone's own handles
+        clearTimeout(timer); if (mode === "ink" && kind !== "mouse" && !from) timer = setTimeout(ink, 900);
+      });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && mode) set(""); });
+    }
+    return {
+      start: function () {
+        if (!bar) build();
+        bar.style.display = ""; past = [];
+        try { H = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { H = []; }
+        if (!Array.isArray(H)) H = [];
+        H.forEach(paint); set("");
+      },
+      stop: function () { if (bar) { set(""); bar.style.display = "none"; } }
+    };
+  })();
   var saved = null;
   try { saved = localStorage.getItem(LS); } catch (e) {}
   if (saved) open(b2u(saved)).then(show).catch(function () {});
@@ -215,7 +363,7 @@ strong { font-weight: 700; color: inherit; }
     if (e.key !== "Enter") return;
     e.preventDefault();
     var pw = inp.value; inp.value = ""; inp.blur();
-    if (!pw) { try { localStorage.removeItem(LS); } catch (x) {} box.innerHTML = ""; return; }
+    if (!pw) { try { localStorage.removeItem(LS); } catch (x) {} box.innerHTML = ""; pen.stop(); return; }
     derive(pw).then(function (raw) {
       return open(raw).then(function (d) { try { localStorage.setItem(LS, u2b(raw)); } catch (x) {} show(d); });
     }).catch(function () {});

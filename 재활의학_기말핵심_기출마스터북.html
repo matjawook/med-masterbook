@@ -5233,6 +5233,7 @@ td.has-sub-tbl:has(> :not(table.sub-tbl)) > table.sub-tbl { height: auto !import
   function show(d) {
     box.className = "card"; box.setAttribute("data-exam", "true");
     box.style.border = "1.5px solid #f59e0b"; box.innerHTML = d.html;
+    document.dispatchEvent(new Event("pv-sum-show"));
   }
   function hide() { box.className = ""; box.removeAttribute("data-exam"); box.style.border = ""; box.innerHTML = ""; }
   var saved = null;
@@ -5724,7 +5725,7 @@ const FIG_DATA = {};
 
     const cid = getCardId(marks[0]);
     if (cid) {
-      state.highlights.push({ id: hid, cardId: cid, color: hlColor, text: txt.trim().slice(0, 120), segs: marks.map((m) => m.textContent).slice(0, 60) });
+      state.highlights.push({ id: hid, cardId: cid, color: hlColor, text: txt.trim().slice(0, 120), segs: marks.map((m) => m.textContent).slice(0, 60), at: marks.map((m) => textPos(m, document.getElementById(cid))).slice(0, 60) });
       saveState();
     }
   }
@@ -5779,20 +5780,46 @@ const FIG_DATA = {};
     }
   });
 
+  // characters before el inside card: tells repeated words apart on restore
+  function textPos(el, card) {
+    const r = document.createRange();
+    r.setStart(card, 0);
+    r.setEndBefore(el);
+    return r.toString().length;
+  }
+
+  // the bottom summary card is filled in after page load: put its highlights back then
+  document.addEventListener("pv-sum-show", () => {
+    const all = state.highlights || [];
+    state.highlights = all.filter((h) => h.cardId === "pv-sum");
+    restoreHighlights();
+    state.highlights = all;
+  });
+
   function restoreHighlights() {
     (state.highlights || []).forEach((h) => {
       const card = h.cardId ? document.getElementById(h.cardId) : null;
       if (!card) return;
       const segs = h.segs && h.segs.length ? h.segs : (h.text ? [h.text] : []);
-      segs.forEach((seg) => {
+      segs.forEach((seg, si) => {
         if (!seg || !seg.trim()) return;
         const walker = document.createTreeWalker(card, NodeFilter.SHOW_TEXT);
-        let node;
+        const want = h.at && typeof h.at[si] === "number" ? h.at[si] : -1;
+        let node, best = null, pos = 0;
         while ((node = walker.nextNode())) {
+          const base = pos;
+          pos += node.nodeValue.length;
           if (node.parentElement && node.parentElement.closest("mark.sm-hl, .quiz-card, button")) continue;
-          const idx = node.nodeValue.indexOf(seg);
-          if (idx === -1) continue;
-          let t = node;
+          for (let i = node.nodeValue.indexOf(seg); i !== -1; i = node.nodeValue.indexOf(seg, i + 1)) {
+            const d = want < 0 ? 0 : Math.abs(base + i - want);
+            if (!best || d < best.d) best = { node: node, idx: i, d: d };
+            if (want < 0) break;
+          }
+          if (best && (want < 0 || best.d === 0)) break;
+        }
+        if (best) {
+          const idx = best.idx;
+          let t = best.node;
           if (idx > 0) t = t.splitText(idx);
           if (seg.length < t.nodeValue.length) t.splitText(seg.length);
           const mk = document.createElement("mark");
@@ -5801,7 +5828,6 @@ const FIG_DATA = {};
           mk.setAttribute("data-hid", h.id);
           t.parentNode.insertBefore(mk, t);
           mk.appendChild(t);
-          break;
         }
       });
     });

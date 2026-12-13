@@ -49,6 +49,7 @@ block = S + '''
   function show(d) {
     box.className = "card"; box.setAttribute("data-exam", "true");
     box.style.border = "1.5px solid #f59e0b"; box.innerHTML = d.html;
+    document.dispatchEvent(new Event("pv-sum-show"));
   }
   function hide() { box.className = ""; box.removeAttribute("data-exam"); box.style.border = ""; box.innerHTML = ""; }
   var saved = null;
