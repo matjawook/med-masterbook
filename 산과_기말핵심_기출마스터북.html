@@ -2323,6 +2323,7 @@ td.has-sub-tbl:has(> :not(table.sub-tbl)) > table.sub-tbl { height: auto !import
 <!-- Sticky Quick-Jump Bar -->
 <nav aria-label="빠른 이동 바" class="quick-nav-bar">
 <div class="quick-nav-inner">
+<a class="qnav-link" href="#san-fc">🃏 탕치기 플래시카드</a>
 <a class="qnav-link qnav-ex" href="#sec-w9">01. 9주: 난산·胞衣不下(포의불하)·산후병</a>
 <a class="qnav-link qnav-ex" href="#sec-w10">02. 10주: 오로·아침통·감염·발열</a>
 <a class="qnav-link" href="#sec-w11">03. 11주: 경증·정신·실면·변비·설사</a>
@@ -5689,7 +5690,8 @@ td.has-sub-tbl:has(> :not(table.sub-tbl)) > table.sub-tbl { height: auto !import
 <div class="card-body">
 <p class="rx-note">산과 본문 변증표의 <strong>변증 → 치법 → 처방</strong>을 질환별로 한 장에 모았습니다. 처방 가리기를 누르면 처방 칸이 흐려지고, 칸을 누르면 하나씩 확인할 수 있어요. ♥ = RC야마 강조, ★기출 = 실제 출제. (본문 표에서 자동 취합) <strong>🃏 플래시카드</strong>: 핵심 증상만 보고 탕 맞추기.</p>
 <style>
-#san-fc{display:none;margin:6px 0 14px;}
+@media (max-width:640px){#san-fc .sfc-grps{flex-wrap:nowrap !important;overflow-x:auto;padding-bottom:6px;}#san-fc .sfc-grps .sfc-chip{flex:0 0 auto;white-space:nowrap;}}
+#san-fc{display:none;scroll-margin-top:calc(var(--study-header-height, 4rem) + var(--study-nav-height, 3rem) + 12px);margin:6px 0 14px;}
 #san-fc .sfc-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;}
 #san-fc .sfc-cnt{font-weight:700;font-size:0.95rem;color:#c2410c;background:#fff4e6;padding:4px 12px;border-radius:999px;border:1px solid #f3c9a3;}
 #san-fc .sfc-row{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;align-items:center;}
@@ -5815,7 +5817,9 @@ var sanFc = (function () {
         });
         filter();
       }
-      box.style.display = "block"; render(); box.scrollIntoView({ block: "start", behavior: "smooth" });
+      var sec = box.closest(".section-block"); if (sec) sec.classList.remove("collapsed");
+      var toc = document.getElementById("tocDrawer"); if (toc) toc.classList.remove("open");
+      box.style.display = "block"; render(); box.scrollIntoView({ block: "start", behavior: "instant" });
     },
     close: function () { if (box) box.style.display = "none"; },
     flip: function () { var c = box && box.querySelector(".sfc-card"); if (c) c.classList.toggle("fl"); },
@@ -5823,6 +5827,14 @@ var sanFc = (function () {
     prev: function () { if (list.length) { i = (i - 1 + list.length) % list.length; render(); } }
   };
   document.addEventListener("keydown", key);
+  /* any #san-fc link (this page, portal) opens the cards directly */
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href="#san-fc"]');
+    if (a && !e.ctrlKey && !e.metaKey) { e.preventDefault(); api.open(); }
+  }, true);
+  function fromHash() { if (location.hash === "#san-fc") api.open(); }
+  window.addEventListener("load", fromHash);
+  window.addEventListener("hashchange", fromHash);
   return api;
 })();
 </script>
@@ -7097,7 +7109,7 @@ window.addEventListener('DOMContentLoaded', function() {
     e.preventDefault();
     saveY();
     history.pushState({ __y: null }, "", "#" + raw);
-    if (window.toggleTocDrawer) window.toggleTocDrawer(false); var _sb = el.closest && el.closest(".section-block"); if (_sb) _sb.classList.remove("collapsed"); el.scrollIntoView({ behavior: "instant", block: "start" });
+    var _td = document.getElementById("tocDrawer"); if (_td) _td.classList.remove("open"); var _sb = el.closest && el.closest(".section-block"); if (_sb) _sb.classList.remove("collapsed"); el.scrollIntoView({ behavior: "instant", block: "start" });
   });
   window.addEventListener("popstate", function (e) {
     var y = e.state && typeof e.state.__y === "number" ? e.state.__y : null;
@@ -7188,7 +7200,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var m = on ? "quiz" : "all";
       if (window.setViewMode) window.setViewMode(m, document.querySelector('.mode-btn[data-mode="' + m + '"]'));
       qb.textContent = on ? "📚 전체 보기로 돌아가기" : "📝 기출만 보기";
-      if (window.toggleTocDrawer) window.toggleTocDrawer(false);
+      var _td = document.getElementById("tocDrawer"); if (_td) _td.classList.remove("open");
       window.scrollTo({ top: 0 });
     });
     td.insertBefore(qb, td.firstChild);

@@ -6877,7 +6877,7 @@ window.addEventListener('DOMContentLoaded', function() {
     e.preventDefault();
     saveY();
     history.pushState({ __y: null }, "", "#" + raw);
-    if (window.toggleTocDrawer) window.toggleTocDrawer(false); var _sb = el.closest && el.closest(".section-block"); if (_sb) _sb.classList.remove("collapsed"); el.scrollIntoView({ behavior: "instant", block: "start" });
+    var _td = document.getElementById("tocDrawer"); if (_td) _td.classList.remove("open"); var _sb = el.closest && el.closest(".section-block"); if (_sb) _sb.classList.remove("collapsed"); el.scrollIntoView({ behavior: "instant", block: "start" });
   });
   window.addEventListener("popstate", function (e) {
     var y = e.state && typeof e.state.__y === "number" ? e.state.__y : null;
@@ -7003,7 +7003,7 @@ body.sm-mode-text {
       var m = on ? "quiz" : "all";
       if (window.setViewMode) window.setViewMode(m, document.querySelector('.mode-btn[data-mode="' + m + '"]'));
       qb.textContent = on ? "📚 전체 보기로 돌아가기" : "📝 기출만 보기";
-      if (window.toggleTocDrawer) window.toggleTocDrawer(false);
+      var _td = document.getElementById("tocDrawer"); if (_td) _td.classList.remove("open");
       window.scrollTo({ top: 0 });
     });
     td.insertBefore(qb, td.firstChild);

@@ -204,6 +204,7 @@ CSS = '''<style>
 .cc-tip { margin-top: 4px; font-size: 0.88em; color: var(--muted); }
 .cc-e + .cc-e { margin-top: 6px; } .cc-s { padding-left: 14px; color: var(--muted); } .cc-lb { color: var(--accent); margin-right: 4px; }
 .cc-sw { display: inline-flex; align-items: center; gap: 7px; margin: 0 0 12px; font-size: 0.88em; font-weight: 700; cursor: pointer; }
+.cc-fc { margin: 0 0 14px; font-size: 0.92em; font-weight: 700; } .cc-fc a { color: var(--accent); }
 .cc-sw input { width: 17px; height: 17px; accent-color: var(--accent); }
 #pv-core:has(#cc-min:checked) .cc-why { display: none; }
 @media (max-width: 520px) { .cc-key th, .cc-key td { display: block; width: auto; } .cc-key td { border-top: 0; padding-top: 0; } }
@@ -211,6 +212,7 @@ CSS = '''<style>
 parts = [CSS, '<h1 class="cb-title">부인과 · 산과 핵심 정리본</h1>',
          '<div class="cb-sub">① 마인드맵으로 흐름 잡기 → ② 소단원마다 💡 이해하기 → 📌 외울 것 → 🔎 기출 체크 순으로 읽기. ♥는 RC야마 강조, ⚠️는 실제 오답 선지다.</div>',
          '<label class="cc-sw"><input type="checkbox" id="cc-min"/>설명 숨기고 외울 것만 보기 (두 번째 볼 때)</label>',
+         '<p class="cc-fc"><a href="./산과_기말핵심_기출마스터북.html#san-fc">🃏 산과 탕치기 플래시카드 열기 →</a></p>',
          '<h2 class="cb-h">🗺️ 한눈에 보는 흐름</h2>', '\n'.join(mm),
          '<div class="sj sj-gyn"><h2 class="cb-h">부인과 — 소단원별 이해 · 핵심 · 기출</h2>', body_of(bu_dump), '</div>',
          '<div class="sj sj-obs"><h2 class="cb-h">산과 — 소단원별 이해 · 핵심 · 기출</h2>', body_of(san_dump), '</div>']

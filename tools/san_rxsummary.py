@@ -109,7 +109,8 @@ for sec in soup.select('section.section-block'):
 
 
 FC_HTML = """<style>
-#san-fc{display:none;margin:6px 0 14px;}
+@media (max-width:640px){#san-fc .sfc-grps{flex-wrap:nowrap !important;overflow-x:auto;padding-bottom:6px;}#san-fc .sfc-grps .sfc-chip{flex:0 0 auto;white-space:nowrap;}}
+#san-fc{display:none;scroll-margin-top:calc(var(--study-header-height, 4rem) + var(--study-nav-height, 3rem) + 12px);margin:6px 0 14px;}
 #san-fc .sfc-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;}
 #san-fc .sfc-cnt{font-weight:700;font-size:0.95rem;color:#c2410c;background:#fff4e6;padding:4px 12px;border-radius:999px;border:1px solid #f3c9a3;}
 #san-fc .sfc-row{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;align-items:center;}
@@ -233,7 +234,9 @@ var sanFc = (function () {
         });
         filter();
       }
-      box.style.display = "block"; render(); box.scrollIntoView({ block: "start", behavior: "smooth" });
+      var sec = box.closest(".section-block"); if (sec) sec.classList.remove("collapsed");
+      var toc = document.getElementById("tocDrawer"); if (toc) toc.classList.remove("open");
+      box.style.display = "block"; render(); box.scrollIntoView({ block: "start", behavior: "instant" });
     },
     close: function () { if (box) box.style.display = "none"; },
     flip: function () { var c = box && box.querySelector(".sfc-card"); if (c) c.classList.toggle("fl"); },
@@ -241,6 +244,14 @@ var sanFc = (function () {
     prev: function () { if (list.length) { i = (i - 1 + list.length) % list.length; render(); } }
   };
   document.addEventListener("keydown", key);
+  /* any #san-fc link (this page, portal) opens the cards directly */
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href="#san-fc"]');
+    if (a && !e.ctrlKey && !e.metaKey) { e.preventDefault(); api.open(); }
+  }, true);
+  function fromHash() { if (location.hash === "#san-fc") api.open(); }
+  window.addEventListener("load", fromHash);
+  window.addEventListener("hashchange", fromHash);
   return api;
 })();
 </script>"""
