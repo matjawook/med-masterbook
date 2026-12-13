@@ -31,11 +31,6 @@ T1 = ('\n<div class="table-wrap"><table class="tbl">\n<thead><tr><th style="widt
    (h(1) + ' 촉진', '하복부 비교적 <strong>단단</strong>'),
    (h(1) + ' 검사', '실험실 검사 <strong>대부분 정상</strong> (자궁 복구 불충분 정도)'),
  ]) + '<div class="inline-mly"><span class="mly-tag">🐴</span> 병적 4일 열X 오로O 단단 정상</div></td></tr>\n'
- '<tr><td><strong>감별진단 3</strong></td>' + sub([
-   ('産後傷食腹痛(산후상식복통)', '傷食(상식) 병력 · 통증 부위 = <strong>胃脘部(위완부)</strong> · 오로 변화 <strong>없음</strong> · 대변 이상'),
-   ('産褥感染腹痛(산욕감염복통)', '<strong>오한·발열 있음</strong> · 복통 지속·拒按(거안) · <strong>오로 악취</strong> · 검사 이상(WBC↑·CRP·ESR↑, 분비물 세균)'),
-   ('産後痢疾腹痛(산후이질복통)', '복통+설사·裏急後重(이급후중)·적백 농혈변 · ' + h(1) + ' <strong>대변검사 적혈구·백혈구 다량</strong>(대장 감염)'),
- ]) + '</td></tr>\n'
  '<tr><td><strong>변증 · 치료원칙</strong></td><td><strong>허실 감별이 포인트</strong>(병인·복통 특징·오로 양상). 調養氣血(조양기혈)이 기본 — 補中有調(보중유조)·通中有調(통중유조): 虛(허)하면 補而調之(보이조지), 實(실)하면 通而調之(통이조지). 多虛多瘀(다허다어) 고려 → 滋膩(자니)·攻破(공파) 과도 주의</td></tr>\n'
  '<tr><td><strong>침구</strong></td>' + sub([
    ('血虛型(혈허형)', '補法(보법)+灸法(구법): 關元(관원)·氣海(기해)·膈兪(격유)·脾兪(비유)·三陰交(삼음교)·足三里(족삼리)'),
@@ -66,20 +61,25 @@ T2 = ('<div class="table-wrap" style="margin-top:6px;"><table class="tbl">\n'
 
 
 TH = 'style="background:rgba(232,89,12,0.10);"'
-T0 = ('\n<p class="core-head"><span class="tag tag-core">🔥핵심</span> 🧭 헷갈림 정리 — 아침통이 뭐고, 생리적 통증·다른 복통과 어떻게 가르나</p>\n'
- '<div class="table-wrap"><table class="tbl">\n'
- '<thead><tr><th style="width:15%;">구분</th><th style="width:25%;">생리적 산후통<br/>(afterpains)</th><th style="width:32%;">' + h(2) + ' 아침통 = 치료 대상 산후복통</th><th style="width:28%;">감별: 산욕감염복통 / 상식·이질</th></tr></thead>\n<tbody>\n'
- '<tr><td><strong>정체</strong></td><td>자궁 <strong>복구 과정</strong>의 정상 반응</td><td>분만 후~산욕기 아랫배 통증 중 <strong>심하거나 안 멎어</strong> 치료가 필요한 것. 교과서 정의상 <strong>어혈로 생긴 것 = 兒枕痛(아침통)</strong>이지만, 변증은 <strong>血虛型(혈허형)·血瘀型(혈어형)</strong> 2형으로 나눈다</td><td>감염(자궁·골반) / 음식 / 장 감염</td></tr>\n'
- '<tr><td><strong>통증</strong></td><td><strong>경미</strong>, 점차 저절로 소실</td><td>강한 간헐통 또는 은은한 지속통, 참기 힘들거나 멎지 않음</td><td>감염: 복통 줄지 않고 拒按(거안) / 상식: 胃脘部(위완부) 통증</td></tr>\n'
- '<tr><td><strong>시기</strong></td><td>분만 직후</td><td>흔히 <strong>분만 후 3~4일 이내</strong> 발생, 보통 3일부터 호전</td><td>—</td></tr>\n'
- '<tr><td><strong>오한발열</strong></td><td>없음</td><td>' + h(2) + ' <strong>없음</strong></td><td><strong>있으면 산욕감염복통</strong> (WBC·CRP·ESR↑)</td></tr>\n'
- '<tr><td><strong>오로</strong></td><td>정상</td><td>' + h(2) + ' 양상·배출 <strong>이상 있음</strong> (적음·묽음 / 거무스레·덩어리)</td><td>감염: <strong>악취</strong> / 상식: 오로 <strong>변화 없음</strong></td></tr>\n'
- '<tr><td><strong>촉진 · 검사</strong></td><td>—</td><td>' + h(1) + ' 하복부 비교적 <strong>단단</strong> · ' + h(1) + ' 검사 <strong>대부분 정상</strong><br/><span style="font-size:0.88em;">(변증하면 혈허형은 무르고 喜按(희안), 혈어형은 拒按(거안))</span></td><td>감염: 혈액·분비물 검사 이상 / 이질: 대변 적혈구·백혈구 다량</td></tr>\n'
- '<tr><td><strong>처치</strong></td><td><strong>보통 불필요</strong></td><td>변증 치료 (補而調之(보이조지) / 通而調之(통이조지))</td><td>원인 치료</td></tr>\n'
- '<tr ' + TH + '><td><strong>⚠️ 기출 충돌 정리</strong></td><td colspan="3">'
+T0 = ('\n<p class="core-head"><span class="tag tag-core">🔥핵심</span> 🧭 헷갈림 정리 — 아침통이 뭐고, 생리적 통증·다른 산후 복통과 어떻게 가르나</p>\n'
+ '<div class="table-wrap"><table class="tbl" style="font-size:0.92em;">\n'
+ '<thead><tr><th style="width:11%;">구분</th><th style="width:15%;">생리적 산후통<br/>(afterpains)</th><th style="width:22%;">' + h(2) + ' 아침통<br/>(치료 대상 산후복통)</th>'
+ '<th style="width:18%;">감별① 産褥感染腹痛<br/>(산욕감염복통)</th><th style="width:16%;">감별② 産後傷食腹痛<br/>(산후상식복통)</th><th style="width:18%;">감별③ 産後痢疾腹痛<br/>(산후이질복통)</th></tr></thead>\n<tbody>\n'
+ '<tr><td><strong>정체 · 원인</strong></td><td>자궁 <strong>복구 과정</strong>의 정상 반응</td><td>분만 후~산욕기 아랫배 통증 중 <strong>심하거나 안 멎는</strong> 것. 정의상 <strong>어혈</strong> 원인 = 兒枕痛(아침통), 변증은 <strong>血虛(혈허)·血瘀(혈어)</strong> 2형</td>'
+ '<td>자궁·골반 <strong>감염</strong></td><td><strong>음식</strong>(傷食(상식) 병력)</td><td><strong>대장</strong> 감염</td></tr>\n'
+ '<tr><td><strong>통증 부위 · 양상</strong></td><td>아랫배 <strong>경미</strong>, 점차 저절로 소실</td><td><strong>하복부</strong> 강한 간헐통 또는 은은한 지속통</td>'
+ '<td>복통이 <strong>줄지 않고</strong> 손대지 못하게 함(拒按(거안))</td><td><strong>胃脘部(위완부)</strong> 통증</td><td>복통 + <strong>설사·裏急後重(이급후중)</strong>, 오심구토</td></tr>\n'
+ '<tr><td><strong>시기</strong></td><td>분만 직후</td><td>흔히 <strong>분만 후 3~4일 이내</strong>, 보통 3일부터 호전</td><td>—</td><td>—</td><td>—</td></tr>\n'
+ '<tr><td><strong>오한발열</strong></td><td>없음</td><td>' + h(2) + ' <strong>없음</strong></td><td><strong>있음</strong> ← 핵심 구분점</td><td>—</td><td>—</td></tr>\n'
+ '<tr><td><strong>오로</strong></td><td>정상</td><td>' + h(2) + ' 양상·배출 <strong>이상 있음</strong><br/>(혈허: 적고 묽음 / 혈어: 적고 거무스레·덩어리)</td><td>오로 <strong>냄새 나쁨(악취)</strong></td><td>오로 <strong>변화 없음</strong></td><td>—</td></tr>\n'
+ '<tr><td><strong>대변</strong></td><td>—</td><td>혈허형: 대변 건조</td><td>—</td><td><strong>대변 이상</strong> 동반</td><td><strong>적백색 농혈변</strong></td></tr>\n'
+ '<tr><td><strong>촉진</strong></td><td>—</td><td>' + h(1) + ' 하복부 비교적 <strong>단단</strong><br/><span style="font-size:0.88em;">(변증: 혈허형 무르고 喜按(희안), 혈어형 拒按(거안))</span></td><td>拒按(거안)</td><td>—</td><td>—</td></tr>\n'
+ '<tr><td><strong>검사</strong></td><td>—</td><td>' + h(1) + ' 실험실 검사 <strong>대부분 정상</strong> (자궁 복구 불충분 정도)</td><td>혈액·분비물 <strong>이상</strong>: WBC↑·CRP·ESR↑, 분비물 세균 검출</td><td>—</td><td>' + h(1) + ' <strong>대변검사 적혈구·백혈구 다량</strong></td></tr>\n'
+ '<tr><td><strong>처치</strong></td><td><strong>보통 불필요</strong></td><td>변증 치료: 虛(허) 補而調之(보이조지) / 實(실) 通而調之(통이조지)</td><td>감염 치료</td><td>소화 치료</td><td>장 감염 치료</td></tr>\n'
+ '<tr style="background:rgba(232,89,12,0.10);"><td><strong>⚠️ 기출 충돌 정리</strong></td><td colspan="5">'
  '① <strong>"혈허로 인해 나타난다" = 옳음</strong> — 정의는 어혈이지만 시험은 아침통≈산후복통으로 보고 혈허형을 인정(21학번).<br/>'
  '② <strong>시기</strong>: 야마 "3~4일 이내" — 선지 "3일 이내"(20학번 정답)·"3-4일 이내"(21학번 옳음) 둘 다 O.<br/>'
- '③ <strong>오한발열 없음 + 오로 이상 있음</strong>이 세트 — "오한발열 있음/오로 정상·이상 없음"은 X(감염·생리적 쪽 설명).<br/>'
+ '③ <strong>오한발열 없음 + 오로 이상 있음</strong>이 세트 — "오한발열 있음"이면 산욕감염, "오로 정상·이상 없음"이면 생리적/상식 쪽 설명이라 X.<br/>'
  '④ <strong>"강한 진통이라 병리적·반드시 처치"</strong> X — 경미한 통증은 생리적이라 보통 처치 불필요(20학번).<br/>'
  '⑤ <strong>"초산부에 많고 하복부 유연"</strong> X — <strong>경산부</strong>에 흔하고 총론 촉진은 <strong>단단</strong>(유연·喜按(희안)은 혈허형 변증 소견).<br/>'
  '⑥ <strong>"대변검사 적혈구·백혈구"</strong> = 산후이질복통 (아침통 X).'
