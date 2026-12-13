@@ -24,6 +24,7 @@
 5. **경량 편집 파이프라인**: 대용량 base64 HTML은 반드시 `gemini_sync.py pack` → 경량 HTML 편집 → `gemini_sync.py unpack` → `verify.py` → `gemini_sync.py deploy` 순으로 반영.
 
 ## 3. 최근 변경 이력
+- 2026-12-13 Claude Code: 사상(9)·침구김(8) 챕터별 기출분석 카드 추가(침구김 보호항목 무변경, 퀴즈카드 앞 삽입만), ♥ 불변, verify 21 PASS
 - 2026-12-13 Claude Code: 비계(5)·약침(7) 챕터별 기출분석 카드(🎯핵심/⚖️감별/⚠️함정) 추가, ♥ 불변, verify 21 PASS
 - 2026-12-13 [Claude Code] 피부외과 개인 말야마 4줄 추가(브라우저 메모 → `kmed-private/pv_map_pif.py`): 루푸스 진단기준(q31) 요약, 좌창 기전(q40) "와장창" 정리, 구미(q49) 요약, 베체트(q52) 요약. `pv/pif.bin` 재암호화(66항목, pv_check_pif bad 0, 복호화 왕복 확인). 침구의학김: RC야마 p82 舌强難語(설강난어) 치료혈 칸에 ♥ 추가(♥ 295→296), 기출 akp_14(설강난어, 20기50) 해설 5칸에 (p.82) 추가.
 - 2026-12-13 [Claude Code] 글꼴 깨짐 수정: KT DNS(kns.kornet.net)가 `cdn.jsdelivr.net`을 NXDOMAIN으로 응답해 Pretendard 웹폰트(및 3D 아틀라스 three.js)가 로드되지 않고 맑은 고딕으로 대체되던 문제. 21개 HTML의 `https://cdn.jsdelivr.net` 40곳을 동일 jsDelivr 공식 미러 `https://fastly.jsdelivr.net`으로 교체(preconnect 포함). 본문·♥ 무변경.
