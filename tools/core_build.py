@@ -5,9 +5,9 @@ A book has one or more parts (부인과 + 산과, 간계 기말 + 중간, 추나
 summaries built by tools/sum_build.py --core (💡 why -> 📌 what to memorise -> 🔎 exam checks -> ✅ OX).
 Reading notes and OX text live outside the repo. Everything is AES-GCM encrypted with the shared pv key
 (KMED_PV_PW); nothing readable is committed. core_obgyn.html?b=<book> shows the book; the link card is
-pv/core_link.bin on the portal (obgyn) or pv/sum_<book>.bin at the bottom of the subject page (gan, chuna).
+pv/core_link.bin on the portal (obgyn) or pv/sum_<book>.bin at the bottom of the subject page (the other books).
 
-usage: python -X utf8 tools/core_build.py <obgyn|gan|chuna> <part_dump.html>... [--plain preview.html]
+usage: python -X utf8 tools/core_build.py <obgyn|gan|chuna|sim|soa|shin> <part_dump.html>... [--plain preview.html]
 """
 import argparse, hashlib, html as html_, json, os, re, sys
 from bs4 import BeautifulSoup
@@ -26,6 +26,7 @@ a = ap.parse_args()
 BROWN = ['#c0582f', '#8d5a3b', '#b7791f', '#a3401c', '#9c6644']
 ORANGE = ['#e8590c', '#b7791f', '#c0582f', '#f08c00', '#a3401c']
 GAN, CHUNA = '간계내과학_기말핵심_기출마스터북.html', '추나의학_기말핵심_기출마스터북.html'
+SIM, SOA, SHIN = '심계내과학_기말핵심_기출마스터북.html', '소아과_기말핵심_기출마스터북.html', '신계내과학_기말핵심_기출마스터북.html'
 BOOKS = {
     'obgyn': ('부인과 · 산과', 'pv/core_link.bin', '<a href="./산과_기말핵심_기출마스터북.html#san-fc">🃏 산과 탕치기 플래시카드 열기 →</a>', [
         ('부인과', '부인과_기말핵심_기출마스터북.html', '#7a4a2e', {
@@ -73,6 +74,48 @@ BOOKS = {
             'sec-ch6': '근막 | 공통 순서(장벽 → 복귀 → 등척성 → 스트레칭) → 근육마다 자세·주동수·보조수만 바꿔 끼우기',
         }, '추나의학', 'cb-chu', 'chuna', 'sj-obs', ORANGE + ['#8d5a3b']),
     ]),
+    'sim': ('심계내과', 'pv/sum_sim.bin', f'<a href="./{SIM}">← 심계내과 기출마스터북으로</a>', [
+        ('심계 앞', SIM, '#d9480f', {
+            'sec-ch1': '중풍 | 정의 빈칸 → 의식이 있나(중경락/중장부) → 변증 5형 → 급성기 처치 → 구급약·칠처혈',
+            'sec-ch2': '항혈전제 | 정맥·심방 혈전은 항응고제 ↔ 동맥 혈전은 항혈소판제',
+            'sec-ch3': '치매 | 간기울결 → 담 → 치매 → 병변은 뒤쪽 피질이냐 앞쪽 피질하냐 → 약(G1·NMDA)',
+            'sec-ch4': '비증·감각 | 아픈 병(비증 → 선통) → 둔한 병(마목) → 감각이 없어진 모양 → 신경통',
+            'sec-ch5': '위·진전·궐 | 힘이 빠짐(위증) → 떨림(진전) → 쓰러짐·손발 차가움(궐증) → 의식장애',
+        }, '9~10주차', 'cb-sim1', 'sim1', 'sj-obs', ORANGE),
+        ('심계 뒤', SIM, '#7a4a2e', {
+            'sec-ch6': '뇌경색 영상 | CT·MRI 밝기 → DWI와 ADC → 살릴 수 있는 곳(PWI > DWI) → 막힌 혈관 자리',
+            'sec-ch7': '출혈·종양 | 별 모양(지주막하) · 초승달(경막하) · 볼록렌즈(경막외) → 수두증 → 사진 판독',
+            'sec-ch8': '감염·파킨슨 | 수막염·길랑-바레 → ALS에 없는 것 → 파킨슨 4증상·단백질 갈래 → 근이완제',
+            'sec-ch9': '말초·뇌전증 | 손 모양으로 신경 찾기 → 근무력증 vs 램버트-이튼 → 발작 종류 → 항경련제',
+            'sec-ch10': '면역 | 항원을 누가 보여 주나 → 과민반응 4형 → 쇼크 3약 → 면역억제제가 막는 단계',
+            'sec-ch11': '15주차 본초 | 별갑·반하·오수유·빈랑 → 짝이 되는 약 → 분심기음·변제심기음·연년반하탕',
+        }, '11~15주차', 'cb-sim2', 'sim2', 'sj-gyn', BROWN + ['#7a4a2e']),
+    ]),
+    'soa': ('소아과', 'pv/sum_soa.bin', f'<a href="./{SOA}">← 소아과 기출마스터북으로</a>', [
+        ('소아 앞', SOA, '#d9480f', {
+            'sec-ch1': '황달 | 간 앞이냐 뒤냐(간접/직접) → 언제 노래졌나 → 양황·음황 → 용혈·담도폐쇄',
+            'sec-ch2': '간염·간담 | 전염 길(A·E 입, B·C·D 피) → 변증시치 → 윌슨·라이 → 통증 자리·RUCAM',
+            'sec-ch3': '부종·혈뇨 | 사구체성 vs 요로성 → 부은 자리로 6형 → 아프지 않은 백탁·혈뇨 → 융폐',
+            'sec-ch4': '신장·요로 | 1~2주 뒤 혈뇨(APSGN) vs 1~2일(IgA) vs 단백뇨(신증후군) → 신부전 → 임증 → 요로감염',
+            'sec-ch5': '배뇨·산증 | 소변빈삭 → 유뇨증(소변량으로 구별) → 산증(들어가나) → 외성기',
+        }, '9~11주차', 'cb-soa1', 'soa1', 'sj-obs', ORANGE),
+        ('소아 뒤', SOA, '#7a4a2e', {
+            'sec-ch6': '면역질환 | 6주 관절염(JRA) → 나비 발진(SLE) → 5일 열(가와사키) → 다리 자반(HSP) → 면역결핍',
+            'sec-ch7': '골격·골절 | 아이 뼈의 특징 → 척추 → 고관절은 나이로 → 무릎 → 성장판 골절 → 팔 빠짐',
+            'sec-ch8': '기형·근신경 | 왜소증 → 여아에 많은 DDH → 위증 4형·근디스트로피 → 근무력증·길랑-바레',
+            'sec-ch9': '비만·성장 | 비만 기준 숫자 → 성장장애 네 칸(성장속도·골연령·부모 키·IGF-1)',
+            'sec-ch10': '내분비 | 두꺼운 혀(크레틴) → 항진증 변증 → 성조숙(여 8·남 9세) → 당뇨·소갈',
+        }, '11~14주차', 'cb-soa2', 'soa2', 'sj-gyn', BROWN),
+    ]),
+    'shin': ('신계내과', 'pv/sum_shin.bin', f'<a href="./{SHIN}">← 신계내과 기출마스터북으로</a>', [
+        ('신계내과', SHIN, '#d9480f', {
+            'sec-s1': '내분비 생리 | 호르몬이 붙는 곳 → 시상하부·뇌하수체·표적기관 → 독립 기관 3개 → 칼슘 조절 3인자',
+            'sec-s2': '뇌하수체·다뇨 | 선종 → 쿠싱병·프로락틴 → 시한증후군 → 다뇨 3종(삼투압 비교) → 단순갑상선종',
+            'sec-s3': '갑상선 기능 | 항진(그레이브스) ↔ 저하 → 아픈 갑상선염(아급성) vs 안 아픈 갑상선염',
+            'sec-s4': '결절·부갑상선 | 하시모토 → 결절·암(FNA) → 영류 → 부갑상선·뼈 → 위증 원문',
+            'sec-s5': '당뇨·부신·대사 | 당뇨 기준 숫자 → 합병증 → 소갈 원문 → 부신 4병 → 대사증후군·골다공증·통풍',
+        }, '신계내과', 'cb-shin', 'shin', 'sj-obs', ORANGE),
+    ]),
 }
 BOOK, LINK_FILE, EXTRA, SUBJ = BOOKS[a.book]
 # map labels for cards whose title is too long to shorten by rule
@@ -86,7 +129,17 @@ LEAF = {'c1-ida-km': '철결핍빈혈 변증', 'c2-megalo-km': '거대적혈모�
         'm2-3': '간경변 변증 4형', 'm2-4': '식이·섭생', 'm3-1': '정맥류·SBP·간신증후군', 'm4-1': '간암 검진·진단', 'm4-2': '간암 치료·변증', 'm5-1': '농양·흡충·매독',
         'm5-2': '자가면역·윌슨병', 'm6-1': '담도 구조·초음파', 'm6-2': '담석 종류', 'm6-3': '담낭염 변증 3형', 'm6-5': 'PBC vs PSC', 'm7-1': '조혈·혈구', 'm7-2': '지혈·응고', 'm7-3': '빈혈·수혈·검사',
         'c1-pelvis-dx': '골반 진단·치료 순서', 'c1-pelvis-tech': '치골·장골·천골 기법', 'c2-lumbar-dx': 'X-ray·움직임 검사', 'c2-lumbar-cox': '요추 기법·COX', 'c2-thoracic': '흉추 기법',
-        'c3-cervical-dx': '경추 각도·X-ray', 'c3-cervical-tech': '경추 신연·JS', 'c4-shoulder': '견완·견갑흉부', 'c5-hip-ankle': '고관절·족관절', 'c6-myofascial': '이완강화기법 9종'}
+        'c3-cervical-dx': '경추 각도·X-ray', 'c3-cervical-tech': '경추 신연·JS', 'c4-shoulder': '견완·견갑흉부', 'c5-hip-ankle': '고관절·족관절', 'c6-myofascial': '이완강화기법 9종',
+        'c1-def': '중풍·Stroke 정의', 'c1-patho': '병인·오장절증', 'c1-pattern': '변증 5형', 'c1-sx': '급성기 처치', 'c1-acu': '구급약·칠처혈', 'c2-anticoag': '항응고제', 'c2-antiplatelet': '항혈소판제', 'c3-dementia-km': '치매 변증', 'c3-dementia-drug': '치매 약',
+        'c4-pain': '비증·마목', 'c4-sensory': '감각장애 모양', 'c4-neuralgia': '신경통', 'c5-wi': '위증', 'c5-tremor': '진전', 'c5-gwol': '궐증·레이노', 'c5-coma': '의식장애', 'c6-basic': 'CT·MRI 기초', 'c6-infarct-time': 'DWI·ADC·PWI',
+        'c6-territory': '경색 자리·종류', 'c7-hemorrhage': 'SAH·SDH·EDH', 'c7-mass': '종양·수두증', 'c7-tests': '판독 Test 1~6', 'c8-infect': '수막염·길랑-바레', 'c8-als-ms': 'ALS·MS', 'c8-pd': '파킨슨병', 'c8-etc': '무도병·근이완제', 'c9-pns-mg': '손 모양·근무력증',
+        'c9-epilepsy-class': '발작 분류', 'c9-aed': '항경련제', 'c10-imm-basic': 'MHC·과민반응', 'c10-imm-drugs': '면역억제제·쇼크', 'c11-herbs': '본초 4종', 'c11-herb-pairs': '약대·대표 처방', 'c11-rx3': '처방 3종 비교', 'c1-jaundice': '빌리루빈 대사', 'c1-neo-jaundice': '신생아 황달',
+        'c1-jaundice-km': '양황·음황', 'c1-hemolytic': '용혈·담도폐쇄', 'c2-hep-virus': '바이러스 간염', 'c2-hep-km': '간염 변증', 'c2-etc-liver': '윌슨병·라이', 'c2-gb-dili': '담석·췌장염·DILI', 'c3-renal-exam': '소변 검사', 'c3-edema': '부종 치료원칙', 'c3-edema-type': '부종 6형',
+        'c3-urine-km': '소변백탁', 'c3-hematuria': '혈뇨·융폐', 'c4-glom-1': '급성 사구체신염', 'c4-nephrotic': '신증후군', 'c4-glom-2': 'IgA 신병증', 'c4-rf': '신부전', 'c4-uti-vur': '임증', 'c4-uti-stone': '요로감염·역류', 'c5-voiding': '소변빈삭',
+        'c5-enuresis': '유뇨증', 'c5-hernia': '산증', 'c5-genital': '외성기', 'c6-immune': '면역 개요', 'c6-jra-sle': 'JRA', 'c6-sle': 'SLE', 'c6-kawasaki': '가와사키·HSP', 'c6-deficiency': '면역결핍', 'c7-bone-char': '아이 뼈 특징',
+        'c7-spine': '척추 질환', 'c7-hip-knee': '고관절 4질환', 'c7-knee': '무릎 통증', 'c7-fracture': '성장판 골절', 'c7-elbow-sprain': '요골두 아탈구', 'c8-genetic-ddh': '왜소증·골형성', 'c8-ddh': 'DDH', 'c8-muscle-nerve': '위증·근디스트로피', 'c8-mg-nerve': '근무력증·길랑-바레',
+        'c9-obesity': '소아비만', 'c9-growth': '성장장애', 'c10-thyroid-para-adrenal': '갑상선·부신', 'c10-puberty-dm': '성조숙·당뇨', 's1-endo-basic': '호르몬·뇌하수체·부신', 's1-thyroid-ca': '갑상선·칼슘·췌장', 's2-pituitary': '선종·쿠싱병·시한', 's2-di-goiter': '요붕증·단순갑상선종', 's3-hyper-hypo': '항진증 vs 저하증',
+        's3-thyroiditis': '아급성 갑상선염', 's4-hashi-cancer': '하시모토·결절·영류', 's4-para-bone': '부갑상선·위증', 's5-dm-sogal': '당뇨·소갈', 's5-adrenal-meta': '부신·대사·통풍'}
 if len(a.dumps) != len(SUBJ):
     sys.exit(f'{a.book} needs {len(SUBJ)} dumps')
 DUMPS = [open(x, encoding='utf-8').read() for x in a.dumps]
@@ -186,7 +239,7 @@ def radial(name, col, chs):
             tx = lx + (11 if right else -11)
             nodes.append(f'<circle cx="{lx:.0f}" cy="{ly:.0f}" r="6" fill="{c}"/>'
                          f'<text x="{tx:.0f}" y="{ly + 6:.0f}" text-anchor="{anchor}" class="mm-lt">{esc(lv)}</text>')
-        w = tw(lab, 19) + 30
+        w = tw("00 " + lab, 19) + 30
         nodes.append(f'<g><rect x="{cx - w / 2:.0f}" y="{cy - 20:.0f}" width="{w:.0f}" height="40" rx="20" fill="{c}"/>'
                      f'<text x="{cx:.0f}" y="{cy + 7:.0f}" text-anchor="middle" class="mm-ct">{ci + 1:02d} {esc(lab)}</text></g>')
     w = tw(name, 28) + 50
@@ -236,7 +289,8 @@ mm.append('</div>')
 
 def body_of(h):
     i = h.index('<div class="card-body">') + len('<div class="card-body">')
-    return h[i:h.rindex('</div>')]
+    # a dropped ★ leaves '( 기출' / 'SE )' behind
+    return re.sub(r'\((?: +)(?=[가-힣])|(?<=\w) +(?=\))', lambda m: '(' if m.group()[0] == '(' else '', h[i:h.rindex('</div>')])
 
 
 # --- OX concept check: one quiz block per sub-topic, text kept outside the repo (../kmed-private/core_ox_*.txt) ---

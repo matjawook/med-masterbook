@@ -138,7 +138,7 @@ def items(c):
             res.append((None, sen, sub and i == 0))
     return res
 
-HJ = re.compile(r'([\u3400-\u9fff][\u3400-\u9fff·、,+\s]*)\(([가-힣][가-힣·、,+\s]*)\)')
+HJ = re.compile(r'([\u3400-\u9fff\uf900-\ufaff][\u3400-\u9fff\uf900-\ufaff·、,+\s]*)\(([가-힣][가-힣·、,+\s]*)\)')
 
 def hj_run(m, g):
     # a reading may cover a joined run, 荊芥·防風(가 형개·방풍): take as many hanja as it has syllables
@@ -146,13 +146,16 @@ def hj_run(m, g):
     need, k = len(re.findall('[가-힣]', rd)), len(run)
     while k and need:
         k -= 1
-        need -= '\u3400' <= run[k] <= '\u9fff'
+        need -= '\u3400' <= run[k] <= '\u9fff' or '\uf900' <= run[k] <= '\ufaff'
     return run[:k] + (run[k:] if g == 1 else rd)
 
 def hj2(t):
     # many hanja: hanja-only line on top, hangul reading line below (like 심계 .hj2-h/.hj2-k)
     if len(HJ.findall(t)) < 3:
         return t
+    i = t.rfind('🐴')
+    if i > 0 and t.count('🐴') == 1 and '<' not in t[i:] and t[:i].count('<strong>') == t[:i].count('</strong>'):
+        return hj2(t[:i].rstrip()) + f'<div class="cc-my">{t[i:]}</div>'  # the mnemonic once, not in both lines
     return (f'<div style="line-height:1.5;">{HJ.sub(lambda m: hj_run(m, 1), t)}</div>'
             f'<div style="color:#666;font-size:0.92em;line-height:1.45;margin-top:2px;padding-top:2px;border-top:1px dashed #ccc;">{HJ.sub(lambda m: hj_run(m, 2), t)}</div>')
 
