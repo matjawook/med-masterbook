@@ -17,6 +17,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('page'); ap.add_argument('code')
 ap.add_argument('--budget', type=int, default=12500)
 ap.add_argument('--dump', default='')
+ap.add_argument('--mly', default='', help='private mnemonic json (outside the repo) shown under matching formula rows; output stays encrypted')
 ap.add_argument('--rx', action='store_true', help='append a formula-drill card (변증 → 치법 → 처방) under the summary')
 a = ap.parse_args()
 pw = os.environ.get('KMED_PV_PW', '')
@@ -176,6 +177,12 @@ html = ('<div class="card-header" style="background:rgba(245,158,11,0.12);"><spa
 def rx_card():
     """Collect every 변증 table whose last column is 처방 into one 탕치기 drill card."""
     out, n = [], 0
+    def cz(x):
+        return re.sub(r'\s+', '', x).replace('♥', '').replace('🔥', '')
+    mly = json.load(open(a.mly, encoding='utf-8'))['items'] if a.mly else []
+    for m in mly:
+        m['_a'] = [cz(x) for x in m['a'] if cz(x)]
+    used = set()
     for sec in soup.select('section.section-block'):
         if sec.get('id', '') in SKIP:
             continue
@@ -212,10 +219,20 @@ def rx_card():
                                                for i in range(len(th) - 1) if i != ci and i < 2 and '임상' not in th[i] and '증상' not in th[i]))
                 hot = bool(re.search(r'출제|\d차 Q\d', txt(full[0])))
                 lab = re.sub(r'\s*\(\s*\d차 Q\d+[^)]*\)', '', lab)
-                for m in full[ci].select('.inline-mly, .mly-inl, .pv-mly') if ci is not None else []:
-                    m.decompose()
+                rt = cz(''.join(txt(c) for c in full))
+                tips = []
+                for c in full:  # public inline mnemonics already on the page
+                    for m in c.select('.inline-mly, .mly-inl, .pv-mly'):
+                        tips.append(txt(m).replace('🐴', '').strip())
+                        m.decompose()
+                for i, m in enumerate(mly):  # private mnemonics matched by their cell keywords
+                    if m['_a'] and all(x in rt for x in m['_a']):
+                        used.add(i); tips.append(m['t'])
                 fa = clip(txt(full[ci]).replace('♥', ''), 40) if ci is not None else ''
                 rx = '<br/>'.join(hs(hearts(p)) + '<strong>' + esc(txt(p).replace('♥', '').strip()) + '</strong>' for p in pills)
+                for tip in dict.fromkeys(x for x in tips if x):
+                    rx += ('<div style="margin-top:3px;font-size:0.86em;color:#7a4a2e;background:rgba(245,158,11,0.10);'
+                           f'border-radius:4px;padding:2px 6px;">🐴 {esc(tip)}</div>')
                 star = ' <span style="color:#c92a2a;font-size:0.85em;">★기출</span>' if hot else ''
                 body.append(f'<tr><th style="width:26%;font-size:0.88em;word-break:keep-all;line-height:1.35;">{esc(lab)}{star}</th>'
                             f'<td style="width:22%;font-size:0.88em;">{esc(fa)}</td><td>{rx}</td></tr>')
@@ -223,6 +240,11 @@ def rx_card():
             if body:
                 out.append(HD.replace('colspan="2"', 'colspan="3"') + esc(title) + '</td></tr>')
                 out.extend(body)
+    if mly:
+        print('mly matched', len(used), '/', len(mly))
+        if a.dump:  # unmatched list goes next to the dump (scratch only)
+            open(a.dump + '.mlymiss.txt', 'w', encoding='utf-8').write(
+                '\n'.join(m['s'] + ' | ' + ' / '.join(m['a']) for i, m in enumerate(mly) if i not in used))
     if not out:
         return ''
     return ('<div class="card-header" style="background:rgba(201,42,42,0.10);margin-top:14px;"><span>💊 탕치기 모음 — 변증 → 치법 → 처방 '
