@@ -1,10 +1,11 @@
 """Build the hidden combined core book for 부인과 + 산과 (pv/core_obgyn.bin) and its portal link (pv/core_link.bin).
 
 The book opens with a mind map (subject -> chapter flow -> sub-topics with top-heart keywords and
-key formulas), then the per-subject exam-room summaries built by tools/sum_build.py.
+key formulas), then the per-subject sub-topic summaries built by tools/sum_build.py --core
+(💡 why -> 📌 what to memorise -> 🔎 exam checks). Reading notes live outside the repo.
 Everything is AES-GCM encrypted with the shared pv key (KMED_PV_PW); nothing readable is committed.
 
-usage: python -X utf8 tools/core_build.py <bu_sum_dump.html> <san_sum_dump.html>
+usage: python -X utf8 tools/core_build.py <bu_core_dump.html> <san_core_dump.html> [plain_preview.html]
 """
 import json, os, re, sys
 from bs4 import BeautifulSoup
@@ -183,26 +184,62 @@ def body_of(path):
     return h[i:h.rindex('</div>')]
 
 
-parts = ['<h1 class="cb-title">부인과 · 산과 핵심 정리본</h1>',
-         '<div class="cb-sub">① 마인드맵으로 흐름 잡기 → ② 과목별 챕터 핵심 정리 · 기출 체크</div>',
+CSS = '''<style>
+.cc-ch { margin: 34px 0 10px; padding: 8px 14px; border-radius: 10px; background: var(--accent); color: #fff; font-weight: 800; font-size: 1.06em; line-height: 1.45; }
+@media (prefers-color-scheme: dark) { .cc-ch { color: #1a1714; } }
+.cc { margin: 26px 0 34px; }
+.cc h3 { margin: 0 0 10px; font-size: 1.06em; line-height: 1.45; letter-spacing: -0.02em; padding-left: 11px; border-left: 4px solid var(--accent); }
+.cc-why { background: var(--accent-soft); border-radius: 12px; padding: 12px 15px; margin: 0 0 12px; font-size: 0.96em; }
+.cc-why::before { content: "💡 이해하기"; display: block; font-weight: 800; font-size: 0.88em; color: var(--accent); margin-bottom: 4px; }
+.cc-flow::before { content: "🧭 이 장을 읽는 법"; }
+.cc-why p { margin: 0 0 7px; } .cc-why p:last-child { margin-bottom: 0; }
+.cc-key { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.96em; }
+.cc-key th, .cc-key td { text-align: left; vertical-align: top; padding: 5px 8px 5px 0; border-top: 1px dashed var(--line); line-height: 1.55; }
+.cc-key th { width: 31%; font-weight: 700; }
+.cc-h { font-weight: 800; font-size: 0.88em; color: var(--accent); margin: 12px 0 6px; } .cc-h small { color: var(--muted); font-weight: 500; }
+.cc-t > tbody > tr > th { width: 27%; font-size: 0.92em; line-height: 1.45; word-break: keep-all; }
+.cc-t > tbody > tr > th.cc-in { padding-left: 20px; font-weight: 600; }
+.tbl td.cc-g { background: var(--soft); font-weight: 700; font-size: 0.92em; padding: 6px 12px; }
+.cc-l + .cc-l { margin-top: 3px; } .cc-l > b { display: inline-block; font-size: 0.8em; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 5px; padding: 0 6px; margin-right: 6px; }
+.cc-tip { margin-top: 4px; font-size: 0.88em; color: var(--muted); }
+.cc-e + .cc-e { margin-top: 6px; } .cc-s { padding-left: 14px; color: var(--muted); } .cc-lb { color: var(--accent); margin-right: 4px; }
+.cc-sw { display: inline-flex; align-items: center; gap: 7px; margin: 0 0 12px; font-size: 0.88em; font-weight: 700; cursor: pointer; }
+.cc-sw input { width: 17px; height: 17px; accent-color: var(--accent); }
+#pv-core:has(#cc-min:checked) .cc-why { display: none; }
+@media (max-width: 520px) { .cc-key th, .cc-key td { display: block; width: auto; } .cc-key td { border-top: 0; padding-top: 0; } }
+</style>'''
+parts = [CSS, '<h1 class="cb-title">부인과 · 산과 핵심 정리본</h1>',
+         '<div class="cb-sub">① 마인드맵으로 흐름 잡기 → ② 소단원마다 💡 이해하기 → 📌 외울 것 → 🔎 기출 체크 순으로 읽기. ♥는 RC야마 강조, ⚠️는 실제 오답 선지다.</div>',
+         '<label class="cc-sw"><input type="checkbox" id="cc-min"/>설명 숨기고 외울 것만 보기 (두 번째 볼 때)</label>',
          '<h2 class="cb-h">🗺️ 한눈에 보는 흐름</h2>', '\n'.join(mm),
-         '<div class="sj sj-gyn"><h2 class="cb-h">부인과 — 챕터별 핵심 정리 · 기출 체크</h2>', body_of(bu_dump), '</div>',
-         '<div class="sj sj-obs"><h2 class="cb-h">산과 — 챕터별 핵심 정리 · 기출 체크</h2>', body_of(san_dump), '</div>']
+         '<div class="sj sj-gyn"><h2 class="cb-h">부인과 — 소단원별 이해 · 핵심 · 기출</h2>', body_of(bu_dump), '</div>',
+         '<div class="sj sj-obs"><h2 class="cb-h">산과 — 소단원별 이해 · 핵심 · 기출</h2>', body_of(san_dump), '</div>']
 html = '\n'.join(parts)
-plain = len(re.sub(r'<[^>]+>', '', html))
-mins = plain // 550
+
+
+def chars(drop):
+    d = BeautifulSoup(html, 'html.parser')
+    for x in d.select(drop):
+        x.decompose()
+    return len(d.get_text())
+
+
+# the hangul reading line repeats the hanja line above it, so it is not counted
+DUP = 'style, div[style*="dashed #ccc"]'
+plain = chars(DUP)
+mins, quick = plain // 550, chars(DUP + ', .cc-why') // 550
 
 link = ('<a class="subject-card" data-keywords="부인과 산과 핵심 정리본 마인드맵" data-status="ready" data-week="week1" href="./core_obgyn.html">'
         '<div class="card-top"><div class="card-top-left"><span class="card-idx">★</span><span class="slot-time">시험 직전</span></div>'
         '<span class="card-cat">🔒</span></div><h4 class="card-title">부인과 · 산과 핵심 정리본</h4>'
-        '<div class="card-prof">마인드맵 + 챕터별 핵심 정리 · 기출 체크</div>'
-        f'<div class="card-badges"><span class="meta-badge">약 {mins}분</span></div>'
+        '<div class="card-prof">마인드맵 + 소단원별 이해 · 핵심 · 기출</div>'
+        f'<div class="card-badges"><span class="meta-badge">약 {mins}분 · 설명 숨기면 {quick}분</span></div>'
         '<div class="card-footer"><span>정리본 열기</span><span>→</span></div></a>')
 
 key = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=b'kmed-pv-salt-v1!', iterations=200000).derive(pw.encode())
 for fn, obj in (('pv/core_obgyn.bin', {'html': html, 'title': '부인과 · 산과 핵심 정리본'}), ('pv/core_link.bin', {'html': link})):
     iv = os.urandom(12)
     open(fn, 'wb').write(iv + AESGCM(key).encrypt(iv, json.dumps(obj, ensure_ascii=False).encode(), None))
-print('core chars', plain, f'~{mins}분', 'mindmap chars', len(re.sub(r'<[^>]+>', '', '\n'.join(mm))))
+print('core chars', plain, f'~{mins}분 / {quick}분', 'mindmap chars', len(re.sub(r'<[^>]+>', '', '\n'.join(mm))))
 if len(sys.argv) > 3:
     open(sys.argv[3], 'w', encoding='utf-8').write(html)

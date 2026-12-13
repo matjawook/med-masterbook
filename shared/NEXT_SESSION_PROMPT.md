@@ -14,9 +14,12 @@ kmed-masterbook 레포(C:\Users\wongu\Documents\kmed-masterbook) 이어서 작�
 1. 산과를 고쳤으면: python -X utf8 tools/san_rxsummary.py (공개 처방정리 재생성)
 2. 암호화 카드 재빌드(비밀번호는 절대 출력 금지, kmed-private 커밋 금지):
    export KMED_PV_PW="$(tr -d '\r\n' < ../kmed-private/말야마_비밀번호.txt)"
-   python -X utf8 tools/sum_build.py 산과_기말핵심_기출마스터북.html san --rx --mly ../kmed-private/pv_san.json --dump <scratch>/san_rx.html
-   python -X utf8 tools/sum_build.py 부인과_기말핵심_기출마스터북.html bu --dump <scratch>/bu_sum.html   (부인과 수정 시; 기존 옵션은 STATE.md에서 확인)
-   python -X utf8 tools/core_build.py <scratch>/bu_sum.html <scratch>/san_rx.html
+   python -X utf8 tools/sum_build.py 산과_기말핵심_기출마스터북.html san --budget 12520 --rx --mly ../kmed-private/pv_san.json --dump <scratch>/san_rx.html
+   python -X utf8 tools/sum_build.py 부인과_기말핵심_기출마스터북.html bu --dump <scratch>/bu_sum.html
+   (합본 정리본은 위 dump가 아니라 아래 --core dump로 만든다. --core는 pv/에 쓰지 않는다)
+   python -X utf8 tools/sum_build.py 부인과_기말핵심_기출마스터북.html bu --core ../kmed-private/core_notes_bu.json --dump <scratch>/bu_core.html
+   python -X utf8 tools/sum_build.py 산과_기말핵심_기출마스터북.html san --budget 12520 --rx --mly ../kmed-private/pv_san.json --core ../kmed-private/core_notes_san.json --dump <scratch>/san_core.html
+   python -X utf8 tools/core_build.py <scratch>/bu_core.html <scratch>/san_core.html
    unset KMED_PV_PW
 3. python -X utf8 verify.py → 22 PASS / 0 WARN / 0 FAIL 필수
 4. 개수 불변 확인: 산과 class="qo 615, quiz-card 212, <img 20
@@ -33,3 +36,4 @@ kmed-masterbook 레포(C:\Users\wongu\Documents\kmed-masterbook) 이어서 작�
 - 2026-12-13 Claude(계정1): 부인과 탕별 색인 수정 + 10주차(1-1~1-5) 점검 완료·배포 (specs: 부인과_rxindex_fix.py, 부인과_misconception_fix.py --b 0/1). **남은 것: 부인과 2-2(매독 표 이후)~5-5 점검.** 부인과 sum 빌드는 `--rx`/`--mly` 없이: `sum_build.py 부인과_기말핵심_기출마스터북.html bu --dump <scratch>/bu_sum.html`.
 - 2026-12-13 Claude(계정1): 부인과 11~14주차(2-2~5-5) + 06 변증→처방 표 점검 완료·배포 (부인과_misconception_fix.py --b 2). **산과·부인과 오개념 점검 전체 완료.** 남겨 둔 보류 항목(근거 불충분, 야마 원문 확인 시에만 수정): 산과 加蔘生化湯(가삼생화탕) 黑薑(흑강) "보기지혈" 문구·산욕열 38.0/38.3℃·풍한침습 舌紅(설홍); 부인과 寒凝陰瘡(한응음창) 苔薄黃(태박황)·항문거근 U자 근육 구성(치골직장근 vs 치골항문근)·방광염 만성 肝腎陰虛(간신음허)=濟生腎氣丸(제생신기환)·HIFU 적응 문구.
 - 2026-12-13 Claude: 위 보류 항목을 RC야마 PDF(`C:\Users\wongu\Downloads`)와 전부 대조해 종결(산부_held_items_fix.py). **남은 항목 없음.** 이후 산과 sum 빌드는 `--budget 12520`를 붙여야 기존 ♥ 행이 빠지지 않는다.
+- 2026-12-13 Claude: 합본 정리본(core_obgyn) 이해도 개선 완료·배포. 설명 원문은 `../kmed-private/core_notes_bu.json`·`core_notes_san.json`에서 고치고 위 2번 명령으로 재빌드한다. **남은 항목 없음.**

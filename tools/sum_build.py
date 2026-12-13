@@ -5,7 +5,7 @@ per-chapter exam-analysis cards (core / differential / trap), renders them as ta
 and encrypts the HTML with the same AES-GCM + PBKDF2 scheme as tools/pv_build.py.
 The password comes from KMED_PV_PW and is never stored in the repo.
 
-usage: python -X utf8 tools/sum_build.py <page.html> <code> [--budget 14000] [--dump out.html]
+usage: python -X utf8 tools/sum_build.py <page.html> <code> [--budget 14000] [--dump out.html] [--core notes.json]
 """
 import argparse, json, os, re, sys
 from bs4 import BeautifulSoup
@@ -19,8 +19,11 @@ ap.add_argument('--budget', type=int, default=12500)
 ap.add_argument('--dump', default='')
 ap.add_argument('--mly', default='', help='private mnemonic json (outside the repo) shown under matching formula rows; output stays encrypted')
 ap.add_argument('--rx', action='store_true', help='append a formula-drill card (변증 → 치법 → 처방) under the summary')
+ap.add_argument('--core', default='', help='private notes json (outside the repo): dump a per-sub-topic layout for tools/core_build.py; never writes pv/')
 a = ap.parse_args()
-pw = os.environ.get('KMED_PV_PW', '')
+pw = '' if a.core else os.environ.get('KMED_PV_PW', '')
+if a.core and not a.dump:
+    sys.exit('--core needs --dump')
 if not pw and not a.dump:
     sys.exit('KMED_PV_PW required')
 
@@ -64,9 +67,10 @@ for sec in soup.select('section.section-block'):
         if not h and not tr.find('strong'):
             continue
         lab = txt(cells[0]).replace('♥', '').strip()
-        par = ''
+        par, top = '', None
         ptr = tr.find_parent('td')
         if ptr and ptr.parent and ptr.parent.name == 'tr':
+            top = ptr.parent
             pc = ptr.parent.find_all(['th', 'td'], recursive=False)
             if pc and pc[0] is not ptr:
                 pl = txt(pc[0]).replace('♥', '').strip()
@@ -78,7 +82,7 @@ for sec in soup.select('section.section-block'):
         v = re.sub(r'\s+([,.·)])', r'\1', v)
         if len(v) < 6:
             continue
-        rows.append({'h': h, 'p': par, 'lab': clip(lab, 30), 'v': clip(v, 170)})
+        rows.append({'tr': tr, 'top': top, 'h': h, 'p': par, 'lab': clip(lab, 30), 'v': clip(v, 170)})
     anas = []
     for card in sec.select('.exam-ana-card'):
         hd = card.select_one('.card-header span')
@@ -86,10 +90,10 @@ for sec in soup.select('section.section-block'):
         tds = card.select('table.ana-tbl td')
         if len(tds) < 3:
             continue
-        anas.append({'t': txt(hd).replace('🔎 기출분석 · ', ''), 'tag': txt(tag) if tag else '',
+        anas.append({'id': card.get('id', '').replace('ana-', '', 1), 't': txt(hd).replace('🔎 기출분석 · ', ''), 'tag': txt(tag) if tag else '',
                      'c': [td.decode_contents() for td in tds[:3]]})
     if rows or anas:
-        chapters.append({'title': title, 'rows': rows, 'anas': anas})
+        chapters.append({'id': sid, 'sec': sec, 'title': title, 'rows': rows, 'anas': anas})
 
 ana_len = sum(len(re.sub('<[^>]+>', '', c)) for ch in chapters for x in ch['anas'] for c in x['c'])
 room = max(4000, a.budget - ana_len)
@@ -118,21 +122,249 @@ def items(c):
         m = re.match(r'^<strong>([^<]{1,40})</strong>\s*[:：]\s*(.+)$', part, re.S)
         if m:
             res.append((m.group(1), m.group(2), sub)); continue
-        for i, sen in enumerate(x for x in re.split(r'(?<=다\.)\s+', part) if x.strip()):
+        sens = []
+        for x in re.split(r'(?<=다\.)\s+', part):
+            if sens and sens[-1].count('(') > sens[-1].count(')'):
+                sens[-1] += ' ' + x
+            elif x.strip():
+                sens.append(x)
+        for i, sen in enumerate(sens):
             res.append((None, sen, sub and i == 0))
     return res
 
-HJ = re.compile(r'([\u3400-\u9fff]+)\(([가-힣·\s]+)\)')
+HJ = re.compile(r'([\u3400-\u9fff][\u3400-\u9fff·、,+\s]*)\(([가-힣][가-힣·、,+\s]*)\)')
+
+def hj_run(m, g):
+    # a reading may cover a joined run, 荊芥·防風(가 형개·방풍): take as many hanja as it has syllables
+    run, rd = m.group(1), m.group(2)
+    need, k = len(re.findall('[가-힣]', rd)), len(run)
+    while k and need:
+        k -= 1
+        need -= '\u3400' <= run[k] <= '\u9fff'
+    return run[:k] + (run[k:] if g == 1 else rd)
 
 def hj2(t):
     # many hanja: hanja-only line on top, hangul reading line below (like 심계 .hj2-h/.hj2-k)
     if len(HJ.findall(t)) < 3:
         return t
-    return (f'<div style="line-height:1.5;">{HJ.sub(r"\1", t)}</div>'
-            f'<div style="color:#666;font-size:0.92em;line-height:1.45;margin-top:2px;padding-top:2px;border-top:1px dashed #ccc;">{HJ.sub(r"\2", t)}</div>')
+    return (f'<div style="line-height:1.5;">{HJ.sub(lambda m: hj_run(m, 1), t)}</div>'
+            f'<div style="color:#666;font-size:0.92em;line-height:1.45;margin-top:2px;padding-top:2px;border-top:1px dashed #ccc;">{HJ.sub(lambda m: hj_run(m, 2), t)}</div>')
 
 def hs(h):
     return f'<span style="color:#d9363e;letter-spacing:-2px;">{"♥" * h}</span> ' if h else ''
+
+def core_html():
+    """Per-sub-topic layout for the combined core book: 💡 why (private notes) -> 📌 selected rows -> 🔎 exam checks.
+
+    Same selected rows as the plain summary, but every row keeps its disease / pattern name and its column headings.
+    """
+    notes = json.load(open(a.core, encoding='utf-8'))
+    used, res = set(), []
+
+    def md(t):
+        return re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', esc(t))
+
+    def fix(v):
+        for x, y in notes.get('_fix', []):
+            if x in v:
+                v = v.replace(x, y); used.add(x)
+        return v
+
+    def rich(c, bold_only=False):
+        c = BeautifulSoup(str(c), 'html.parser')
+        tips = []
+        for m in c.select('.mly-inl, .pv-mly'):  # left out of the plain summary too
+            m.decompose()
+        for m in c.select('.inline-mly'):
+            tips.append(txt(m).replace('🐴', '').strip()); m.decompose()
+        if bold_only:
+            b = [txt(x).replace('♥', '').strip(' ·,') for x in c.find_all('strong') if not x.find_parent('strong')]
+            b = [x for x in dict.fromkeys(b) if len(x) > 1]
+            if len(''.join(b)) >= 12:  # a lone keyword says too little: fall back to the full line
+                return esc(' · '.join(b)), tips
+        for x in c.find_all('strong'):
+            x.insert_before('\ue000'); x.insert_after('\ue001')
+        v = esc(txt(c).replace('♥', '').replace('🔥', '').strip())
+        v = re.sub(r'\ue000\s*', '<strong>', v); v = re.sub(r'\s*\ue001', '</strong>', v)
+        v = v.replace('<strong></strong>', '')
+        v = re.sub(r'\s+((?:</strong>)?[,.)])', r'\1', v)
+        return fix(re.sub(r'\(\s*\)|^치법: ', '', v).replace('( ', '(')), tips
+
+    def cells(tr):
+        return tr.find_all(['th', 'td'], recursive=False)
+
+    def grid(tb):
+        """rows of a table with rowspans filled in: {id(tr): [(cell, carried?), ...]}"""
+        g, carry = {}, {}
+        for tr in tb.select(':scope > tbody > tr'):
+            cs, full, col = cells(tr), [], 0
+            while cs or col in carry:
+                if col in carry:
+                    c, left = carry[col]
+                    full.append((c, True))
+                    if left > 1:
+                        carry[col] = (c, left - 1)
+                    else:
+                        del carry[col]
+                else:
+                    c = cs.pop(0); full.append((c, False))
+                    if int(c.get('rowspan', 1) or 1) > 1:
+                        carry[col] = (c, int(c['rowspan']) - 1)
+                col += 1
+            g[id(tr)] = full
+        return g
+
+    def name(c):
+        c = BeautifulSoup(str(c), 'html.parser')
+        for m in c.select('.mly-inl, .pv-mly, .inline-mly'):
+            m.decompose()
+        t = re.sub(r'\s*·?\s*\d차 Q\d+(?: 출제)?', '', re.sub('[♥🔥★]', '', txt(c)))
+        return re.sub(r'\s+([,.)])', r'\1', re.sub(r'\(\s*·\s*', '(', re.sub(r'\s*\(\s*\)', '', t))).strip().replace('( ', '(')
+
+    def row(lab, h, body, tips=(), ind=False):
+        t = ''.join(f'<div class="cc-tip">🐴 {esc(x)}</div>' for x in dict.fromkeys(tips) if x)
+        return f'<tr><th{" class=cc-in" if ind else ""}>{hs(h)}{esc(lab)}</th><td>{body}{t}</td></tr>'
+
+    def group(tr):
+        """the group row a two-cell row sits under (a one-cell list in between closes the group)"""
+        for n in tr.find_previous_siblings('tr'):
+            if 'grp' in (n.get('class') or []):
+                return n
+            if len(cells(n)) == 1 or (n.select_one('.sub-tbl') and not re.match('[①-⑩]', name(cells(n)[0]))):
+                return None
+        return None
+
+    def block(card, rs):
+        """rs = selected rows of one card, in page order; hearted ①②③ lists (one-cell rows under a group row) come along"""
+        o, done, cur, last = [], set(), None, None
+        by = {id(r['tr']): r for r in rs}
+        heads = {}
+        for tb in card.select('table'):
+            if not tb.find_parent('td'):
+                heads[id(tb)] = [txt(x).replace('♥', '').strip() for x in tb.select(':scope > thead th')]
+        # a pattern table is shown whole: half of its rows cannot be told apart from each other
+        picked = {id(tb): tb for r in rs for tb in [(r['top'] or r['tr']).find_parent('table')]}
+        whole = {k for k, v in heads.items() if v and '처방' in v[-1]}
+        whole |= {k for k, tb in picked.items() if re.search('변증|병기', ' '.join(heads.get(k, []))) or len(tb.select(':scope > tbody > tr')) <= 5}
+        whole = {k for k in whole if len(heads.get(k, [])) >= 3}
+        for tr in card.select('tr'):
+            if tr.parent.name == 'thead':
+                continue
+            if 'grp' in (tr.get('class') or []):
+                ls = []
+                for n in tr.find_next_siblings('tr'):
+                    if len(cells(n)) != 1 or 'grp' in (n.get('class') or []):
+                        break
+                    ls.append(n)
+                if ls and any(hearts(n) for n in ls):
+                    vs = [rich(cells(n)[0])[0] for n in ls]
+                    o.append(row(name(cells(tr)[0]), max(hearts(n) for n in ls), ''.join(f'<div class="cc-l">{v}</div>' for v in vs), rich(cells(tr)[0])[1]))
+                    cur = None
+                continue
+            r = by.get(id(tr))
+            if not r and not (id(tr.parent.parent) in whole and len(cells(tr)) > 1):
+                continue
+            top = (r and r['top']) or tr
+            tb = top.find_parent('table')
+            g = grid(tb).get(id(top), [(c, False) for c in cells(top)])
+            hd = heads.get(id(tb), [])
+            if len(hd) != len(g):
+                hd = [''] * len(g)
+            if len(g) >= 3:  # pattern / comparison table: show the whole line with its column names
+                if id(top) in done:
+                    continue
+                done.add(id(top))
+                if tb is not last and not re.fullmatch(r'(세부 )?변증|질환|구분|시기|병기|원충·기생충|.*[(].*유사 조직.*', hd[0]) and hd[0]:
+                    o.append(f'<tr><td colspan="2" class="cc-g">{esc(re.sub("[★🔥]", "", hd[0]).strip())}</td></tr>')
+                last = tb
+                labs = [g[0][0]]
+                if (len(g) > 3 and ('변증' in hd[1] or '구분' in hd[1])) or hd[1].startswith('세부 변증'):
+                    labs = [g[0][0], g[1][0]]
+                lab = fix(('침구 · ' if '주혈' in hd else '') + ' · '.join(name(x) for x in labs))
+                lines, tips = [], []
+                for (c, _), hh in list(zip(g, hd))[len(labs):]:
+                    sub = [t for t in c.select('.sub-tbl tr')]
+                    if sub:
+                        for t in sub:
+                            k, v = cells(t)[0], cells(t)[-1]
+                            kn = txt(k).replace('♥', '').strip() if k is not v else '증상' if '증상' in hh else ''
+                            if '舌' in kn or (k is v and re.match('[舌脣]', txt(v))):
+                                continue
+                            if '증상' in kn:
+                                vv, tp = rich(v, bold_only=True); lines.append(('증상', vv))
+                            else:
+                                vv, tp = rich(v); lines.append((kn, vv))
+                            tips += tp
+                        continue
+                    vv, tp = rich(c); tips += tp
+                    if not re.sub(r'<[^>]+>|[—\s-]', '', vv) or hh.startswith('舌脈'):
+                        continue
+                    sh = '치법' if hh.startswith('치법') else '처방' if hh.endswith('처방') else '증상' if '증상' in hh else re.sub(r'\s*\(PPT[^)]*\)', '', hh)
+                    lines.append((sh, vv))
+                body = ''.join(f'<div class="cc-l"><b>{esc(k)}</b>{hj2(v) if k == "처방" else v}</div>' if k else f'<div class="cc-l">{v}</div>' for k, v in lines)
+                o.append(row(lab, hearts(top), body, tips)); cur = None
+                continue
+            if not r:
+                continue  # full-width remark under a pattern table
+            vv, tips = rich(cells(r['tr'])[-1])
+            if r['top'] is None:
+                gp = group(tr)
+                if gp is not cur and gp is not None:
+                    o.append(f'<tr><td colspan="2" class="cc-g">{esc(name(cells(gp)[0]))}</td></tr>')
+                cur = gp
+                o.append(row(fix(name(cells(tr)[0])), r['h'], hj2(vv), tips, gp is not None))
+                continue
+            if cur is not top:
+                cur = top
+                gp = group(top) if re.match('[①-⑩]', name(g[0][0])) else None
+                o.append(f'<tr><td colspan="2" class="cc-g">{esc((name(cells(gp)[0]) + " › " if gp is not None else "") + name(g[0][0]))}</td></tr>')
+            o.append(row(name(cells(r['tr'])[0]), r['h'], hj2(vv), tips, True))
+        return o
+
+    def why(nid):
+        n = notes.get(nid)
+        if not n:
+            return ''
+        used.add(nid)
+        k = ''.join(f'<tr><th>{md(x)}</th><td>{md(y)}</td></tr>' for x, y in n.get('key', []))
+        return ('<div class="cc-why">' + ''.join(f'<p>{md(x)}</p>' for x in n['why'])
+                + (f'<table class="cc-key"><tbody>{k}</tbody></table>' if k else '') + '</div>')
+
+    for ci, ch in enumerate(chapters):
+        res.append(f'<div class="cc-ch">{ci + 1:02d} · {esc(ch["title"])}</div>' + why(ch['id']).replace('cc-why', 'cc-why cc-flow'))
+        left = {x['id']: x for x in ch['anas']}
+        chosen = [r for ri, r in enumerate(ch['rows']) if (ci, ri) in sel]
+        seen = 0
+        for card in ch['sec'].select('div.card'):
+            cid = card.get('id', '')
+            if card.find_parent('div', class_='card') or 'exam-ana-card' in card.get('class', []) or not cid:
+                continue
+            rs = [r for r in chosen if r['tr'].find_parent('div', id=cid) is card]
+            seen += len(rs)
+            x = left.pop(cid, None)
+            if not rs and not x and cid not in notes:
+                continue
+            hd = card.select_one('.card-header span')
+            t = re.sub(r'\s+', ' ', re.sub('[♥★🔥]', '', txt(hd))).strip()
+            res.append(f'<section class="cc"><h3>{esc(t)}</h3>' + why(cid))
+            rows_html = ''.join(block(card, rs))
+            if rows_html:
+                res.append('<div class="cc-h">📌 외울 것</div><div class="table-wrap"><table class="tbl cc-t"><tbody>' + rows_html + '</tbody></table></div>')
+            if x:
+                res.append(f'<div class="cc-h">🔎 기출 체크 <small>{esc(x["tag"])}</small></div><div class="table-wrap"><table class="tbl cc-t"><tbody>')
+                for k, c in zip(('🎯 핵심', '⚖️ 감별', '⚠️ 함정'), x['c']):
+                    its = [i for i in items(c) if not re.fullmatch(r'[^.]{0,12}\d+문항이다\.', re.sub('<[^>]+>', '', i[1]).strip())]
+                    res.append(f'<tr><th>{k}</th><td>' + ''.join(
+                        f'<div class="cc-e{" cc-s" if sub else ""}">' + (f'<strong class="cc-lb">{lb}</strong> ' if lb else '') + hj2(body) + '</div>'
+                        for lb, body, sub in its) + '</td></tr>')
+                res.append('</tbody></table></div>')
+            res.append('</section>')
+        if left or seen != len(chosen):
+            sys.exit(f'{ch["id"]}: rows {seen}/{len(chosen)}, exam cards without a sub-topic {list(left)}')
+    miss = (set(notes) - {'_fix'} | {x for x, _ in notes.get('_fix', [])}) - used
+    if miss:
+        sys.exit(f'notes or fixes that matched nothing: {sorted(miss)}')
+    return '\n'.join(res)
 
 out = []
 out.append('<div class="table-wrap"><table class="tbl"><tbody><tr>' + TH + '읽는 법</th><td>'
@@ -170,7 +402,7 @@ for ci, ch in enumerate(chapters):
                 st = ' style="padding-left:18px;"' if sub else ''
                 out.append(f'<tr>{th}<td{st}>{cell}</td></tr>')
     out.append('</tbody></table></div>')
-html = '\n'.join(out)
+html = core_html() if a.core else '\n'.join(out)
 plain = len(re.sub(r'<[^>]+>', '', html))
 html = ('<div class="card-header" style="background:rgba(245,158,11,0.12);"><span>🔒 시험장 최종 점검 — 챕터별 핵심 정리 · 기출 체크 '
         f'(약 {plain // 550}분)</span></div><div class="card-body">' + html + '</div>')
