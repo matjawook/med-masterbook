@@ -134,6 +134,53 @@ strong { font-weight: 700; color: inherit; }
     var sub = box.querySelector(".cb-sub");
     if (sub && hs.length) sub.parentNode.insertBefore(nav, sub.nextSibling);
     Array.prototype.forEach.call(box.querySelectorAll(".mm-svg"), function (m) { m.scrollLeft = (m.scrollWidth - m.clientWidth) / 2; });
+    quiz();
+  }
+  function quiz() {
+    var KEY = "core_ox_v1", st = {}, all = Array.prototype.slice.call(box.querySelectorAll(".ox"));
+    if (!all.length) return;
+    try { st = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) {}
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+    function tally(els) {
+      var d = 0, g = 0;
+      els.forEach(function (q) { var v = st[q.dataset.k]; if (v) { d++; if (v === q.dataset.a) g++; } });
+      return d + " / " + els.length + (d ? " \u00b7 \u2b55 " + g + " \u274c " + (d - g) : "");
+    }
+    function paint(q) {
+      var v = st[q.dataset.k], a = q.dataset.a;
+      q.classList.toggle("done", !!v); q.classList.toggle("bad", !!v && v !== a);
+      Array.prototype.forEach.call(q.querySelectorAll(".ox-b button"), function (b) {
+        b.classList.toggle("hit", !!v && b.dataset.v === a); b.classList.toggle("miss", !!v && v !== a && b.dataset.v === v);
+      });
+    }
+    function count() {
+      Array.prototype.forEach.call(box.querySelectorAll(".ox-set"), function (s) {
+        s.querySelector(".ox-c").textContent = tally(Array.prototype.slice.call(s.querySelectorAll(".ox")));
+      });
+      box.querySelector('[data-ox="sum"]').textContent = tally(all);
+    }
+    function mode(name, on) { box.classList.toggle("ox-" + name, on); box.querySelector('[data-ox="' + name + '"]').classList.toggle("on", on); }
+    all.forEach(paint); count();
+    box.onclick = function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      var q = b.closest(".ox"), act = b.dataset.ox;
+      if (q) { if (st[q.dataset.k]) return; st[q.dataset.k] = b.dataset.v; paint(q); }
+      else if (b.classList.contains("ox-again")) {
+        Array.prototype.forEach.call(b.closest(".ox-set").querySelectorAll(".ox"), function (x) { delete st[x.dataset.k]; paint(x); });
+      }
+      else if (act === "only") { if (box.classList.contains("ox-redo")) mode("redo", false); mode("only", !box.classList.contains("ox-only")); return; }
+      else if (act === "redo") {
+        if (box.classList.contains("ox-redo")) { mode("redo", false); mode("only", false); return; }
+        var bad = all.filter(function (x) { return st[x.dataset.k] && st[x.dataset.k] !== x.dataset.a; });
+        if (!bad.length) return;
+        all.forEach(function (x) { x.classList.remove("redo"); });
+        bad.forEach(function (x) { x.classList.add("redo"); delete st[x.dataset.k]; paint(x); });
+        mode("only", true); mode("redo", true);
+      }
+      else if (act === "reset") { if (!b.dataset.sure) { b.dataset.sure = 1; b.classList.add("on"); setTimeout(function () { delete b.dataset.sure; b.classList.remove("on"); }, 3000); return; } st = {}; delete b.dataset.sure; b.classList.remove("on"); all.forEach(paint); }
+      else return;
+      save(); count();
+    };
   }
   var saved = null;
   try { saved = localStorage.getItem(LS); } catch (e) {}

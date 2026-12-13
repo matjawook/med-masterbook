@@ -7,7 +7,7 @@ Everything is AES-GCM encrypted with the shared pv key (KMED_PV_PW); nothing rea
 
 usage: python -X utf8 tools/core_build.py <bu_core_dump.html> <san_core_dump.html> [plain_preview.html]
 """
-import json, os, re, sys
+import hashlib, json, os, re, sys
 from bs4 import BeautifulSoup
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
@@ -184,7 +184,75 @@ def body_of(path):
     return h[i:h.rindex('</div>')]
 
 
+# --- OX concept check: one quiz block per sub-topic, text kept outside the repo (../kmed-private/core_ox_*.txt) ---
+FORM = {}
+for _s in SUBJ:
+    for _h, _k in re.findall(r'([一-鿿]{3,9})\(([가-힣]{3,9})\)', open(_s[1], encoding='utf-8').read()):
+        if len(_h) == len(_k) and _k[-1] in '탕산환음전단방' and _k != '이음전':
+            FORM.setdefault(_k, {}).setdefault(_h, 0)
+            FORM[_k][_h] += 1
+FORM = {k: max(v, key=v.get) for k, v in FORM.items()}
+FORM_RE = re.compile(r'(?<![가-힣(])(' + '|'.join(sorted(FORM, key=len, reverse=True)) + r')')
+ox_total = {'O': 0, 'X': 0}
+
+
+def ox_text(t):
+    t = FORM_RE.sub(lambda m: f'{FORM[m[1]]}({m[1]})', t).replace('&', '&amp;').replace('<', '&lt;')
+    return re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', t)
+
+
+def okey(q):
+    return hashlib.md5(q.encode()).hexdigest()[:8]
+
+
+def with_ox(body, path):
+    sets, cur = {}, None
+    for ln in open(path, encoding='utf-8').read().splitlines():
+        ln = ln.strip()
+        if not ln or ln.startswith(';'):
+            continue
+        if ln.startswith('#'):
+            cur = sets.setdefault(ln[1:], [])
+            continue
+        a, q, x = ln.split('|')
+        assert a in 'OX' and q and x, ln
+        cur.append((a, q, x))
+    ids = re.findall(r'<section class="cc" data-id="([^"]+)">', body)
+    if set(ids) != set(sets):
+        sys.exit(f'{path}: sub-topics and OX sets differ: {set(ids) ^ set(sets)}')
+
+    def add(m):
+        its = sorted(sets[m[1]], key=lambda z: okey(z[1]))  # stable shuffle, so O/X does not alternate
+        o = [f'<div class="ox-set"><div class="cc-h ox-h">✅ 개념 확인 OX <small class="ox-c">0 / {len(its)}</small><button type="button" class="ox-again">다시 풀기</button></div>']
+        for i, (a, q, x) in enumerate(its, 1):
+            ox_total[a] += 1
+            o.append(f'<div class="ox" data-k="{okey(q)}" data-a="{a}"><div class="ox-q"><span class="ox-n">{i}</span><span>{ox_text(q)}</span></div>'
+                     '<div class="ox-b"><button type="button" data-v="O" aria-label="맞다">O</button><button type="button" data-v="X" aria-label="틀리다">X</button></div>'
+                     f'<div class="ox-x"><b>정답 {a}</b> {ox_text(x)}</div></div>')
+        return m[0][:-len('</section>')] + ''.join(o) + '</div></section>'
+    return re.sub(r'<section class="cc" data-id="([^"]+)">.*?</section>', add, body, flags=re.S)
+
+
+bu_html = with_ox(body_of(bu_dump), '../kmed-private/core_ox_bu.txt')
+san_html = with_ox(body_of(san_dump), '../kmed-private/core_ox_san.txt')
+ox_n = sum(ox_total.values())
+
 CSS = '''<style>
+.ox-set { margin-top: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 2px 14px 6px; }
+.ox-h { display: flex; align-items: center; gap: 8px; } .ox-again { margin-left: auto; font: inherit; font-size: 0.86em; font-weight: 600; color: var(--muted); background: none; border: 0; padding: 6px 2px; cursor: pointer; text-decoration: underline; }
+.ox { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.ox-q { display: flex; gap: 8px; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; } .ox-n { color: var(--muted); font-size: 0.85em; min-width: 1.1em; padding-top: 0.15em; }
+.ox-b { display: flex; gap: 6px; } .ox-b button { width: 44px; height: 40px; border-radius: 10px; border: 1px solid var(--line); background: var(--soft); color: var(--fg); font: inherit; font-weight: 800; cursor: pointer; }
+.ox-b button:hover { border-color: var(--accent); } .ox.done .ox-b button { cursor: default; opacity: 0.45; }
+.ox.done .ox-b button.hit { opacity: 1; background: #2b8a3e; border-color: #2b8a3e; color: #fff; } .ox.bad .ox-b button.miss { opacity: 1; background: #c92a2a; border-color: #c92a2a; color: #fff; }
+.ox-x { display: none; grid-column: 1 / -1; background: var(--soft); border-radius: 8px; padding: 7px 11px; font-size: 0.93em; line-height: 1.6; word-break: keep-all; } .ox.done .ox-x { display: block; }
+.ox-x > b { margin-right: 5px; color: #2b8a3e; } .ox.bad .ox-x > b { color: #e03131; }
+.ox-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0 0 14px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font-size: 0.92em; }
+.ox-bar button { font: inherit; font-size: 0.92em; font-weight: 700; color: var(--fg); background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 7px 11px; cursor: pointer; } .ox-bar button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.ox-sum { margin-right: auto; font-weight: 700; }
+#pv-core.ox-only .cc-why, #pv-core.ox-only .cc > .cc-h, #pv-core.ox-only .cc > .table-wrap, #pv-core.ox-only .sj > *:not(.cc):not(.cc-ch):not(h2), #pv-core.ox-only .ox-off { display: none; }
+#pv-core.ox-redo .ox:not(.redo), #pv-core.ox-redo .cc:not(:has(.redo)), #pv-core.ox-redo .cc-ch, #pv-core.ox-redo .ox-again { display: none; }
+@media (max-width: 520px) { .ox { grid-template-columns: 1fr; } .ox-b { justify-content: flex-end; } .ox-b button { width: 64px; } .ox-sum { flex: 1 0 100%; } }
 .cc-ch { margin: 34px 0 10px; padding: 8px 14px; border-radius: 10px; background: var(--accent); color: #fff; font-weight: 800; font-size: 1.06em; line-height: 1.45; }
 @media (prefers-color-scheme: dark) { .cc-ch { color: #1a1714; } }
 .cc { margin: 26px 0 34px; }
@@ -210,12 +278,14 @@ CSS = '''<style>
 @media (max-width: 520px) { .cc-key th, .cc-key td { display: block; width: auto; } .cc-key td { border-top: 0; padding-top: 0; } }
 </style>'''
 parts = [CSS, '<h1 class="cb-title">부인과 · 산과 핵심 정리본</h1>',
-         '<div class="cb-sub">① 마인드맵으로 흐름 잡기 → ② 소단원마다 💡 이해하기 → 📌 외울 것 → 🔎 기출 체크 순으로 읽기. ♥는 RC야마 강조, ⚠️는 실제 오답 선지다.</div>',
+         '<div class="cb-sub">① 마인드맵으로 흐름 잡기 → ② 소단원마다 💡 이해하기 → 📌 외울 것 → 🔎 기출 체크 → ✅ OX 순으로 읽기. ♥는 RC야마 강조, ⚠️는 실제 오답 선지다.</div>',
          '<label class="cc-sw"><input type="checkbox" id="cc-min"/>설명 숨기고 외울 것만 보기 (두 번째 볼 때)</label>',
          '<p class="cc-fc"><a href="./산과_기말핵심_기출마스터북.html#san-fc">🃏 산과 탕치기 플래시카드 열기 →</a></p>',
-         '<h2 class="cb-h">🗺️ 한눈에 보는 흐름</h2>', '\n'.join(mm),
-         '<div class="sj sj-gyn"><h2 class="cb-h">부인과 — 소단원별 이해 · 핵심 · 기출</h2>', body_of(bu_dump), '</div>',
-         '<div class="sj sj-obs"><h2 class="cb-h">산과 — 소단원별 이해 · 핵심 · 기출</h2>', body_of(san_dump), '</div>']
+         f'<div class="ox-bar"><span class="ox-sum">✅ OX <span data-ox="sum">0 / {ox_n}</span></span>'
+         '<button type="button" data-ox="only">OX만 풀기</button><button type="button" data-ox="redo">틀린 문제만 다시</button><button type="button" data-ox="reset">기록 지우기</button></div>',
+         '<h2 class="cb-h ox-off">🗺️ 한눈에 보는 흐름</h2>', '<div class="ox-off">' + '\n'.join(mm) + '</div>',
+         '<div class="sj sj-gyn"><h2 class="cb-h">부인과 — 소단원별 이해 · 핵심 · 기출</h2>', bu_html, '</div>',
+         '<div class="sj sj-obs"><h2 class="cb-h">산과 — 소단원별 이해 · 핵심 · 기출</h2>', san_html, '</div>']
 html = '\n'.join(parts)
 
 
@@ -227,7 +297,7 @@ def chars(drop):
 
 
 # the hangul reading line repeats the hanja line above it, so it is not counted
-DUP = 'style, div[style*="dashed #ccc"]'
+DUP = 'style, .ox-set, .ox-bar, div[style*="dashed #ccc"]'
 plain = chars(DUP)
 mins, quick = plain // 550, chars(DUP + ', .cc-why') // 550
 
@@ -235,13 +305,13 @@ link = ('<a class="subject-card" data-keywords="부인과 산과 핵심 정리�
         '<div class="card-top"><div class="card-top-left"><span class="card-idx">★</span><span class="slot-time">시험 직전</span></div>'
         '<span class="card-cat">🔒</span></div><h4 class="card-title">부인과 · 산과 핵심 정리본</h4>'
         '<div class="card-prof">마인드맵 + 소단원별 이해 · 핵심 · 기출</div>'
-        f'<div class="card-badges"><span class="meta-badge">약 {mins}분 · 설명 숨기면 {quick}분</span></div>'
+        f'<div class="card-badges"><span class="meta-badge">약 {mins}분 · 설명 숨기면 {quick}분</span><span class="meta-badge">OX {ox_n}문제</span></div>'
         '<div class="card-footer"><span>정리본 열기</span><span>→</span></div></a>')
 
 key = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=b'kmed-pv-salt-v1!', iterations=200000).derive(pw.encode())
 for fn, obj in (('pv/core_obgyn.bin', {'html': html, 'title': '부인과 · 산과 핵심 정리본'}), ('pv/core_link.bin', {'html': link})):
     iv = os.urandom(12)
     open(fn, 'wb').write(iv + AESGCM(key).encrypt(iv, json.dumps(obj, ensure_ascii=False).encode(), None))
-print('core chars', plain, f'~{mins}분 / {quick}분', 'mindmap chars', len(re.sub(r'<[^>]+>', '', '\n'.join(mm))))
+print('core chars', plain, f'~{mins}분 / {quick}분', 'ox', ox_total, 'mindmap chars', len(re.sub(r'<[^>]+>', '', '\n'.join(mm))))
 if len(sys.argv) > 3:
     open(sys.argv[3], 'w', encoding='utf-8').write(html)

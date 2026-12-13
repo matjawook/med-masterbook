@@ -346,7 +346,7 @@ def core_html():
                 continue
             hd = card.select_one('.card-header span')
             t = re.sub(r'\s+', ' ', re.sub('[♥★🔥]', '', txt(hd))).strip()
-            res.append(f'<section class="cc"><h3>{esc(t)}</h3>' + why(cid))
+            res.append(f'<section class="cc" data-id="{cid}"><h3>{esc(t)}</h3>' + why(cid))
             rows_html = ''.join(block(card, rs))
             if rows_html:
                 res.append('<div class="cc-h">📌 외울 것</div><div class="table-wrap"><table class="tbl cc-t"><tbody>' + rows_html + '</tbody></table></div>')

@@ -37,3 +37,4 @@ kmed-masterbook 레포(C:\Users\wongu\Documents\kmed-masterbook) 이어서 작�
 - 2026-12-13 Claude(계정1): 부인과 11~14주차(2-2~5-5) + 06 변증→처방 표 점검 완료·배포 (부인과_misconception_fix.py --b 2). **산과·부인과 오개념 점검 전체 완료.** 남겨 둔 보류 항목(근거 불충분, 야마 원문 확인 시에만 수정): 산과 加蔘生化湯(가삼생화탕) 黑薑(흑강) "보기지혈" 문구·산욕열 38.0/38.3℃·풍한침습 舌紅(설홍); 부인과 寒凝陰瘡(한응음창) 苔薄黃(태박황)·항문거근 U자 근육 구성(치골직장근 vs 치골항문근)·방광염 만성 肝腎陰虛(간신음허)=濟生腎氣丸(제생신기환)·HIFU 적응 문구.
 - 2026-12-13 Claude: 위 보류 항목을 RC야마 PDF(`C:\Users\wongu\Downloads`)와 전부 대조해 종결(산부_held_items_fix.py). **남은 항목 없음.** 이후 산과 sum 빌드는 `--budget 12520`를 붙여야 기존 ♥ 행이 빠지지 않는다.
 - 2026-12-13 Claude: 합본 정리본(core_obgyn) 이해도 개선 완료·배포. 설명 원문은 `../kmed-private/core_notes_bu.json`·`core_notes_san.json`에서 고치고 위 2번 명령으로 재빌드한다. **남은 항목 없음.**
+- 2026-12-13 Claude: 합본 정리본에 OX 272문항 추가·배포. 문항은 `../kmed-private/core_ox_bu.txt`·`core_ox_san.txt`에서 고치고 2번 명령(core_build)으로 재빌드한다. 소단원 id와 OX 묶음이 다르면 빌드가 멈춘다.
