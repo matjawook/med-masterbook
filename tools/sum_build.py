@@ -17,6 +17,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('page'); ap.add_argument('code')
 ap.add_argument('--budget', type=int, default=12500)
 ap.add_argument('--dump', default='')
+ap.add_argument('--rx', action='store_true', help='append a formula-drill card (변증 → 치법 → 처방) under the summary')
 a = ap.parse_args()
 pw = os.environ.get('KMED_PV_PW', '')
 if not pw and not a.dump:
@@ -172,6 +173,67 @@ html = '\n'.join(out)
 plain = len(re.sub(r'<[^>]+>', '', html))
 html = ('<div class="card-header" style="background:rgba(245,158,11,0.12);"><span>🔒 시험장 최종 점검 — 챕터별 핵심 정리 · 기출 체크 '
         f'(약 {plain // 550}분)</span></div><div class="card-body">' + html + '</div>')
+def rx_card():
+    """Collect every 변증 table whose last column is 처방 into one 탕치기 drill card."""
+    out, n = [], 0
+    for sec in soup.select('section.section-block'):
+        if sec.get('id', '') in SKIP:
+            continue
+        for tb in sec.select('table'):
+            if tb.find_parent(class_=re.compile(r'exam-ana-card|quiz-card|quiz-feedback')):
+                continue
+            th = [txt(x) for x in tb.select('thead th')]
+            if len(th) < 3 or '처방' not in th[-1]:
+                continue
+            ci = next((i for i, x in enumerate(th) if '치법' in x), None)
+            card = tb.find_parent(class_='card')
+            hd = card.select_one('.card-header span') if card else None
+            title = re.sub(r'\s*\(.*?출제.*?\)', '', txt(hd)) if hd else ''
+            body, carry = [], {}
+            for tr in tb.select(':scope > tbody > tr'):
+                cells = tr.find_all('td', recursive=False)
+                full, k = [], 0
+                for col in range(len(th)):
+                    if col in carry and carry[col][1] > 0:
+                        full.append(carry[col][0]); carry[col][1] -= 1
+                    elif k < len(cells):
+                        c = cells[k]; k += 1; full.append(c)
+                        rs = int(c.get('rowspan', 1) or 1)
+                        if rs > 1:
+                            carry[col] = [c, rs - 1]
+                    else:
+                        full.append(None)
+                if None in full:
+                    continue
+                pills = full[-1].select('.rx-pill')
+                if not pills:
+                    continue
+                lab = ' · '.join(dict.fromkeys(clip(txt(full[i]).replace('♥', '').replace('🔥', '').strip(), 34)
+                                               for i in range(len(th) - 1) if i != ci and i < 2 and '임상' not in th[i] and '증상' not in th[i]))
+                hot = bool(re.search(r'출제|\d차 Q\d', txt(full[0])))
+                lab = re.sub(r'\s*\(\s*\d차 Q\d+[^)]*\)', '', lab)
+                for m in full[ci].select('.inline-mly, .mly-inl, .pv-mly') if ci is not None else []:
+                    m.decompose()
+                fa = clip(txt(full[ci]).replace('♥', ''), 40) if ci is not None else ''
+                rx = '<br/>'.join(hs(hearts(p)) + '<strong>' + esc(txt(p).replace('♥', '').strip()) + '</strong>' for p in pills)
+                star = ' <span style="color:#c92a2a;font-size:0.85em;">★기출</span>' if hot else ''
+                body.append(f'<tr><th style="width:26%;font-size:0.88em;word-break:keep-all;line-height:1.35;">{esc(lab)}{star}</th>'
+                            f'<td style="width:22%;font-size:0.88em;">{esc(fa)}</td><td>{rx}</td></tr>')
+                n += 1
+            if body:
+                out.append(HD.replace('colspan="2"', 'colspan="3"') + esc(title) + '</td></tr>')
+                out.extend(body)
+    if not out:
+        return ''
+    return ('<div class="card-header" style="background:rgba(201,42,42,0.10);margin-top:14px;"><span>💊 탕치기 모음 — 변증 → 치법 → 처방 '
+            f'({n}행)</span></div><div class="card-body"><div class="table-wrap"><table class="tbl"><tbody>'
+            '<tr><td colspan="3" style="font-size:0.9em;">처방 쓰기 10문항 대비. 변증만 보고 처방을 떠올린 뒤 오른쪽 칸으로 확인한다. ♥ = RC야마 강조, ★기출 = 실제 출제.</td></tr>'
+            + '\n'.join(out) + '</tbody></table></div></div>')
+
+if a.rx:
+    rc = rx_card()
+    html += rc
+    print('rx card chars', len(re.sub(r'<[^>]+>', '', rc)))
 print(a.code, 'chapters', len(chapters), 'yama rows', len(sel), 'ana', sum(len(c['anas']) for c in chapters),
       'chars', plain, f'~{plain // 550}분')
 if a.dump:
