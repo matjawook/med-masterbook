@@ -30,3 +30,4 @@ kmed-masterbook 레포(C:\Users\wongu\Documents\kmed-masterbook) 이어서 작�
 ## 진행 상황 (작업자가 계속 갱신)
 - 2026-12-13 Claude(계정1): 산과 아침통 감별표 세분 배포(5a8a61f). 오개념 점검 시작.
 - 2026-12-13 Claude(계정1): 산과 오개념 점검 완료·배포 (specs: 산과_misconception_fix.py, _fix2.py, 산과_rxindex_fix.py). **남은 것: 부인과 전체 점검** (본문 표+기출 해설; 부인과에도 탕별 색인이 있으면 질환명 오표기 확인 — 산과는 카드 제목 첫 질환명으로 잘못 붙어 있었음). 부인과 수정 후 sum_build bu + core_build 재빌드 필수.
+- 2026-12-13 Claude(계정1): 부인과 탕별 색인 수정 + 10주차(1-1~1-5) 점검 완료·배포 (specs: 부인과_rxindex_fix.py, 부인과_misconception_fix.py --b 0/1). **남은 것: 부인과 2-2(매독 표 이후)~5-5 점검.** 부인과 sum 빌드는 `--rx`/`--mly` 없이: `sum_build.py 부인과_기말핵심_기출마스터북.html bu --dump <scratch>/bu_sum.html`.
