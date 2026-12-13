@@ -228,6 +228,8 @@ def rx_card():
                 for i, m in enumerate(mly):  # private mnemonics matched by their cell keywords
                     if m['_a'] and all(x in rt for x in m['_a']):
                         used.add(i); tips.append(m['t'])
+                if mly and not tips:
+                    continue  # with --mly the locked card keeps only rows that carry a mnemonic
                 fa = clip(txt(full[ci]).replace('♥', ''), 40) if ci is not None else ''
                 rx = '<br/>'.join(hs(hearts(p)) + '<strong>' + esc(txt(p).replace('♥', '').strip()) + '</strong>' for p in pills)
                 for tip in dict.fromkeys(x for x in tips if x):
@@ -247,9 +249,12 @@ def rx_card():
                 '\n'.join(m['s'] + ' | ' + ' / '.join(m['a']) for i, m in enumerate(mly) if i not in used))
     if not out:
         return ''
-    return ('<div class="card-header" style="background:rgba(201,42,42,0.10);margin-top:14px;"><span>💊 탕치기 모음 — 변증 → 치법 → 처방 '
+    head = '🐴 탕치기 말야마 — 변증 → 처방 → 암기법 ' if mly else '💊 탕치기 모음 — 변증 → 치법 → 처방 '
+    note = ('처방 정리 표(아래 📋 변증 → 처방 한눈에 정리)에 대응하는 말야마만 모았다.' if mly else
+            '처방 쓰기 10문항 대비. 변증만 보고 처방을 떠올린 뒤 오른쪽 칸으로 확인한다.')
+    return ('<div class="card-header" style="background:rgba(201,42,42,0.10);margin-top:14px;"><span>' + head +
             f'({n}행)</span></div><div class="card-body"><div class="table-wrap"><table class="tbl"><tbody>'
-            '<tr><td colspan="3" style="font-size:0.9em;">처방 쓰기 10문항 대비. 변증만 보고 처방을 떠올린 뒤 오른쪽 칸으로 확인한다. ♥ = RC야마 강조, ★기출 = 실제 출제.</td></tr>'
+            '<tr><td colspan="3" style="font-size:0.9em;">' + note + ' ♥ = RC야마 강조, ★기출 = 실제 출제.</td></tr>'
             + '\n'.join(out) + '</tbody></table></div></div>')
 
 if a.rx:
