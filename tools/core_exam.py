@@ -20,6 +20,44 @@ def plain(t):
     return ' '.join(html.unescape(re.sub(r'<[^>]+>', ' ', t)).split())
 
 
+def lines(el):
+    """the element's own lines as safe html: only <strong> is kept, ♥ is dropped"""
+    el = BeautifulSoup(str(el), 'html.parser')
+    for x in el.select('button, .ex-hint'):
+        x.decompose()
+    for x in el.find_all(['br', 'p', 'li', 'div', 'tr']):
+        x.insert_before('\n') if x.name == 'br' else (x.insert_before('\n'), x.insert_after('\n'))
+    for x in el.find_all(['strong', 'b']):
+        x.insert_before('\ue000'); x.insert_after('\ue001')
+    out, bold = [], False
+    for ln in el.get_text('').replace('♥', '').split('\n'):
+        ln = ' '.join(ln.split())
+        ln, bold = ('\ue000' if bold else '') + ln, (ln.rfind('\ue000') > ln.rfind('\ue001')) or (bold and '\ue001' not in ln)
+        ln += '\ue001' if bold else ''
+        if ln.strip('\ue000\ue001 '):
+            out.append(re.sub(r'<strong>\s*</strong>', '', html.escape(ln, quote=False).replace('\ue000', '<strong>').replace('\ue001', '</strong>')).strip())
+    return out
+
+
+def split_answer(ls):
+    """long model answers: a heading joins its text, ①②③ and 'A: … / B: …' get their own lines"""
+    out = []
+    for ln in ls:
+        if out and re.fullmatch(r'<strong>[^<]{2,24}</strong>', out[-1]) and len(ls) > 1:
+            out[-1] += ': ' + ln
+        else:
+            out.append(ln)
+    res = []
+    for ln in out:
+        if len(plain(ln)) > 45:
+            if len(re.findall(r'[①-⑩](?!~)', ln)) >= 2:
+                ln = re.sub(r'(?:\s*(?:→|/|,)\s*|\s+)(?=(?:<strong>)?[②-⑩](?!~))', '\n', ln)
+            ln = re.sub(r'\s+/\s+(?=(?:<strong>)?[^/:<]{1,26}(?:</strong>)?\s*:)',  # not inside (A: … / B: …)
+                        lambda m, t=ln: m[0] if t[:m.start()].count('(') > t[:m.start()].count(')') else '\n', ln)
+        res += [x for x in ln.split('\n') if x.strip()]
+    return res
+
+
 def grams(t):
     t = re.sub(r'(?<=[㐀-鿿豈-﫿)])\(|\)', ' ', t.lower())
     out = set()
@@ -53,16 +91,19 @@ def questions(page):
         for x in st.select('.ex-hint, button'):
             x.decompose()
         stem = re.sub(r'^\d{1,3}\.\s*', '', plain(st.decode_contents()))
+        sh = lines(st)
+        sh[:1] = [re.sub(r'^\d{1,3}\.\s*', '', x) for x in sh[:1]]
         opts = {o['data-idx']: re.sub(r'^\s*(?:□\s*)?(?:[①-⑳]|\(?\d+[.)])?\s*', '', plain(o.decode_contents())) for o in q.select('.quiz-opt')}
         fb = q.select_one('.quiz-feedback')
-        why = ''
+        why, whyt, ah = '', '', []
         if opts:
             idx = [i for i in (q.get('data-answer') or '').split(',') if i in opts]
             ans = [opts[i] for i in idx]
             for tr in fb.select('.exp-tbl tbody tr') if fb else []:
                 td = tr.find_all('td', recursive=False)
                 if len(td) >= 3 and any(a and a in plain(td[0].decode_contents()) for a in ans):
-                    why += ' ' + plain(td[-1].decode_contents())
+                    why += ' ' + plain(td[-1].decode_contents()); whyt += ' ' + ' '.join(td[-1].get_text('').split())
+            ah = [html.escape(a, quote=False) for a in ans]
         else:
             ans, t = [], None
             for tr in fb.select('tr') if fb else []:
@@ -76,16 +117,21 @@ def questions(page):
             if t is not None:
                 for x in t.select('span'):  # (주차 · 단원) note
                     x.decompose()
+                ah = split_answer([re.sub(r'^(?:<strong>)?정답(?:</strong>)?\s*:?\s*', '', x) for x in lines(t)])
                 ans = [re.sub(r'^(?:정답\s*:?\s*)?(?:모범답안\s*:?)?\s*', '', plain(t.decode_contents()))]
         if not any(ans) and fb:  # essay: the model answer is a two-column table
+            ah = [f'<strong>{"".join(lines(c[0]))}</strong>: {" ".join(lines(c[-1]))}'.replace('<strong><strong>', '<strong>').replace('</strong></strong>', '</strong>')
+                  for c in (tr.find_all('td', recursive=False) for tr in fb.select('tbody tr')) if len(c) > 1]
             ans = [' / '.join(': '.join(plain(c.decode_contents()) for c in tr.find_all('td', recursive=False)) for tr in fb.select('tbody tr'))]
         ox = set(ans) <= {'O (맞다)', 'X (틀리다)'}
         if not why and fb:
+            whyt = ' '.join(' '.join(tr.find_all('td')[1].get_text('').split()) for tr in fb.select('tr')
+                            if len(tr.find_all('td', recursive=False)) == 2 and plain(tr.td.decode_contents()).startswith('해설'))
             why = ' '.join(plain(tr.find_all('td')[1].decode_contents()) for tr in fb.select('tr')
                            if len(tr.find_all('td', recursive=False)) == 2 and plain(tr.td.decode_contents()).startswith('해설'))
         ans = [a for a in ans if a]
         out[j['href'][1:]].append({'id': q['data-qid'], 'lab': lab, 'stem': stem, 'ans': ans, 'why': why[:600],
-                                   'neg': bool(opts) and not ox and bool(NEG.search(stem[-60:])), 'edge': '경계' in b.get_text()})
+                                   'sh': sh, 'ah': [x for x in ah if x], 'whyt': whyt, 'pic': bool(st.find('img')), 'neg': bool(opts) and not ox and bool(NEG.search(stem[-60:])), 'edge': '경계' in b.get_text()})
     return out
 
 
@@ -159,17 +205,25 @@ def lead(t):
 def item(q):
     """one past-exam line: where it came from, how it was asked, what the answer was"""
     esc = lambda t: html.escape(t, quote=False)
-    a = ' / '.join(q['ans'])
-    tag, more = '답', ''
+    a, stem, tags = ' / '.join(q['ans']), list(q['sh']), []
+    m = re.search(r'\s*\(([^()]*(?:단답|서술|주관식)[^()]*)\)\s*$', stem[-1]) if stem else None
+    if m:  # our own note about the question type, not part of the question
+        tags.append(m[1]); stem[-1] = stem[-1][:m.start()]
+    tags += ['사진 문제'] * q['pic'] + ['범위 경계'] * q['edge']
+    tag, more, ah = '답', '', q['ah']
     if a in ('O (맞다)', 'X (틀리다)'):
-        a = a[0]
-        more = lead(q['why']) if a == 'X' else ''
+        a = a[0]; ah = [a]
+        more = lead(q['whyt']) if a == 'X' else ''
     elif q['neg']:
-        tag, more = '틀린 보기', lead(q['why'])
-    edge = '<i>범위 경계</i>' if q['edge'] else ''
-    out = f'<div class="ex-i"><b class="ex-y">♥ {esc(q["lab"])}</b>{edge}<span class="ex-q{" long" if len(q["stem"]) > 60 else ""}">{esc(q["stem"])}</span>'
+        tag, more = '틀린 보기', lead(q['whyt'])
+    stem = [x for x in stem if x]
+    out = (f'<div class="ex-i" id="ex-{q["id"]}"><div class="ex-m"><b class="ex-y">♥ {esc(q["lab"])}</b>' + ''.join(f'<i>{esc(t)}</i>' for t in tags) + '</div>'
+           f'<div class="ex-q{" long" if len(stem) > 2 or len("".join(stem)) > 75 else ""}">{"<br/>".join(stem)}</div>')
     if a:
-        out += f'<span class="ex-a"><em>{tag}</em>{esc(a)}' + (f'<small>{esc(more)}</small>' if more else '') + '</span>'
+        short = len(ah) == 1 and len(re.sub('<[^>]+>', '', ah[0])) <= 45
+        body = re.sub('</?strong>', '', ah[0]) if short else ''.join(f'<div>{x}</div>' for x in ah)
+        out += (f'<div class="ex-a"><em>{tag}</em><div class="{"ex-s" if short else "ex-l"}">{body}</div>'
+                + (f'<p>{esc(more)}</p>' if more else '') + '</div>')
     return out + '</div>'
 
 

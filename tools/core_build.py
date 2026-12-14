@@ -455,17 +455,19 @@ CSS = '''<style>
 .cc-fc { margin: 0 0 14px; font-size: 0.92em; font-weight: 700; } .cc-fc a { color: var(--accent); }
 .cc-sw input { width: 17px; height: 17px; accent-color: var(--accent); }
 #pv-core:has(#cc-min:checked) .cc-why { display: none; }
-.cc-ex { margin-top: 9px; padding-top: 7px; border-top: 1px dashed color-mix(in srgb, var(--heart) 34%, var(--line)); display: grid; gap: 7px; font-size: 0.9em; line-height: 1.55; }
-.ex-i { display: block; } .ex-i + .ex-i { margin-top: 0; }
-.ex-y { display: inline-block; margin-right: 7px; padding: 0 8px; border-radius: 999px; background: color-mix(in srgb, var(--heart) 11%, transparent); color: var(--heart); font-size: 0.86em; font-weight: 700; white-space: nowrap; }
-.ex-i i { margin-right: 6px; color: var(--muted); font-style: normal; font-size: 0.84em; }
-.ex-q { color: var(--muted); cursor: pointer; } .ex-i:not(.open) .ex-q.long { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 2px; }
-.ex-a { display: block; margin-top: 1px; padding-left: 10px; border-left: 2px solid color-mix(in srgb, var(--heart) 45%, transparent); font-weight: 600; }
-.ex-a em { margin-right: 6px; color: var(--heart); font-style: normal; font-size: 0.86em; font-weight: 700; } .ex-a small { display: block; font-size: 0.95em; font-weight: 400; color: var(--muted); }
-.cc-ex details { margin: 0; } .cc-ex details[open] { display: grid; gap: 7px; } .cc-ex details .ex-i { margin-top: 7px; } .cc-ex summary { cursor: pointer; color: var(--heart); font-size: 0.9em; font-weight: 700; }
-.cc-rest { margin: 0 0 14px; padding: 10px 14px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); } .ex-h { font-weight: 800; color: var(--heart); font-size: 0.95em; }
+.cc-ex { margin-top: 10px; display: grid; gap: 8px; }
+.ex-i { padding: 9px 12px 10px; border-radius: 10px; background: var(--soft); line-height: 1.65; }
+.ex-m { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-bottom: 4px; }
+.ex-y, .ex-m i { padding: 0 8px; border-radius: 5px; font-size: 0.8em; font-weight: 700; font-style: normal; line-height: 1.75; }
+.ex-y { background: color-mix(in srgb, var(--heart) 10%, var(--card)); color: var(--heart); } .ex-m i { background: var(--card); color: var(--muted); font-weight: 500; }
+.ex-i:not(.open) .ex-q.long { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; } .ex-q.long { cursor: pointer; } .hl-ink .ex-q.long { cursor: text; }
+.ex-a { display: grid; grid-template-columns: auto 1fr; gap: 3px 8px; align-items: baseline; margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); }
+.ex-a em { padding: 0 7px; border-radius: 5px; background: var(--accent-soft); color: var(--accent); font-size: 0.8em; font-style: normal; font-weight: 700; line-height: 1.75; white-space: nowrap; }
+.ex-s { font-weight: 700; } .ex-l { display: grid; gap: 4px; } .ex-a p { grid-column: 2; margin: 0; color: var(--muted); }
+.cc-ex details[open] { display: grid; gap: 8px; } .cc-ex details .ex-i { margin-top: 8px; } .cc-ex summary { padding: 2px 4px; cursor: pointer; color: var(--accent); font-size: 0.88em; font-weight: 700; }
+.cc-rest { margin: 0 0 14px; padding: 12px 14px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font-size: 0.94em; } .ex-h { font-weight: 800; color: var(--accent); }
 #pv-core:has(#cc-exon:not(:checked)) .cc-ex { display: none; } .cc-sw + .cc-sw { margin-left: 18px; }
-@media (max-width: 520px) { .cc-sw + .cc-sw { margin-left: 0; } .cc-key th, .cc-key td { display: block; width: auto; } .cc-key td { border-top: 0; padding-top: 0; } }
+@media (max-width: 520px) { .ex-i { padding: 8px 10px 9px; } .ex-a { grid-template-columns: 1fr; } .ex-a em { justify-self: start; } .ex-a p { grid-column: 1; } .cc-sw + .cc-sw { margin-left: 0; } .cc-key th, .cc-key td { display: block; width: auto; } .cc-key td { border-top: 0; padding-top: 0; } }
 </style>'''
 parts = [CSS, f'<h1 class="cb-title">{BOOK} 핵심 정리본</h1>',
          '<div class="cb-sub">① 마인드맵으로 흐름 잡기 → ② 소단원마다 💡 이해하기 → 📌 외울 것 → 🔎 기출 체크 → ✅ OX 순으로 읽기. ♥는 RC야마 강조, ⚠️는 실제 오답 선지다.' + ('' if a.book == 'obgyn' else ' 외울 것 아래 <b>♥ 21학번 기말 5번</b>처럼 적힌 줄은 그 내용을 실제로 어떻게 물었는지와 답이다.') + '</div>',

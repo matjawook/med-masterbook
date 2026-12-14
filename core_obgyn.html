@@ -240,8 +240,9 @@ mark.hl[data-c="redpen"] { background: none; color: #dc2626; font-weight: 700; t
     var SKIP = "nav, button, svg, summary, .ox-c, .ox-bar, .cb-title, .cc-ex";
     function save() { try { localStorage.setItem(KEY, JSON.stringify(H)); } catch (e) {} }
     function nodes(root) {
-      var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n, out = [];
-      while ((n = w.nextNode())) if (!n.parentElement.closest(SKIP) && (root !== box || !n.parentElement.closest(".cc"))) out.push(n);
+      // a past-exam line keeps its own offsets, so the sub-topic's offsets do not move when such lines change
+      var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n, out = [], skip = root.classList.contains("ex-i") ? "button, svg" : SKIP;
+      while ((n = w.nextNode())) if (!n.parentElement.closest(skip) && (root !== box || !n.parentElement.closest(".cc"))) out.push(n);
       return out;
     }
     function rootOf(h) { return h.s ? document.getElementById(h.s) : box; }
@@ -271,7 +272,7 @@ mark.hl[data-c="redpen"] { background: none; color: #dc2626; font-weight: 700; t
     function ink() {
       var sel = window.getSelection(); if (mode !== "ink" || !sel.rangeCount || sel.isCollapsed) return;
       var r = sel.getRangeAt(0), add = []; if (!r.intersectsNode(box)) return;
-      [box].concat(Array.prototype.slice.call(box.querySelectorAll(".cc"))).forEach(function (root) {
+      [box].concat(Array.prototype.slice.call(box.querySelectorAll(".cc, .ex-i"))).forEach(function (root) {
         if (!r.intersectsNode(root)) return;
         var pos = 0, o = -1, q = "";
         nodes(root).forEach(function (n) {
