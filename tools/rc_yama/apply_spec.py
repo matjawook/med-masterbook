@@ -45,6 +45,8 @@ def find_cell(e):
     cands = [c for c in cands if not any(a in ctext(x) for x in c.find_all(['td', 'th']))]
     if e.get('exact'):
         cands = [c for c in cands if ctext(c) == a]
+    if 'nth' in e:  # pick one when a quiz repeats the same text
+        cands = cands[e['nth']:e['nth'] + 1]
     return cands
 
 fails = 0

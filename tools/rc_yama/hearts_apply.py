@@ -10,7 +10,7 @@ path, specf = sys.argv[1], sys.argv[2]; dry = '--dry' in sys.argv
 soup = BeautifulSoup(open(path, encoding='utf-8').read(), 'html.parser')
 ns = {'SUB': lambda *a: ''}; exec(open(specf, encoding='utf-8').read(), ns); H = ns['HEARTS']
 def ct(c): return re.sub(r'\s+', '', c.get_text())
-def skip(n): return n.find_parent(['script', 'style']) or n.find_parent(class_=re.compile('quiz|qo'))
+def skip(n): return n.find_parent(['script', 'style']) or n.find_parent(class_=re.compile('quiz|qo|exam-ana'))
 def mk(n): 
     s = soup.new_tag('span'); s['class'] = ['rc-h']; s.string = '♥' * n; return s
 fails = 0
@@ -19,12 +19,17 @@ for k, h in enumerate(H):
     cells = [None]
     if h.get('cell'):
         t = h['cell'].replace(' ', '')
-        cs = [c for c in root.find_all(['td', 'th']) if t in ct(c) and not any(t in ct(y) for y in c.find_all(['td', 'th']))]
+        cs = [c for c in root.find_all(['td', 'th']) if t in ct(c) and not c.find_parent(class_=re.compile('quiz|qo|exam-ana')) and not any(t in ct(y) for y in c.find_all(['td', 'th']))]
         if len(cs) != 1: print(f'FAIL#{k} cell x{len(cs)}: {h["cell"]}'); fails += 1; continue
         scope = cs[0]
     else: scope = root
     nodes = [x for x in scope.find_all(string=lambda s: a in s) if not skip(x)]
+    if h.get('in') == 'cell':    # cell whose own text starts with the phrase (hearts/spaces ignored)
+        st = lambda x: next((ct(p).lstrip('♥') for p in x.parents if p.name in ('td', 'th')), '')
+        nodes = [x for x in nodes if st(x).startswith(a.replace(' ', ''))][:1]
+    elif h.get('in') == 'p': nodes = [x for x in nodes if not x.find_parent('table')]
     if 'nth' in h: nodes = [nodes[h['nth']]] if len(nodes) > h['nth'] else []
+    if '--ctx' in sys.argv and (len(nodes) != 1 or 'nth' in h): print('   ', a, [ct(n.find_parent(['td','th','p','h3','div']))[:70] for n in nodes])
     if len(nodes) != 1: print(f'FAIL#{k} phrase x{len(nodes)}: {a}  [{h["sec"]}]'); fails += 1; continue
     node = nodes[0]; s = str(node); i = s.index(a)
     pre = s[:i]
