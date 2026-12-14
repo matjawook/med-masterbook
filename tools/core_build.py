@@ -14,7 +14,7 @@ from bs4 import BeautifulSoup
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
-from core_exam import with_exams
+from core_exam import FULL, with_exams
 
 OPEN = ('gan', 'chuna', 'soa', 'shin')  # books anyone may read: plain pv/core_<book>.json and a plain button on the subject page
 
@@ -465,18 +465,26 @@ CSS = '''<style>
 .ex-a em { padding: 0 7px; border-radius: 5px; background: var(--accent-soft); color: var(--accent); font-size: 0.8em; font-style: normal; font-weight: 700; line-height: 1.75; white-space: nowrap; }
 .ex-s { font-weight: 700; } .ex-l { display: grid; gap: 4px; } .ex-a p { grid-column: 2; margin: 0; color: var(--muted); }
 .cc-ex details[open] { display: grid; gap: 8px; } .cc-ex details .ex-i { margin-top: 8px; } .cc-ex summary { padding: 2px 4px; cursor: pointer; color: var(--accent); font-size: 0.88em; font-weight: 700; }
+.ex-a em.ex-c { background: var(--card); color: var(--muted); } .ex-a em.ex-d { background: color-mix(in srgb, #2b8a3e 13%, var(--card)); color: #2b8a3e; } .ex-a strong { color: var(--accent); }
+.ex-f { margin-top: 6px; } .ex-f .ex-q { margin-top: 4px; color: var(--muted); }
+.ex-now { border: 1.5px solid color-mix(in srgb, var(--heart) 45%, var(--line)); background: var(--card); }
+.ex-o { display: grid; gap: 1px; margin-top: 8px; border-top: 1px solid var(--line); padding-top: 4px; }
+.ex-o > div { display: grid; grid-template-columns: 1.3em 1fr; gap: 0 6px; padding: 5px 8px; border-radius: 8px; } .ex-o > .hit { background: var(--accent-soft); font-weight: 600; }
+.ex-o b { color: #2b8a3e; } .ex-o .x b { color: #e03131; } .ex-o p { margin: 1px 0 0; color: var(--muted); font-weight: 400; font-size: 0.94em; }
+#pv-core:has(#cc-now:checked) :is(.cc:not(:has(.ex-now)), .cc-why, .cc-h, .ox-set, .ox-bar, .ox-off, .cc-t tr:not(:has(.ex-now)), .cc > .table-wrap:not(:has(.ex-now)), .cc-rest:not(:has(.ex-now)), .ex-more, .ex-i:not(.ex-now), .ex-h) { display: none; }
 .cc-rest { margin: 0 0 14px; padding: 12px 14px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font-size: 0.94em; } .ex-h { font-weight: 800; color: var(--accent); }
 #pv-core:has(#cc-exon:not(:checked)) .cc-ex { display: none; } .cc-sw + .cc-sw { margin-left: 18px; }
-@media (max-width: 520px) { .ex-i { padding: 8px 10px 9px; } .ex-a { grid-template-columns: 1fr; } .ex-a em { justify-self: start; } .ex-a p { grid-column: 1; } .cc-sw + .cc-sw { margin-left: 0; } .cc-key th, .cc-key td { display: block; width: auto; } .cc-key td { border-top: 0; padding-top: 0; } }
+@media (max-width: 520px) { .ex-i { padding: 8px 10px 9px; } .ex-a { display: block; } .ex-a > div { margin-bottom: 4px; } .ex-a em { float: left; margin: 2px 6px 0 0; } .cc-sw + .cc-sw { margin-left: 0; } .cc-key th, .cc-key td { display: block; width: auto; } .cc-key td { border-top: 0; padding-top: 0; } }
 </style>'''
 parts = [CSS, f'<h1 class="cb-title">{BOOK} 핵심 정리본</h1>',
-         '<div class="cb-sub">① 마인드맵으로 흐름 잡기 → ② 소단원마다 💡 이해하기 → 📌 외울 것 → 🔎 기출 체크 → ✅ OX 순으로 읽기. ♥는 RC야마 강조, ⚠️는 실제 오답 선지다.' + ('' if a.book == 'obgyn' else ' 외울 것 아래 <b>♥ 21학번 기말 5번</b>처럼 적힌 줄은 그 내용을 실제로 어떻게 물었는지와 답이다.') + '</div>',
+         '<div class="cb-sub">① 마인드맵으로 흐름 잡기 → ② 소단원마다 💡 이해하기 → 📌 외울 것 → 🔎 기출 체크 → ✅ OX 순으로 읽기. ♥는 RC야마 강조, ⚠️는 실제 오답 선지다.' + ('' if a.book == 'obgyn' else ' 외울 것 아래 <b>♥ 21학번 기말 5번</b>처럼 적힌 줄이 실제 기출이다. <b>단서</b>(답을 정하는 말) → <b>답</b> → <b>구별</b>(헷갈리는 보기와 가르는 점)만 읽어도 된다.') + '</div>',
          '<nav class="cb-nav" aria-label="챕터 이동"><button type="button" class="cb-open" data-nav="open" aria-expanded="false">📑 챕터 이동<span class="cb-where"></span></button>'
          '<a href="#cb-map">한눈에 보기</a>' + ''.join(f'<a href="#{p[5]}">{p[4].split(" (")[0]}</a>' for p in SUBJ) +
          '<span class="cb-step"><button type="button" data-nav="prev" aria-label="이전 소단원">◀</button><button type="button" data-nav="next" aria-label="다음 소단원">▶</button></span>'
          f'<div class="toc" hidden>{"".join(tocs)}</div></nav>',
          '<label class="cc-sw"><input type="checkbox" id="cc-min"/>설명 숨기고 외울 것만 보기 (두 번째 볼 때)</label>'
-         + ('' if a.book == 'obgyn' else '<label class="cc-sw"><input type="checkbox" id="cc-exon" checked/>♥ 기출 문제 같이 보기</label>'),
+         + ('' if a.book == 'obgyn' else '<label class="cc-sw"><input type="checkbox" id="cc-exon" checked/>♥ 기출 문제 같이 보기</label>')
+         + (f'<label class="cc-sw"><input type="checkbox" id="cc-now"/>{FULL[a.book]} 기출만 모아 보기 ({sum(b.count("ex-i ex-now") for b in bodies)}문항, 보기별 풀이)</label>' if a.book in FULL else ''),
          f'<p class="cc-fc">{EXTRA}</p>',
          f'<div class="ox-bar"><span class="ox-sum">✅ OX <span data-ox="sum">0 / {ox_n}</span></span>'
          '<button type="button" data-ox="only">OX만 풀기</button><button type="button" data-ox="redo">틀린 문제만 다시</button><button type="button" data-ox="reset">기록 지우기</button></div>',

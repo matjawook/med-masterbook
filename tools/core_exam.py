@@ -5,14 +5,21 @@ rare character pairs between the answer (weighted most), its explanation, the st
 no row well stays in the sub-topic's own list. Wrong picks are fixed by hand in ../kmed-private/core_exam_fix.txt
 (one per line: <page key> <qid> <text found in the right row | ->; '-' = keep it in the list).
 
+What to take from each question is written by hand in ../kmed-private/core_exam_key_<key>.txt, one line each:
+  <qid>[ <same question>…] | <deciding clue of a long stem> | <what tells the answer from the look-alikes>
+  #<sub-topic id> | <⚖️ line> | <⚠️ line>      replaces these two lines of the 🔎 table (empty = keep, - = drop)
+  +<qid> <n> | <why option n is right / wrong>   replaces the page's own note in the full option list (FULL below)
+
 usage: python -X utf8 tools/core_exam.py <page.html> <key> <dump.html>...   prints every link for review
 """
 import collections, html, math, os, re, sys
 from bs4 import BeautifulSoup
 
 FIX = '../kmed-private/core_exam_fix.txt'
+KEYS = '../kmed-private/core_exam_key_%s.txt'
+FULL = {'gan': '22학번'}  # this year's exams are shown with every option explained
 BAD = []  # hand links that no longer fit exactly one row
-NEG = re.compile(r'옳지\s*않|틀린|아닌|아니|(?<!지나지 )않는(?!다)|않은\s*것|잘못|거리가|해당하지|먼 것|부적절')
+NEG = re.compile(r'옳지\s*않|틀린|아닌|아니|(?<!지나지 )않는(?!다)|않은\s*것|잘못|거리가|관련\s*없|해당하지|먼 것|부적절')
 TR = re.compile(r'<tr>.*?</tr>', re.S)
 
 
@@ -95,7 +102,7 @@ def questions(page):
         sh[:1] = [re.sub(r'^\d{1,3}\.\s*', '', x) for x in sh[:1]]
         opts = {o['data-idx']: re.sub(r'^\s*(?:□\s*)?(?:[①-⑳]|\(?\d+[.)])?\s*', '', plain(o.decode_contents())) for o in q.select('.quiz-opt')}
         fb = q.select_one('.quiz-feedback')
-        why, whyt, ah = '', '', []
+        why, whyt, ah, full = '', '', [], []
         if opts:
             idx = [i for i in (q.get('data-answer') or '').split(',') if i in opts]
             ans = [opts[i] for i in idx]
@@ -104,6 +111,8 @@ def questions(page):
                 if len(td) >= 3 and any(a and a in plain(td[0].decode_contents()) for a in ans):
                     why += ' ' + plain(td[-1].decode_contents()); whyt += ' ' + ' '.join(td[-1].get_text('').split())
             ah = [html.escape(a, quote=False) for a in ans]
+            notes = [' '.join(tr.find_all('td', recursive=False)[-1].get_text('').split()) for tr in fb.select('.exp-tbl tbody tr')] if fb else []
+            full = [(k, opts[o], o in idx, notes[k] if len(notes) == len(opts) else '') for k, o in enumerate(opts)]
         else:
             ans, t = [], None
             for tr in fb.select('tr') if fb else []:
@@ -131,7 +140,7 @@ def questions(page):
                            if len(tr.find_all('td', recursive=False)) == 2 and plain(tr.td.decode_contents()).startswith('해설'))
         ans = [a for a in ans if a]
         out[j['href'][1:]].append({'id': q['data-qid'], 'lab': lab, 'stem': stem, 'ans': ans, 'why': why[:600],
-                                   'sh': sh, 'ah': [x for x in ah if x], 'whyt': whyt, 'pic': bool(st.find('img')), 'neg': bool(opts) and not ox and bool(NEG.search(stem[-60:])), 'edge': '경계' in b.get_text()})
+                                   'sh': sh, 'ah': [x for x in ah if x], 'whyt': whyt, 'pic': bool(st.find('img')), 'full': full, 'neg': bool(opts) and not ox and bool(NEG.search(stem[-60:])), 'edge': '경계' in b.get_text()})
     return out
 
 
@@ -202,49 +211,149 @@ def lead(t):
     return (m[0] if m else t if len(t) <= 120 else t[:118].rstrip() + '…').strip()
 
 
+def keys(key):
+    """-> ({qid: (clue, difference, [other qids])}, {sub-topic: (⚖️, ⚠️)}, {(qid, option no.): note}, {folded-in qids})"""
+    k, chk, opt, dup = {}, {}, {}, set()
+    fn = KEYS % key
+    for n, ln in enumerate(open(fn, encoding='utf-8') if os.path.exists(fn) else [], 1):
+        ln = ln.strip()
+        if not ln or ln.startswith('//'):
+            continue
+        p = [x.strip() for x in ln.split('|')]
+        if ln[0] == '+':
+            a, b = p[0][1:].split()
+            opt[a, int(b) - 1] = p[1]; continue
+        if len(p) != 3:
+            sys.exit(f'{fn}:{n} needs 3 fields')
+        if ln[0] == '#':
+            chk[p[0][1:]] = p[1:]; continue
+        ids = p[0].split()
+        if any(i in k or i in dup for i in ids):
+            sys.exit(f'{fn}:{n} {p[0]} written twice')
+        k[ids[0]] = (p[1], p[2], ids[1:]); dup |= set(ids[1:])
+    return k, chk, opt, dup
+
+
+def rich(t):
+    return re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', html.escape(t, quote=False))
+
+
+def note(t):
+    """an option note of the page without page numbers and remarks about the answer sheet itself"""
+    t = ' '.join(x for x in t.split('↳') if not re.search(r'해설지|작성자|RC ?야마|수업에서|복기|보았|판단했', x) or '↳' not in t)
+    return re.sub(r'\s*\(p\.[\d,~ p.]+\)', '', t).strip()
+
+
 def item(q):
-    """one past-exam line: where it came from, how it was asked, what the answer was"""
+    """one past-exam line: how it was asked, the clue, the answer, what tells it from the look-alikes"""
     esc = lambda t: html.escape(t, quote=False)
     a, stem, tags = ' / '.join(q['ans']), list(q['sh']), []
     m = re.search(r'\s*\(([^()]*(?:단답|서술|주관식)[^()]*)\)\s*$', stem[-1]) if stem else None
     if m:  # our own note about the question type, not part of the question
         tags.append(m[1]); stem[-1] = stem[-1][:m.start()]
     tags += ['사진 문제'] * q['pic'] + ['범위 경계'] * q['edge']
-    tag, more, ah = '답', '', q['ah']
+    tag, more, ah = '답', '', [re.sub(r'\s*\((?:RC)?야마 p\.[^()]*\)', '', x) for x in q['ah']]
     if a in ('O (맞다)', 'X (틀리다)'):
         a = a[0]; ah = [a]
         more = lead(q['whyt']) if a == 'X' else ''
     elif q['neg']:
         tag, more = '틀린 보기', lead(q['whyt'])
-    stem = [x for x in stem if x]
-    out = (f'<div class="ex-i" id="ex-{q["id"]}"><div class="ex-m"><b class="ex-y">♥ {esc(q["lab"])}</b>' + ''.join(f'<i>{esc(t)}</i>' for t in tags) + '</div>'
-           f'<div class="ex-q{" long" if len(stem) > 2 or len("".join(stem)) > 75 else ""}">{"<br/>".join(stem)}</div>')
+    clue, diff = q.get('key') or ('', '')
+    stem, full = [x for x in stem if x], q.get('show_full')
+    long = len(stem) > 2 or len(''.join(stem)) > 75
+    out = (f'<div class="ex-i{" ex-now" if full else ""}" id="ex-{q["id"]}"><div class="ex-m">' + ''.join(f'<b class="ex-y">♥ {esc(x)}</b>' for x in q.get('labs', [q['lab']]))
+           + ''.join(f'<i>{esc(t)}</i>' for t in tags) + '</div>')
+    ask = f'<div class="ex-q{" long" if long and not full and not clue else ""}">{"<br/>".join(stem)}</div>'
+    fold = clue and long and not full
+    out += '' if fold else ask
+    line = lambda c, t, b: f'<em{c}>{t}</em>{b}'
+    ls = [line(' class="ex-c"', '단서', f'<div>{rich(clue)}</div>')] if clue else []
     if a:
         short = len(ah) == 1 and len(re.sub('<[^>]+>', '', ah[0])) <= 45
         body = re.sub('</?strong>', '', ah[0]) if short else ''.join(f'<div>{x}</div>' for x in ah)
-        out += (f'<div class="ex-a"><em>{tag}</em><div class="{"ex-s" if short else "ex-l"}">{body}</div>'
-                + (f'<p>{esc(more)}</p>' if more else '') + '</div>')
+        ls.append(line('', tag, f'<div class="{"ex-s" if short else "ex-l"}">{body}</div>'))
+    if diff:
+        ls.append(line(' class="ex-d"', '구별', f'<div>{rich(diff)}</div>'))
+    elif more:
+        ls.append(f'<p>{esc(more)}</p>')
+    if ls:
+        out += f'<div class="ex-a">{"".join(ls)}</div>'
+    if full:
+        out += '<div class="ex-o">' + ''.join(
+            f'<div class="{"o" if ok else "x"}{" hit" if hit else ""}"><b>{"○" if ok else "×"}</b><div>{esc(t)}' + (f'<p>{rich(w)}</p>' if w else '') + '</div></div>' for t, ok, hit, w in full) + '</div>'
+    if fold:
+        out += f'<details class="ex-f"><summary>문제 원문</summary>{ask}</details>'
     return out + '</div>'
 
 
 def block(qs, show=2):
     """newest first; the same question printed twice is shown once; from the third on folded away"""
-    seen, its = set(), []
+    seen, its, now = set(), [], 0
     for q in sorted(qs, key=lambda q: -int((re.match(r'\d+', q['lab']) or [0])[0])):
         k = (q['lab'], q['stem'][:25])
         if k not in seen:
-            seen.add(k); its.append(item(q))
+            seen.add(k); its.append(item(q)); now += bool(q.get('show_full'))
+    show = max(show, now)
     if len(its) > show + 1:
-        its = its[:show] + [f'<details><summary>기출 {len(its) - show}개 더 보기</summary>{"".join(its[show:])}</details>']
+        its = its[:show] + [f'<details class="ex-more"><summary>기출 {len(its) - show}개 더 보기</summary>{"".join(its[show:])}</details>']
     return ''.join(its)
+
+
+def learn(qs, key):
+    """put the hand-written points on the questions and fold repeated questions into their newest one"""
+    k, chk, opt, dup = keys(key)
+    by = {q['id']: q for v in qs.values() for q in v}
+    for i in [*k, *dup, *(a for a, _ in opt)]:
+        if i not in by:
+            BAD.append(f'{i} is not on the page')
+
+    def alike(a, b):
+        A, B = ({t[i:i + 2] for i in range(len(t) - 1)} for t in (re.sub(r'[^가-힣a-z0-9㐀-鿿]', '', x.lower()) for x in (a, b)))
+        return len(A & B) / max(1, min(len(A), len(B)))
+    for i, (clue, diff, same) in k.items():
+        if i not in by:
+            continue
+        q = by[i]
+        q['key'], q['labs'] = (clue, diff), [by[x]['lab'] for x in [i, *same] if x in by]
+        q['labs'] = sorted(dict.fromkeys(q['labs']), key=lambda t: -int((re.match(r'\d+', t) or [0])[0]))
+        for x in same:  # what the other version counted as right too
+            for t, h in zip(by[x]['ans'], by[x]['ah']) if x in by and len(by[x]['ans']) == len(by[x]['ah']) else []:
+                if re.search(r'[가-힣]{3}.*\s', t) and all(alike(t, y) < .5 for y in q['ans']):
+                    q['ans'].append(t); q['ah'].append(h)
+                    print(f'  + {i} ← {x}: {t}')
+        q['lab'] = q['labs'][0]
+    for q in by.values():
+        if FULL.get(key) and q['lab'].startswith(FULL[key]) and q['full']:
+            q['show_full'] = [(t, hit != q['neg'], hit, opt.get((q['id'], n)) or note(w)) for n, t, hit, w in q['full']]
+    return {s: [q for q in v if q['id'] not in dup] for s, v in qs.items()}, chk
+
+
+def recheck(sec, c):
+    """swap the ⚖️ / ⚠️ lines of the 🔎 table for the hand-written ones"""
+    at = sec.find('🔎 기출 체크')
+    for icon, name, t in (('⚖️', '감별', c[0]), ('⚠️', '함정', c[1])):
+        if not t:
+            continue
+        i = sec.find(f'<tr><th>{icon}', at)
+        new = '' if t == '-' else f'<tr><th>{icon} {name}</th><td>' + ''.join(f'<div class="cc-e">{rich(x.strip())}</div>' for x in t.split('//')) + '</td></tr>\n'
+        if i >= 0:
+            sec = sec[:i] + new + sec[sec.index('</tr>', i) + 5:].lstrip('\n')
+        elif new:
+            e = sec.index('</tbody>', at)
+            sec = sec[:e] + new + sec[e:]
+    return sec
 
 
 def with_exams(body, page, key):
     """put every past-exam question under the row it was asked from; -> (body, linked, listed)"""
-    qs, fx, n = questions(page), fixes(key), [0, 0]
+    fx, n = fixes(key), [0, 0]
+    qs, chk = learn(questions(page), key)
+    left = set(chk)
 
     def one(m):
         sec = m[0]
+        if m[1] in chk:
+            sec = recheck(sec, chk[m[1]]); left.discard(m[1])
         put, rest = link(sec, qs.get(m[1], []), fx)
         rs, cut = rows(sec), []
         for k, its in put.items():
@@ -260,6 +369,8 @@ def with_exams(body, page, key):
             sec = sec[:at] + t + sec[at:]
         return sec
     body = re.sub(r'<section class="cc" data-id="([^"]+)">.*?</section>', one, body, flags=re.S)
+    src = open(page, encoding='utf-8').read() if left else ''  # the other part of a two-part book is fine
+    BAD.extend(f'#{x}' for x in left if f'id="{x}"' not in src)
     if BAD:
         sys.exit(FIX + ': ' + ' / '.join(BAD))
     return body, n
