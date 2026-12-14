@@ -12,7 +12,7 @@ from bs4 import BeautifulSoup
 
 FIX = '../kmed-private/core_exam_fix.txt'
 BAD = []  # hand links that no longer fit exactly one row
-NEG = re.compile(r'옳지\s*않|틀린|아닌|아니|않는|않은\s*것|잘못|거리가|해당하지|먼 것|부적절')
+NEG = re.compile(r'옳지\s*않|틀린|아닌|아니|(?<!지나지 )않는(?!다)|않은\s*것|잘못|거리가|해당하지|먼 것|부적절')
 TR = re.compile(r'<tr>.*?</tr>', re.S)
 
 
