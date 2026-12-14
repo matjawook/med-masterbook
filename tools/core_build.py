@@ -343,6 +343,33 @@ def with_ox(body, path):
 
 
 bodies = [with_ox(body_of(d), f'../kmed-private/core_ox_{p[6]}.txt') for p, d in zip(SUBJ, DUMPS)]
+
+
+def with_figs(bodies, path):
+    """put photos under the row heading; path = [{sec, has: text found in that one row, name, imgs, size}]"""
+    if not os.path.exists(path):
+        return bodies
+    for f in json.load(open(path, encoding='utf-8')):
+        hits = []
+        for bi, b in enumerate(bodies):
+            i = b.find(f'<section class="cc" data-id="{f["sec"]}">')
+            if i < 0:
+                continue
+            i = b.index('cc-t">', i)  # skip the 💡 key table
+            for m in re.finditer(r'<tr><th.*?</tr>', b[i:b.index('</section>', i)], flags=re.S):
+                if f['has'] in re.sub(r'<button.*?</button>', '', m[0], flags=re.S) and not re.search('🎯|⚖|⚠', m[0].split('</th>')[0]):
+                    hits.append((bi, i + m.start() + m[0].index('</th>')))
+        if len(hits) != 1:
+            sys.exit(f'{path}: {len(hits)} rows for {f["sec"]} {f["has"]!r}')
+        bi, at = hits[0]
+        name = html_.escape(f['name'])
+        fig = (f'<button type="button" class="cc-fig{" cc-tall" if f["size"][0][1] > f["size"][0][0] * 1.1 else ""}" aria-label="{name} 사진 크게 보기">'
+               + ''.join(f'<img src="{u}" width="{w}" height="{h}" alt="{name}"/>' for u, (w, h) in zip(f['imgs'], f['size'])) + '</button>')
+        bodies[bi] = bodies[bi][:at] + fig + bodies[bi][at:]
+    return bodies
+
+
+bodies = with_figs(bodies, f'../kmed-private/core_figs_{a.book}.json')
 ox_n = sum(ox_total.values())
 
 
@@ -407,6 +434,14 @@ CSS = '''<style>
 .cc-t > tbody > tr > th.cc-in { padding-left: 20px; font-weight: 600; }
 .tbl td.cc-g { background: var(--soft); font-weight: 700; font-size: 0.92em; padding: 6px 12px; }
 .cc-l + .cc-l { margin-top: 3px; } .cc-l > b { display: inline-block; font-size: 0.8em; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 5px; padding: 0 6px; margin-right: 6px; }
+.cc-t:has(.cc-fig) > tbody > tr > th { width: 33%; }
+.cc-fig { display: grid; gap: 5px; width: 100%; margin: 8px 0 2px; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.cc-fig img { display: block; width: 100%; max-width: 280px; height: auto; border-radius: 7px; }
+@media (min-width: 521px) {
+  .cc-t:has(.cc-fig) > tbody > tr > th { width: 36%; }
+  .cc-fig:has(img + img) { grid-template-columns: 1fr 1fr; align-items: start; }
+  .cc-fig:not(.cc-tall):has(img:nth-child(3):last-child) img:first-child { grid-column: 1 / -1; }
+}
 .cc-tip { margin-top: 4px; font-size: 0.88em; color: var(--muted); }
 .cc-e + .cc-e { margin-top: 6px; } .cc-s { padding-left: 14px; color: var(--muted); } .cc-lb { color: var(--accent); margin-right: 4px; }
 .cc-sw { display: inline-flex; align-items: center; gap: 7px; margin: 0 0 12px; font-size: 0.88em; font-weight: 700; cursor: pointer; }

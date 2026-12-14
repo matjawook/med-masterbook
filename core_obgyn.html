@@ -94,6 +94,12 @@ strong { font-weight: 700; color: inherit; }
 .mm-det > summary { cursor: pointer; font-weight: 700; font-size: 0.9em; color: var(--muted); padding: 4px 0; }
 .mm-det[open] > summary { color: var(--accent); }
 @media (max-width: 520px) { body { font-size: 15px; } .tbl th, .tbl td { padding: 8px 9px; } .mm-subj { padding: 14px 12px; } }
+/* enlarged photos */
+.zoom { position: fixed; inset: 0; z-index: 40; overflow: auto; display: flex; padding: 20px 14px 40px; background: rgba(15, 13, 12, 0.9); cursor: zoom-out; }
+.zoom > div { margin: auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 1100px; color: #fff; }
+.zoom p { width: 100%; margin: 0 0 4px; text-align: center; font-weight: 700; }
+.zoom img { display: block; flex: 0 1 auto; width: min(100%, 520px); height: auto; max-height: 80vh; object-fit: contain; border-radius: 8px; }
+.zoom.many img { width: min(100%, 340px); }
 /* highlighter */
 mark.hl { color: inherit; border-radius: 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 mark.hl[data-c="yellow"] { background: rgba(254, 226, 90, 0.75); } mark.hl[data-c="pink"] { background: rgba(251, 182, 218, 0.75); }
@@ -356,6 +362,16 @@ mark.hl[data-c="redpen"] { background: none; color: #dc2626; font-weight: 700; t
       stop: function () { if (bar) { set(""); bar.style.display = "none"; } }
     };
   })();
+  box.addEventListener("click", function (e) {
+    var f = e.target.closest(".cc-fig"); if (!f) return;
+    var z = document.createElement("div"), d = document.createElement("div"), t = document.createElement("p"), ims = f.querySelectorAll("img");
+    function key(x) { if (x.key === "Escape" || x.key === "Tab") { x.preventDefault(); x.key === "Escape" && shut(); } }
+    function shut() { z.remove(); document.removeEventListener("keydown", key); f.focus({ preventScroll: true }); }
+    z.className = "zoom" + (ims.length > 1 ? " many" : ""); z.tabIndex = -1; z.setAttribute("role", "dialog"); z.setAttribute("aria-modal", "true"); z.setAttribute("aria-label", ims[0].alt);
+    t.textContent = ims[0].alt; d.appendChild(t);
+    Array.prototype.forEach.call(ims, function (i) { d.appendChild(i.cloneNode()); });
+    z.appendChild(d); z.addEventListener("click", shut); document.addEventListener("keydown", key); document.body.appendChild(z); z.focus();
+  });
   var saved = null;
   try { saved = localStorage.getItem(LS); } catch (e) {}
   if (saved) open(b2u(saved)).then(show).catch(function () {});
