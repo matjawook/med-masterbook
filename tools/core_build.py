@@ -14,6 +14,9 @@ from bs4 import BeautifulSoup
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+from core_exam import with_exams
+
+OPEN = ('gan', 'chuna', 'soa', 'shin')  # books anyone may read: plain pv/core_<book>.json and a plain button on the subject page
 
 pw = os.environ.get('KMED_PV_PW', '')
 if not pw:
@@ -370,6 +373,10 @@ def with_figs(bodies, path):
 
 
 bodies = with_figs(bodies, f'../kmed-private/core_figs_{a.book}.json')
+if a.book != 'obgyn':  # past-exam lines under the rows (부인과·산과 is over, left as it was)
+    for i, p in enumerate(SUBJ):
+        bodies[i], n = with_exams(bodies[i], p[1], a.book)
+        print(p[0], '기출', n)
 ox_n = sum(ox_total.values())
 
 
@@ -415,7 +422,7 @@ CSS = '''<style>
 .ox-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0 0 14px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font-size: 0.92em; }
 .ox-bar button { font: inherit; font-size: 0.92em; font-weight: 700; color: var(--fg); background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 7px 11px; cursor: pointer; } .ox-bar button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
 .ox-sum { margin-right: auto; font-weight: 700; }
-#pv-core.ox-only .cc-why, #pv-core.ox-only .cc > .cc-h, #pv-core.ox-only .cc > .table-wrap, #pv-core.ox-only .sj > *:not(.cc):not(.cc-ch):not(h2), #pv-core.ox-only .ox-off { display: none; }
+#pv-core.ox-only .cc-why, #pv-core.ox-only .cc > .cc-h, #pv-core.ox-only .cc > .table-wrap, #pv-core.ox-only .cc-rest, #pv-core.ox-only .sj > *:not(.cc):not(.cc-ch):not(h2), #pv-core.ox-only .ox-off { display: none; }
 #pv-core.ox-redo .ox:not(.redo), #pv-core.ox-redo .cc:not(:has(.redo)), #pv-core.ox-redo .cc-ch, #pv-core.ox-redo .ox-again { display: none; }
 @media (max-width: 520px) { .ox { grid-template-columns: 1fr; } .ox-b { justify-content: flex-end; } .ox-b button { width: 64px; } .ox-sum { flex: 1 0 100%; } }
 .cc-ch { margin: 34px 0 10px; padding: 8px 14px; border-radius: 10px; background: var(--accent); color: #fff; font-weight: 800; font-size: 1.06em; line-height: 1.45; }
@@ -448,15 +455,26 @@ CSS = '''<style>
 .cc-fc { margin: 0 0 14px; font-size: 0.92em; font-weight: 700; } .cc-fc a { color: var(--accent); }
 .cc-sw input { width: 17px; height: 17px; accent-color: var(--accent); }
 #pv-core:has(#cc-min:checked) .cc-why { display: none; }
-@media (max-width: 520px) { .cc-key th, .cc-key td { display: block; width: auto; } .cc-key td { border-top: 0; padding-top: 0; } }
+.cc-ex { margin-top: 9px; padding-top: 7px; border-top: 1px dashed color-mix(in srgb, var(--heart) 34%, var(--line)); display: grid; gap: 7px; font-size: 0.9em; line-height: 1.55; }
+.ex-i { display: block; } .ex-i + .ex-i { margin-top: 0; }
+.ex-y { display: inline-block; margin-right: 7px; padding: 0 8px; border-radius: 999px; background: color-mix(in srgb, var(--heart) 11%, transparent); color: var(--heart); font-size: 0.86em; font-weight: 700; white-space: nowrap; }
+.ex-i i { margin-right: 6px; color: var(--muted); font-style: normal; font-size: 0.84em; }
+.ex-q { color: var(--muted); cursor: pointer; } .ex-i:not(.open) .ex-q.long { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 2px; }
+.ex-a { display: block; margin-top: 1px; padding-left: 10px; border-left: 2px solid color-mix(in srgb, var(--heart) 45%, transparent); font-weight: 600; }
+.ex-a em { margin-right: 6px; color: var(--heart); font-style: normal; font-size: 0.86em; font-weight: 700; } .ex-a small { display: block; font-size: 0.95em; font-weight: 400; color: var(--muted); }
+.cc-ex details { margin: 0; } .cc-ex details[open] { display: grid; gap: 7px; } .cc-ex details .ex-i { margin-top: 7px; } .cc-ex summary { cursor: pointer; color: var(--heart); font-size: 0.9em; font-weight: 700; }
+.cc-rest { margin: 0 0 14px; padding: 10px 14px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); } .ex-h { font-weight: 800; color: var(--heart); font-size: 0.95em; }
+#pv-core:has(#cc-exon:not(:checked)) .cc-ex { display: none; } .cc-sw + .cc-sw { margin-left: 18px; }
+@media (max-width: 520px) { .cc-sw + .cc-sw { margin-left: 0; } .cc-key th, .cc-key td { display: block; width: auto; } .cc-key td { border-top: 0; padding-top: 0; } }
 </style>'''
 parts = [CSS, f'<h1 class="cb-title">{BOOK} 핵심 정리본</h1>',
-         '<div class="cb-sub">① 마인드맵으로 흐름 잡기 → ② 소단원마다 💡 이해하기 → 📌 외울 것 → 🔎 기출 체크 → ✅ OX 순으로 읽기. ♥는 RC야마 강조, ⚠️는 실제 오답 선지다.</div>',
+         '<div class="cb-sub">① 마인드맵으로 흐름 잡기 → ② 소단원마다 💡 이해하기 → 📌 외울 것 → 🔎 기출 체크 → ✅ OX 순으로 읽기. ♥는 RC야마 강조, ⚠️는 실제 오답 선지다.' + ('' if a.book == 'obgyn' else ' 외울 것 아래 <b>♥ 21학번 기말 5번</b>처럼 적힌 줄은 그 내용을 실제로 어떻게 물었는지와 답이다.') + '</div>',
          '<nav class="cb-nav" aria-label="챕터 이동"><button type="button" class="cb-open" data-nav="open" aria-expanded="false">📑 챕터 이동<span class="cb-where"></span></button>'
          '<a href="#cb-map">한눈에 보기</a>' + ''.join(f'<a href="#{p[5]}">{p[4].split(" (")[0]}</a>' for p in SUBJ) +
          '<span class="cb-step"><button type="button" data-nav="prev" aria-label="이전 소단원">◀</button><button type="button" data-nav="next" aria-label="다음 소단원">▶</button></span>'
          f'<div class="toc" hidden>{"".join(tocs)}</div></nav>',
-         '<label class="cc-sw"><input type="checkbox" id="cc-min"/>설명 숨기고 외울 것만 보기 (두 번째 볼 때)</label>',
+         '<label class="cc-sw"><input type="checkbox" id="cc-min"/>설명 숨기고 외울 것만 보기 (두 번째 볼 때)</label>'
+         + ('' if a.book == 'obgyn' else '<label class="cc-sw"><input type="checkbox" id="cc-exon" checked/>♥ 기출 문제 같이 보기</label>'),
          f'<p class="cc-fc">{EXTRA}</p>',
          f'<div class="ox-bar"><span class="ox-sum">✅ OX <span data-ox="sum">0 / {ox_n}</span></span>'
          '<button type="button" data-ox="only">OX만 풀기</button><button type="button" data-ox="redo">틀린 문제만 다시</button><button type="button" data-ox="reset">기록 지우기</button></div>',
@@ -474,7 +492,7 @@ def chars(drop):
 
 
 # the hangul reading line repeats the hanja line above it, so it is not counted
-DUP = 'style, .cb-nav, .ox-set, .ox-bar, div[style*="dashed #ccc"]'
+DUP = 'style, .cc-ex, .cb-nav, .ox-set, .ox-bar, div[style*="dashed #ccc"]'
 plain = chars(DUP)
 mins, quick = plain // 550, chars(DUP + ', .cc-why') // 550
 
@@ -490,8 +508,20 @@ else:  # bottom of the subject page: it has no core-book CSS, so the button is s
             f'<div style="margin:6px 0 14px;font-size:0.92em;line-height:1.6;opacity:0.8;">마인드맵 → 소단원마다 이해 · 외울 것 · 기출 · OX {ox_n}문제<br/>약 {mins}분 · 설명 숨기면 {quick}분</div>'
             f'<a href="./core_obgyn.html?b={a.book}" style="display:inline-block;padding:12px 26px;border-radius:999px;background:#d9480f;color:#fff;font-weight:800;text-decoration:none;">정리본 열기 →</a></div>')
 
+if a.book in OPEN:
+    json.dump({'html': html, 'title': f'{BOOK} 핵심 정리본'}, open(f'pv/core_{a.book}.json', 'w', encoding='utf-8', newline='\n'), ensure_ascii=False)
+    for fn in (f'pv/core_{a.book}.bin', LINK_FILE):
+        if os.path.exists(fn):
+            os.remove(fn)
+    s = open(SUBJ[0][1], encoding='utf-8', newline='').read()
+    i, j = s.index('<!-- pv-sum:start -->'), s.index('<!-- pv-sum:end -->')
+    s = s[:i] + '<!-- pv-sum:start -->\n<div id="pv-sum" style="margin-top:28px;border:1.5px solid #f59e0b;border-radius:14px;">' + link + '</div>\n' + s[j:]
+    open(SUBJ[0][1], 'w', encoding='utf-8', newline='').write(s)
+    FILES = []
+else:
+    FILES = [(f'pv/core_{a.book}.bin', {'html': html, 'title': f'{BOOK} 핵심 정리본'}), (LINK_FILE, {'html': link})]
 key = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=b'kmed-pv-salt-v1!', iterations=200000).derive(pw.encode())
-for fn, obj in ((f'pv/core_{a.book}.bin', {'html': html, 'title': f'{BOOK} 핵심 정리본'}), (LINK_FILE, {'html': link})):
+for fn, obj in FILES:
     iv = os.urandom(12)
     open(fn, 'wb').write(iv + AESGCM(key).encrypt(iv, json.dumps(obj, ensure_ascii=False).encode(), None))
 print('core chars', plain, f'~{mins}분 / {quick}분', 'ox', ox_total, 'mindmap chars', len(re.sub(r'<[^>]+>', '', '\n'.join(mm))))

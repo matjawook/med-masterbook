@@ -128,10 +128,11 @@ mark.hl[data-c="redpen"] { background: none; color: #dc2626; font-weight: 700; t
 /* pv-core v1 */
 (function () {
   var BOOK = (/[?&]b=([a-z]+)/.exec(location.search) || [0, "obgyn"])[1];
+  var OPEN = /^(gan|chuna|soa|shin)$/.test(BOOK);  // these books need no key
   var FILE = "pv/core_" + BOOK + ".bin", LS = "kmed_pv_key_v1";
   var SALT = new TextEncoder().encode("kmed-pv-salt-v1!");
   var inp = document.getElementById("pv-k"), box = document.getElementById("pv-core");
-  if (!window.crypto || !crypto.subtle) return;
+  if (OPEN) inp.remove(); else if (!window.crypto || !crypto.subtle) return;
   function b2u(b) { var s = atob(b), u = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
   function u2b(u) { var s = ""; for (var i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s); }
   function derive(pw) {
@@ -236,7 +237,7 @@ mark.hl[data-c="redpen"] { background: none; color: #dc2626; font-weight: 700; t
   // Highlighter: each mark is saved as section id + text offset + text, so it survives a rebuild of the book
   var pen = (function () {
     var KEY = "core_hl_" + BOOK + "_v1", H = [], past = [], mode = "", color = "yellow", from = null, rub = null, kind = "", timer = 0, bar = null;
-    var SKIP = "nav, button, svg, summary, .ox-c, .ox-bar, .cb-title";
+    var SKIP = "nav, button, svg, summary, .ox-c, .ox-bar, .cb-title, .cc-ex";
     function save() { try { localStorage.setItem(KEY, JSON.stringify(H)); } catch (e) {} }
     function nodes(root) {
       var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n, out = [];
@@ -372,6 +373,12 @@ mark.hl[data-c="redpen"] { background: none; color: #dc2626; font-weight: 700; t
     Array.prototype.forEach.call(ims, function (i) { d.appendChild(i.cloneNode()); });
     z.appendChild(d); z.addEventListener("click", shut); document.addEventListener("keydown", key); document.body.appendChild(z); z.focus();
   });
+  box.addEventListener("click", function (e) { var q = e.target.closest(".ex-q"); if (q && !String(window.getSelection())) q.parentNode.classList.toggle("open"); });
+  if (OPEN) {
+    fetch("pv/core_" + BOOK + ".json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(show)
+      .catch(function () { box.textContent = "정리본을 불러오지 못했다. 새로고침해 보자."; });
+    return;
+  }
   var saved = null;
   try { saved = localStorage.getItem(LS); } catch (e) {}
   if (saved) open(b2u(saved)).then(show).catch(function () {});

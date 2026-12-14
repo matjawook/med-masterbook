@@ -4952,61 +4952,7 @@ td.has-sub-tbl:has(> :not(table.sub-tbl)) > table.sub-tbl { height: auto !import
 </section>
 
 <!-- pv-sum:start -->
-<div id="pv-sum" style="margin-top:28px;"></div>
-<script>
-/* pv-sum v2 */
-(function () {
-  var FILE = "pv/sum_chuna.bin", LS = "kmed_pv_key_v1";
-  var SALT = new TextEncoder().encode("kmed-pv-salt-v1!");
-  var box = document.getElementById("pv-sum");
-  if (!box || !window.crypto || !crypto.subtle) return;
-  var inp = document.getElementById("pv-k");
-  if (!inp) {
-    inp = document.createElement("input");
-    inp.type = "password"; inp.id = "pv-k"; inp.autocomplete = "off"; inp.spellcheck = false;
-    inp.setAttribute("aria-label", "메모");
-    inp.style.cssText = "width:64px;height:20px;margin-left:8px;padding:0 4px;border:0;border-bottom:1px dotted transparent;background:transparent;color:inherit;font-size:11px;opacity:0.18;";
-    inp.addEventListener("focus", function () { inp.style.opacity = "1"; inp.style.outline = "none"; inp.style.borderBottomColor = "currentColor"; });
-    inp.addEventListener("blur", function () { inp.style.opacity = "0.18"; inp.style.borderBottomColor = "transparent"; });
-    var at = document.getElementById("modeStatText");
-    if (at && at.parentNode) at.parentNode.insertBefore(inp, at);
-    else { var h = document.querySelector(".header-controls") || document.querySelector("header") || document.body; h.appendChild(inp); }
-  }
-  function b2u(b) { var s = atob(b), u = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
-  function u2b(u) { var s = ""; for (var i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s); }
-  function derive(pw) {
-    return crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveBits"]).then(function (k) {
-      return crypto.subtle.deriveBits({ name: "PBKDF2", salt: SALT, iterations: 200000, hash: "SHA-256" }, k, 256);
-    }).then(function (bits) { return new Uint8Array(bits); });
-  }
-  function open(raw) {
-    return fetch(FILE, { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (buf) {
-      var all = new Uint8Array(buf);
-      return crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]).then(function (k) {
-        return crypto.subtle.decrypt({ name: "AES-GCM", iv: all.slice(0, 12) }, k, all.slice(12));
-      });
-    }).then(function (pt) { return JSON.parse(new TextDecoder().decode(pt)); });
-  }
-  function show(d) {
-    box.className = "card"; box.setAttribute("data-exam", "true");
-    box.style.border = "1.5px solid #f59e0b"; box.innerHTML = d.html;
-    document.dispatchEvent(new Event("pv-sum-show"));
-  }
-  function hide() { box.className = ""; box.removeAttribute("data-exam"); box.style.border = ""; box.innerHTML = ""; }
-  var saved = null;
-  try { saved = localStorage.getItem(LS); } catch (e) {}
-  if (saved) open(b2u(saved)).then(show).catch(function () {});
-  document.addEventListener("keydown", function (e) {
-    if (e.key !== "Enter" || e.target !== inp) return;
-    var pw = inp.value, own = !inp.classList.contains("pv-k");
-    if (own) { e.preventDefault(); inp.value = ""; inp.blur(); }
-    if (!pw) { if (own) { try { localStorage.removeItem(LS); } catch (x) {} } hide(); return; }
-    derive(pw).then(function (raw) {
-      return open(raw).then(function (d) { try { localStorage.setItem(LS, u2b(raw)); } catch (x) {} show(d); });
-    }).catch(function () {});
-  }, true);
-})();
-</script>
+<div id="pv-sum" style="margin-top:28px;border:1.5px solid #f59e0b;border-radius:14px;"><div class="card-body" style="text-align:center;padding:22px 16px;"><div style="font-weight:800;font-size:1.1em;">📖 추나의학 핵심 정리본</div><div style="margin:6px 0 14px;font-size:0.92em;line-height:1.6;opacity:0.8;">마인드맵 → 소단원마다 이해 · 외울 것 · 기출 · OX 71문제<br/>약 48분 · 설명 숨기면 40분</div><a href="./core_obgyn.html?b=chuna" style="display:inline-block;padding:12px 26px;border-radius:999px;background:#d9480f;color:#fff;font-weight:800;text-decoration:none;">정리본 열기 →</a></div></div>
 <!-- pv-sum:end -->
 </main>
 </div>
