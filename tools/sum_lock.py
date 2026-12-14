@@ -1,4 +1,4 @@
-"""Insert (or refresh) the locked exam-room summary card at the bottom of a subject page.
+"""Insert (or refresh) the exam-room summary card (locked, or folded and open for OPEN codes) at the bottom of a subject page.
 
 The page holds only an empty #pv-sum div and an inconspicuous key box (#pv-k, reused when the page already has one); the summary itself lives encrypted in pv/sum_<code>.bin
 (built by tools/sum_build.py). The derived key is shared with the private-mnemonic lock
@@ -8,6 +8,7 @@ usage: python -X utf8 tools/sum_lock.py <page.html> <code>
 """
 import re, sys
 page, code = sys.argv[1], sys.argv[2]
+OPEN = ('rad', 'bi', 'sasang', 'neuro', 'ent', 'yak', 'rehab', 'acukim', 'aculee', 'lung')  # no key: plain pv/sum_<code>.json in a folded box (same list in sum_build.py)
 s = open(page, encoding='utf-8', newline='').read()
 S, E = '<!-- pv-sum:start -->', '<!-- pv-sum:end -->'
 block = S + '''
@@ -64,6 +65,27 @@ block = S + '''
       return open(raw).then(function (d) { try { localStorage.setItem(LS, u2b(raw)); } catch (x) {} show(d); });
     }).catch(function () {});
   }, true);
+})();
+</script>
+'''.replace('__CODE__', code) + E
+if code in OPEN:
+    block = S + '''
+<details id="pv-sum-d" style="margin-top:28px;border:1.5px solid #f59e0b;border-radius:14px;overflow:hidden;">
+<summary style="cursor:pointer;padding:15px 18px;font-weight:800;">📌 시험장 최종 점검 (누르면 펼쳐짐)</summary>
+<div id="pv-sum"></div>
+</details>
+<script>
+/* pv-sum open v1: loaded on first open, so the page itself stays light */
+(function () {
+  var d = document.getElementById("pv-sum-d"), box = document.getElementById("pv-sum"), got = false;
+  d.addEventListener("toggle", function () {
+    if (!d.open || got) return;
+    got = true; box.textContent = "불러오는 중…";
+    fetch("pv/sum___CODE__.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (x) {
+      box.setAttribute("data-exam", "true"); box.innerHTML = x.html;
+      document.dispatchEvent(new Event("pv-sum-show"));
+    }).catch(function () { got = false; box.textContent = "불러오지 못했다. 접었다가 다시 눌러 보자."; });
+  });
 })();
 </script>
 '''.replace('__CODE__', code) + E

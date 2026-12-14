@@ -27,7 +27,7 @@ OFF = NOTES.pop('_skip', [])  # card ids left out of the core book
 pw = '' if a.core else os.environ.get('KMED_PV_PW', '')
 if a.core and not a.dump:
     sys.exit('--core needs --dump')
-if not pw and not a.dump:
+if not pw and not a.dump and not os.path.exists(f'pv/sum_{a.code}.json'):
     sys.exit('KMED_PV_PW required')
 
 soup = BeautifulSoup(open(a.page, encoding='utf-8').read(), 'html.parser')
@@ -529,7 +529,11 @@ print(a.code, 'chapters', len(chapters), 'yama rows', len(sel), 'ana', sum(len(c
       'chars', plain, f'~{plain // 550}분')
 if a.dump:
     open(a.dump, 'w', encoding='utf-8').write(html)
-if pw:
+OPEN = ('rad', 'bi', 'sasang', 'neuro', 'ent', 'yak', 'rehab', 'acukim', 'aculee', 'lung')  # no key needed: plain json (same list in sum_lock.py)
+if a.code in OPEN and not a.core:
+    json.dump({'html': html.replace('🔒 ', '📌 ', 1)}, open(f'pv/sum_{a.code}.json', 'w', encoding='utf-8', newline='\n'), ensure_ascii=False)
+    print('wrote', f'pv/sum_{a.code}.json')
+elif pw:
     key = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=b'kmed-pv-salt-v1!', iterations=200000).derive(pw.encode())
     iv = os.urandom(12)
     ct = AESGCM(key).encrypt(iv, json.dumps({'html': html}, ensure_ascii=False).encode(), None)
