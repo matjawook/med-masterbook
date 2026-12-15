@@ -24,6 +24,7 @@
 5. **경량 편집 파이프라인**: 대용량 base64 HTML은 반드시 `gemini_sync.py pack` → 경량 HTML 편집 → `gemini_sync.py unpack` → `verify.py` → `gemini_sync.py deploy` 순으로 반영.
 
 ## 3. 최근 변경 이력
+- 2026-12-15 Claude Code: Gemini 인수인계 준비. 루트 `GEMINI.md`(읽는 순서·절대 규칙·파이프라인·작업별 절차·요점 파일 형식) 추가, `shared/NEXT_SESSION_PROMPT.md` 맨 위를 Gemini·Claude 공용 붙여넣기 프롬프트로 교체, 정리본 5권 일괄 재빌드 `tools/core_rebuild.py`(현 배포본과 동일 출력 확인)·배포 확인 `tools/live_check.py` 추가, HANDOFF·CLAUDE의 verify 기준을 22 PASS로 갱신, DEC-039 기록.
 - 2026-12-15 Claude Code: 핵심 정리본 5권(간계·심계·추나·소아·신계)의 ♥ 기출을 “단서 → 답 → 구별” 형식으로 전부 다시 정리. 긴 지문은 원문을 접고, 같은 문제는 학번을 묶고, 소단원 감별·함정 줄도 감별 위주로 교체. 간계는 22학번 40문항의 보기별 ○× 이유를 펼쳐 두고 “22학번만 모아 보기” 추가. 요점 원고는 `kmed-private/core_exam_key_<책>.txt`(형식은 인수인계 README), 코드는 `tools/core_exam.py`·`tools/core_build.py`. 과목 페이지의 기출 문항은 변화 없음.
 - 2026-12-14 Claude Code: 심계 9~15주차 기출해설지 반영. 보기별 해설 725칸 작성, 정답 10문항 교정(exam_10·16·41·63·70·84·89·93·104·116), 서술형 9개·단답 해설 56개 교체, 새 문항 46개(exam_170~215, 총 224개), 시험 사진 2장(exam_104·116)을 해설지 원본으로 교체. 본문에 바닥핵 출혈 자세·척수시상로·표준 인슐린 등 ♥ 추가. 잠금 정리본의 설명·OX도 새 정답에 맞춰 재빌드(`pv/core_sim.bin`). 해설지도 비운 보기 202칸은 빈칸 유지. `tools/core_exam.py` 부정형 판별 오류 수정.
 - 2026-12-14 Claude Code: 간계 기말 기출해설 수정4 반영(22학번 3-2 중간 17번 ⑤, 19학번 3-2 기말 14번 ⑤ 해설). 정답 불변.

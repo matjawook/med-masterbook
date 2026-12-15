@@ -1,6 +1,7 @@
 # HANDOFF.md — 다음 작업자(다른 Claude 계정·에이전트) 인수인계
 
-> 2026-12-10 기준. 새 작업자는 **이 파일 → `CLAUDE.md` → `STATE.md` → `shared/DECISIONS.md`** 순서로 읽고 시작한다.
+> 2026-12-10 작성, 2026-12-15 갱신. 새 작업자는 **이 파일 → `CLAUDE.md` → `STATE.md` → `shared/DECISIONS.md`** 순서로 읽고 시작한다.
+> **Gemini로 이어받을 때는 `GEMINI.md`부터 읽는다.** 붙여 넣을 최신 프롬프트는 `shared/NEXT_SESSION_PROMPT.md` 맨 위에 있다.
 > 비밀번호 같은 개인 정보는 이 레포에 없다. 레포 밖 `C:\Users\wongu\Documents\kmed-private\README_인수인계.md`를 본다.
 
 ---
@@ -10,7 +11,7 @@
 ```
 c:\Users\wongu\Documents\kmed-masterbook 작업 이어받아.
 HANDOFF.md, CLAUDE.md, STATE.md, shared/DECISIONS.md 먼저 읽고 규칙대로 해.
-작업 전 git pull, 수정 후 python -X utf8 verify.py 19/19 PASS 확인 → STATE.md 이력 1줄 → 커밋(영어)·push까지 묻지 말고 끝내.
+작업 전 git pull, 수정 후 python -X utf8 verify.py 22 PASS / 0 WARN / 0 FAIL 확인 → STATE.md 이력 1줄 → 커밋(영어)·push까지 묻지 말고 끝내.
 답변은 한국어로.
 ```
 
@@ -20,7 +21,7 @@ HANDOFF.md, CLAUDE.md, STATE.md, shared/DECISIONS.md 먼저 읽고 규칙대로 
 - 본과 3학년 2학기 기말 정리본 사이트. 과목마다 HTML 파일 1개이고, 이미지는 전부 base64로 HTML 안에 들어 있다. `main`에 push하면 GitHub Pages로 자동 배포된다.
 - 레포: `c:\Users\wongu\Documents\kmed-masterbook` (`origin` = `github.com/matjawook/med-masterbook`, `main`)
 - 라이브: `https://matjawook.github.io/med-masterbook/`
-- 페이지: `index.html`(포털) + 과목 18개. `verify.py`는 이 **19개 파일**을 검사한다.
+- 페이지: `index.html`(포털) + 과목 18개 + 핵심 정리본 `core_obgyn.html` 등. `verify.py`는 **22개 파일**을 검사한다.
   - 실제로 손보는 과목: 간계, 부인과, 비계, 사상, 산과, 소아과, 신경정신, 심계, 안이비인후, 약침학, 재활, 추나, 침구김, 침구이, **폐계**.
     - 폐계는 원래 제외 목록에 있었다. 2026-12-10에 사용자 요청으로 해설과 RC야마 카드를 넣으면서 작업 대상이 됐다.
   - 파일은 있지만 사용자가 요청하기 전에는 손대지 않는 과목: 피부외과, 신계, 방사선.
@@ -29,8 +30,8 @@ HANDOFF.md, CLAUDE.md, STATE.md, shared/DECISIONS.md 먼저 읽고 규칙대로 
 ## 2. 작업 흐름 (매번 이대로)
 1. `git pull`: 다른 에이전트나 자동배포가 올린 최신본 위에서 작업한다 (DEC-016).
 2. 수정한다. HTML이 2~3MB라 Python 스크립트로 문자열을 치환하거나 BeautifulSoup을 쓰는 편이 안전하다.
-3. `python -X utf8 verify.py`를 실행해 **19개 전부 `[PASS]`이고 FAIL/WARN이 0개**인지 확인한다. 하나라도 FAIL이면 push하지 않는다.
-4. `STATE.md`의 `## 3. 최근 변경 이력` 맨 위에 `- \`(이번 커밋)\` — 무엇을 했는지 (\`19/19 [PASS]\`)` 1줄을 추가한다.
+3. `python -X utf8 verify.py`를 실행해 **22개 전부 `[PASS]`이고 FAIL/WARN이 0개**인지 확인한다. 하나라도 FAIL이면 push하지 않는다.
+4. `STATE.md`의 `## 3. 최근 변경 이력` 맨 위에 `- \`(이번 커밋)\` — 무엇을 했는지 (\`22 PASS\`)` 1줄을 추가한다.
    - 바로 아래에 있던 기존 `(이번 커밋)`은 직전 커밋 해시로 바꾼다.
 5. 필요한 파일만 `git add`한다. **`git add -A` 금지**: 아래 4번의 커밋 금지 파일이 섞인다.
 6. 커밋 메시지는 영어로 쓰고 `git push origin main`.
@@ -81,11 +82,14 @@ HANDOFF.md, CLAUDE.md, STATE.md, shared/DECISIONS.md 먼저 읽고 규칙대로 
 ## 6. 도구
 | 파일 | 용도 |
 |---|---|
-| `verify.py` | 19개 HTML 무결성 검사. 반드시 `python -X utf8 verify.py`로 실행한다. 윈도우 콘솔 한글 문제 때문이다. |
+| `verify.py` | 22개 HTML 무결성 검사. 반드시 `python -X utf8 verify.py`로 실행한다. 윈도우 콘솔 한글 문제 때문이다. |
 | `gemini_sync.py` | base64 이미지를 빼서 경량 HTML로 만들고(`pack`), 편집 후 되살린다(`unpack`). 외부 챗에 HTML을 넘길 때 쓴다. |
 | `prep_exam.py` | 야마·시험지 PDF를 Gemini에 넣을 수 있는 크기로 합치거나 나눈다. |
 | `tools/rc_yama/*` | RC야마 반영 보조 도구: `yama_dump`, `rowgrep`, `cellhtml`, `rowctx`, `apply_spec`. 절차는 `.claude/skills/rc-yama-merge/SKILL.md`에 있다. |
 | `tools/rc_yama/specs/*_tables.py` | 과목별 하위표 변환 스펙 (예시로 참고). |
+| `tools/core_rebuild.py` | 핵심 정리본 5권(gan chuna sim soa shin)을 한 번에 재빌드한다. 비밀번호 파일을 직접 읽고 출력하지 않는다. `--keep 폴더`로 평문 확인본을 남긴다. |
+| `tools/core_build.py`, `tools/core_exam.py` | 정리본 페이지 빌더와 ♥ 기출 줄(단서·답·구별) 생성. 요점 원고는 `kmed-private/core_exam_key_<책>.txt`. |
+| `tools/live_check.py` | push한 파일이 라이브에 반영됐는지 해시로 확인한다. |
 | `tools/pv_build.py` | 개인 말야마 JSON이나 PDF를 `pv/*.bin`으로 암호화한다. |
 | `.claude/agents/yama-reader.md` | 야마 PDF를 읽고 분류하는 서브에이전트 (Sonnet). |
 | `.claude/launch.json` | `python -m http.server 8765` 정적 서버. 큰 파일은 브라우저 창에서 안 열릴 수 있다. |

@@ -3,7 +3,7 @@
 ## 0. 주관 에이전트 및 역할 분담 (Primary Lead: Claude Code)
 - **주관 에이전트 (Primary Lead): Claude Code**
   - 본 프로젝트의 **모든 주 작업(HTML 편집, 기출·해설·야마 반영, `♥` 마킹, `prep_exam.py`/`gemini_sync.py`/`verify.py` 실행, `STATE.md`·`shared/REPORTS/` 갱신, `git push origin main` 자동 배포)**을 직접 주관한다.
-  - 사용자가 수정 작업을 요청하면 중간에 "배포할까요?" 등을 묻지 말고 **수정 → 경량화(`pack`) → 검증(`verify.py` 19/19 PASS) → 상태 기록 → 커밋·푸시(자동 배포)**까지 한 번에 끝낸다.
+  - 사용자가 수정 작업을 요청하면 중간에 "배포할까요?" 등을 묻지 말고 **수정 → 경량화(`pack`) → 검증(`verify.py` 22 PASS) → 상태 기록 → 커밋·푸시(자동 배포)**까지 한 번에 끝낸다.
 - **대용량 PDF 추출 보조: Gemini Web / AI Studio**
   - `c:\Users\wongu\Downloads\dhu22_finals\_gemini_ready\` 분할 PDF(10MB 이하) 기반 기출·야마 대조 및 구조화 추출 담당.
 - **폴백·외부 연동 보조: Antigravity**
@@ -57,7 +57,7 @@
   - Git 커밋 메시지는 **영어**로 작성.
 
 ## 5. 주요 유틸리티
-- `verify.py`: 19개 HTML(`index.html` + 18과목 파일) 무결성 자동 검증
+- `verify.py`: 22개 HTML(`index.html` + 18과목 파일 + 정리본 페이지) 무결성 자동 검증
   - 필수 닫힘 태그(`</main>`, `</body>`, `</html>`), `<script>` 짝, `#anchor` 깨짐, 로컬 상대경로, 한자 한글 병기(HTML+JS), 인라인 `<img>`, 미매칭 CSS 클래스, `STORE_KEY` 고유성 검사
 - `gemini_sync.py`: 대용량 base64 이미지를 플레이스홀더(`__GEMINI_IMG_NNN__`)로 분리/복원하는 경량 편집 도구 (`gemini_edit/`는 `.gitignore` 처리됨)
   - `python gemini_sync.py pack [과목키워드]` — 경량 HTML 생성 (`gemini_edit/`)
@@ -84,7 +84,7 @@
 
 ## 6. 검증 및 자동 배포 워크플로우 (Windows PowerShell 5.1 기준)
 - **자동 배포 기본값**: Claude Code는 HTML 수정 완료 후 사용자 재확인 없이 아래 파이프라인을 끝까지 자동 실행한다.
-- **절대 조건**: 반드시 `python verify.py`에서 **`19/19 [PASS]`**를 확인한 뒤에만 커밋·푸시한다. 하나라도 `FAIL`이면 push를 중단하고 원인을 수정해 재검증한다.
+- **절대 조건**: 반드시 `python verify.py`에서 **22 PASS / 0 WARN / 0 FAIL**를 확인한 뒤에만 커밋·푸시한다. 하나라도 `FAIL`이면 push를 중단하고 원인을 수정해 재검증한다.
 - 레포 로컬 Git 인증(`credential.https://github.com.username = wongugemini2-alt`)이 설정되어 있어 `git push origin main`이 비대화형으로 바로 동작한다.
 - PowerShell 5.1 환경에서는 `&&` 대신 `;`를 사용하고 `$LASTEXITCODE`를 확인한다.
 
