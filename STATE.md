@@ -24,6 +24,7 @@
 5. **경량 편집 파이프라인**: 대용량 base64 HTML은 반드시 `gemini_sync.py pack` → 경량 HTML 편집 → `gemini_sync.py unpack` → `verify.py` → `gemini_sync.py deploy` 순으로 반영.
 
 ## 3. 최근 변경 이력
+- 2026-12-15 Claude Code: 침구이 RC야마(9~14주차) 첫 전면 반영(s1~s7, spec A~F 272편집, rc-h 1→347, sub-tbl 하위표화, 3열 grid→1열·tbl-flat 20/80) + 비계 기출해설 대조(정답 32문항 수정, exam_9·34 ⑥정답없음, 판정 해설표)
 - 2026-12-15 Claude Code: 소아과 요약본 수정2 형광펜 반영 — p15~25 신규(혈뇨·백탁·APSGN·신증후군·IgA·ARF·임증·UTI) + p26~62 추가분, ya-hl 55→113
 - 2026-12-15 Claude Code: 소아과 tbl-flat 24개 좌측열 30→20% · 소챕터 45개마다 개념 확인 문제 1문항(모두 고르시오, 해설표) 추가 → quiz 89문항
 - 2026-12-15 Claude Code: 신계 2열 표(tbl-flat) 7개의 왼쪽 항목 칸 30% → 20%(오른쪽 80%)로 좁힘.
