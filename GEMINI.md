@@ -50,6 +50,32 @@ python -X utf8 tools/live_check.py <push한 파일…>   # 전부 LIVE가 뜰 �
 - 심계 `.bin`은 내용이 같아도 암호화할 때마다 바이트가 바뀐다. 심계를 고치지 않았다면 `git checkout -- pv/core_sim.bin pv/sum_sim.bin`으로 되돌린다.
 - 부인과·산과 정리본은 빌드 명령이 다르다. `shared/NEXT_SESSION_PROMPT.md`의 “부인과·산과 정리본 빌드”를 본다. 시험이 끝나 지금은 손대지 않는다.
 
+## 3-1. Gemini 웹·AI Studio로 작업할 때 (레포에 직접 못 쓰는 경우)
+사용자 PC에서 `자동배포_켜기.bat`(= `auto_deploy.py`)을 켜 두면 **Downloads에 `kmed_masterbook_*.zip`이 생기는 순간 자동으로 배포된다.**
+1. 사용자가 `python -X utf8 gemini_sync.py pack <과목>`을 실행한다. 생긴 `gemini_edit/<과목>.html`(이미지가 빠진 경량본)과 야마·기출·해설지를 Gemini에 올린다.
+2. Gemini는 수정한 **HTML 전체**를 `kmed_masterbook_<과목>_<내용>.zip` 안에 담아 준다(파일 이름은 원래 이름 그대로).
+   - 정리본 요점을 바꿨으면 `core_exam_key_<책>.txt`도 함께 넣는다. `core_notes_*`, `core_ox_*`도 넣을 수 있다.
+   - **첫 줄의 `<!-- kmed-base … -->` 표식과 `__GEMINI_IMG_NNN__` 표시는 지우지 않는다.**
+   - 출력이 잘리지 않게 `</main></body></html>`까지 끝까지 쓴다.
+3. 감시기가 하는 일:
+   - `git pull`
+   - Gemini 수정을 **현재 파일 위에 3-way merge로 얹는다**. Gemini가 예전 버전을 고쳤어도, 그 사이에 바뀐 최신 내용은 남는다.
+   - 이미지 복원
+   - 정리본 재빌드(간계·추나·심계·소아·신계)
+   - `verify.py` 22 PASS 확인
+   - STATE.md 1줄 기록
+   - 바뀐 파일만 커밋·push
+   - 라이브 확인
+4. 막히는 경우는 다음과 같다. 이때는 전부 되돌리고 ZIP을 `Downloads\kmed_deployed_archive\failed\`로 옮긴다.
+   - 같은 곳을 현재 파일과 Gemini가 다르게 고쳐 충돌한 경우
+   - 이미지 표시가 지워진 경우
+   - 출력이 잘린 경우
+   - verify 실패
+   이때는 최신 상태로 다시 pack해서 그 부분만 다시 시킨다.
+- 감시기는 하나만 뜬다(두 번 켜면 “이미 실행 중”). 레포에 없는 이름의 HTML은 무시한다.
+- `auto_deploy.py`, `자동배포_켜기.bat`은 사용자 PC 전용이라 커밋하지 않는다.
+- Gemini CLI나 Antigravity처럼 레포에 직접 쓸 수 있으면 ZIP 없이 3절 파이프라인으로 직접 push한다.
+
 ## 4. 작업 종류별 바로가기
 | 요청 | 할 일 |
 |---|---|

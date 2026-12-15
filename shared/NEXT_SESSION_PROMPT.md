@@ -8,6 +8,9 @@ kmed-masterbook 레포(C:\Users\wongu\Documents\kmed-masterbook) 이어서 작�
  ① 누락 내용 보충(맞는 표 칸에 녹여 쓰고 ♥) ② ♥ 표시 바로잡기(실제 기출 포인트에만) ③ 기출 정답·해설을 해설지에 맞게 업데이트
  ④ 각 문항을 내용이 맞는 소챕터 바로 밑으로 배치하고, 그 위 "🔎 기출분석"(🎯핵심·⚖️감별·⚠️함정) 카드를 예전 형식 그대로 작성·갱신
  ⑤ 표 가독성·줄바꿈 정리(긴 줄글 분할, 3개 이상 나열은 sub-tbl, 모바일 390px에서 넘침 없음). **가독성이 제일 중요.**
+(Gemini 웹·AI Studio라 레포에 직접 못 쓰면: 내가 올린 gemini_edit 경량 HTML을 고쳐 HTML 전체를 kmed_masterbook_<과목>_<내용>.zip 으로 줘.
+ 첫 줄 <!-- kmed-base … --> 표식과 __GEMINI_IMG_NNN__ 표시는 지우지 말고 </html>까지 끝까지. 정리본 요점을 바꿨으면 core_exam_key_<책>.txt도 같이.
+ 내 PC의 자동배포 감시기가 현재 파일 위에 합쳐서 검증·배포한다. GEMINI.md 3-1절.)
 
 지킬 것:
 - 비밀번호(kmed-private/말야마_비밀번호.txt) 내용은 절대 출력·커밋 금지. tools/core_rebuild.py가 알아서 읽는다. kmed-private 폴더는 커밋 금지.

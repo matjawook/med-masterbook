@@ -8,6 +8,7 @@
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import subprocess
@@ -20,6 +21,8 @@ ASSETS_DIR = EDIT_DIR / ".assets"
 
 DATA_URI_RE = re.compile(r"data:image/[a-zA-Z0-9.+-]+;base64,[A-Za-z0-9+/=]+")
 PLACEHOLDER_FMT = "__GEMINI_IMG_{:03d}__"
+BASE_MARK_FMT = "<!-- kmed-base {} -->\n"
+BASE_MARK_RE = re.compile(r"\A\ufeff?\s*<!-- kmed-base ([0-9a-f]{40}) -->\r?\n?")
 
 
 def find_targets(directory: Path, keyword: str | None, include_index: bool = False) -> list[Path]:
@@ -57,6 +60,9 @@ def cmd_pack(keyword: str | None) -> int:
             return key
 
         light = DATA_URI_RE.sub(_repl, raw)
+        # base marker: lets auto_deploy.py 3-way-merge an edit made on an older version
+        base = hashlib.sha1(src.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+        light = BASE_MARK_FMT.format(base) + light
 
         out_html = EDIT_DIR / src.name
         out_assets = ASSETS_DIR / f"{src.stem}.assets.json"
@@ -92,7 +98,7 @@ def cmd_unpack(keyword: str | None, force: bool = False) -> int:
             print(f"[SKIP] 이미지 매핑 파일 없음: {edited.name}")
             continue
 
-        light = edited.read_text(encoding="utf-8")
+        light = BASE_MARK_RE.sub("", edited.read_text(encoding="utf-8"), count=1)
         assets: dict[str, str] = json.loads(assets_path.read_text(encoding="utf-8"))
 
         # 1. 출력 잘림 방지 체크
