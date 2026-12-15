@@ -51,6 +51,7 @@ python -X utf8 tools/live_check.py <push한 파일…>   # 전부 LIVE가 뜰 �
 - 부인과·산과 정리본은 빌드 명령이 다르다. `shared/NEXT_SESSION_PROMPT.md`의 “부인과·산과 정리본 빌드”를 본다. 시험이 끝나 지금은 손대지 않는다.
 
 ## 3-1. Gemini 웹·AI Studio로 작업할 때 (레포에 직접 못 쓰는 경우)
+> **기본은 Antigravity·Gemini CLI로 레포 폴더를 열고 직접 고치는 것이다.** 경량본도 과목당 360KB~1.4MB라 웹 채팅이 전체를 다시 출력하면 잘린다. 아래 ZIP 방식은 작은 파일이나 요점 txt처럼 짧은 출력에만 쓴다. GitHub 링크를 주는 방식은 읽기만 가능하고 결과를 반영할 수 없다.
 사용자 PC에서 `자동배포_켜기.bat`(= `auto_deploy.py`)을 켜 두면 **Downloads에 `kmed_masterbook_*.zip`이 생기는 순간 자동으로 배포된다.**
 1. 사용자가 `python -X utf8 gemini_sync.py pack <과목>`을 실행한다. 생긴 `gemini_edit/<과목>.html`(이미지가 빠진 경량본)과 야마·기출·해설지를 Gemini에 올린다.
 2. Gemini는 수정한 **HTML 전체**를 `kmed_masterbook_<과목>_<내용>.zip` 안에 담아 준다(파일 이름은 원래 이름 그대로).
