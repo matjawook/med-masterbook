@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0">
+<title>[개념] 비계 30분 전 기출79+모의100선 노필터 19금 개천박 야마로 뇌수에 박아준다.araboja - 비계내과학 갤러리</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --sub: #f5f6f8;
+    --blue: #3b4890;
+    --line: #e5e7ec;
+    --txt: #1e1e1e;
+    --muted: #888d96;
+    --red: #d62828;
+    --nick-blue: #29367c;
+    --fs: 16px;
+    --ls: 0.6px;
+    --lh: 2.12;
+  }
+  body.dark {
+    --bg: #000000;
+    --sub: #141518;
+    --blue: #333539;
+    --line: #25272c;
+    --txt: #e9eaee;
+    --muted: #8e939d;
+    --red: #ff6b6b;
+    --nick-blue: #7aa2ff;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--txt);
+    font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    font-weight: 400;
+    font-size: var(--fs);
+    line-height: var(--lh);
+    letter-spacing: var(--ls);
+    word-spacing: 2.4px;
+    word-break: keep-all;
+    -webkit-font-smoothing: antialiased;
+  }
+  body.f-dotum { font-family: '돋움', Dotum, sans-serif; }
+  body.f-gulim { font-family: '굴림', Gulim, sans-serif; }
+  button { font-family: inherit; }
+  a { color: inherit; text-decoration: none; }
+
+  .url-top {
+    background: #eff1f5; color: #686d76; text-align: center;
+    font-size: 12px; padding: 6px; border-bottom: 1px solid #dfe2e8;
+    letter-spacing: 0;
+  }
+  body.dark .url-top { background: #16171a; color: #888; border-color: #26282d; }
+
+  .dc-bar {
+    background: var(--blue); color: #fff;
+    text-align: center; font-size: 16.5px; font-weight: 500;
+    padding: 12px 16px; position: relative; letter-spacing: 0;
+  }
+  .dc-back { position: absolute; left: 14px; top: 10px; font-size: 20px; opacity: 0.9; }
+
+  .wrap { max-width: 680px; margin: 0 auto; padding: 0 20px 110px; }
+
+  .p-head { padding: 20px 0 15px; border-bottom: 1px solid var(--line); }
+  .p-tit {
+    margin: 0 0 13px; font-size: 1.24rem; font-weight: 500;
+    line-height: 1.48; letter-spacing: 0.1px;
+  }
+  .p-meta {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    font-size: 13px; color: var(--muted); letter-spacing: 0;
+  }
+  .gonick {
+    display: inline-block; width: 12px; height: 12px;
+    background: linear-gradient(135deg, #ffb74d 50%, #f57c00 50%);
+    border-radius: 2px; vertical-align: -1px; margin-left: 3px;
+  }
+  .glog-box {
+    display: inline-block; border: 1px solid var(--line);
+    padding: 1px 6px; border-radius: 2px; font-size: 11.5px; margin-left: 5px;
+  }
+  .z-btns button {
+    background: transparent; border: 1px solid #5c7cfa; color: #4c6ef5;
+    width: 28px; height: 28px; border-radius: 50%; font-size: 12px;
+    cursor: pointer; margin-left: 4px;
+  }
+
+  .ctrl {
+    position: sticky; top: 0; z-index: 30;
+    background: var(--bg); border-bottom: 1px solid var(--line);
+    padding: 8px 20px; margin: 0 -20px;
+    letter-spacing: 0;
+  }
+  .ctrl-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; }
+  .cbtn {
+    background: var(--sub); color: var(--txt); border: 1px solid var(--line);
+    border-radius: 3px; padding: 4px 8px; font-size: 12px; cursor: pointer;
+  }
+  .cbtn.on { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .c-prog { margin-left: auto; font-size: 12px; color: var(--nick-blue); font-weight: 500; }
+  .c-tabs { display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; }
+  .c-tabs::-webkit-scrollbar { display: none; }
+  .ctab {
+    flex: 0 0 auto; font-size: 12px; color: var(--muted);
+    background: var(--sub); padding: 3px 9px; border-radius: 3px;
+  }
+
+  .dc-content { padding-top: 26px; position: relative; }
+  .dc-content p { margin: 0 0 11px; }
+  .br { height: 18px; }
+
+  .ch-sep {
+    margin: 46px 0 26px;
+    padding-top: 22px;
+    border-top: 2px solid var(--txt);
+  }
+  .ch-sep-tit { font-size: 1.12rem; font-weight: 700; color: var(--nick-blue); margin: 0 0 6px; }
+  .ch-sep-sub { font-size: 0.92rem; color: var(--muted); margin: 0; }
+
+  .topic { padding: 20px 0 28px; border-bottom: 1px dashed var(--line); }
+  .topic.done { opacity: 0.32; }
+  .t-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 18px; }
+  .t-head { font-size: 1.05rem; font-weight: 700; }
+  .ok-btn {
+    flex: 0 0 auto; background: var(--sub); border: 1px solid var(--line);
+    color: var(--muted); font-size: 12px; padding: 3px 10px; border-radius: 3px; cursor: pointer;
+  }
+  .topic.done .ok-btn { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+  b { font-weight: 700; }
+  .k { color: var(--red); font-weight: 700; }
+  body.mask-on .k { filter: blur(6px); cursor: pointer; user-select: none; }
+  body.mask-on .k.peek { filter: none; }
+
+  .kw-wrap { margin-top: 10px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .kw-tbl {
+    width: 100%; border-collapse: collapse; table-layout: fixed;
+    font-size: 13.5px; line-height: 1.55; letter-spacing: -0.01em;
+    border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink);
+  }
+  .kw-tbl th, .kw-tbl td {
+    padding: 8px 7px; border-bottom: 1px solid var(--line);
+    vertical-align: top; text-align: left;
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .kw-tbl thead th {
+    background: var(--sub); color: var(--ink); font-weight: 700;
+    font-size: 12.5px; border-bottom: 1.5px solid var(--line);
+  }
+  .kw-tbl th:nth-child(1) { width: 35%; }
+  .kw-tbl th:nth-child(2) { width: 38%; }
+  .kw-tbl th:nth-child(3) { width: 27%; }
+  .kw-tbl tr.kw-grp td {
+    background: var(--blue); color: #fff; font-weight: 700;
+    font-size: 13px; padding: 6px 9px; border-bottom: none;
+  }
+  .kw-tbl tbody tr:not(.kw-grp):nth-child(even) td { background: var(--sub); }
+  .kw-tbl td:nth-child(1) { font-weight: 700; }
+  .kw-tbl td:nth-child(3) { color: var(--muted); font-size: 12.5px; }
+  .kw-tbl .x { color: #b91c1c; font-weight: 700; }
+  body.dark .kw-tbl .x { color: #f87171; }
+  @media (max-width: 480px) {
+    .kw-tbl { font-size: 12.5px; line-height: 1.48; }
+    .kw-tbl th, .kw-tbl td { padding: 7px 5px; }
+    .kw-tbl td:nth-child(3) { font-size: 11.8px; }
+  }
+
+  .vote-area {
+    display: flex; justify-content: center; gap: 24px;
+    margin: 44px 0 32px; padding: 24px 0;
+    border-top: 1px solid var(--line); border-bottom: 8px solid var(--sub);
+    letter-spacing: 0;
+  }
+  .v-cir {
+    width: 76px; height: 76px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    cursor: pointer; color: var(--txt);
+  }
+  .v-cir.up { border-color: var(--blue); color: var(--nick-blue); }
+  .v-n { font-size: 17px; font-weight: 700; }
+  .v-l { font-size: 12px; margin-top: 2px; }
+
+  .cmts { letter-spacing: 0.3px; }
+  .cmt-hd { font-size: 14px; font-weight: 700; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .cmt { padding: 14px 2px; border-bottom: 1px solid var(--line); font-size: 0.94rem; line-height: 1.85; }
+  .cmt.re { padding-left: 20px; background: var(--sub); }
+  .c-meta { font-size: 12.5px; color: var(--muted); margin-bottom: 5px; }
+  .c-meta b { color: var(--txt); }
+
+  /* === DC_MARKUP_START === */
+  #dcm-bar {
+    position: fixed; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); left: 50%; transform: translateX(-50%);
+    z-index: 10040; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px;
+    padding: 7px 10px; background: var(--bg); color: var(--txt);
+    border: 1.5px solid var(--line); border-radius: 14px; box-shadow: 0 8px 26px rgba(0,0,0,.22);
+    max-width: calc(100vw - 20px); font-size: 12px; letter-spacing: 0; line-height: 1.2;
+  }
+  #dcm-bar.min .dcm-body { display: none; }
+  .dcm-body { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; }
+  .dcm-btn {
+    background: var(--sub); color: var(--txt); border: 1px solid var(--line); border-radius: 8px;
+    padding: 6px 9px; font-size: 12px; font-weight: 500; cursor: pointer; white-space: nowrap;
+  }
+  .dcm-btn.on { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .dcm-sw-g { display: inline-flex; gap: 5px; align-items: center; }
+  .dcm-sw {
+    width: 20px; height: 20px; border-radius: 50%; border: 2px solid transparent; padding: 0; cursor: pointer;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,.2);
+  }
+  .dcm-sw.on { border-color: var(--txt); transform: scale(1.15); }
+  .dcm-sel { background: var(--sub); color: var(--txt); border: 1px solid var(--line); border-radius: 7px; padding: 4px 3px; font-size: 12px; }
+  .dcm-sep { width: 1px; height: 20px; background: var(--line); }
+  mark.dcm-hl { padding: 0 1px; border-radius: 3px; color: inherit; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  mark.dcm-hl[data-hl="yellow"] { background: rgba(254,240,138,.9); }
+  mark.dcm-hl[data-hl="pink"]   { background: rgba(251,207,232,.85); }
+  mark.dcm-hl[data-hl="mint"]   { background: rgba(167,243,208,.82); }
+  mark.dcm-hl[data-hl="sky"]    { background: rgba(186,230,253,.88); }
+  body.dark mark.dcm-hl[data-hl="yellow"] { background: rgba(234,179,8,.42); color: #fff; }
+  body.dark mark.dcm-hl[data-hl="pink"]   { background: rgba(236,72,153,.4); color: #fff; }
+  body.dark mark.dcm-hl[data-hl="mint"]   { background: rgba(16,185,129,.38); color: #fff; }
+  body.dark mark.dcm-hl[data-hl="sky"]    { background: rgba(14,165,233,.4); color: #fff; }
+  #dcm-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; overflow: visible; }
+  body.dcm-pen #dcm-svg { pointer-events: auto; cursor: crosshair; touch-action: none; }
+  body.dcm-erase .dc-content { touch-action: none; user-select: none; -webkit-user-select: none; }
+  body.dcm-erase mark.dcm-hl { outline: 1.5px dashed #ef4444; }
+  #dcm-cur {
+    position: fixed; z-index: 9999; width: 28px; height: 28px; margin: -14px 0 0 -14px; border: 2px solid #ef4444;
+    border-radius: 50%; background: rgba(239,68,68,.12); pointer-events: none; display: none;
+  }
+  body.dcm-erase #dcm-cur.on { display: block; }
+  @media print { #dcm-bar { display: none !important; } }
+  /* === DC_MARKUP_END === */
+</style>
+</head>
+<body>
+
+<div class="url-top">https://m.dcinside.com/board/kmed_spleen/1007969</div>
+<div class="dc-bar"><span class="dc-back">‹</span>비계내과학</div>
+
+<div class="wrap">
+  <div class="p-head">
+    <h1 class="p-tit">비계 시험 30분 전 기출79+모의100선 원문 사기극 19금 개천박 야마로 뇌수에 박아준다.araboja</h1>
+    <div class="p-meta">
+      <div>
+        <div style="color:var(--txt);margin-bottom:3px;">ㅇㅇ<span class="gonick"></span> <span style="font-size:12px;color:var(--muted);">(175.223)</span></div>
+        <div>조회 19480 &nbsp;|&nbsp; 추천 <span id="topUp">741</span> &nbsp;|&nbsp; <a href="#comments" style="color:var(--nick-blue);">댓글 16↓</a> <span class="glog-box">갤로그</span></div>
+      </div>
+      <div class="z-btns">
+        <button type="button" onclick="chgLs()" title="자간 넓히기">↔</button>
+        <button type="button" onclick="chgFs(-1)">Q-</button>
+        <button type="button" onclick="chgFs(1)">Q+</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="ctrl">
+    <div class="ctrl-row">
+      <button class="cbtn" id="btnMask" onclick="togMask()">💊 빨간글씨(정답) 가리기</button>
+      <button class="cbtn" id="btnFont" onclick="cycFont()">폰트: 모바일디시</button>
+      <button class="cbtn" id="btnTheme" onclick="togTheme()">🌙 다크</button>
+      <button class="cbtn" onclick="rstDone()">초기화</button>
+      <span class="c-prog" id="progTxt">0 / 26 (30분)</span>
+    </div>
+    <div class="c-tabs">
+      <a class="ctab" href="#w1">1주.칠정·칠신·구기</a>
+      <a class="ctab" href="#w2">2주.사(思)·방로·귀비</a>
+      <a class="ctab" href="#w34">3~4주.칠기·육울·기통</a>
+      <a class="ctab" href="#w69">6·9주.식상·FD·로마V</a>
+      <a class="ctab" href="#w10">10주.GERD·좌금·트림</a>
+      <a class="ctab" href="#w1113">11~13주.습병·평위산</a>
+      <a class="ctab" href="#subj-cheat">주관식·1글자사기</a>
+      <a class="ctab" href="#kw-table">⚡1초키워드표</a>
+      <a class="ctab" href="#comments">댓글</a>
+    </div>
+  </div>
+
+  <div class="dc-content">
+    <p>예아 반갑노 비계게이들아</p>
+    <p>이번 학기 비계내과학 1~13주 한 줄 요약하면 <b>"멘탈 터진 칠정상 → 소화불량(FD) → 신물 올라오는 GERD → 축축한 습병 → 평위산"</b> 딱 이 테크트리다</p>
+    <div class="br"></div>
+    <p>근데 기출 79문제랑 실전 모의고사 100선 싹 다 발골해보면 이 교수 스타일은 진짜 변태 중의 상변태임 ㅋㅋ</p>
+    <p>① 한문 원문에서 <b>장부나 증상 글자 딱 한 글자 바꿔치기</b>(心→腎, 胃氣→肺氣, 死于春→死于夏, 痞→痺, 肺胃淸道→脾胃)<br>
+    ② <b>복수정답 + ⑥ 정답 없음</b>까지 섞어 내서 어설프게 눈대중으로 외운 새끼들 전부 학살함<br>
+    ③ <b>주관식 단답·서술형</b>으로 원문 키워드(수우불해·기불귀원 숙지황·창출 천궁·기체 삼초·주적잡병 비증)를 직접 쓰게 만든다</p>
+    <div class="br"></div>
+    <p>처음부터 마지막 25번까지 단 한 줄도 선비 말투 없이 역겨울 정도로 뇌리에 박히는 19금 개천박 비유로 다 조져놨다 (밑에 형광펜·펜 필기툴도 박아놨으니 그어가며 봐라). 다 읽고 <b>[ㅇㅂ]</b> 25개 컷하고 들어가라 이기야</p>
+
+    <!-- ================= 1주차 ================= -->
+    <div class="ch-sep" id="w1">
+      <div class="ch-sep-tit">1주차. 칠정(七情) · 칠신(七神) · 구기(九氣) · 오지상승 (01~04)</div>
+      <p class="ch-sep-sub">기출 16문항 + 모의 13문항 — 기화력 재료, 심장 대빵, 의·지·사·려·지 1글자 사기, 구기 꼬리 바꿔치기, 담허 불면!</p>
+    </div>
+
+    <div class="topic" data-id="01">
+      <div class="t-bar"><div class="t-head">01. 칠정 재료는 피(血)가 아니라 『오장 기화력』이다 & 의·지·사·려·지 1글자 사기극 [기출+모의♥]</div><button class="ok-btn" onclick="togOk(this)">ㅇㅂ</button></div>
+      <p>기출 오답 1호: "칠정은 혈(血)을 재료로 한 장부의 변화를 야기한다?" → 개소리 ✕! 칠정이 만들어지는 진짜 바탕(재료)은 피가 아니라 <b><span class="k">오장(五臟)의 기화력(氣化力)</span></b>이다! (기화력 편차로 감정이 폭주하면 장부가 맛 가고, 맛 간 장부가 다시 감정을 삐뚤어지게 만드는 <b>양방향 악순환</b>임!)</p>
+      <p>그리고 온몸의 왕 노릇 하며 칠정을 지배하는 대빵은 무조건 <b><span class="k">심(心, 심장신 위일신군주 통섭칠정)</span></b>이다! 전여친 생각 딱 하나에 꽂히면(일념기맹) 신이 밖으로 튀고 기가 흩어져 온갖 병이 생기는데 이것도 전부 <b><span class="k">『심(心)』에서 비롯된다(皆因心而生也)</span></b>! (기출에 슬쩍 '모두 신(腎)에 의해 이뤄진다'고 바꿔 냄 ✕!)</p>
+      <div class="br"></div>
+      <p>남녀가 섹스해서 정액·애액 두 정이 쩍 부딪혀 합체한 게 <b>신(<span class="k">兩精相薄謂之神</span>)</b>이고(정이 먼저 생기고 신은 뒤따름, 담백한 오미를 잘 처먹어야 신이 유지되는 오미생신!), 기출에서 미친 듯이 바꿔 내는 <b>칠신 5단계 정의</b> 뇌에 박아라:</p>
+      <p>・ <b><span class="k">의(意, 비장!)</span></b> = 마음에 새겨 절대 안 까먹는 각인 기억(<b><span class="k">心有所憶 · 記而不忘者也</span></b>, 유전된 업! 그래서 틀딱 <b>치매</b>를 비장이 맛 가서 의가 깨진 걸로 본다!)<br>
+      ・ <b><span class="k">지(志, 신장!)</span></b> = 기억이 딱 박혀 흔들리지 않는 선천 배터리·신념(<b><span class="k">意之所存 · 專意而不移者也</span></b> — 교수 피셜: <b>"사람마다 생각의 차이는 결국 타고난 <span class="k">지(志)</span>의 차이다!"</b> 기출에 '기억 고정=사(思)'라고 사기 침 ✕!)<br>
+      ・ <b><span class="k">사(思)</span></b> = 지를 바탕으로 변화를 굴려보는 자동 생각(<b><span class="k">因志而存變謂之思</span></b>)<br>
+      ・ <b><span class="k">려(慮)</span></b> = 사를 바탕으로 멀리 내다보고 짱구 굴림(<b><span class="k">因思而遠慕謂之慮</span></b> — 기출에 '멀리 도모=지(智)'라고 사기 침 ✕! <b>지 智</b>는 실제로 일 처리하는 <b>인려이처물</b>이다!) (참고: 신 따라 왔다 갔다=간 <b>혼</b>, 정과 나란히 출입=폐 <b>백</b>!)</p>
+    </div>
+
+    <div class="topic" data-id="02">
+      <div class="t-bar"><div class="t-head">02. 칠신 손상 엇갈림 통수 — 슬프면 발기부전(상혼) · 빡치면 말 까먹음(상지) · 근심은 봄에 뒤진다! [기출+주관식♥]</div><button class="ok-btn" onclick="togOk(this)">ㅇㅂ</button></div>
+      <p>모의고사 3~5번 + 주관식 기출까지 싹쓸이하는 <b>칠신 손상 크로스 함정</b>(오장 배속대로 고르면 100% 틀리게 설계돼 있다!):</p>
+      <p>① <b>주관식 기출</b>: 비장(脾)의 신인 <b>의(意)</b>를 박살 내는 원인은 생각(思)만 있는 게 아니다! <b><span class="k">근심·시름이 안 풀릴 때(憂愁而不解則傷意 · 愁憂不解則傷意, 意爲脾神也)</span></b>다! (기출에 '불편한 상황 지속되면 혼을 상한다' = 개구라 ✕! 그리고 의가 상하면 답답하고 팔다리 못 들며 목극토 당하는 계절인 <b><span class="k">봄에 뒤진다(死于春)</span></b> — 기출에 여름 死于夏로 글자 바꿔 냄 ✕!)</p>
+      <div class="br"></div>
+      <p>② <b>슬픔이 속을 후벼 파면(悲哀動中)</b> → 슬픔이라고 폐의 백(魄) 찍으면 즉사다! <b><span class="k">간의 혼(傷魂)</span></b>이 상해서 미쳐 날뛰고 <b>고추가 안 서는 발기부전(음위 陰痿)</b>이랑 근육 경련이 온다!<br>
+      ③ <b>개빡쳐서 분노가 안 멈추면(盛怒而不止)</b> → 분노라고 간 찍지 마라! <b><span class="k">신장의 지(傷志)</span></b>가 상해서 <b>방금 지 주둥이로 한 말도 까먹는다(喜忘其前言)</b>!<br>
+      ④ <b>쫄아서 생각만 많으면(怵惕思慮)</b> → 비(脾, ✕!)가 아니라 <b><span class="k">심장의 신(傷神)</span></b>이 상해 공포에 질려 정액·진액이 줄줄 새어 멈추지 않는다(공구류음이부지)! (기쁨이 끝이 없으면 신이 흩어지는 희락무극 신탕산, 공포가 안 풀리면 고추 정기가 상하는 <b>공구불해 상정 傷精</b>!)</p>
+    </div>
+
+    <div class="topic" data-id="03">
+      <div class="t-bar"><div class="t-head">03. 구기(九氣) 꼬리 바꿔치기 — 빡치면 피 토하고 똥 싸지른다 · 위열=쫄보(恐) · 깜짝 놀람(驚)=기란! [기출 7문항♥]</div><button class="ok-btn" onclick="togOk(this)">ㅇㅂ</button></div>
+      <p><b>구기(九氣)</b>는 감정 9개가 아니라 <b>감정 6개 + 외감 2개(찬 한=기수 · 더운 경=기설) + 막노동 1개(노=천식한출 기모)</b> 합친 기기 변동 리스트다! 기출 복수정답 단골인 원문 꼬리표 매칭:</p>
+      <p>・ <b><span class="k">노칙기상(怒則氣上 · 氣逆)</span></b>: 빡치는 건 습이 아니라 <b>열(熱)</b> 폭발임! 피가 거꾸로 솟아 <b><span class="k">피 토하고 소화 안 된 물똥 싸지른다(嘔血及飱泄)</span></b>(기출에 '새벽 설사 한다'고 지어내서 오답 ✕!). 그리고 칠정 중에 <b>사람 몸 제일 개박살 내는 1등 감정이 바로 <span class="k">노(怒)</span></b>다 — 왜? <b>간목이 비토를 패죽이면 나머지 4장까지 도미노로 다 뒤지거든(肝木便克脾土 四藏俱傷)</b>!</p>
+      <div class="br"></div>
+      <p>・ <b><span class="k">사칙기결(思則氣結)</span></b>: 마음이 한 군데 묶여 정기가 안 돌고 떡처럼 맺힘(심유소존 신유소귀 정기류이불행 — 초빈출!)<br>
+      ・ <b><span class="k">비칙기소(悲則氣消)</span></b>: 질질 짜면 심장 줄이 땡기고 폐 잎이 들려 <b><span class="k">상초불통 · 영위불산 · 열기재중</span></b>으로 기가 녹아 사라짐!<br>
+      ・ <b><span class="k">공칙기하(恐則氣下 · 氣不行)</span></b>: 깡패 만나 쫄면 부랄 정기가 쪼그라들고(<b><span class="k">정각 精却</span></b>) 위가 닫혀 기가 아래로 처박히니 <b><span class="k">하초창(아랫배 빵빵)</span></b> + 우유부단 결단 못 내리고 속까지 울렁거림(<b>공상신=유예불결·구역오심</b>)!<br>
+      ・ <b><span class="k">경칙기란(驚則氣亂)</span></b>: 뒤에서 누가 놀래키면 심장도 신도 기댈 데가 없어 멘붕 오듯 흩어짐(<b><span class="k">심무소의 신무소귀 려무소정 고기란의</span></b> — 기출에서 끝을 '고기소의'로 바꾸거나 '두려우면(恐) 기가 흩어진다'로 3번이나 사기 침 ✕!)</p>
+      <div class="br"></div>
+      <p>쫄보(恐) 보너스 사기 2방: ① 위장에 열불이 나면(胃熱) 화를 내는 게(✕!) 아니라 신기가 쪼그라들어 <b><span class="k">겁쟁이 쫄보가 된다(胃熱則腎氣微弱故爲恐)</span></b>! ② 간에 피가 모자라면 간이 상하는 게(기출 '혈부족상간' ✕!) 아니라 <b><span class="k">겁이 많아진다(肝藏血 血不足則恐)</span></b>!(간담이 빵빵하게 실하면 빡치고 용감, 허하면 쫄아서 아무것도 못 함!)</p>
+    </div>
+
+    <div class="topic" data-id="04">
+      <div class="t-bar"><div class="t-head">04. 잡생각 병엔 개빡치게 만들어 패주고 · 생각 많아 잠 못 자는 『사결불수』 범인은 쓸개 빠진 『담허』다! [기출 3문항♥]</div><button class="ok-btn" onclick="togOk(this)">ㅇㅂ</button></div>
+      <p>오지상승 감정 카운터(비승노 · 공승희 · <b>노승사</b>):<br>
+      방구석에서 잡생각만 하다가 비장 상한 새끼(<b>사상비</b>)는 어떻게 고치냐? <b><span class="k">개빡치게 열받게 만들어서(以怒勝之, 목극토!) 잡생각을 꺾어버리고 기쁨으로 풀어준다(以喜解之)</span></b>! (참고: 신체감각지도 연구에서 분노·불안 오면 손 뜨겁고 대가리 아픈 건 있어도 <b>발이 뜨겁다는 건 드물다</b>!)</p>
+      <div class="br"></div>
+      <p>기출에 <b>2번 연속 단독 문제</b>로 나와서 심허·비허 찍은 애들 전부 관짝 보낸 전설의 킬러 문항:<br>
+      <i>"생각이 맺혀 잠을 못 자는 <b>사결불수(思結不睡, 오타로 사결불수로도 출제!)</b>의 원인 장부는?"</i><br>
+      → 심장도 비장도 아니다! 정답은 쓸개 빠진 <b><span class="k">『담허(膽虛) / 담(膽)』</span></b>이다!! 원문 그대로 <b>쓸개(담, 木)가 허약해빠져서 비장(土)의 폭주하는 잡생각을 목극토로 밟아주지 못해 잠을 못 자는 거</b>라(膽虛不能制脾之思慮而不寐), 일부러 화를 돋워 쓸개에 불을 붙여주면 비장을 제압해서 꿀잠 잔다!</p>
+    </div>
+
+    <!-- ================= 2주차 ================= -->
+    <div class="ch-sep" id="w2">
+      <div class="ch-sep-tit">2주차. 사(思) 각론 · 밤새 섹스 방로사려 · 12병증(상사병·고추 적백탁·야동 백음) · 귀비탕 (05~07)</div>
+      <p class="ch-sep-sub">기출 17문항 + 모의 12문항 — 심에서 완성, 방로사려=음혈허(기혈허✕), 적탁=심허사려 vs 백탁=신허한, 칠금문 7번!</p>
+    </div>
+
+    <div class="topic" data-id="05">
+      <div class="t-bar"><div class="t-head">05. 생각은 비장에서 발기해 『심장』에서 싸지른다 & 밤새 섹스+잡생각(방로사려)은 『음혈허』다! [기출 6문항♥]</div><button class="ok-btn" onclick="togOk(this)">ㅇㅂ</button></div>
+      <p>황보밀 초빈출 명언(♥8개): <b><span class="k">생각(思)은 비(脾)에서 발기해 반드시 『심(心)』에서 완성되며, 도를 넘으면 심·비 두 장이 쌍으로 박살 난다(思發於脾而成於心 過節則二藏俱傷)</span></b>! (기출에 '간(肝)에서 완성되어 간비가 상한다'고 사기 침 ✕!)</p>
+      <p>그리고 생각으로 비장이 상하면(<b>사상비</b>) 기가 중완에 떡져 <b>밥 못 처먹고(부득음식) 배 빵빵(복창만) 팔다리 나른(사지태타 = 습병·림프 정체!)</b>해지지, 보기에 <b>"상초가 막혀 영위불통한다"</b> 뜨면 그건 슬픔·우울이 폐 상한 <b>우상폐(憂傷肺)</b> 증상이니까 바로 걸러라!</p>
+      <div class="br"></div>
+      <p><b>《의학입문》 문진 2줄 절대 공식(♥10개, 기출 3번 연속 1글자 함정!)</b>:<br>
+      ・ 밤새 섹스해 정액 빼고 잡생각까지 굴린 <b><span class="k">방로사려(房勞思慮) → 심·신(心腎) 손상 → 반드시 『음혈허(陰血虛)』</span></b>가 된다! (기출에 2번 연속 "생각으로 심장/심신을 상하여 <b>기혈(氣血)</b>이 허해진다"라고 내서 애들 다 낚음 ✕! 기혈 아니라 <b>음혈</b>이다!!)<br>
+      ・ 굶었다 폭식하고 막노동·감정조절 실패(노불절)까지 겹친 <b><span class="k">기포노역(飢飽勞役) → 위기(胃氣) 손상 → 『양기허(陽氣虛)』</span></b>가 된다! (양기허로 열 뜨는 기허발열엔 <b><span class="k">보중익기탕</span></b>! 그리고 기출에 "밥을 많이 먹으면 심(心)을 상한다"는 개소리가 2번 나왔는데 과식해 상하는 건 위기지 심장이 아니다 ✕!)</p>
+    </div>
+
+    <div class="topic" data-id="06">
+      <div class="t-bar"><div class="t-head">06. 귀비탕은 울결이 아니라 『심비혈허』 약이다 · 경계 단 하나의 질문 · 모솔 아다 상사병 남녀 차이 [기출 6문항♥]</div><button class="ok-btn" onclick="togOk(this)">ㅇㅂ</button></div>
+      <p>사려 12병증 전반전 족보:<br>
+      ・ 생각 맺혀 밥 안 넘어가는 <b>사결불식</b> = <b><span class="k">승양순기탕</span></b>!<br>
+      ・ 잡생각 과다로 피 말라 건망증·불면 온 놈 = 국민 처방 <b><span class="k">귀비탕(歸脾湯)</span></b>! 단, 모의 24번 함정: 귀비탕이 잡는 건 꽉 막힌 심비울결(✕)이 아니라 울결 불타고 재만 남은 <b><span class="k">『심비혈허(心脾血虛)』</span></b>다! (원문 1글자 함정: 사려로 비가 상하면 <b><span class="k">『위기(胃氣)』</span></b>가 쇠해 의심이 깊어지지, 기출처럼 '폐기가 쇠해진다'면 오답 ✕!)<br>
+      ・ 가슴 벌렁거리는 <b>경계(驚悸)</b> 처방 가르는 <b>단 하나의 질문 = <span class="k">"담음(메스꺼움·어지럼·가슴 답답)이 있는가?"</span></b> → 담음 없으면 보혈제(<b>청신보혈탕·양심탕</b>), 담음 있으면 <b><span class="k">이진탕 가미</span></b>! (※ 협진 철칙: 만성 경계·정충 환자가 <b><span class="k">『흉통』</span></b>까지 호소하면 한약 끌지 말고 그날 바로 <b>심장 CT 심혈관 검사 의뢰</b>해라!)<br>
+      ・ 잡생각 너무 많아 온몸 말고 딱 <b>가슴 명치 구멍(심공)에만 땀</b> 흥건한 병 = <b><span class="k">심한(心汗)</span></b>!</p>
+      <div class="br"></div>
+      <p>섹스 한 번 못 해보고 짝사랑 상사병 걸린 모솔 처녀·총각 <b>혈폐(실녀동남 <span class="k">적상재심 積想在心</span></b> — 기출에 '적상재비'로 바꿔 냄 ✕!):<br>
+      짝사랑 애태우면 <b><span class="k">남자 새끼는 면상 안색(神色)이 먼저 허옇게 털리고, 여자는 보지 생리(月水)가 먼저 딱 끊긴다</span></b>! (기출에 "사려과도 경폐는 비양 부족 때문이다" = 개구라 ✕! 심비 피가 말라서 막힌 거다!)</p>
+    </div>
+
+    <div class="topic" data-id="07">
+      <div class="t-bar"><div class="t-head">07. 고추 끝물 『적탁=생각 탓 vs 백탁=신장 냉증』 · 야동+폭풍섹스=발기부전 백음 · 칠금문 7번! [기출 5문항♥]</div><button class="ok-btn" onclick="togOk(this)">ㅇㅂ</button></div>
+      <p>사려 12병증 후반전 19금 폭격:<br>
+      ・ 오줌 끝물에 뿌연 국물 나오는 <b>적백탁(赤白濁)</b> 시험 단골 바꿔치기: 핏빛 붉은 <b><span class="k">적탁(赤濁) = 심허유열로 잡생각 과다(思慮) 때문에 생기는 놈</span></b>이고, 정액처럼 허연 <b><span class="k">백탁(白濁) = 하체 차가운 신허유한(腎虛有寒)</span></b> 때문이다! (기출 35번에 "백탁은 사려과도로 생긴다" 내서 오답 정답 ✕!)<br>
+      ・ 새벽 4~5시 빈속에 속 쓰리고 허전한 <b>오경심조(五更心嘈)</b> = 위산 과다가 아니라 생각으로 심장 피 말라붙은 <b><span class="k">『혈허(血虛)』</span> 지표</b>다!(양혈사물탕·당귀보혈탕, 단 밥맛이 살아 있어야 보혈제 소화가 되는 '혈의 딜레마' 주의!)<br>
+      ・ 《내경》 레전드 19금 원문: <b>야동 보며 끝없이 음란한 망상 굴리는데 원하는 년은 못 따먹고 밖으로 색욕만 흘리다 업소 가서 폭풍 섹스 과다(思想無窮 所願不得 意淫於外 入房太甚)</b> → 대물 종근(고추 힘줄)이 걸레처럼 축 늘어져 <b><span class="k">발기부전 근위(筋痿)와 정액 질질 새는 백음(白淫)</span></b>이 온다!</p>
+      <div class="br"></div>
+      <p>나머지 4타 1초 스캔:<br>
+      ・ 감정 불타 피 토하는 <b>칠정동혈(오지화동실혈)</b> = <b><span class="k">열증은 해울탕(解鬱湯), 허증은 보명산(保命散)</span></b>!<br>
+      ・ 명치 아픈 것 중 걱정·불안 탓은 <b>심통</b>, 처먹은 음식·담음 탓은 <b>비위통</b> / 등판 아픈 배통 간화 치험례 = <b>용회환</b>!<br>
+      ・ <b>태을진인칠금문</b>(말 줄여 내기·색욕 끊어 정기·싱겁게 먹어 혈기·침 삼켜 장기·화 참아 간기·소식해 위기) 대망의 <b>7번째 마지막 계명 = <span class="k">칠자 소사려 양심기(少思慮 養心氣 — 잡생각 줄여 심기 길러라!)</span></b>!<br>
+      ・ 비위 보약 속에 엄마인 심장 불로 비토 데워주려고(화생토) 옛날부터 꼭 챙겨 넣던 심경 약재 = <b><span class="k">익지인(益智仁)</span></b>!</p>
+    </div>
+
+    <!-- ================= 3~4주차 ================= -->
+    <div class="ch-sep" id="w34">
+      <div class="ch-sep-tit">3~4주차. 칠기 · 육울 · 기통 삼초 · 남녀 기병 · 벼락거지 탈영실정 · 내상 삼인 (08~11)</div>
+      <p class="ch-sep-sub">기출 19문항 + 모의 19문항 — 주관식 폭격 구간! 반하 칠기탕, 분심기음 똥오줌, 창출·천궁, 숙지황·파고지, 교감단, 폐위청도!</p>
+    </div>
+
+    <div class="topic" data-id="08">
+      <div class="t-bar"><div class="t-head">08. 조기필선활담=반하 『칠기탕』 · 담 치료 1순위는 분도가 아니라 『순기』 · 똥오줌 막히면 『분심기음』! [기출 5문항♥]</div><button class="ok-btn" onclick="togOk(this)">ㅇㅂ</button></div>
+      <p>칠정 받으면 기가 뭉쳐 가래(담)를 낳고 가래가 불어나면 기를 더 꽉 묶는 악순환이 <b><span class="k">기결생담(氣結則生痰 痰盛則氣愈結)</span></b>이다! 여기서 무조건 비교해야 할 <b>양대 치법 순서 말장난</b>:</p>
+      <p>① <b>"기를 고르게 하려면 먼저 담부터 쳐라(<span class="k">조기필선활담 調氣必先豁痰</span>)"</b> → 대표방은 <b><span class="k">칠기탕(七氣湯, 군약이 반하 + 좌약 관계!)</span></b>이고 주증상이 목구멍에 매실씨 걸린 <b>매핵기</b>다!<br>
+      ② <b>"담음을 다스릴 땐 무엇이 1순위냐?"</b> → 기출에 2번 연속 "담음 제거하려면 가장 먼저 분도(分導)해야 한다" 내서 애들 다 죽임 ✕! <b><span class="k">담음 치료 1순위는 무조건 『순기(治痰 順氣爲先)』고 나누어 내리는 분도(分導)는 2순위(次之)</span></b>다!</p>
+      <div class="br"></div>
+      <p>기출 2회 단골 처방 바꿔치기: 스트레스 칠정기체로 <b>똥·오줌이 시원하게 안 나올 때(대소변 불리)</b> 칠기탕 쓴다? → 개구라 ✕! 처방 목표 자체가 <b><span class="k">통리대소변(通利大小便)인 『분심기음(分心氣飮)』</span></b>을 써야 똥오줌이 뚫린다!<br>
+      그리고 목구멍에 가래 낀 <b>매핵기</b> RCT 1타 대표방은 <b><span class="k">사칠탕(반하후박탕)</span></b>인데, 만약 환자가 이물감만 있는 게 아니라 <b>진짜 밥이 안 넘어가는 연하곤란 · 삼킬 때 아픈 연하통 · 살 빠짐(체중감소)</b>이 있으면 식도암일 수 있으니 한약 주지 말고 당장 <b>내시경 의뢰</b>해라!</p>
+    </div>
+
+    <div class="topic" data-id="09">
+      <div class="t-bar"><div class="t-head">09. 육울 도미노 순서 『기→습→열→담→혈→식』 & 만능 치트키 약재 2개 『창출 + 천궁』! [기출+주관식♥]</div><button class="ok-btn" onclick="togOk(this)">ㅇㅂ</button></div>
+      <p>주단계 기울 총론 한자 사기 조심: 기가 뭉치면 진액이 안 돌아 적(積)이 되고 <b>적에서 담이 되며(自氣成積 <span class="k">自積成痰</span></b> — 기출에 '자적성적' 오타 함정 ✕!, 정혈이 안 돈다 ✕!), 증상은 명치 막히는 <b><span class="k">혹비혹통(或痞或痛)</span></b>에 <b>부종·창만</b>을 겸한다! (기출에 배 막힐 비 痞 대신 저릴 비 <b>或痺</b>로 글자 바꿔 내서 오답 ✕! 안 풀리면 이진탕 달인 물로 <b>교감단</b> 삼킴!)</p>
+      <div class="br"></div>
+      <p>《의학정전》 <b>육울(六鬱) 6단 도미노 순서</b>(모의 30번 + 기출 단골!):<br>
+      → <b>"기습열담혈식!" (<span class="k">기울 → 습체 → 성열(熱) → 성담(痰) → 혈불행 → 식불소화 → 비괴</span>)</b>!<br>
+      교수가 맨날 2단계~3단계를 '습체이성담'으로 바꿔치기하는데, <b>습이 고이면 담보다 <span class="k">『열(成熱)』</span>이 먼저 생기고 그 열이 가래를 졸여 담이 되는 거다</b>! (단, 육울은 일방통행이 아니라 서로 물고 물리는 상호 원인이라 대장인 <b>주울 主鬱</b>부터 패야 함!)</p>
+      <div class="br"></div>
+      <p><b>주관식 기출 직격</b>: 울증 치료 대원칙은 <b>순기가 1순위(治鬱之法 <span class="k">順氣爲先</span>)</b>고, 단계가 <b>"모든 울증을 싹 다 풀어버린다(總解諸鬱)"고 못 박은 만능 약재 2가지</b>를 쓰시오 = <b><span class="k">『창출(蒼朮)』 + 『천궁(川芎 = 원문 무궁 撫芎)』</span></b>!! (대표방: <b>육울탕 · 월국환</b>! 덤으로 기출 스왑: 피 엉긴 <b>혈응기체 = 복원통기산</b> vs 가래 막힌 <b>담옹기체 = 순기도담탕</b> 서로 바꿔 내니 눈도장 찍어라!)</p>
+    </div>
+
+    <div class="topic" data-id="10">
+      <div class="t-bar"><div class="t-head">10. 기통 삼초(가슴·옆구리·고추산증) · 여자가 기병 많은 이유 · 기약 안 들을 땐 부자 말고 『숙지황·파고지』! [기출 8문항+주관식 3개♥]</div><button class="ok-btn" onclick="togOk(this)">ㅇㅂ</button></div>
+      <p><b>[주관식+객관식 개근] 기체(기통) 삼초 증상 순서 & 처방 & 기체통용이진탕 가감</b>(기병 통용방은 사물탕 ✕ → <b><span class="k">이진탕</span></b>!):<br>
+      ・ <b>상초 기체</b> = 가슴 답답 <b><span class="k">심흉비통(心胸痞痛)</span></b> → <b>지귤탕 · 길경지각탕 · 청격창사환</b> (이진탕 + 지각·길경·향부자·축사)<br>
+      ・ <b>중초 기체</b> = 배·옆구리 콕콕 쑤시는 <b><span class="k">복협자통(腹脇刺痛)</span></b> → <b><span class="k">신보원(神保元)</span> · 목향파기산 · 당귀아위환</b> (이진탕 + 후박·지실·삼릉·봉출 — 기출에 중초인데 요복산통이라 사기 침 ✕!)<br>
+      ・ <b>하초 기체</b> = 허리 끊어지고 불알·아랫배 땡기는 <b><span class="k">요통산하(腰痛疝瘕 / 요복산통)</span></b> → <b>반총산 · 사마탕 · 목향순기환 · 목향빈랑환</b> (이진탕 + <b><span class="k">청피 · 목향 · 빈랑</span></b>!)<br>
+      (+ 이진탕 가감 덤: 기실+<b>오약·향부자</b> / 기허+<b>인삼·백출·목향</b> / 위로 치솟는 <b>상승지기 + <span class="k">향부자·황련·황금·치자</span></b> — 기출 38번에 하초약인 '황백' 슬쩍 끼워 넣어 오답 ✕!)</p>
+      <div class="br"></div>
+      <p><b>[주관식 기출] 왜 남자보다 여자가 기병(FD·화병)이 훨씬 많냐?</b>:<br>
+      남자는 <b>양(陽)</b>이라 빡쳐도 한판 욕하고 딸치고 자면 기가 금방 흩어지는데(<b><span class="k">남자속양 득기역산</span></b>), 여자는 <b>음(陰)</b>이라 기를 만나면 속으로 삭히다 꽁꽁 뭉쳐 불(기울화화)이 되기 때문이다(<b><span class="k">여인속음 우기다울</span></b>! 특히 섹스 못 하고 욕구 억누르는 과부·비구니 병은 남편 있는 유부녀랑 아예 다르다 = 과부사니지병 이호처첩!). 그래서 치료도 정반대: <b><span class="k">여자는 피를 조절해 기(화)를 덜어내고(사물탕!), 남자는 기를 조절해 피를 기른다</span></b>!</p>
+      <div class="br"></div>
+      <p><b>[주관식+객관식 4회 기출] 기병에 행기약 백날 먹여도 안 듣는 이유(氣病用氣藥而不效)</b>:<br>
+      행기약은 겉만 긁는 거고, 진짜 원인은 아래쪽 정력 창고인 <b><span class="k">신장(腎虛)이 고장 나 기가 집으로 못 돌아가는 『기불귀원(氣不歸元)』</span></b> 때문이다! 이때 쓰는 약으로 기출 선지에 맨날 <b>'부자(附子)'</b>를 함정으로 파놓는데 부자 찍으면 즉사다 ✕! 시커먼 <b><span class="k">『숙지황(熟地黃)』을 군약으로 박고 정력제 『파고지(破故紙)』</span></b>를 써서 신장 창고에 기를 처넣어 줘야 한다! (그리고 "기에는 보법이 없다 氣無補法"는 건 좆도 모르는 <b>세속의 개소리</b>라 정기 허하면 무조건 보약 써야 함!)</p>
+    </div>
+
+    <div class="topic" data-id="11">
+      <div class="t-bar"><div class="t-head">11. 탄핵·코인 파산 벼락거지 『탈영실정=교감단』(소합향원 ✕!) & 내상 삼인 『폐위청도』 훈증 사기극! [기출 7문항♥]</div><button class="ok-btn" onclick="togOk(this)">ㅇㅂ</button></div>
+      <p>기가 요동치면 불(火)이 되니 많은 놈 위주로 쪼개 패라: 불 많으면(화다) <b>황련해독탕</b>, 가래 많으면(담다) <b>이진탕</b>, 묵은 체기 많으면(<b><span class="k">적다 積多</span></b>) = <b><span class="k">평위산</span></b>!</p>
+      <p>기출에 <b>3번 연속 똑같이 나온 벼락거지 함정</b>: 높은 자리 있다 탄핵·좌천당해 귀했다 천해진 병 = <b><span class="k">탈영(嘗貴後賤 名曰脫營)</span></b>, 코인·주식 풀레버리지 청산당해 부자였다 거지 된 병 = <b><span class="k">실정(嘗富後貧 名曰失精)</span></b>! 입맛 잃고 멘탈 나간 이 새끼들한테 "소합향원(蘇合香元)을 쓴다"는 선지가 3번 연속 나왔는데 <b>100% 오답 ✕</b>다! 소합향원이 아니라 <b><span class="k">『교감단(交感丹)』</span></b>을 먹인다!</p>
+      <div class="br"></div>
+      <p><b>내상 삼인(음식상 · 노권상 · 칠정상) 감별 & 기출 3연속 학살 문장</b>:<br>
+      ・ 맥 짚어선 절대 못 가른다(<b><span class="k">칠정동기맥 여음식무이</span></b>)! 왜냐? 음식상이든 칠정상이든 둘 다 <b>삼초를 꽉 막고 깨끗한 길인 <span class="k">『폐위청도(肺胃淸道)』를 훈증</span></b>해서 토하고 설사하고 배 빵빵(구설비만)하게 만들거든! → <b>※ 초특급 기출 사기</b>: 선지에 <b>"삼초가 폐색되어 <u>비위(脾胃)</u>가 훈증되어~"</b>라고 나오면 3개 학번 연속 <b>틀린 선지(정답!)</b>로 처리됐다!! 비위 훈증이 아니라 <b>폐위청도 훈증</b>이다!<br>
+      ・ 그럼 뭘로 가르냐? <b>밥 냄새 맡게 해봐라!</b> 폭식해 체한 <b><span class="k">음식상은 무조건 음식 냄새만 맡아도 구역질 나는 『필오식(傷食則必惡食)』</span></b>이고, 빡친 <b><span class="k">칠정상은 배가 더부룩해도 밥을 혐오하진 않는 『수작포 역불악식(雖作飽 亦不惡食)』</span></b>이다!(노권상은 먹고 싶은데 기운 없어 찔끔 먹음)</p>
+    </div>
+
+    <!-- ================= 6·9주차 ================= -->
+    <div class="ch-sep" id="w69">
+      <div class="ch-sep-tit">6·9주차. 유황 방귀 식상증 · 기능성소화불량(FD) · 로마 V · 섹스 불통 비(痞) · 그렐린 육군자탕 (12~15)</div>
+      <p class="ch-sep-sub">기출 12문항 + 모의 21문항 — 몸살 없는 식상, 한국 40세 내시경, 8주·2가지 불응 FD, 십이지장 미세염증, 주적잡병 하법=비증!</p>
+    </div>
+
+    <div class="topic" data-id="12">
+      <div class="t-bar"><div class="t-head">12. 썩은 계란 방귀 트림 『식상증』이 감기랑 다른 점은 기침이 아니라 『몸살(신통)이 없다』는 거다! [기출 7문항♥]</div><button class="ok-btn" onclick="togOk(this)">ㅇㅂ</button></div>
+      <p>처먹다 체한 <b>식상증(傷食之證)</b> 원문 4콤보(♥5개 교수 최애!):<br>
+      ① 오른쪽 손목 <b><span class="k">기구맥이 팽팽하게 긴성(氣口脈必緊盛)</span></b>하고 명치 가슴이 꽉 막힘(인영맥 긴성은 감기 외감임!)<br>
+      ② 트림할 때마다 주둥이에서 유황 온천 <b><span class="k">썩은 계란 방귀 냄새(噫氣如敗卵氣臭)</span></b>가 확 풍김! (반면 스트레스 칠정 트림은 냄새 없이 꺽꺽 자주만 나고, 밥이랑 상관없이 시도 때도 없이 나는 허증 트림은 <b>육군자탕</b>!)<br>
+      ③ <b>외감(상한 감기)과의 결정적 감별점</b>: 식상증도 감기처럼 대가리 아프고 열(두통·신열)이 날 수 있는데, 감기랑 달리 <b><span class="k">삭신이 두드려 맞은 듯 아픈 몸살(신통)이 없다(但身不痛爲異耳)</span></b>! (기출 56번에 '음식상과 상한증의 차이는 기침의 유무이다' = 개소리 ✕!)<br>
+      ④ 무조건 밥 냄새도 싫어하고(필오식) 가슴에 덩어리 걸린 듯(흉중유물) → 도담보비 치법으로 <b><span class="k">이진탕 + 백출 · 산사 · 천궁 · 창출</span></b>! (참고: 기출에 3번 나온 "먼저 소도하고 심하면 공하하고 마지막에 음식양을 줄인다"는 범위 외 소거법 오답 1순위니까 보이면 바로 찍어라!)</p>
+    </div>
+
+    <div class="topic" data-id="13">
+      <div class="t-bar"><div class="t-head">13. 내시경 넣어도 멀쩡한 FD가 『70%』 · 한국 40세 내시경 같은 날 의뢰 · 로마 V 불응성 『8주·2가지』! [모의 5문항♥]</div><button class="ok-btn" onclick="togOk(this)">ㅇㅂ</button></div>
+      <p>속 더부룩하다고 온 만성 소화불량 환자 위내시경 쑤셔 넣어 보면 30%만 궤양·위암 같은 진짜 빵꾸고 <b><span class="k">약 70%는 아무 흠집도 없는 기능성소화불량증(FD)</span></b>이다! (단, 비위가 아무리 튼튼한 강철 위장이라도 지 꼴리는 대로 무제한 폭식해도 된다는 기출 선지는 개소리 ✕!)</p>
+      <div class="br"></div>
+      <p><b>위암 공화국 한국 내시경 Red Flags</b>: 나이 <b><span class="k">『40세 이상』</span></b>(서양 틀딱 기준보다 훨씬 낮다!) · 살 빠짐 · 짜장면 피똥(흑변)/토혈 · 삼킴곤란/통증 · 철결핍 빈혈 · 위암 가족력 · 진통제 NSAIDs 복용 중 하나라도 있으면 내시경 보내야 함! (보기에 <b>'식후 만복감'</b> 끼어 있으면 그건 그냥 FD 본증이지 경고증상 아니다 ✕! 그리고 교수 명언: <b><span class="k">"한약 치료와 내시경 의뢰는 미루지 말고 『같은 날』 동시에 때려라!"</span></b>)</p>
+      <div class="br"></div>
+      <p><b>FD 두 얼굴 & 2026 로마 V 신상 기준</b>:<br>
+      ・ 밥 조금만 먹어도 배 터질 것 같아 못 먹어 살 빠지는 <b><span class="k">PDS(식후고통증후군) → 양방 1차약 『위장운동촉진제(Prokinetics)』</span></b>!<br>
+      ・ 빈속·명치가 불타듯 쓰리고 아픈 <b><span class="k">EPS(상복부통증증후군) → 양방 1차약 『위산억제제(PPI / H2RA / P-CAB)』</span></b>!<br>
+      ・ 로마 V는 '기능성' 딱지 떼고 장-뇌 상호작용 장애(DGBI)로 부르며, 약 안 듣는 <b>불응성 FD 정의 = <span class="k">『8주 이상 + 2가지 이상 치료에 무반응』</span></b>이다!</p>
+    </div>
+
+    <div class="topic" data-id="14">
+      <div class="t-bar"><div class="t-head">14. 위 주머니 이완=수납 · 내려보내기=『화강(위주강)』 & 현대 FD 진짜 범인은 위장이 아니라 『십이지장 미세염증』! [기출+모의♥]</div><button class="ok-btn" onclick="togOk(this)">ㅇㅂ</button></div>
+      <p>양방 위 생리 ↔ 한방 1:1 매칭(기출 1번 함정 직격!):<br>
+      ① 밥 들어갈 때 위 윗부분 주머니(기저부)가 콘돔처럼 스르륵 늘어나 받아주는 <b>위 적응(accommodation) = <span class="k">수납(위주수납)</span></b> → 스트레스 미주신경 뻣뻣해진 <b>간기울결·심비울결(기울)</b> 때 고장 남!<br>
+      ② 맷돌처럼 갈아 섞는 분쇄 = <b>소마(비주소마)</b><br>
+      ③ 다 간 죽을 밑으로 밀어 내려보내는 <b>위 배출(emptying) = <span class="k">화강(위주강 → 막히면 『이기 理氣』로 뚫는다!)</span></b> → 기출 1번에 "위장의 연동 수축 배출 운동은 간기(肝氣)의 도움이 필요하다"고 구라 쳐서 정답 ✕!<br>
+      ④ 살짝만 스쳐도 자지러지는 내장과민성 = <b>화열·위음부족</b>!</p>
+      <div class="br"></div>
+      <p>6주차 최신 지견 1타: 요즘 FD 학계 연구 중심 무대는 위장에서 그 밑 동네인 <b><span class="k">『십이지장(Duodenum)』</span></b>으로 이사 갔다! 십이지장 장벽이 헐거워져 새면서 <b><span class="k">호산구·비만세포가 몰려드는 『미세염증』</span></b>이 생기고, 이게 미주신경을 긁어서 위장 운동까지 고자 만든다는 게 한방의 '허한 바탕 위에 습열 실증이 쌓이는 병기'랑 소름 돋게 똑같다! (참고: 기출 39번 "칠정기체의 가장 흔한 증상은 메스꺼움이다" → 개구라 ✕! 구역오심은 쫄보 공상신 때나 나오지 칠정 대표 흔한 증상 아님!)</p>
+    </div>
+
+    <div class="topic" data-id="15">
+      <div class="t-bar"><div class="t-head">15. 남녀 섹스 불통 『비(痞)』 · 술병에 설사약 먹이면 『비증』 · 한열착잡 『반하사심탕』 · 배고픔 호르몬 『육군자탕』! [기출+주관식♥]</div><button class="ok-btn" onclick="togOk(this)">ㅇㅂ</button></div>
+      <p>기울에 담습 겹쳤을 때 기만 뚫으면 가래가 남고 가래만 치우면 기가 또 막히니 둘 다 패되, 근본(<b><span class="k">本</span></b>)은 비토를 채우고 비습을 말리는 거다(<b><span class="k">실비토 조비습 시치기본</span></b>)!</p>
+      <p>명치 막힌 <b>비(痞)의 어원</b>: 주역에서 하늘(남자 양)은 위로 뜨고 땅(여자 음)은 밑으로 가라앉아 <b>남녀가 섹스 교합을 못 해 만물이 꽉 막힌 불통 괘인 <span class="k">『비(否, 천지불교)』</span></b>에서 따온 글자다! 안 뚫고 방치하면 배가 북처럼 부푸는 <b><span class="k">창만(痞久則成脹滿)</span></b>이 된다!<br>
+      <b>[주관식+객관식 기출]</b> 감기 상한 초기에 설사약(하법)을 너무 일찍 썼거나, 술독 <b><span class="k">주적잡병(酒積雜病)에 설사약(하법)을 과하게 먹였을 때 생기는 병증 = 『비(痞 / 심하비 / 흉비)』</span></b>! (기출 53번에 "흉비는 영혈에 열사가 침입하면 발생한다" = 개소리 ✕!)</p>
+      <div class="br"></div>
+      <p>한의 표준진료지침(CPG) 양대 에이스 처방:<br>
+      ・ 위는 뜨겁고 배는 차가운 <b><span class="k">한열착잡(寒熱錯雜) + 명치 그득 심하비경 = 『반하사심탕』</span></b>!<br>
+      ・ <b><span class="k">육군자탕</span> 현대 약리 역번역(모의 65번!)</b>: 진피·생강이 <b>5-HT2C</b>를 막고 감초가 <b>5-HT2B</b>를 길항해서 위장에서 꼬르륵 배고픔 식욕 호르몬인 <b><span class="k">『그렐린(Ghrelin)』 분비를 폭발시켜</span></b> 밥맛 돌게 하고 위 배출을 뻥 뚫어준다! (식이 주의: 고기·밀가루 처먹으면 배 부푸는 상육·식맥 복창! 4주 써보고 안 들으면 내시경!)</p>
+    </div>
+
+    <!-- ================= 10주차 ================= -->
+    <div class="ch-sep" id="w10">
+      <div class="ch-sep-tit">10주차. 신물 역류 GERD · "리옹은 6, 서울은 4" · 오수유+황련 좌금환 · 헛트림 육군자탕 · P-CAB (16~17)</div>
+      <p class="ch-sep-sub">기출 2문항 + 모의 9문항 — 본열표한, LA A 단독 확증 불가, PPI 불응 20~40%, 프라잔 vs 프라졸!</p>
+    </div>
+
+    <div class="topic" data-id="16">
+      <div class="t-bar"><div class="t-head">16. 신물 탄산·토산은 『본열표한』 & "양놈 리옹은 6cm, 한국 서울은 4cm" · LA A 긁힌 건 확증 아니다! [모의 5문항♥]</div><button class="ok-btn" onclick="togOk(this)">ㅇㅂ</button></div>
+      <p>식도로 위산 역류해 신물 삼키는 탄산(呑酸)·신물 토하는 토산(吐酸)은 찬물 마신 거 같아도 속 본질은 불타는 <b><span class="k">『본열표한(本熱標寒) · 간울화화』</span></b> 프레임으로 읽는다!(식도 밖으로 튀면 만성 기침·목구멍 이물감·쉰 목소리까지 옴)</p>
+      <div class="br"></div>
+      <p>2023 최신 <b>리옹 2.0(서양) vs 서울 합의(한국·아시아) GERD 확증 숫자</b>(입으로 한 번만 읊으면 절대 안 잊음):<br>
+      ・ 하루 중 식도에 산이 닿아 있는 산노출시간(<b>AET</b>): 양놈들은 덩치가 커서 6% 넘어야 인정하지만 한국인은 예민해서 4%만 넘어도 인정 → <b><span class="k">"리옹은 6(&gt;6%), 서울은 4(≥4%)"</span></b>!<br>
+      ・ 밤사이 식도 점막 저항값(<b>MNBI</b>): <b>리옹 &lt; 1500 Ω vs <span class="k">서울 &lt; 2167 Ω</span></b>!<br>
+      ・ 내시경으로 빼박 '입증된(proven) GERD' 도장 찍어주는 건 <b>LA B 등급 이상 · 바렛식도(1cm↑) · 협착</b>이고, 살짝 긁힌 <b><span class="k">『LA A 등급 단독』은 정상인한테도 흔해서 확증이 절대 아니다(✕)</span></b>!</p>
+    </div>
+
+    <div class="topic" data-id="17">
+      <div class="t-bar"><div class="t-head">17. PPI 씹는 불응 20~40% · 열증 『좌금환(오수유+황련)』 vs 한증 『계지반하생강탕』 · 트림 실/허 · P-CAB 『~프라잔』! [기출+주관식♥]</div><button class="ok-btn" onclick="togOk(this)">ㅇㅂ</button></div>
+      <p>양방 표준 위산억제제 PPI를 8주 내내 처먹어도 좆도 안 낫는 <b>불응성 GERD가 무려 <span class="k">20~40%</span></b>나 된다!(경고증상 없는데 8주 PPI 안 들으면 <b>24시간 산도-임피던스 검사</b> 의뢰!). 그래서 한방은 병명 좆까고 한열 병기로 조진다:<br>
+      ・ 속 타는 <b>열증 축 = <span class="k">좌금법(좌금환 左金丸 = 매운 『오수유』 찔끔으로 기 뚫고 차가운 『황련』 왕창으로 간화 진압!)</span></b><br>
+      ・ 속 시린 <b>한증 축 = 온중 치법 <span class="k">『계지반하생강탕』</span></b> 계열!</p>
+      <div class="br"></div>
+      <p><b>[주관식+객관식 기출] 트림(애기 噫氣) 실증 vs 허증</b>:<br>
+      ・ 밥 숟가락 놓자마자 음식 썩은 냄새 트림이 확 올라오고 심하면 먹은 밥알까지 넘어오는 <b>식파희전부기(食罷噫轉腐氣) = <span class="k">기실애(氣實噫, 식적·습열 소치!)</span></b> → 이진탕 + 창출·신곡·맥아·강초황련!<br>
+      ・ 밥 먹든 말든 <b>식사와 아무 상관 없이 하루 종일 꺽꺽 헛트림(불인음식상희자 허야) = <span class="k">기허애(氣虛噫) → 『육군자탕』</span></b>!<br>
+      ・ 요즘 잘나가는 국산 신상 위산억제제 <b>P-CAB</b>은 밥 먹기 전 시간 맞출 필요 없고 즉효성인데, 이름이 전부 <b><span class="k">『~프라잔』(테고프라잔·펙수프라잔·보노프라잔)</span></b>으로 끝난다! 보기에 <b>오메프라졸(~프라졸)</b> 끼어 있으면 구형 PPI니까 1초 컷 골라내라!</p>
+    </div>
+
+    <!-- ================= 11~13주차 ================= -->
+    <div class="ch-sep" id="w1113">
+      <div class="ch-sep-tit">11~13주차. 몰래 젖는 습병(불각) · 3대 금기 · 고추 늘어지는 습승근위 · 보약 0개 평위산 불가상용 (18~23)</div>
+      <p class="ch-sep-sub">기출 13문항 + 모의 26문항 — 습온 발한=살인, 미미발한 방기황기탕, 설사 분리→승거→삽, 삼초 황금·황련·황백, 평위산 4약재!</p>
+    </div>
+
+    <div class="topic" data-id="18">
+      <div class="t-bar"><div class="t-head">18. 피부엔 습도 센서가 없다 『불각』 · 열은 습의 공범 『화열생습』 · 한습 맑은 오줌 vs 습열 빨간 오줌 [기출 4문항♥]</div><button class="ok-btn" onclick="togOk(this)">ㅇㅂ</button></div>
+      <p><b>습(濕)의 4대 성질</b> = 무겁고 더러운 중탁 · 찐득해 안 떨어지는 점체 · 아래로 흘러내리는 추하 · 그리고 교수 최애 <b><span class="k">『불각(不覺)』</span></b>! (불꽃처럼 위로 타는 '염상'은 화 火의 성질 ✕!).<br>
+      왜 불각이냐? 인간 살가죽엔 온도 센서는 있어도 <b>습도 수용체가 아예 없어서 습에 젖어도 모르고 지내다가 나중에 붓고 설사하는 쓰레기 산물이 터져야 뒤늦게 안다</b>! (기출 45번 "습사에 감하면 알기 쉽다" = 개구라 ✕!)</p>
+      <div class="br"></div>
+      <p>습이 박힌 동네별 증상: 경락=오후 일포발열·코막힘 / <b><span class="k">관절 = 온몸 삭신이 다 쑤시는 일신진통(一身盡痛)</span></b> / 장부=청탁 섞여 물똥 당설·오줌은 오히려 찔끔(소변반삽)·배 빵빵 / 습열 합체=전신이 훈제 오리처럼 노란 황달! (참고 기출 44번: 온몸이 무거운 신체개중은 족양명 병이 아니라 비장 경락인 <b>족태음</b> 병이다!)</p>
+      <div class="br"></div>
+      <p>・ 가죽·손발·입코로 들어온 <b>외습 = <span class="k">구미강활탕 · 곽향정기산</span></b> vs 찬 거·술·밀가루 처먹어 배 붓는 <b>내습 = 대소변 뚫기(통리이변)</b>!<br>
+      ・ 《동의보감》 반전 OX: <b>"열(火熱)은 습을 말리는 반대가 아니라 습을 만드는 공범이다!"</b> → 불열이 안에서 꽉 막히면 물길이 안 통해 고여서 습이 생기는 <b><span class="k">『화열생습(火熱生濕)』</span></b>(단, 열이 많으면 치료하기 쉽다는 기출 선지는 구라 ✕!)<br>
+      ・ 오줌 색깔 1초 감별: 차가운 <b><span class="k">한습 = 오줌 맑고 갈증 없음(뇨청불갈)</span></b> vs 뜨거운 <b><span class="k">습열 = 오줌 시뻘겋고 목 타는 갈증(뇨적유갈)</span></b>!</p>
+    </div>
+
+    <div class="topic" data-id="19">
+      <div class="t-bar"><div class="t-head">19. 안 굽혀지는 건 습이 아니라 『풍』이다 · 풍습은 『미미발한 방기황기탕』 · 습온에 땀 내면 『의사가 살인범』 · 3대 금기! [기출 4문항♥]</div><button class="ok-btn" onclick="togOk(this)">ㅇㅂ</button></div>
+      <p>기출 46번 악질 함정: <i>"습(濕)으로 관절이 상하면 구부리고 펴는 게 힘들다(굴신불리)?"</i> → <b>틀렸다 ✕!!</b><br>
+      습만 있으면 뼈마디가 묵직하게 쑤실 뿐(골절번동)이고, 관절이 뻣뻣해져 <b>구부리고 펴지 못하는 굴신불리·땡기는 체통은 바람 <span class="k">『풍(風)』</span>이 합쳐진 풍습(風濕) 증상</b>이다!</p>
+      <div class="br"></div>
+      <p>그럼 온몸이 쑤시는 <b>풍습(風濕)</b>에 사우나 가서 땀을 바가지로 푹 빼면 나을까?(기출 51번 "땀을 충분히 내야 한다" ✕!)<br>
+      → 땀을 확 빼버리면 발 빠른 바람(풍) 새끼만 도망가고 찐득한 습기는 그대로 남아 절대 안 낫는다! 그러니 속옷만 살짝 축축해질 정도로 <b><span class="k">살짝만 땀 내는 『미미발한(微微發汗) – 방기황기탕』</span></b>이 정답이다!<br>
+      더 무서운 거: 여름 더위 먹은 <b><span class="k">습온(濕溫) 환자에 땀 내는 약 쓰면 경련 일으켜 즉사해서 옛날 책에 "의사가 환자 죽인 거다(醫殺之)"</span></b>라고 박제돼 있다(발한 절대 금기)!</p>
+      <div class="br"></div>
+      <p><b>습병 치료 대원칙 & 3대 금기</b>:<br>
+      ・ 습 빼는 최고의 1등 지름길은 <b><span class="k">오줌으로 시원하게 빼내고 비장을 세우는 것(治濕之法 『通利小便爲上』 益脾順氣次之)</span></b>!(위쪽 상초는 살짝 땀, 중·하초는 오줌으로 가르는 <b>상하분소</b>)<br>
+      ・ 습병 환자에 절대 쓰면 안 되는 <b>3대 금기 = <span class="k">① 대한(큰 땀 → 등 활처럼 휘는 치병) ② 하법(설사약 → 명치 막히는 비증·이마 식은땀) ③ 작애구(불뜸)</span></b>! (보기 중 '이소변'은 금기가 아니라 1등 치법이다!)</p>
+    </div>
+
+    <div class="topic" data-id="20">
+      <div class="t-bar"><div class="t-head">20. 밥 먹고 눕고 싶은 게으름뱅이=『평위산』 · 물똥 설사 3단 순서 『분리→승거→삽』 · 표리불분 『곽향정기산』 · 황달 초음파! [기출+모의♥]</div><button class="ok-btn" onclick="togOk(this)">ㅇㅂ</button></div>
+      <p>몸이 물먹은 솜처럼 천근만근 무겁고(신중) 만사 귀찮아 소파에 드러눕기만 하는 방구석 백수 증상(<b><span class="k">태타기와자 비위유습야</span></b>) → 게으른 게 아니라 비위에 습이 꽉 찬 거니 <b><span class="k">『평위산(平胃散)』</span></b> 먹여라!</p>
+      <div class="br"></div>
+      <p>습이 넘쳐 똥구멍으로 물똥 주르륵 싸는 <b>설사(습승칙유설) 치료 타이밍 3단 문법(순서 시험 직격!)</b>:<br>
+      처음부터 지사제로 똥꼬 틀어막으면(삽) 썩은 습기가 뱃속에 갇혀 배 터진다! 무조건 ① 먼저 <b><span class="k">『분리(分利)』</span></b>로 물길을 오줌 쪽으로 돌려 빼내고 → ② 처진 기운을 위로 <b><span class="k">『승거(升擧)』</span></b> 끌어올린 뒤 → ③ 맨 마지막에 똥꼬를 조여 <b><span class="k">『삽(澁)』</span></b> 마무리한다!</p>
+      <div class="br"></div>
+      <p>12주차 실전 3연타:<br>
+      ・ 여름철 찬 거 처먹고 에어컨 바람 맞아 위아래로 토하고 설사하거나, 기출 48번 원문 그대로 <b>"상한 음증으로 대가리·몸이 아픈데 겉(표)인지 속(리)인지 분간 안 될 때(치상한음증두통신동여불분표리)"</b> = <b><span class="k">『곽향정기산』</span></b>(/불환금정기산)!<br>
+      ・ 눈동자·피부 노래진 <b>황달</b> 환자 오면 한약 달이지 말고 의뢰 기준표 첫 줄인 <b><span class="k">『복부 초음파(또는 조영 CT)』</span></b>부터 찍어 담도 막혔나 확인해라!(물 찬 수종보다 배가 북처럼 딱딱한 <b>고창</b>이 훨씬 못 고치는 난치임)<br>
+      ・ 신트림 올라오고 밥 싫어하며 황달·고창·덩어리 생기는 <b>식울(食鬱)</b> = <b><span class="k">향사평위산 · 산울탕</span></b>!</p>
+    </div>
+
+    <div class="topic" data-id="21">
+      <div class="t-bar"><div class="t-head">21. 습 먹으면 고추 힘줄이 축 늘어지고(痿) 열 받으면 오그라든다(縮) · 삼초 『황금·황련·황백』 · 오줌 너무 빼면 양기 고자 된다! [기출 4문항♥]</div><button class="ok-btn" onclick="togOk(this)">ㅇㅂ</button></div>
+      <p>기출 51번 + 모의 91번 OX 단골 반전 조문:<br>
+      <b><span class="k">『습승근위 열승근축(濕勝筋痿 熱勝筋縮)』</span></b>! 헷갈리면 불판 위 오징어랑 물에 불린 오징어 떠올려라 — <b>습기 물에 퉁퉁 불면 고추랑 힘줄이 발기부전처럼 축 늘어지고(<span class="k">근위·근이</span>), 불판 열에 구우면 쪼그라들어 짧아진다(<span class="k">근축</span>)</b>! (반대로 적어 놓으면 1초 컷 <b>X</b>!). 그리고 뒷목 뻣뻣하고 등·허리 뼈 튀어나오며 무거운 습병은 <b><span class="k">강활승습탕</span></b>이다(한여름 습열로 다리 힘 풀리는 위궐에 쓰는 <b>청조탕</b>은 보중익기탕 가문임!).</p>
+      <div class="br"></div>
+      <p>기출 52번 애들 싹 다 낚인 <b>상하분소 & 습열 삼초 약재 배치</b>:<br>
+      ・ 상초(위) = 강활·천궁·창출 + 열 끼면 <b><span class="k">황금(黃芩)</span></b><br>
+      ・ <b>중초(가운데) = <span class="k">저령 · 복령 · 택사</span> + 열 끼면 <span class="k">황련(黃連)</span></b>!<br>
+      ・ <b>하초(아래 고추·방광) = <span class="k">방기 · 목통 · 활석</span> + 열 끼면 <span class="k">황백(黃柏)</span></b>!<br>
+      → 기출에 <b>"하초습병에는 저령·복령·택사를 더 넣는다"</b>고 내서 오답 정답 처리됨 ✕! 저령·복령·택사는 <b>중초</b> 거고 하초는 <b>방기·목통·활석(+황백)</b>이다!</p>
+      <div class="br"></div>
+      <p>13주차 추가 기출 2방 확인사살:<br>
+      ・ 삼초는 수도관(결독지관)이라 막히면 대소변 뚫어 습열 빼는 게 맞는데, 기출 78번 <b>"이뇨를 많이 시킬수록 양기가 보충된다?" → 개소리 ✕!</b> 억지로 오줌 너무 많이 빼내면 정액이랑 같이 <b>양기까지 박살 난다</b>!<br>
+      ・ 배 뒤틀리게 아프다 <b>똥 한 판 싸고 나면 아픈 게 싹 줄어드는 식적복통(통심욕대변 이후통감)</b>은 찬 사기(한사)로 보고 건강·창출·천궁·향부자로 따뜻하게 흩어줘야(온산) 하지, 기출 79번처럼 <b>"독한 설사약(준리약 공하)을 주된 치법으로 삼는다"면 오답 ✕</b>다!(위에 걸렸으면 차라리 토법 가능)</p>
+    </div>
+
+    <div class="topic" data-id="22">
+      <div class="t-bar"><div class="t-head">22. 평위산(창출·후박·진피·감초)엔 인삼 보약이 1도 없다 — 위실 제습기라 『불가상용』이지만 FD 권고등급은 『A』! [기출+모의♥]</div><button class="ok-btn" onclick="togOk(this)">ㅇㅂ</button></div>
+      <p>13주차 대단원 주인공 <b>평위산(平胃散) 4총사 약재 = <span class="k">창출 · 후박 · 진피 · 감초</span></b>! (모의 94번: 보기에 <b>인삼·백출</b> 끼어 있으면 1초 컷 오답 ✕! 보약 성분이 단 1g도 안 들어 있다!)</p>
+      <p>그래서 평위산의 진짜 정체는 밥 잘 먹게 해주는 매일 먹는 소화제가 아니라, 꽉 막히고 축축한 <b><span class="k">『위실(胃實)』의 습을 바싹 말려버리는 공업용 제습기(조습제)</span></b>다! 주단계가 핏대 세우며 경고하길: <b><span class="k">"습 사기가 평정되면 그날로 당장 끊어라, 상시 복용 절대 금지(不可常用)!"</span></b> (얼굴 노란 면황만 보고 비허한 놈한테 매일 먹이면 진액 다 말라 죽는다!)</p>
+      <div class="br"></div>
+      <p>반전 포인트 2개:<br>
+      ・ 고전에선 불가상용이라 겁줬지만, 현대 <b>한의표준임상진료지침(CPG)에서 FD에 대한 평위산 계열 권고등급은 최고 등급인 <span class="k">『A 등급』(근거수준 Moderate)</span></b>이다!<br>
+      ・ 기출 77번 조문: 감기(상한) 걸려 온 환자 열 명 중 여덟아홉은 속병(내상)이 같이 겹쳐 있는데(<b>상한협내상자 십거팔구</b>), 이때 <b>베이스 기본방으로 깔고 가감하는 처방이 바로 <span class="k">『평위산』</span></b>이다!</p>
+    </div>
+
+    <div class="topic" data-id="23">
+      <div class="t-bar"><div class="t-head">23. 배꼽 팔딱 『당제동기』는 내증이다 · 불사음식 3형제 · 위령탕=평위+오령 · 튜닝방 말고 순정 『본방』부터 박아라! [모의 5문항♥]</div><button class="ok-btn" onclick="togOk(this)">ㅇㅂ</button></div>
+      <p>모의 96번 <b>비병(脾病) 겉으로 보이는 외증 4개 vs 속으로 앓는 내증 4개</b> 섞어치기:<br>
+      ・ <b>외증(겉)</b> = 면상 노란 <b>면황</b> · 트림 잘하는 <b>선희</b> · 잡생각 많은 <b>선사</b> · 단맛 입맛 찾는 <b>선미</b>!<br>
+      ・ <b>내증(속)</b> = 배꼽 위가 심장처럼 팔딱팔딱 뛰는 <b><span class="k">『당제동기(當臍動氣)』</span></b> · 배 빵빵 <b>복창만</b> · 소화 안 되는 <b>식불소</b> · 몸 무겁고 마디 아픈 <b>체중절통</b>! ("비병 외증이 아닌 것은?" → <b>당제동기</b> 1초 컷!)</p>
+      <div class="br"></div>
+      <p>환자가 "밥 생각이 없어요(불사음식)"라고 할 때 배 눌러보고 3갈래로 가르기:<br>
+      ・ <b><span class="k">평위산증(위실 · 음식상)</span></b> = <b>급성 + 음식 냄새도 역겨운 필오식 + 두꺼운 이끼 설태 후니 + 배 누르면 아픈 압통</b>!<br>
+      ・ <b>비허증(노권상)</b> = 만성 피로 + 먹고는 싶은데 몇 숟갈 못 먹음 / <b>기울증(칠정상)</b> = 배불러도 음식 혐오 안 함(불오식) + 옆구리 답답해 한숨 푹푹!</p>
+      <div class="br"></div>
+      <p>동의보감 평위산 튜닝 연계방 78개 쫄지 말고 공식으로 컷:<br>
+      ・ 물설사·습이 심해 오줌으로 빼야 할 때 합체한 <b><span class="k">위령탕(胃苓湯) = 평위산 + 오령산</span></b>! (식·기=향사평위산, 외사·한습=불환금정기산, 속 냉증=평위산합이중탕)<br>
+      ・ <b>모의 100번 피날레 OX</b>: <i>"평위산 쓸 땐 본방보다 연계방(가감방)을 먼저 시도하는 게 좋다?"</i> → <b>개소리 <span class="k">X</span>!</b> 임상 실전에선 복잡한 튜닝 연계방보다 <b><span class="k">순정 『본방(평위산)』부터 먼저 먹여보고</span></b> 반응 봐서 약재를 더한다!</p>
+    </div>
+
+    <!-- ================= 보너스 주관식 & 1글자 사기 총정리 ================= -->
+    <div class="ch-sep" id="subj-cheat">
+      <div class="ch-sep-tit">[보너스] 비계 주관식·서술형 기출 족보 & 원문 1글자 사기 최종 스캔 (24~25)</div>
+      <p class="ch-sep-sub">비계는 주관식 한 문제 배점이 깡패다. 폰 끄기 직전 손가락으로 글자 써보고 들어가라!</p>
+    </div>
+
+    <div class="topic" data-id="24">
+      <div class="t-bar"><div class="t-head">24. 기출 주관식·서술형 9문항 모범답안 토씨 압축 [서술형 만점♥]</div><button class="ok-btn" onclick="togOk(this)">ㅇㅂ</button></div>
+      <p>① <b>의(意, 비신)를 상하게 하는 원인</b> → 근심과 시름이 풀리지 않을 때(<b><span class="k">수우불해칙상의 의위비신야 愁憂不解則傷意</span></b>)<br>
+      ② <b>사(思)와 려(慮)의 정의</b> → 사: 지에 따라 변화를 간직함(<b><span class="k">인지이존변위지사</span></b>) / 려: 사에 따라 멀리 도모함(<b><span class="k">인사이원모위지려</span></b>)<br>
+      ③ <b>희노불절로 외사가 침입하기 쉬운 이유</b> → 오장 손상(정기 쇠약) + 기 승강출입·영위 실조 → <b><span class="k">정기가 허한 틈(사지소주 기기필허)</span></b>으로 외사 침입</p>
+      <div class="br"></div>
+      <p>④ <b>기체(氣滯) 상·중·하초 증상 순서</b> → 상초 <b><span class="k">심흉비통(心胸痞痛)</span></b> · 중초 <b><span class="k">복협자통(腹脇刺痛)</span></b> · 하초 <b><span class="k">요통산하(腰痛疝瘕 / 요복산통)</span></b><br>
+      ⑤ <b>남녀 기병 빈도 차이 이유</b> → 남자는 <b>양(陽)</b>이라 기를 얻으면 쉽게 흩어져 기병이 적고(<b><span class="k">득기역산</span></b>), 여자는 <b>음(陰)</b>이라 기를 만나면 많이 울체되어 기병이 많다(<b><span class="k">우기다울</span></b>)<br>
+      ⑥ <b>기병용기약이불효 원인 & 치료 약물</b> → 원인: <b><span class="k">신허(腎虛)로 인한 기불귀원(氣不歸元)</span></b> / 약물: <b><span class="k">숙지황(熟地黃, 군약) · 파고지(破故紙)</span></b></p>
+      <div class="br"></div>
+      <p>⑦ <b>단계가 모든 울증에 쓰라 한 약재 2가지</b> → <b><span class="k">창출(蒼朮) · 천궁(川芎 / 무궁 撫芎)</span></b> (창출무궁 총해제울)<br>
+      ⑧ <b>식파희전부기 심칙물역희(밥 먹고 바로 썩은 트림) 원인</b> → <b><span class="k">실증 애기(기실애 氣實噫) — 식적(음식 정체) 및 습열(濕熱) 소치</span></b><br>
+      ⑨ <b>주적잡병에 하법(설사약) 과용 시 생기는 병증</b> → <b><span class="k">비(痞 / 심하비 / 흉비)</span></b> (주적잡병하지과 역위비)</p>
+    </div>
+
+    <div class="topic" data-id="25">
+      <div class="t-bar"><div class="t-head">25. 교수가 한 글자 바꿔 낸 사기 선지 15선 1초 처형 리스트 [만점 쐐기♥]</div><button class="ok-btn" onclick="togOk(this)">ㅇㅂ</button></div>
+      <p>・ 일념기맹 백병은 모두 <u>신(腎)</u>에서 시작? ✕ → <span class="k">심(心)</span>! / 의(意) 상하면 <u>여름</u>에 죽음? ✕ → <span class="k">봄(死于春)</span>! / 놀라면(驚) <u>기소</u>, 두려우면(恐) <u>기란</u>? ✕ → <span class="k">경=기란 · 공=기하(기불행)</span>! / 위열은 <u>분노</u> 유발? ✕ → <span class="k">두려움(恐)</span>! / 간혈 부족하면 <u>상간</u>? ✕ → <span class="k">두려움(血不足則恐)</span>!</p>
+      <div class="br"></div>
+      <p>・ 사(思)는 비에서 발해 <u>간(肝)</u>에서 완성? ✕ → <span class="k">심(心)</span>! / 사결불수 원인은 <u>심허·비허</u>? ✕ → <span class="k">담허(膽虛)</span>! / 방로사려 심신 상하면 <u>기혈허</u>? ✕ → <span class="k">음혈허(陰血虛)</span>! / 백탁은 <u>사려과도</u> 탓? ✕ → <span class="k">적탁=사려 심허열 · 백탁=신허한</span>! / 비상칙<u>폐기</u>쇠? ✕ → <span class="k">위기(胃氣)</span>!</p>
+      <div class="br"></div>
+      <p>・ 담음 치료 1순위는 <u>분도</u>? ✕ → <span class="k">순기위선 분도차지</span>! / 칠정 대소변 불리는 <u>칠기탕</u>? ✕ → <span class="k">분심기음</span>! / 기약 안 들으면 <u>부자</u>? ✕ → <span class="k">숙지황·파고지</span>! / 벼락거지 탈영에 <u>소합향원</u>? ✕ → <span class="k">교감단</span>! / 삼초 폐색되어 <u>비위</u>가 훈증? ✕ → <span class="k">폐위청도(肺胃淸道) 훈증</span>! / 식상 vs 상한 차이는 <u>기침</u> 유무? ✕ → <span class="k">몸살(신통) 유무</span>! / 하초습병에 <u>저령·복령·택사</u>? ✕ → <span class="k">중초임(하초는 방기·목통·활석+황백)</span>! (※ 1~5번 다 원문 그대로 맞으면 쫄지 말고 <b><span class="k">⑥ 정답 없음</span></b> 찍어라!)</p>
+    </div>
+
+    <div class="topic" id="kw-table" data-id="26">
+      <div class="t-bar"><div class="t-head">26. ⚡ 비계내과학 100선+기출79 전수 1초 키워드 즉사 판별표 (105개 풀커버)</div><button class="ok-btn" onclick="togOk(this)">ㅇㅂ</button></div>
+      <p>모의고사 100문제 + 기출 79문제(질적평가·주관식 포함)에서 <b>키워드 1개 보고 1초 컷</b> 나는 포인트를 1도 빠짐없이 105줄로 싹 다 쪼개놨다. 위에서 <b>💊 빨간글씨 가리기</b> 켜고 왼쪽 키워드만 보면서 오른쪽 답 툭툭 튀어나올 때까지 3회독 돌리면 시험장 반사신경 완성임.</p>
+      <div class="kw-wrap">
+        <table class="kw-tbl">
+          <thead>
+            <tr>
+              <th>문제에 뜬 키워드 (1초 트리거)</th>
+              <th>1초 정답 (가리기 지원)</th>
+              <th>교수 낚시 오답 (✕)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="kw-grp"><td colspan="3">🔥 1주 · 칠정 · 칠신 · 구기 · 오지상승 (20개)</td></tr>
+            <tr><td>칠정(七情) 생성의 바탕</td><td><span class="k">오장(五臟)의 기화력(氣化力)</span></td><td><span class="x">✕</span> 오장의 혈(血)</td></tr>
+            <tr><td>일념기맹 · 백병 근원 · 칠정 통섭</td><td><span class="k">심(心)</span> (心藏神 統攝七情)</td><td><span class="x">✕</span> 신(腎)</td></tr>
+            <tr><td>心有所憶 · 記而不忘 (치매 비장 가설)</td><td><span class="k">의(意) · 비(脾)</span></td><td><span class="x">✕</span> 지(志) · 사(思)</td></tr>
+            <tr><td>意之所存 · 專意而不移 (생각의 차이=선천)</td><td><span class="k">지(志) · 신(腎)</span> (선천 에너지)</td><td><span class="x">✕</span> 의(意) · 사(思)</td></tr>
+            <tr><td>因志而存變(인지이존변)</td><td><span class="k">사(思)</span> (자동으로 떠오름)</td><td><span class="x">✕</span> 려(慮) · 지(智)</td></tr>
+            <tr><td>因思而遠慕(인사이원모) / 因慮而處物</td><td><span class="k">려(慮) / 지(智)</span></td><td><span class="x">✕</span> 사(思)와 뒤집기</td></tr>
+            <tr><td>憂愁(愁憂)而不解則傷 ○</td><td><span class="k">의(意 · 비신)</span> · 死于春(봄)</td><td><span class="x">✕</span> 여름(夏) 사망</td></tr>
+            <tr><td>意傷則(의상즉) 증상</td><td><span class="k">민란(悗亂) · 사지불거(四肢不擧)</span></td><td><span class="x">✕</span> 광망 · 음위</td></tr>
+            <tr><td>悲哀動中則傷 ○ (광망·음위·근연)</td><td><span class="k">혼(魂 · 간)</span></td><td><span class="x">✕</span> 백(魄 · 폐)</td></tr>
+            <tr><td>盛怒不止則傷 ○ (미혹불치·전언 망각)</td><td><span class="k">지(志 · 신)</span></td><td><span class="x">✕</span> 혼(魂 · 간)</td></tr>
+            <tr><td>怵惕思慮則傷 ○ / 恐懼不解則傷 ○</td><td><span class="k">신(神 · 심) / 정(精)</span></td><td><span class="x">✕</span> 상비(脾)</td></tr>
+            <tr><td>구기(九氣) 구성 9가지</td><td><span class="k">감정 6 + 외감 2(寒·炅) + 노역 1(勞)</span></td><td><span class="x">✕</span> 우(憂) 포함</td></tr>
+            <tr><td>구기 기기 변동 9개 1초 매칭</td><td><span class="k">노상·희완·비소·공하·경란·사결·노모·한수·경설</span></td><td><span class="x">✕</span> 경=기소 · 공=기란</td></tr>
+            <tr><td>心有所存 神有所歸 正氣留而不行</td><td><span class="k">사칙기결(思則氣結)</span></td><td><span class="x">✕</span> 비칙기소</td></tr>
+            <tr><td>上焦不通 · 榮衛不散 · 熱氣在中</td><td><span class="k">비(悲) → 기소(氣消)</span></td><td><span class="x">✕</span> 공(恐) · 경(驚)</td></tr>
+            <tr><td>精却 · 上焦閉 · 下焦脹 · 구역오심</td><td><span class="k">공(恐) → 기하(氣下)·기불행</span></td><td><span class="x">✕</span> 기란(氣亂)</td></tr>
+            <tr><td>心無所倚 · 神無所歸 · 慮無所定</td><td><span class="k">경(驚) → 기란(氣亂)</span></td><td><span class="x">✕</span> 기소 · 두려움(恐)</td></tr>
+            <tr><td>칠정 최악 1위 · 嘔血及飱泄(구혈·손설)</td><td><span class="k">노(怒 · 기상)</span> · 간목극비→4장 구상</td><td><span class="x">✕</span> 새벽설사(오경설)</td></tr>
+            <tr><td>胃熱 / 肝藏血 血不足 / 간담 허실</td><td><span class="k">둘 다 공(恐)</span> / 간담 실=노·허=선공</td><td><span class="x">✕</span> 분노(怒) · 상간</td></tr>
+            <tr><td>思傷脾者 以○勝之 以喜解之 / 喜怒不節 사기침입</td><td><span class="k">노(怒)</span> (悲勝怒·恐勝喜) / <span class="k">장부·정기 허 → 사기 침입</span></td><td><span class="x">✕</span> 공(恐)으로 사를 이김</td></tr>
+
+            <tr class="kw-grp"><td colspan="3">🔥 2주 · 사(思) 각론 · 방로/기포 · 12병증 · 귀비탕 (16개)</td></tr>
+            <tr><td>思發於脾 而成於 ○ (황보밀)</td><td><span class="k">심(心)</span> (지나치면 심비 구상)</td><td><span class="x">✕</span> 간(肝)</td></tr>
+            <tr><td>思結不睡 (생각 많아 불면) 원인 장부</td><td><span class="k">담허(膽虛)</span> (以怒勝之 치험)</td><td><span class="x">✕</span> 심허 · 비허</td></tr>
+            <tr><td>房勞思慮 (심·신 손상)</td><td><span class="k">음혈허(陰血虛)</span> (보음·보혈로 허화 끔)</td><td><span class="x">✕</span> 기혈허(氣血虛)</td></tr>
+            <tr><td>飢飽勞役 (위기 손상 · 이동원 노불절 포함)</td><td><span class="k">양기허(陽氣虛)</span> (허열/한증 2양상)</td><td><span class="x">✕</span> 음혈허</td></tr>
+            <tr><td>양기허 허열(기허발열) 대표방</td><td><span class="k">보중익기탕</span></td><td><span class="x">✕</span> 귀비탕</td></tr>
+            <tr><td>사결불식(思結不食 · 생각 엉켜 밥 못 먹음)</td><td><span class="k">승양순기탕</span></td><td><span class="x">✕</span> 귀비탕</td></tr>
+            <tr><td>사려 과다 건망·불면 · 脾傷則『○』衰</td><td><span class="k">귀비탕(심비혈허) · 위기(胃氣)</span></td><td><span class="x">✕</span> 심비울결 · 폐기</td></tr>
+            <tr><td>귀비탕 처방 감별 단서 3가지</td><td><span class="k">① 담음 유무 ② 입맛 유무 ③ 사려 원인</span></td><td><span class="x">✕</span> 체질 제한 심함</td></tr>
+            <tr><td>사려상 경계(驚悸) 처방 가르는 1질문</td><td><span class="k">담음 유무</span> (없=청신보혈·양심 / 있=이진탕)</td><td><span class="x">✕</span> 무조건 귀비탕</td></tr>
+            <tr><td>만성 정충·경계 + 흉통 동반 시</td><td><span class="k">관상동맥 질환 의심 → 즉시 심장 CT 의뢰</span></td><td><span class="x">✕</span> 한약 단독 경과관찰</td></tr>
+            <tr><td>室女童男 積想在心 (상사병 남녀 증상)</td><td><span class="k">남=신색선산 / 여=월수선폐</span></td><td><span class="x">✕</span> 積想在脾 · 비양부족</td></tr>
+            <tr><td>적탁(赤濁) vs 백탁(白濁)</td><td><span class="k">적탁=심허유열(사려) / 백탁=신허유한</span></td><td><span class="x">✕</span> 백탁이 사려 탓</td></tr>
+            <tr><td>五更心嘈 (새벽 공복 속쓰림)</td><td><span class="k">혈허(血虛)</span> → 양혈사물·당귀보혈 (혈의 딜레마 주의)</td><td><span class="x">✕</span> 담화 · 위열</td></tr>
+            <tr><td>意淫於外 入房太甚</td><td><span class="k">근위(발기부전) · 백음</span></td><td><span class="x">✕</span> 적탁</td></tr>
+            <tr><td>五志火動失血 (스트레스 피 토함)</td><td><span class="k">열=해울탕 / 허=보명산</span></td><td><span class="x">✕</span> 무조건 지혈제</td></tr>
+            <tr><td>태을진인칠금문 7번째 / 비위약 속 화생토 심경약</td><td><span class="k">少思慮 養心氣 / 익지인(益智仁)</span></td><td><span class="x">✕</span> 백출 · 인삼</td></tr>
+
+            <tr class="kw-grp"><td colspan="3">🔥 3~4주 · 칠기 · 육울 · 기통 · 남녀 · 내상 삼인 (21개)</td></tr>
+            <tr><td>人有七情 病生七氣 氣結則生 ○</td><td><span class="k">담(痰)</span> (痰盛則氣愈結 악순환)</td><td><span class="x">✕</span> 화(火) · 혈(血)</td></tr>
+            <tr><td>調氣必先豁痰 대표방 · 군약/보조약</td><td><span class="k">칠기탕 · 반하(군약) + 관계(官桂)</span></td><td><span class="x">✕</span> 분심기음</td></tr>
+            <tr><td>治痰 ○ 爲先 分導次之 / 治鬱之法 ○ 爲先</td><td><span class="k">둘 다 순기(順氣)</span></td><td><span class="x">✕</span> 분도(分導)가 먼저</td></tr>
+            <tr><td>칠정기체 + 대소변 불리 (통리대소변)</td><td><span class="k">분심기음</span></td><td><span class="x">✕</span> 칠기탕</td></tr>
+            <tr><td>매핵기(梅核氣) RCT 입증 대표방</td><td><span class="k">사칠탕(반하후박탕)</span></td><td><span class="x">✕</span> 소합향원</td></tr>
+            <tr><td>매핵기 즉시 내시경 의뢰 3신호</td><td><span class="k">연하곤란 · 연하통 · 체중감소</span></td><td><span class="x">✕</span> 단순 인후 이물감만</td></tr>
+            <tr><td>육울(六鬱) 연쇄 순서 (상호원인→주울부터)</td><td><span class="k">기→습→열(成熱)→담→혈→식</span> → 비괴</td><td><span class="x">✕</span> 둘째 成痰(성담)</td></tr>
+            <tr><td>기울(氣鬱) 대표 증상 4글자</td><td><span class="k">혹비혹통(或痞或痛)</span></td><td><span class="x">✕</span> 혹비(或痺)</td></tr>
+            <tr><td>蒼朮撫芎 總解諸鬱 (모든 울증 2약재)</td><td><span class="k">창출 + 천궁(무궁)</span> (육울탕·월국환)</td><td><span class="x">✕</span> 향부자 + 진피</td></tr>
+            <tr><td>혈응(血凝) vs 담옹(痰壅) 대표방</td><td><span class="k">복원통기산 vs 순기도담탕</span></td><td><span class="x">✕</span> 둘 뒤집기</td></tr>
+            <tr><td>기통(氣痛) 상초 · 중초 · 하초 증상</td><td><span class="k">상=심흉비통 / 중=복협자통 / 하=요통산하</span></td><td><span class="x">✕</span> 중초 요복산통</td></tr>
+            <tr><td>기통 상초 · 중초 · 하초 대표방</td><td><span class="k">상=지귤·길경지각 / 중=신보원 / 하=반총·사마</span></td><td><span class="x">✕</span> 신보원이 하초</td></tr>
+            <tr><td>기체통용이진탕 상초 / 중초 / 하초 가미</td><td><span class="k">상=지각길경향부축사 / 중=후박지실삼릉봉출 / 하=청피목향빈랑</span></td><td><span class="x">✕</span> 삼초 약재 섞기</td></tr>
+            <tr><td>기체통용이진탕 기허 vs 기실 가미</td><td><span class="k">기허=인삼·백출·목향 / 기실=오약·향부자</span></td><td><span class="x">✕</span> 둘 뒤집기</td></tr>
+            <tr><td>상승지기(上升之氣) 4약재</td><td><span class="k">향부자 · 황련 · 황금 · 치자</span></td><td><span class="x">✕</span> 황백(黃柏) 포함</td></tr>
+            <tr><td>남녀 기병 빈도 이유 · 치법 (과부사니지병)</td><td><span class="k">남=양(득기역산·조기양혈) / 여=음(우기다울·조혈 사물탕)</span></td><td><span class="x">✕</span> 남자 기병이 더 많다</td></tr>
+            <tr><td>氣病用氣藥而不效 (기불귀원) 원인·약재</td><td><span class="k">신허(하원) · 숙지황(군약) + 파고지</span></td><td><span class="x">✕</span> 부자(附子)</td></tr>
+            <tr><td>氣無補法 (기에 보법이 없다) 진위</td><td><span class="k">세속의 오해(X)</span> — 정기허면 보해야 함</td><td><span class="x">✕</span> 옳은 원칙(O)</td></tr>
+            <tr><td>칠정 화(火) 분치 (화다 / 담다 / 적다)</td><td><span class="k">황련해독탕 / 이진탕 / 평위산</span></td><td><span class="x">✕</span> 처방 엇갈림</td></tr>
+            <tr><td>嘗貴後賤(탈영) · 嘗富後貧(실정)</td><td><span class="k">탈영 · 실정 → 교감단</span></td><td><span class="x">✕</span> 소합향원</td></tr>
+            <tr><td>내상 삼인 감별 (음식상 / 노권상 / 칠정상)</td><td><span class="k">음식=필오식·급성 / 노권=먹고싶으나 적게 / 칠정=不惡食</span></td><td><span class="x">✕</span> 칠정=필오식</td></tr>
+
+            <tr class="kw-grp"><td colspan="3">🔥 6 · 9 · 10주 · 식상 · FD · 로마 V · GERD · 트림 (24개)</td></tr>
+            <tr><td>食傷 vs 外感 감별 핵심 (但身不痛)</td><td><span class="k">두통·발열 있어도 몸살(신통) 없음</span></td><td><span class="x">✕</span> 기침 유무로 감별</td></tr>
+            <tr><td>식상(食傷) 트림 냄새 vs 칠정 트림</td><td><span class="k">식상=썩은 계란 냄새(패란기취) / 칠정=무취·잦음</span></td><td><span class="x">✕</span> 칠정=썩은 냄새</td></tr>
+            <tr><td>식상증(傷食之證) 맥 · 흉격</td><td><span class="k">기구맥(氣口脈) 긴성 · 흉격비색</span></td><td><span class="x">✕</span> 인영맥 긴성(외감)</td></tr>
+            <tr><td>傷食則必惡食 胸中有物 宜導痰補脾</td><td><span class="k">이진탕 加 백출·산사·천궁·창출</span></td><td><span class="x">✕</span> 평위산 단독</td></tr>
+            <tr><td>七情動氣脈 與飮食無二 (삼초 폐색)</td><td><span class="k">맥 구별 불가 · 폐위청도 훈증 → 구설비만</span></td><td><span class="x">✕</span> 비위(脾胃) 훈증</td></tr>
+            <tr><td>만성 소화불량 FD 비율 / 한국 내시경 연령</td><td><span class="k">70% / 40세 이상</span> (치료와 의뢰는 같은 날)</td><td><span class="x">✕</span> 50세 · 의뢰 후 치료</td></tr>
+            <tr><td>FD 내시경 경고증상 (적색 신호)</td><td><span class="k">40세↑·체중↓·흑변/토혈·연하곤란/통·구토·빈혈·가족력·NSAIDs</span></td><td><span class="x">✕</span> 식후 만복감=경고증상</td></tr>
+            <tr><td>FD 아형 (PDS vs EPS) 증상 &amp; 양방 1차약</td><td><span class="k">PDS(만복·조기포만)=운동촉진제 / EPS(명치통·작열)=위산억제제</span></td><td><span class="x">✕</span> 약·증상 뒤집기</td></tr>
+            <tr><td>로마 V (2026.5) 불응성 FD 기준 · 용어</td><td><span class="k">8주 이상 + 2가지 이상 무반응</span> (DGBI 틀)</td><td><span class="x">✕</span> 4주 · 1가지</td></tr>
+            <tr><td>위 생리 1:1 (적응 / 분쇄 / 배출)</td><td><span class="k">수납(受納) / 소마(消磨) / 화강(和降 · 위주강→이기)</span></td><td><span class="x">✕</span> 간기 도움으로 배출</td></tr>
+            <tr><td>현대 FD 병태 중심 무대 &amp; 병리</td><td><span class="k">십이지장 미세염증 (호산구·비만세포 침윤)</span></td><td><span class="x">✕</span> 위산 과다만 원인</td></tr>
+            <tr><td>思則氣結 vs 憂則氣閉塞 현대 생리 대응</td><td><span class="k">사결=위 적응↓·배출지연 / 우폐색=미주신경↓</span></td><td><span class="x">✕</span> 둘 뒤집기</td></tr>
+            <tr><td>기울+담습 치법 · 實脾土 燥脾濕 是治其 ○</td><td><span class="k">이기+화담 병행 · 치기본(本)</span></td><td><span class="x">✕</span> 이기 단독 · 치기표</td></tr>
+            <tr><td>痞(비) 어원 · 오래되면 · 흉비 원인 아닌 것</td><td><span class="k">주역 否괘(천지불교) → 창만 · 태음습토/하지조/하지과</span></td><td><span class="x">✕</span> 영혈(營血) 열사 침입</td></tr>
+            <tr><td>반하사심탕(半夏瀉心湯) 대표 적응증</td><td><span class="k">한열착잡(寒熱錯雜) · 심하비경(心下痞硬)</span></td><td><span class="x">✕</span> 위실습체(평위산)</td></tr>
+            <tr><td>육군자탕 역번역 기전 (진피·생강 / 감초)</td><td><span class="k">5-HT2C(진피·생강)·2B(감초) 길항 → 그렐린↑·배출↑</span></td><td><span class="x">✕</span> 그렐린 분비 억제</td></tr>
+            <tr><td>GERD 탄산·토산 한의 프레임 · 식도외 증상</td><td><span class="k">본열표한 · 간울화화</span> (만성기침·이물감·쉰목소리)</td><td><span class="x">✕</span> 순수 한증만 존재</td></tr>
+            <tr><td>GERD AET (리옹 2.0 vs 서울/아시아)</td><td><span class="k">리옹 &gt;6% vs 서울 ≥4%</span> ("리옹 6, 서울 4")</td><td><span class="x">✕</span> 리옹 4, 서울 6</td></tr>
+            <tr><td>GERD MNBI (리옹 vs 서울)</td><td><span class="k">리옹 &lt;1500 Ω vs 서울 &lt;2167 Ω</span></td><td><span class="x">✕</span> 숫자 뒤집기</td></tr>
+            <tr><td>입증된(proven) GERD 내시경 확증 3소견</td><td><span class="k">LA B 이상 · 바렛식도(1cm↑) · 협착</span></td><td><span class="x">✕</span> LA A 단독 확증</td></tr>
+            <tr><td>표준 PPI 8주 불응 GERD 비율</td><td><span class="k">20~40%</span> (처방은 병명 아닌 병기에!)</td><td><span class="x">✕</span> 5% 미만</td></tr>
+            <tr><td>GERD 열증 축 vs 한증 축 처방</td><td><span class="k">열=좌금환(오수유+황련) / 한=계지반하생강탕(온중)</span></td><td><span class="x">✕</span> 둘 뒤집기</td></tr>
+            <tr><td>기실애(食罷噫轉腐氣) vs 기허애(不因飮食常噫)</td><td><span class="k">기실애=습열·식적(이진탕가미) / 기허애=육군자탕</span></td><td><span class="x">✕</span> 탁기전흉=기실애(✕)</td></tr>
+            <tr><td>P-CAB 약물 (~prazan) vs PPI (~prazole)</td><td><span class="k">테고·펙수·보노프라잔 = P-CAB / 오메프라졸 = PPI</span></td><td><span class="x">✕</span> 오메프라졸이 P-CAB</td></tr>
+
+            <tr class="kw-grp"><td colspan="3">🔥 11 ~ 13주 · 습병 · 황달 · 삼초 · 평위산 · 질적평가 (24개)</td></tr>
+            <tr><td>습(濕)의 4대 성질</td><td><span class="k">중탁 · 점체 · 추하 · 불각(不知覺)</span></td><td><span class="x">✕</span> 염상(炎上 · 화의 성질)</td></tr>
+            <tr><td>습의 불각(不覺) 의미</td><td><span class="k">피부 습도 수용체 없음 → 병리 산물로만 인지</span></td><td><span class="x">✕</span> 습에 감하면 알기 쉽다</td></tr>
+            <tr><td>습 침범 부위별 (경락 / 관절 / 장부 / 습열)</td><td><span class="k">경=일포발열·비색 / 관절=일신진통 / 장부=당설·소변반삽</span></td><td><span class="x">✕</span> 관절=창만</td></tr>
+            <tr><td>身體皆重(신체개중) 경락</td><td><span class="k">족태음(足太陰)</span></td><td><span class="x">✕</span> 족양명(足陽明)</td></tr>
+            <tr><td>외습(피부·손발·코·입) vs 내습(생냉·술·면)</td><td><span class="k">외습=구미강활탕·곽향정기산 / 내습=비습 울열</span></td><td><span class="x">✕</span> 외습=평위산 단독</td></tr>
+            <tr><td>火熱生濕(동의보감) vs 濕鬱化熱(온병가)</td><td><span class="k">화열 울체→수액 정체→수습 생성 (열=공범 O)</span></td><td><span class="x">✕</span> 열과 습은 무관</td></tr>
+            <tr><td>한습(寒濕) vs 습열(濕熱) 1초 감별</td><td><span class="k">한습=뇨청불갈·사지냉 / 습열=뇨적유갈·황달·발열</span></td><td><span class="x">✕</span> 뇨청·뇨적 뒤집기</td></tr>
+            <tr><td>풍습(風濕) 굴신불리 원인 · 치법 · 처방</td><td><span class="k">풍(風) 탓 · 미미발한 · 방기황기탕</span></td><td><span class="x">✕</span> 습 탓 · 대한(大汗)</td></tr>
+            <tr><td>습온(濕溫)에 발한 시</td><td><span class="k">발한 금기 — 의살지(醫殺之)</span></td><td><span class="x">✕</span> 발한으로 땀 빼기</td></tr>
+            <tr><td>治濕之法 ○ 爲上 益脾順氣次之 (상하분소)</td><td><span class="k">통리소변(通利小便)</span> (상=미발한, 중하=이소변)</td><td><span class="x">✕</span> 대한(大汗) 위상</td></tr>
+            <tr><td>습병 3대 금기 &amp; 후유증</td><td><span class="k">대한(→치병) · 하법(→비·액상한출) · 작애구(뜸)</span></td><td><span class="x">✕</span> 이소변이 금기다</td></tr>
+            <tr><td>怠惰嗜臥者 脾胃有濕也 宜 ○</td><td><span class="k">평위산(平胃散)</span> (身重者濕也)</td><td><span class="x">✕</span> 보중익기탕</td></tr>
+            <tr><td>傷寒下之早 · 酒積雜病下之過</td><td><span class="k">비(痞 · 비증)</span></td><td><span class="x">✕</span> 창만 · 치병</td></tr>
+            <tr><td>濕勝則濡泄 설사 "시기 문법" 3단계</td><td><span class="k">분리(소변) → 승거(끌어올림) → 삽(수렴)</span></td><td><span class="x">✕</span> 처음부터 지사제(삽)</td></tr>
+            <tr><td>외감+내상습 · 傷寒陰證頭痛身疼 不分表裏</td><td><span class="k">곽향정기산</span> (불환금정기산)</td><td><span class="x">✕</span> 마황탕 · 계지탕</td></tr>
+            <tr><td>황달 1차 검사 · 적색 신호 4개 · 수종 vs 고창</td><td><span class="k">복부초음파(조영CT) · 황달/혈변/마비/열사병(냉각) · 고창이 더 어려움</span></td><td><span class="x">✕</span> 수종이 고창보다 어렵다</td></tr>
+            <tr><td>식울(食鬱: 噫酸惡食·黃疸·鼓脹·痞塊·기구긴성)</td><td><span class="k">향사평위산 · 산울탕</span></td><td><span class="x">✕</span> 평위산 단독</td></tr>
+            <tr><td>濕勝筋○ 熱勝筋○ / 경항·요부 습병 / 습열 위증</td><td><span class="k">습=위(痿·늘어짐)·열=축(縮·오그라듦) / 강활승습탕 / 청조탕</span></td><td><span class="x">✕</span> 습=축 · 열=위</td></tr>
+            <tr><td>습열 삼초 배치 (상 / 중 / 하)</td><td><span class="k">상=황금 / 중=황련(+저·복·택) / 하=황백(+방기·목통·활석)</span></td><td><span class="x">✕</span> 하초에 저령·복령·택사</td></tr>
+            <tr><td>평위산 구성 · 정체 · 단계 경고 · CPG 등급</td><td><span class="k">창출·후박·진피·감초(보약0) · 위실 조습제 · 불가상용 · CPG A</span></td><td><span class="x">✕</span> 인삼 포함 · 보비제 · 상용 OK</td></tr>
+            <tr><td>비병 외증(4) vs 내증(4)</td><td><span class="k">외=면황·선희·선사·선미 / 내=당제동기·복창만·식불소·체중절통</span></td><td><span class="x">✕</span> 당제동기가 외증 · 면황만 보고 평위산</td></tr>
+            <tr><td>불사음식 3갈래 감별 / 평위산 연계방·임상순서</td><td><span class="k">평위산증(급성·오식·후니태·압통) / 위령탕=평위+오령 / 본방 먼저</span></td><td><span class="x">✕</span> 연계방 먼저 투여</td></tr>
+            <tr><td>傷寒挾內傷者十居八九 기본방 (13주 질적1)</td><td><span class="k">평위산(平胃散)</span></td><td><span class="x">✕</span> 마황·계지·보중·십전</td></tr>
+            <tr><td>삼초병치법(결독지관) · 식적복통(13주 질적2·3)</td><td><span class="k">삼초=습열·대소변통리(과이뇨→양기소모) / 식적=利後痛減·온산(건강·창출·천궁·백지·향부)</span></td><td><span class="x">✕</span> 이뇨 많을수록 양기↑ · 준리약 공하 주치</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 추천 / 비추 -->
+    <div class="vote-area">
+      <button type="button" class="v-cir up" onclick="upV()">
+        <span class="v-n" id="upCnt">741</span>
+        <span class="v-l">★ 개념글</span>
+      </button>
+      <button type="button" class="v-cir" onclick="alert('비추 누른 새끼 오늘 방로사려 기혈허 찍고 탈영에 소합향원 골라서 재수함 ㅅㄱ')">
+        <span class="v-n">1</span>
+        <span class="v-l">비추</span>
+      </button>
+    </div>
+
+    <!-- 댓글 -->
+    <div class="cmts" id="comments">
+      <div class="cmt-hd">댓글 16</div>
+      <div class="cmt"><div class="c-meta"><b>ㅇㅇ</b> (223.38) · 1분 전</div>미친 새끼야 야동 보고 폭풍섹스 백음부터 벼락거지 코인청산 탈영실정 교감단까지 머리에 인두로 지져지네 ㅋㅋㅋㅋ</div>
+      <div class="cmt"><div class="c-meta"><b>칠신크로스</b> (118.235) · 2분 전</div>칠정 재료=오장 기화력, 대빵=심(心)! 근심 수우불해=상의(봄 사우춘)! 슬픔 비애동중=상혼(발기부전 음위)! 분노 성노불지=상지(말 까먹음)!</div>
+      <div class="cmt"><div class="c-meta"><b>쫄보위열</b> (175.223) · 3분 전</div>빡침 노=구혈·손설(새벽설사✕, 4장 도미노 최악 1위)! 깜짝 경=기란 vs 쫄보 공=정각·하초창·구역오심! 위열·간혈부족 둘 다 분노 아니고 쫄보 恐!</div>
+      <div class="cmt re"><div class="c-meta">ㄴ <b>쓸개빠짐</b> (39.7) · 3분 전</div>생각 많아 잠 못 자는 사결불수 원인 장부는 심·비 아니고 쓸개 빠진 담허(膽虛)!! 화 돋워 목극토로 재운다!</div>
+      <div class="cmt"><div class="c-meta"><b>방로음혈</b> (59.6) · 4분 전</div>사(思)는 비에서 발기해 심(心)에서 완성! 밤새 섹스 방로사려=음혈허(기혈허 절대 ✕!) vs 기포노역=양기허(보중익기탕)! 귀비탕=심비혈허!</div>
+      <div class="cmt re"><div class="c-meta">ㄴ <b>고추적백탁</b> (211.246) · 4분 전</div>모솔 상사병 남=안색 먼저 털림, 여=생리 먼저 끊김! 고추 적탁=생각 과다 심허열 vs 백탁=신허한! 칠금문 7번=소사려 양심기!</div>
+      <div class="cmt"><div class="c-meta"><b>똥오줌분심</b> (121.162) · 5분 전</div>조기필선활담=반하 칠기탕 vs 담 치료 1순위는 분도 아니고 순기위선! 똥오줌 막히면 칠기탕 말고 분심기음! 육울 기습열담혈식=창출+천궁!</div>
+      <div class="cmt"><div class="c-meta"><b>기불귀원</b> (106.101) · 6분 전</div>기통 상=심흉비통 / 중=복협자통(신보원) / 하=요통산하(청피·목향·빈랑)! 기약 안 들을 땐 신허 기불귀원이라 부자 말고 숙지황(군약)+파고지!!</div>
+      <div class="cmt"><div class="c-meta"><b>폐위청도</b> (61.78) · 7분 전</div>탄핵 탈영·파산 실정=소합향원 말고 교감단! 내상 삼인은 맥으로 못 가르고 삼초 막아 『폐위청도』 훈증(비위 훈증 ✕)! 음식상=필오식+몸살 없음 vs 칠정상=불오식!</div>
+      <div class="cmt"><div class="c-meta"><b>십이지장</b> (14.32) · 8분 전</div>FD 70%·한국 40세 같은 날 내시경·로마V 불응 8주 2가지! PDS=운동촉진제, EPS=위산억제제! 위 배출=화강(이기), 현대 FD 중심=십이지장 미세염증!</div>
+      <div class="cmt re"><div class="c-meta">ㄴ <b>그렐린</b> (14.32) · 8분 전</div>섹스 불통 비(痞) 오래되면 창만, 술병 주적잡병 설사약=비증! 한열착잡=반하사심탕, 육군자탕=5-HT2B/2C 길항 그렐린 폭발!</div>
+      <div class="cmt"><div class="c-meta"><b>리옹6서울4</b> (210.99) · 9분 전</div>탄산·토산=본열표한! 리옹은 6, 서울은 4(MNBI 2167), LA A 단독 확증 불가! 열증 좌금환(오수유+황련) vs 한증 계지반하생강탕! 밥 무관 헛트림=육군자탕, P-CAB=~프라잔!</div>
+      <div class="cmt"><div class="c-meta"><b>습도센서무</b> (110.70) · 10분 전</div>습 불각=피부 습도수용체 없음! 화열생습=열은 습의 공범! 굴신불리는 습 아니고 풍! 풍습=미미발한 방기황기탕, 습온 발한=의살지 살인! 3금기=대한·하법·작애구!</div>
+      <div class="cmt"><div class="c-meta"><b>오징어고추</b> (112.171) · 11분 전</div>설사 순서=분리→승거→삽! 표리불분=곽향정기산! 황달=복부초음파! 습승근위(늘어짐)·열승근축(오그라듦)! 삼초 황금·황련(저복택)·황백(방목활)!</div>
+      <div class="cmt"><div class="c-meta"><b>보약제로</b> (182.224) · 12분 전</div>평위산(창출·후박·진피·감초) 보약 0개 위실 조습제 불가상용(FD 지침은 A등급)! 배꼽 당제동기는 내증! 위령탕=평위+오령, 튜닝방 말고 순정 본방 먼저!</div>
+      <div class="cmt"><div class="c-meta"><b>감독관</b> (203.252) · 13분 전</div>폰 꺼라 비계 시험지 배부한다 ⑥번 정답없음 조심하고</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var KEY = 'spleen_dc_v1';
+  var st = {};
+  try { st = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { st = {}; }
+  if (!st.done) st.done = {};
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e){} }
+
+  function render(){
+    var els = document.querySelectorAll('.topic[data-id]');
+    var c = 0;
+    els.forEach(function(el){
+      var ok = !!st.done[el.getAttribute('data-id')];
+      el.classList.toggle('done', ok);
+      var b = el.querySelector('.ok-btn');
+      if (b) b.textContent = ok ? '컷✓' : 'ㅇㅂ';
+      if (ok) c++;
+    });
+    var left = Math.max(0, Math.ceil((26 - c) * (30 / 26)));
+    document.getElementById('progTxt').textContent = c + ' / 26 (' + left + '분)';
+  }
+
+  window.togOk = function(btn){
+    var t = btn.closest('.topic');
+    var id = t.getAttribute('data-id');
+    st.done[id] = !st.done[id];
+    save(); render();
+  };
+  window.rstDone = function(){ st.done = {}; save(); render(); };
+
+  window.togMask = function(){
+    var on = document.body.classList.toggle('mask-on');
+    document.getElementById('btnMask').classList.toggle('on', on);
+    if (!on) document.querySelectorAll('.peek').forEach(function(x){ x.classList.remove('peek'); });
+  };
+  document.addEventListener('click', function(e){
+    if (!document.body.classList.contains('mask-on')) return;
+    var k = e.target.closest('.k');
+    if (k) k.classList.toggle('peek');
+  });
+
+  window.togTheme = function(){
+    var d = document.body.classList.toggle('dark');
+    document.getElementById('btnTheme').textContent = d ? '☀️ 라이트' : '🌙 다크';
+  };
+
+  var fts = [
+    { cls: '', lbl: '폰트: 모바일디시' },
+    { cls: 'f-dotum', lbl: '폰트: 돋움(PC디시)' },
+    { cls: 'f-gulim', lbl: '폰트: 굴림(틀딱디시)' }
+  ];
+  var fi = st.fi || 0;
+  function apF(){
+    document.body.classList.remove('f-dotum', 'f-gulim');
+    if (fts[fi].cls) document.body.classList.add(fts[fi].cls);
+    document.getElementById('btnFont').textContent = fts[fi].lbl;
+  }
+  window.cycFont = function(){ fi = (fi + 1) % fts.length; st.fi = fi; save(); apF(); };
+  apF();
+
+  var fs = 16;
+  window.chgFs = function(d){
+    fs = Math.min(21, Math.max(13, fs + d));
+    document.documentElement.style.setProperty('--fs', fs + 'px');
+  };
+  var lsArr = ['0.6px', '1.1px', '1.6px', '0.1px'];
+  var li = 0;
+  window.chgLs = function(){
+    li = (li + 1) % lsArr.length;
+    document.documentElement.style.setProperty('--ls', lsArr[li]);
+  };
+  window.upV = function(){
+    var a = document.getElementById('upCnt'), b = document.getElementById('topUp');
+    var v = parseInt(a.textContent, 10) + 1;
+    a.textContent = v; b.textContent = v;
+  };
+  render();
+})();
+</script>
+
+<!-- DC_MARKUP_BAR_START -->
+<div id="dcm-bar" role="toolbar" aria-label="필기 툴바">
+  <button type="button" class="dcm-btn" id="dcm-min" title="클릭: 접기/펼치기 · 꾹 눌러 끌기: 위치 이동">✥ 필기툴</button>
+  <div class="dcm-body">
+    <button type="button" class="dcm-btn on" data-dcm-mode="read" title="일반 읽기">👆 읽기</button>
+    <span class="dcm-sep"></span>
+    <button type="button" class="dcm-btn" data-dcm-mode="hl" title="글자 드래그 → 형광펜">🖍️ 형광펜</button>
+    <span class="dcm-sw-g" id="dcm-hl-c">
+      <button type="button" class="dcm-sw on" data-c="yellow" style="background:#fef08a" title="노랑"></button>
+      <button type="button" class="dcm-sw" data-c="pink" style="background:#fbcfe8" title="분홍"></button>
+      <button type="button" class="dcm-sw" data-c="mint" style="background:#a7f3d0" title="민트"></button>
+      <button type="button" class="dcm-sw" data-c="sky" style="background:#bae6fd" title="하늘"></button>
+    </span>
+    <span class="dcm-sep"></span>
+    <button type="button" class="dcm-btn" data-dcm-mode="pen" title="자유 펜 (스크롤은 읽기 모드에서)">🖊️ 펜</button>
+    <span class="dcm-sw-g" id="dcm-pen-c">
+      <button type="button" class="dcm-sw on" data-c="#dc2626" style="background:#dc2626" title="빨강"></button>
+      <button type="button" class="dcm-sw" data-c="#2563eb" style="background:#2563eb" title="파랑"></button>
+      <button type="button" class="dcm-sw" data-c="#111827" style="background:#111827" title="검정"></button>
+      <button type="button" class="dcm-sw" data-c="#16a34a" style="background:#16a34a" title="초록"></button>
+      <button type="button" class="dcm-sw" data-c="#9333ea" style="background:#9333ea" title="보라"></button>
+    </span>
+    <select class="dcm-sel" id="dcm-w" title="펜 굵기">
+      <option value="2">얇게</option><option value="3.5" selected>보통</option><option value="6">굵게</option>
+    </select>
+    <span class="dcm-sep"></span>
+    <button type="button" class="dcm-btn" data-dcm-mode="erase" title="문지르거나 클릭해서 형광펜·펜 지우기">🧹 지우개</button>
+    <button type="button" class="dcm-btn" id="dcm-undo" title="되돌리기">↩️</button>
+    <button type="button" class="dcm-btn" id="dcm-clear" title="필기 전체 지우기">🗑️</button>
+  </div>
+</div>
+<!-- DC_MARKUP_BAR_END -->
+
+<script>
+/* DC_MARKUP_JS */
+(function(){
+  var KEY = 'spleen_dc_markup_v1';
+  var main = document.querySelector('.dc-content');
+  var bar = document.getElementById('dcm-bar');
+  if (!main || !bar) return;
+  var NS = 'http://www.w3.org/2000/svg';
+  var svg = document.createElementNS(NS, 'svg');
+  svg.id = 'dcm-svg';
+  main.appendChild(svg);
+  var mode = 'read', hlColor = 'yellow', penColor = '#dc2626', penW = 3.5;
+  var state = { strokes: [], highlights: [] };
+  var undoStack = [];
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
+
+  var POS = KEY + '_pos', hb = document.getElementById('dcm-min');
+  function place(x, y){
+    var w = bar.offsetWidth || 120, h = bar.offsetHeight || 44;
+    x = Math.min(Math.max(6, x), Math.max(6, window.innerWidth - w - 6));
+    y = Math.min(Math.max(6, y), Math.max(6, window.innerHeight - h - 6));
+    bar.style.left = x + 'px'; bar.style.top = y + 'px'; bar.style.bottom = 'auto'; bar.style.transform = 'none';
+    return [x, y];
+  }
+  try { var sp = JSON.parse(localStorage.getItem(POS) || 'null'); if (sp) place(sp.x, sp.y); } catch(e){}
+  (function(){
+    var down = false, moved = false, sx = 0, sy = 0, bx = 0, by = 0;
+    hb.style.cursor = 'grab'; hb.style.touchAction = 'none';
+    hb.addEventListener('pointerdown', function(e){
+      down = true; moved = false; sx = e.clientX; sy = e.clientY;
+      var r = bar.getBoundingClientRect(); bx = r.left; by = r.top;
+      try { hb.setPointerCapture(e.pointerId); } catch(x){}
+    });
+    hb.addEventListener('pointermove', function(e){
+      if (!down) return;
+      var dx = e.clientX - sx, dy = e.clientY - sy;
+      if (!moved && Math.hypot(dx, dy) > 6) moved = true;
+      if (moved) place(bx + dx, by + dy);
+    });
+    function up(){
+      if (!down) return; down = false;
+      if (moved) { var r = bar.getBoundingClientRect(); try { localStorage.setItem(POS, JSON.stringify({ x: r.left, y: r.top })); } catch(e){} }
+      else bar.classList.toggle('min');
+    }
+    hb.addEventListener('pointerup', up);
+    hb.addEventListener('pointercancel', up);
+    window.addEventListener('resize', function(){ if (bar.style.left) { var r = bar.getBoundingClientRect(); place(r.left, r.top); } });
+  })();
+
+  function setMode(m){
+    mode = m;
+    document.body.classList.remove('dcm-hl','dcm-pen','dcm-erase');
+    if (m !== 'read') document.body.classList.add('dcm-' + m);
+    bar.querySelectorAll('[data-dcm-mode]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-dcm-mode') === m); });
+    if (m !== 'erase') cur.classList.remove('on');
+  }
+  bar.querySelectorAll('[data-dcm-mode]').forEach(function(b){ b.addEventListener('click', function(){ setMode(b.getAttribute('data-dcm-mode')); }); });
+  function swatches(id, fn, md){
+    bar.querySelectorAll('#' + id + ' .dcm-sw').forEach(function(s){
+      s.addEventListener('click', function(){
+        bar.querySelectorAll('#' + id + ' .dcm-sw').forEach(function(x){ x.classList.remove('on'); });
+        s.classList.add('on'); fn(s.getAttribute('data-c')); setMode(md);
+      });
+    });
+  }
+  swatches('dcm-hl-c', function(c){ hlColor = c; }, 'hl');
+  swatches('dcm-pen-c', function(c){ penColor = c; }, 'pen');
+  document.getElementById('dcm-w').addEventListener('change', function(e){ penW = parseFloat(e.target.value) || 3.5; });
+
+  function textPos(el){ var r = document.createRange(); r.setStart(main, 0); r.setEndBefore(el); return r.toString().length; }
+  function hlNodes(range){
+    var root = range.commonAncestorContainer; if (root.nodeType === 3) root = root.parentNode;
+    var out = [], w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) {
+      if (!range.intersectsNode(n) || !n.nodeValue.trim()) continue;
+      var p = n.parentElement;
+      if (!p || !main.contains(p)) continue;
+      if (p.closest('mark.dcm-hl, button, select, script, style')) continue;
+      out.push(n);
+    }
+    return out;
+  }
+  function unwrap(hid){
+    main.querySelectorAll('mark.dcm-hl[data-hid="' + hid + '"]').forEach(function(mk){
+      var p = mk.parentNode; if (!p) return;
+      while (mk.firstChild) p.insertBefore(mk.firstChild, mk);
+      p.removeChild(mk); p.normalize();
+    });
+  }
+  function applyHl(){
+    if (mode !== 'hl') return;
+    var sel = window.getSelection();
+    if (!sel || sel.isCollapsed || !sel.rangeCount) return;
+    var range = sel.getRangeAt(0);
+    if (!main.contains(range.commonAncestorContainer)) return;
+    var hid = 'h' + Date.now() + Math.floor(Math.random() * 999), marks = [];
+    hlNodes(range).forEach(function(n){
+      var s0 = n === range.startContainer ? range.startOffset : 0;
+      var e0 = n === range.endContainer ? range.endOffset : n.nodeValue.length;
+      if (e0 <= s0) return;
+      var t = n;
+      if (s0 > 0) t = t.splitText(s0);
+      if (e0 - s0 < t.nodeValue.length) t.splitText(e0 - s0);
+      if (!t.nodeValue.trim()) return;
+      var mk = document.createElement('mark');
+      mk.className = 'dcm-hl'; mk.setAttribute('data-hl', hlColor); mk.setAttribute('data-hid', hid);
+      t.parentNode.insertBefore(mk, t); mk.appendChild(t); marks.push(mk);
+    });
+    sel.removeAllRanges();
+    if (!marks.length) return;
+    state.highlights.push({ id: hid, color: hlColor, segs: marks.map(function(m){ return m.textContent; }).slice(0, 60), at: marks.map(textPos).slice(0, 60) });
+    undoStack.push({ type: 'hl', id: hid });
+    save();
+  }
+  main.addEventListener('mouseup', function(){ if (mode === 'hl') setTimeout(applyHl, 10); });
+  main.addEventListener('touchend', function(){ if (mode === 'hl') setTimeout(applyHl, 180); });
+
+  function restoreHl(list){
+    list.forEach(function(h){
+      (h.segs || []).forEach(function(seg, si){
+        if (!seg || !seg.trim()) return;
+        var w = document.createTreeWalker(main, NodeFilter.SHOW_TEXT), node, best = null, pos = 0;
+        var want = h.at && typeof h.at[si] === 'number' ? h.at[si] : -1;
+        while ((node = w.nextNode())) {
+          var base = pos; pos += node.nodeValue.length;
+          if (node.parentElement && node.parentElement.closest('mark.dcm-hl, button, #dcm-bar')) continue;
+          for (var i = node.nodeValue.indexOf(seg); i !== -1; i = node.nodeValue.indexOf(seg, i + 1)) {
+            var d = want < 0 ? 0 : Math.abs(base + i - want);
+            if (!best || d < best.d) best = { node: node, idx: i, d: d };
+            if (want < 0) break;
+          }
+          if (best && (want < 0 || best.d === 0)) break;
+        }
+        if (best) {
+          var t = best.node;
+          if (best.idx > 0) t = t.splitText(best.idx);
+          if (seg.length < t.nodeValue.length) t.splitText(seg.length);
+          var mk = document.createElement('mark');
+          mk.className = 'dcm-hl'; mk.setAttribute('data-hl', h.color); mk.setAttribute('data-hid', h.id);
+          t.parentNode.insertBefore(mk, t); mk.appendChild(t);
+        }
+      });
+    });
+  }
+
+  var drawing = false, pts = [], curEl = null;
+  function rel(e){ var r = main.getBoundingClientRect(); return [Math.round((e.clientX - r.left) * 10) / 10, Math.round((e.clientY - r.top) * 10) / 10]; }
+  function toD(a){ if (!a.length) return ''; var d = 'M ' + a[0][0] + ' ' + a[0][1]; for (var i = 1; i < a.length; i++) d += ' L ' + a[i][0] + ' ' + a[i][1]; return d; }
+  function drawStroke(st){
+    var p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', toD(st.pts)); p.setAttribute('stroke', st.color); p.setAttribute('stroke-width', String(st.width));
+    p.setAttribute('fill', 'none'); p.setAttribute('stroke-linecap', 'round'); p.setAttribute('stroke-linejoin', 'round');
+    p.setAttribute('data-sid', st.id); svg.appendChild(p); return p;
+  }
+  svg.addEventListener('pointerdown', function(e){
+    if (mode !== 'pen') return;
+    e.preventDefault(); svg.setPointerCapture(e.pointerId);
+    drawing = true; pts = [rel(e)];
+    var st = { id: 's' + Date.now() + Math.floor(Math.random() * 999), color: penColor, width: penW, pts: pts };
+    curEl = drawStroke(st); curEl._st = st;
+  });
+  svg.addEventListener('pointermove', function(e){
+    if (!drawing || !curEl) return;
+    var p = rel(e), l = pts[pts.length - 1];
+    if (Math.hypot(p[0] - l[0], p[1] - l[1]) < 2.2) return;
+    pts.push(p); curEl.setAttribute('d', toD(pts));
+  });
+  function endDraw(){
+    if (!drawing || !curEl) return;
+    drawing = false;
+    if (pts.length >= 2) { state.strokes.push(curEl._st); undoStack.push({ type: 'pen', id: curEl._st.id }); save(); }
+    else curEl.remove();
+    curEl = null; pts = [];
+  }
+  svg.addEventListener('pointerup', endDraw);
+  svg.addEventListener('pointercancel', endDraw);
+
+  var R = 14, erasing = false, batch = null;
+  var cur = document.createElement('div'); cur.id = 'dcm-cur'; document.body.appendChild(cur);
+  function segDist(px, py, ax, ay, bx, by){
+    var dx = bx - ax, dy = by - ay, L = dx * dx + dy * dy, t = L ? ((px - ax) * dx + (py - ay) * dy) / L : 0;
+    t = Math.max(0, Math.min(1, t));
+    return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
+  }
+  function eraseAt(e){
+    var q = rel(e), px = q[0], py = q[1];
+    state.strokes.slice().forEach(function(st){
+      var a = st.pts || [], lim = R + (st.width || 3) / 2, hit = false;
+      if (a.length === 1) hit = Math.hypot(px - a[0][0], py - a[0][1]) <= lim;
+      for (var i = 1; i < a.length && !hit; i++) if (segDist(px, py, a[i-1][0], a[i-1][1], a[i][0], a[i][1]) <= lim) hit = true;
+      if (!hit) return;
+      var el = svg.querySelector('path[data-sid="' + st.id + '"]'); if (el) el.remove();
+      state.strokes = state.strokes.filter(function(s){ return s.id !== st.id; });
+      batch.strokes.push(st);
+    });
+    var seen = new Set();
+    [[0,0],[R,0],[-R,0],[0,R],[0,-R]].forEach(function(o){
+      (document.elementsFromPoint(e.clientX + o[0], e.clientY + o[1]) || []).forEach(function(el){
+        if (seen.has(el)) return; seen.add(el);
+        var mk = el.closest && el.closest('mark.dcm-hl');
+        if (mk && mk.parentNode && main.contains(mk)) {
+          var hid = mk.getAttribute('data-hid');
+          var h = state.highlights.filter(function(x){ return x.id === hid; })[0];
+          unwrap(hid);
+          if (h) { state.highlights = state.highlights.filter(function(x){ return x.id !== hid; }); batch.highlights.push(h); }
+        }
+      });
+    });
+  }
+  function moveCur(e){ cur.style.left = e.clientX + 'px'; cur.style.top = e.clientY + 'px'; }
+  main.addEventListener('pointerdown', function(e){
+    if (mode !== 'erase') return;
+    e.preventDefault(); erasing = true; batch = { type: 'erase', strokes: [], highlights: [] };
+    try { main.setPointerCapture(e.pointerId); } catch(x){}
+    moveCur(e); cur.classList.add('on'); eraseAt(e);
+  });
+  main.addEventListener('pointermove', function(e){
+    if (mode !== 'erase') return;
+    moveCur(e); if (e.pointerType === 'mouse') cur.classList.add('on');
+    if (erasing) eraseAt(e);
+  });
+  function endErase(e){
+    if (!erasing) return; erasing = false;
+    if (!e || e.pointerType !== 'mouse') cur.classList.remove('on');
+    var b = batch; batch = null;
+    if (b && (b.strokes.length || b.highlights.length)) { undoStack.push(b); if (undoStack.length > 60) undoStack.shift(); save(); }
+  }
+  main.addEventListener('pointerup', endErase);
+  main.addEventListener('pointercancel', endErase);
+  main.addEventListener('click', function(e){
+    if (mode !== 'erase') return;
+    var mk = e.target.closest && e.target.closest('mark.dcm-hl');
+    if (!mk) return;
+    e.preventDefault(); e.stopPropagation();
+    var hid = mk.getAttribute('data-hid');
+    var h = state.highlights.filter(function(x){ return x.id === hid; })[0];
+    unwrap(hid);
+    if (h) { state.highlights = state.highlights.filter(function(x){ return x.id !== hid; }); undoStack.push({ type: 'erase', strokes: [], highlights: [h] }); save(); }
+  });
+
+  document.getElementById('dcm-undo').addEventListener('click', function(){
+    var u = undoStack.pop(); if (!u) return;
+    if (u.type === 'pen') {
+      var el = svg.querySelector('path[data-sid="' + u.id + '"]'); if (el) el.remove();
+      state.strokes = state.strokes.filter(function(s){ return s.id !== u.id; });
+    } else if (u.type === 'hl') {
+      unwrap(u.id); state.highlights = state.highlights.filter(function(h){ return h.id !== u.id; });
+    } else {
+      u.strokes.forEach(function(st){ state.strokes.push(st); drawStroke(st); });
+      if (u.highlights.length) { restoreHl(u.highlights); state.highlights = state.highlights.concat(u.highlights); }
+    }
+    save();
+  });
+  var arm = false, bc = document.getElementById('dcm-clear');
+  bc.addEventListener('click', function(){
+    if (!arm) {
+      arm = true; bc.textContent = '확인!'; bc.style.background = '#dc2626'; bc.style.color = '#fff';
+      setTimeout(function(){ arm = false; bc.textContent = '🗑️'; bc.style.background = ''; bc.style.color = ''; }, 2600);
+      return;
+    }
+    arm = false; bc.textContent = '🗑️'; bc.style.background = ''; bc.style.color = '';
+    svg.innerHTML = '';
+    main.querySelectorAll('mark.dcm-hl').forEach(function(mk){ var p = mk.parentNode; while (mk.firstChild) p.insertBefore(mk.firstChild, mk); p.removeChild(mk); p.normalize(); });
+    state = { strokes: [], highlights: [] }; undoStack = []; save();
+  });
+
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) {
+      var p = JSON.parse(raw);
+      state.strokes = Array.isArray(p.strokes) ? p.strokes : [];
+      state.highlights = Array.isArray(p.highlights) ? p.highlights : [];
+      state.strokes.forEach(drawStroke);
+      restoreHl(state.highlights);
+    }
+  } catch(e){}
+})();
+</script>
+</body>
+</html>
