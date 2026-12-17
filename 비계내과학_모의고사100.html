@@ -4,114 +4,179 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
 <title>비계내과학 실전 모의고사 100문항 (30분)</title>
+<link crossorigin="" href="https://fastly.jsdelivr.net" rel="preconnect"/>
+<link href="https://fastly.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet"/>
+<script>try{if(localStorage.getItem("gan_theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
 <style>
-:root{--bg:#f6f7fb;--card:#fff;--ink:#1f2430;--sub:#5b6475;--line:#e3e6ee;--pri:#3b5bdb;--ok:#2f9e44;--okbg:#ebfbee;--ng:#e03131;--ngbg:#fff5f5;--warn:#f08c00;--chip:#eef1f8}
-@media (prefers-color-scheme:dark){:root{--bg:#14161c;--card:#1d2029;--ink:#e8eaf0;--sub:#9aa3b5;--line:#2c313d;--pri:#748ffc;--ok:#51cf66;--okbg:#16301d;--ng:#ff6b6b;--ngbg:#3a1a1c;--warn:#ffa94d;--chip:#262a35}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
-a{color:var(--pri)}
-.topbar{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.04)}
-.topbar-in{max-width:860px;margin:0 auto;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
-.ttl{font-weight:800;font-size:15px;margin-right:auto}
-.ttl small{display:block;font-weight:500;color:var(--sub);font-size:12px}
-.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:22px;letter-spacing:.5px;padding:2px 10px;border-radius:10px;background:var(--chip)}
-.timer.low{color:var(--warn)}
-.timer.over{color:var(--ng)}
-.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:7px 12px;font-size:14px;font-weight:600;cursor:pointer}
-.btn:hover{border-color:var(--pri)}
-.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}
-.stats{max-width:860px;margin:0 auto;padding:0 14px 10px;display:flex;gap:14px;align-items:center;font-size:13px;color:var(--sub)}
-.bar{flex:1;height:8px;background:var(--chip);border-radius:6px;overflow:hidden}
-.bar>i{display:block;height:100%;width:0;background:var(--pri);transition:width .2s}
-.stats b{color:var(--ink)}
-main{max-width:860px;margin:0 auto;padding:16px 14px 90px}
-.grid{display:none;grid-template-columns:repeat(10,1fr);gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:14px}
-.grid.open{display:grid}
-.gcell{border:1px solid var(--line);border-radius:8px;padding:6px 0;text-align:center;font-size:13px;font-weight:700;cursor:pointer;background:var(--card);color:var(--sub)}
-.gcell.ok{background:var(--okbg);color:var(--ok);border-color:var(--ok)}
-.gcell.ng{background:var(--ngbg);color:var(--ng);border-color:var(--ng)}
-.gcell.cur{outline:2px solid var(--pri);outline-offset:1px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 18px;box-shadow:0 4px 18px rgba(0,0,0,.04)}
-.qhead{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
-.qno{font-weight:900;font-size:18px}
-.chip{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--chip);color:var(--sub)}
-.chip.ox{background:#fff3bf;color:#a6670b}
-.stem{font-size:17px;font-weight:600;margin:4px 0 16px;word-break:keep-all}
-.opts{display:flex;flex-direction:column;gap:8px}
+:root{--bg:#f4f6fa;--surface:#fff;--surface-alt:#f8fafd;--surface-hover:#f0f4fa;--text:#18202c;--text-muted:#526075;--border:#dde3ee;--primary:#1e3a8a;--primary-light:#eff6ff;--accent:#0f766e;--accent-light:#f0fdfa;--danger:#be123c;--danger-bg:#fff1f2;--danger-border:#fecdd3;--warn:#b45309;--warn-bg:#fffbeb;--green:#15803d;--green-bg:#f0fdf4;--green-border:#bbf7d0;--shadow:0 2px 10px rgba(15,23,42,.06);--radius:10px;--hh:58px}
+[data-theme="dark"]{--bg:#0b1120;--surface:#151f32;--surface-alt:#1e293b;--surface-hover:#26354d;--text:#e2e8f0;--text-muted:#94a3b8;--border:#2e3d52;--primary:#60a5fa;--primary-light:#172554;--accent:#2dd4bf;--accent-light:#112e2b;--danger:#fb7185;--danger-bg:#3b121d;--danger-border:#881337;--warn:#fbbf24;--warn-bg:#332407;--green:#4ade80;--green-bg:#0f2e1c;--green-border:#166534;--shadow:0 2px 12px rgba(0,0,0,.35)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:14.5px}
+body{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;background:var(--bg);color:var(--text);line-height:1.68;letter-spacing:-.015em;word-break:keep-all;overflow-wrap:break-word}
+a{color:inherit}
+button{font-family:inherit}
+.top-header{position:sticky;top:0;z-index:1000;background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 58%,#0f766e 100%);color:#fff;padding:.6rem 1.25rem;box-shadow:0 3px 12px rgba(0,0,0,.18);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem}
+.header-title{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+.header-title h1{font-size:1.12rem;font-weight:800;letter-spacing:-.02em}
+.badge-scope{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:.14rem .55rem;border-radius:999px;font-size:.75rem;font-weight:600}
+.header-actions{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+.hbtn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:8px;padding:.32rem .7rem;font-size:.82rem;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.25rem}
+.hbtn:hover{background:rgba(255,255,255,.24)}
+.hbtn.side-toggle{display:none}
+.timer{font-family:'JetBrains Mono',ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums;font-weight:800;font-size:1.25rem;padding:.12rem .7rem;border-radius:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);min-width:6.2rem;text-align:center}
+.timer.low{background:#b45309;border-color:#fbbf24}
+.timer.over{background:#be123c;border-color:#fb7185}
+.statbar{position:sticky;top:var(--hh);z-index:900;background:var(--surface);border-bottom:1px solid var(--border);padding:.45rem 1.25rem;display:flex;gap:1rem;align-items:center;font-size:.82rem;color:var(--text-muted);font-weight:600}
+.statbar b{color:var(--text);font-weight:800}
+.pbar{flex:1;height:7px;background:var(--surface-alt);border:1px solid var(--border);border-radius:99px;overflow:hidden}
+.pbar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--accent));transition:width .2s}
+.layout{max-width:1180px;margin:0 auto;padding:1.1rem 1.1rem 4rem;display:grid;grid-template-columns:250px minmax(0,1fr);gap:1.1rem;align-items:start}
+.side{position:sticky;top:calc(var(--hh) + 46px);max-height:calc(100vh - var(--hh) - 60px);overflow:auto;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+.side-head{padding:.7rem .9rem;border-bottom:2px solid var(--primary);background:linear-gradient(90deg,var(--primary-light) 0%,var(--surface) 100%);font-weight:800;color:var(--primary);font-size:.95rem;display:flex;justify-content:space-between;align-items:center}
+.side-head small{color:var(--text-muted);font-weight:600;font-size:.75rem}
+.ch{border-bottom:1px solid var(--border)}
+.ch:last-child{border-bottom:0}
+.ch-btn{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:.5rem;align-items:center;text-align:left;background:none;border:0;padding:.55rem .85rem;cursor:pointer;color:var(--text)}
+.ch-btn:hover{background:var(--surface-hover)}
+.ch.cur .ch-btn{background:var(--primary-light)}
+.ch-num{background:var(--primary);color:#fff;font-size:.7rem;font-weight:800;padding:.1rem .42rem;border-radius:5px;white-space:nowrap}
+.ch-name{font-size:.86rem;font-weight:700;line-height:1.35}
+.ch-cnt{font-size:.74rem;color:var(--text-muted);font-weight:700;white-space:nowrap}
+.ch-bar{grid-column:1/-1;height:4px;background:var(--surface-alt);border-radius:99px;overflow:hidden;display:flex}
+.ch-bar i{display:block;height:100%}
+.ch-bar .b-ok{background:var(--green)}
+.ch-bar .b-ng{background:var(--danger)}
+.ch-cells{display:none;grid-template-columns:repeat(6,1fr);gap:4px;padding:0 .85rem .7rem}
+.ch.cur .ch-cells{display:grid}
+.cell{border:1px solid var(--border);border-radius:6px;padding:.18rem 0;text-align:center;font-size:.74rem;font-weight:800;cursor:pointer;background:var(--surface-alt);color:var(--text-muted)}
+.cell:hover{border-color:var(--primary)}
+.cell.ok{background:var(--green-bg);color:var(--green);border-color:var(--green-border)}
+.cell.ng{background:var(--danger-bg);color:var(--danger);border-color:var(--danger-border)}
+.cell.at{outline:2px solid var(--primary);outline-offset:1px}
+.side-foot{padding:.6rem .85rem;display:flex;gap:.4rem;flex-wrap:wrap;border-top:1px solid var(--border);background:var(--surface-alt)}
+.sbtn{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:7px;padding:.28rem .6rem;font-size:.78rem;font-weight:700;cursor:pointer}
+.sbtn:hover{border-color:var(--primary);color:var(--primary)}
+.card{border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);overflow:hidden;box-shadow:var(--shadow)}
+.card-header{background:var(--surface-alt);padding:.7rem 1.1rem;border-bottom:1px solid var(--border);font-weight:800;font-size:1rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+.card-body{padding:1.1rem 1.15rem;display:flex;flex-direction:column;gap:.85rem}
+.tag-group{display:flex;gap:.3rem;flex-wrap:wrap}
+.tag{font-size:.72rem;font-weight:700;padding:.12rem .5rem;border-radius:5px;border:1px solid var(--border);background:var(--surface);color:var(--text-muted)}
+.tag-week{background:#dbeafe;color:#1e3a8a;border-color:#93c5fd}
+.tag-ox{background:#fef3c7;color:#92400e;border-color:#fcd34d}
+[data-theme="dark"] .tag-week{background:#172554;color:#bfdbfe;border-color:#1e40af}
+[data-theme="dark"] .tag-ox{background:#332407;color:#fde68a;border-color:#78350f}
+.qno{display:flex;align-items:center;gap:.5rem;color:var(--primary)}
+.qno b{background:var(--primary);color:#fff;font-size:.8rem;padding:.12rem .55rem;border-radius:6px}
+.stem{font-size:1.08rem;font-weight:700;line-height:1.7}
+.opts{display:flex;flex-direction:column;gap:.45rem}
 .opts.oxrow{flex-direction:row}
-.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:11px 13px;font-size:15px;cursor:pointer;font-family:inherit;line-height:1.5;word-break:keep-all}
-.opts.oxrow .opt{justify-content:center;font-size:26px;font-weight:900;padding:16px}
-.opt:hover:not([disabled]){border-color:var(--pri)}
-.opt .num{font-weight:800;color:var(--sub);min-width:20px}
+.opt{display:flex;gap:.6rem;align-items:flex-start;text-align:left;width:100%;padding:.62rem .85rem;border-radius:8px;border:1.5px solid var(--border);background:var(--surface-alt);color:var(--text);font-size:.95rem;line-height:1.55;cursor:pointer;transition:all .15s}
+.opt:hover:not([disabled]){border-color:var(--primary);background:var(--primary-light)}
+.opt .num{font-weight:800;color:var(--primary);min-width:1.1rem}
+.opts.oxrow .opt{justify-content:center;font-size:1.8rem;font-weight:900;padding:.9rem;color:var(--primary)}
 .opt[disabled]{cursor:default}
-.opt.right{border-color:var(--ok);background:var(--okbg)}
-.opt.wrong{border-color:var(--ng);background:var(--ngbg)}
+.opt.right{border-color:#10b981;background:var(--green-bg);box-shadow:0 0 0 2px rgba(16,185,129,.14)}
+.opt.wrong{border-color:#f43f5e;background:var(--danger-bg);box-shadow:0 0 0 2px rgba(244,63,94,.14)}
 .opt.dim{opacity:.55}
-.exp{display:none;margin-top:14px;border-radius:12px;padding:13px 15px;font-size:14.5px;border-left:5px solid var(--ok);background:var(--okbg)}
-.exp.show{display:block}
-.exp.bad{border-left-color:var(--ng);background:var(--ngbg)}
-.exp .verdict{font-weight:800;margin-bottom:4px;font-size:15px}
-.exp.bad .verdict{color:var(--ng)}
-.exp .verdict.okv{color:var(--ok)}
-.exp b{color:inherit}
-.nav{display:flex;gap:8px;justify-content:space-between;margin-top:14px}
-.hint{font-size:12px;color:var(--sub);text-align:center;margin-top:10px}
-.intro h1{font-size:21px;margin:0 0 8px}
-.intro ul{padding-left:18px;margin:8px 0 14px;color:var(--sub);font-size:14.5px}
-.intro .row{display:flex;gap:8px;flex-wrap:wrap}
-.banner{display:none;margin-bottom:12px;padding:10px 14px;border-radius:12px;background:var(--ngbg);color:var(--ng);font-weight:700;font-size:14px}
+.exp{border-radius:8px;padding:.85rem 1rem;font-size:.93rem;line-height:1.75;border:1px solid var(--green-border);border-left:4px solid var(--green);background:var(--green-bg)}
+.exp.bad{border-color:var(--danger-border);border-left-color:var(--danger);background:var(--danger-bg)}
+.verdict{font-weight:800;margin-bottom:.3rem;color:var(--green)}
+.exp.bad .verdict{color:var(--danger)}
+.exp b{color:var(--primary)}
+.nav{display:flex;justify-content:space-between;gap:.5rem;padding:.75rem 1.15rem;border-top:1px solid var(--border);background:var(--surface-alt)}
+.btn{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:8px;padding:.42rem .95rem;font-size:.88rem;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.25rem}
+.btn:hover:not([disabled]){border-color:var(--primary);color:var(--primary)}
+.btn[disabled]{opacity:.45;cursor:default}
+.btn.pri{background:var(--primary);border-color:var(--primary);color:#fff}
+[data-theme="dark"] .btn.pri{color:#0b1120}
+.btn.pri:hover{filter:brightness(1.08);color:#fff}
+.hint{font-size:.76rem;color:var(--text-muted);text-align:center;padding:.45rem}
+.intro-list{padding-left:1.1rem;color:var(--text-muted);font-size:.92rem;display:flex;flex-direction:column;gap:.2rem}
+.intro-list b{color:var(--text)}
+.row{display:flex;gap:.5rem;flex-wrap:wrap}
+.banner{display:none;margin-bottom:.8rem;padding:.6rem .9rem;border-radius:8px;background:var(--danger-bg);border:1px solid var(--danger-border);color:var(--danger);font-weight:700;font-size:.88rem}
 .banner.show{display:block}
-.result h2{margin:0 0 6px;font-size:20px}
-.big{font-size:40px;font-weight:900;color:var(--pri);line-height:1.2}
-.rtbl{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
-.rtbl th,.rtbl td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:center}
-.rtbl th{color:var(--sub);font-weight:700}
-.wlist{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.wlist .gcell{min-width:44px;padding:5px 8px}
-.foot{margin-top:18px;text-align:center;font-size:13px;color:var(--sub)}
-@media (max-width:560px){.grid{grid-template-columns:repeat(8,1fr)}.stem{font-size:16px}.timer{font-size:19px}}
+.big{font-size:2.6rem;font-weight:900;color:var(--primary);line-height:1.15}
+.tbl{width:100%;border-collapse:collapse;font-size:.88rem}
+.tbl th{background:var(--primary);color:#fff;font-weight:700;padding:.45rem .5rem}
+.tbl td{border-bottom:1px solid var(--border);padding:.42rem .5rem;text-align:center}
+.tbl tr:nth-child(even) td{background:var(--surface-alt)}
+.tbl td:first-child{text-align:left;font-weight:700}
+.wlist{display:flex;flex-wrap:wrap;gap:4px}
+.wlist .cell{min-width:2.6rem;padding:.2rem .4rem}
+.foot{margin-top:1rem;text-align:center;font-size:.8rem;color:var(--text-muted)}
+.foot a{color:var(--primary);font-weight:700}
+.scrim{display:none}
+.all-ch{margin-bottom:1rem;scroll-margin-top:calc(var(--hh) + 56px)}
+.all-q{padding:.9rem 1.15rem;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:.5rem}
+.all-q:last-child{border-bottom:0}
+.all-q .stem{font-size:.98rem}
+.all-q .opt{padding:.42rem .75rem;font-size:.88rem;cursor:default}
+.all-q .opt.mine{border-color:#f43f5e;background:var(--danger-bg)}
+.all-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:.8rem}
+.all-top .ttl2{font-weight:800;color:var(--primary);font-size:1.05rem}
+@media (max-width:900px){
+ .layout{grid-template-columns:1fr}
+ .hbtn.side-toggle{display:inline-flex}
+ .side{position:fixed;top:0;left:0;bottom:0;width:min(84vw,300px);max-height:none;border-radius:0;z-index:1200;transform:translateX(-105%);transition:transform .22s}
+ body.side-open .side{transform:none}
+ body.side-open .scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:1100}
+}
+@media (max-width:560px){.top-header{padding:.55rem .8rem}.header-title h1{font-size:1rem}.badge-scope{display:none}.statbar{padding:.4rem .8rem;gap:.6rem}.layout{padding:.8rem .7rem 3rem}.stem{font-size:1rem}.timer{font-size:1.05rem;min-width:5.2rem}}
 </style>
 </head>
 <body>
-<div class="topbar"><div class="topbar-in">
-<div class="ttl">비계내과학 실전 모의고사 <small>100문항 · 30분 · 즉시 해설</small></div>
+<header class="top-header" id="topHeader">
+<div class="header-title"><h1>비계내과학 실전 모의고사</h1><span class="badge-scope">1~13주차 · 100문항 · 30분</span></div>
+<div class="header-actions">
+<button class="hbtn side-toggle" id="btnSide" type="button">☰ 챕터</button>
 <span class="timer" id="timer">30:00</span>
-<button class="btn" id="btnPause" type="button">▶ 시작</button>
-<button class="btn" id="btnGrid" type="button">번호판</button>
-<button class="btn" id="btnResult" type="button">결과</button>
+<button class="hbtn" id="btnPause" type="button">▶ 시작</button>
+<button class="hbtn" id="btnAll" type="button">📖 해설 전체</button>
+<button class="hbtn" id="btnResult" type="button">📊 결과</button>
+<button class="hbtn" id="btnTheme" type="button">🌓</button>
+<a class="hbtn" href="./비계내과학_기말핵심_기출마스터북.html">📘 마스터북</a>
 </div>
-<div class="stats"><span>푼 문제 <b id="sDone">0</b>/100</span><span>정답 <b id="sOk">0</b></span><span>정답률 <b id="sRate">-</b></span><div class="bar"><i id="sBar"></i></div></div>
-</div>
+</header>
+<div class="statbar"><span>푼 문제 <b id="sDone">0</b>/100</span><span>정답 <b id="sOk">0</b></span><span>정답률 <b id="sRate">-</b></span><div class="pbar"><i id="sBar"></i></div></div>
+<div class="scrim" id="scrim"></div>
+<div class="layout">
+<aside class="side" id="side">
+<div class="side-head">📚 챕터 <small>누르면 해당 주차로 이동</small></div>
+<div id="chList"></div>
+<div class="side-foot"><button class="sbtn" id="btnShuffle2" type="button">🔀 순서 섞기</button><button class="sbtn" id="btnReset" type="button">↺ 초기화</button></div>
+</aside>
 <main>
 <section id="exam">
 <div class="banner" id="banner"></div>
-<div class="grid" id="grid"></div>
-<div class="card intro" id="intro">
-<h1>비계내과학 기말 대비 실전 모의고사</h1>
+<div class="card" id="intro">
+<div class="card-header"><span>📝 비계내과학 기말 대비 실전 모의고사</span><div class="tag-group"><span class="tag tag-week">100문항</span><span class="tag tag-ox">30분</span></div></div>
+<div class="card-body">
 <div>교수님이 클로드로 출제한다는 가정 아래, 1~13주차 강의 분량 비율대로 100문항을 만들었습니다.</div>
-<ul>
-<li>30분 안에 100문항, 문제당 약 18초 페이스입니다. 첫 문제를 풀면 타이머가 자동으로 시작됩니다.</li>
-<li>보기를 누르는 즉시 정답과 해설이 나옵니다. 해설만 읽어도 개념이 정리되도록 근거 조문과 다른 보기가 틀린 이유를 함께 적었습니다.</li>
-<li>단축키: 숫자 <b>1~5</b> 선택 · <b>O / X</b> 키 · <b>Enter</b> 또는 <b>→</b> 다음 · <b>←</b> 이전</li>
+<ul class="intro-list">
+<li>30분에 100문항, 문제당 약 <b>18초</b> 페이스입니다. 첫 문제를 풀면 타이머가 자동으로 시작됩니다.</li>
+<li>보기를 누르는 <b>즉시 정답과 해설</b>이 나옵니다. 근거 조문과 다른 보기가 틀린 이유까지 적었습니다.</li>
+<li>상단 <b>📖 해설 전체</b>를 누르면 100문항의 정답·해설을 챕터별로 한 번에 펼쳐 볼 수 있습니다.</li>
+<li>왼쪽 <b>챕터</b>를 누르면 그 주차 문제로 바로 이동하고, 주차별 진행률이 표시됩니다.</li>
+<li>단축키: 숫자 <b>1~5</b> · <b>O / X</b> 키 · <b>Enter</b>/<b>→</b> 다음 · <b>←</b> 이전</li>
 <li>풀이 기록은 이 브라우저에 자동 저장됩니다.</li>
 </ul>
-<div class="row">
-<button class="btn pri" id="btnStart" type="button">문제 풀기 시작</button>
-<button class="btn" id="btnShuffle" type="button">순서 섞어서 시작</button>
-<a class="btn" href="./비계내과학_기말핵심_기출마스터북.html">비계 마스터북</a>
-<a class="btn" href="./index.html">포털</a>
+<div class="row"><button class="btn pri" id="btnStart" type="button">문제 풀기 시작</button><button class="btn" id="btnShuffle" type="button">🔀 순서 섞어서 시작</button></div>
 </div>
 </div>
 <div class="card" id="qcard" style="display:none"></div>
-<div class="card result" id="result" style="display:none"></div>
-<div class="foot"><a href="./비계내과학_기말핵심_기출마스터북.html">비계내과학 마스터북으로</a> · <a href="./index.html">포털로</a> · <button class="btn" id="btnReset" type="button">전체 초기화</button></div>
+<div class="card" id="result" style="display:none"></div>
+<div id="all" style="display:none"></div>
+<div class="foot"><a href="./비계내과학_기말핵심_기출마스터북.html">비계내과학 마스터북</a> · <a href="./index.html">포털</a></div>
 </section>
 </main>
+</div>
 <script>
 const QS = [{"n": 1, "w": 1, "t": "mc", "q": "칠정(七情)이 생성되는 바탕으로 옳은 것은?", "o": ["영위(榮衛)의 조화", "육부(六腑)의 전화(傳化) 작용", "경락(經絡)의 순환", "오장(五臟)의 기화력(氣化力)", "선천지정(先天之精)"], "a": 3, "e": "칠정(七情)은 <b>오장(五臟)의 기화력(氣化力)</b>을 바탕으로 생긴다. 사람마다 기화력의 편차가 있어 특정 감정이 극해지면 해당 장부가 변하고, 그 장부 변화가 다시 감정을 편향시키는 <b>양방향 악순환</b>이 된다. 心藏神 統攝七情(심장신 통섭칠정) — 칠정을 통섭하는 것은 심(心)이다."}, {"n": 2, "w": 1, "t": "mc", "q": "칠신(七神) 중 의(意)를 간직하는 장부는?", "o": ["폐(肺)", "신(腎)", "심(心)", "비(脾)", "간(肝)"], "a": 3, "e": "心有所憶謂之意(심유소억위지의) · 記而不忘者也(기이불망자야) — 의(意)는 <b>비(脾)</b>가 간직하는 \"기억해 잊지 않는 것\"이다. 그래서 치매를 \"비(脾)가 상해 의(意)가 손상된 것\"으로 보는 관점이 있다.<br>정리: 신(神)-심 · 혼(魂)-간 · 백(魄)-폐 · 의(意)-비 · 지(志)-신(腎)."}, {"n": 3, "w": 1, "t": "mc", "q": "「憂愁而不解則傷(우수이불해즉상) ○」 — 빈칸에 들어갈 것은?", "o": ["意(의)", "神(신)", "精(정)", "志(지)", "魂(혼)"], "a": 0, "e": "憂愁而不解則傷意(우수이불해즉상의) — 근심·시름이 풀리지 않으면 <b>의(意)</b>가 상한다. 비(脾)는 사(思)뿐 아니라 우(憂)·수(愁)로도 상한다는 게 포인트. 意傷則悗亂 四肢不擧(의상즉민란 사지불거) — 의가 상하면 가슴이 답답하고 팔다리를 못 든다."}, {"n": 4, "w": 1, "t": "mc", "q": "「盛怒而不止則傷(성노이부지즉상) ○」 — 빈칸에 들어갈 것은?", "o": ["魂(혼)", "意(의)", "志(지)", "魄(백)", "神(신)"], "a": 2, "e": "盛怒而不止則傷志(성노이불지즉상지) — 분노가 그치지 않으면 <b>지(志, 신(腎))</b>가 상해 미혹불치(迷惑不治)하고 전언(前言)을 잊는다. 怒(노)는 간(肝)의 감정이지만 칠신 손상표에서는 <b>지(志)</b>를 상한다는 점이 함정."}, {"n": 5, "w": 1, "t": "mc", "q": "「悲哀動中則傷(비애동중즉상) ○」 — 빈칸에 들어갈 것은?", "o": ["志(지)", "魂(혼)", "精(정)", "意(의)", "魄(백)"], "a": 1, "e": "悲哀動中則傷魂(비애동중즉상혼) — 슬픔이 속을 움직이면 <b>혼(魂, 간(肝))</b>이 상해 광망(狂忘)·음위·근연(筋攣)이 나타난다. 슬픔(悲)이라서 폐(肺)의 백(魄)을 고르기 쉬운 함정 문제."}, {"n": 6, "w": 1, "t": "mc", "q": "구기(九氣) 중 사(思)에 해당하는 기기(氣機) 변동은?", "o": ["기결(氣結)", "기란(氣亂)", "기상(氣上)", "기소(氣消)", "기완(氣緩)"], "a": 0, "e": "思則氣結(사칙기결): 心有所存 神有所歸 正氣留而不行 故氣結矣(심유소존 신유소귀 정기류이불행 고기결의) — 마음이 매여 정기(正氣)가 머물러 <b>맺힌다</b>. 초빈출!<br>노(怒)-기상 · 희(喜)-기완 · 비(悲)-기소 · 공(恐)-기하 · 경(驚)-기란 · 노(勞)-기모 · 한(寒)-기수 · 경(炅)-기설."}, {"n": 7, "w": 1, "t": "mc", "q": "\"상초불통(上焦不通)·영위불산(榮衛不散)·열기재중(熱氣在中)\"이 핵심 키워드인 감정은?", "o": ["공(恐)", "노(怒)", "비(悲)", "경(驚)", "희(喜)"], "a": 2, "e": "悲則心系急 肺布葉擧而上焦不通 榮衛不散 熱氣在中 故氣消矣(비칙심계급 폐포엽거이상초불통 영위불산 열기재중 고기소의) — <b>비(悲) → 기소(氣消)</b>. 공(恐)의 정각·상초폐·하초창, 경(驚)의 심무소의·신무소귀와 구별해야 한다."}, {"n": 8, "w": 1, "t": "mc", "q": "공(恐)의 기기 변동을 설명하는 키워드로 옳은 것은?", "o": ["천식한출(喘息汗出)·내외개월(內外皆越)", "심계급(心系急)·폐포엽거(肺布葉擧)", "정각(精却)·상초폐(上焦閉)·하초창(下焦脹)", "심무소의(心無所倚)·려무소정(慮無所定)", "기화지달(氣和志達)·영위통리(榮衛通利)"], "a": 2, "e": "恐則精却 却則上焦閉 閉則氣還 還則下焦脹 故氣不行矣(공칙정각 각칙상초폐 폐칙기환 환칙하초창 고기불행의) — 공(恐)은 <b>정각·상초폐·하초창</b> → 기하(氣下)·기불행.<br>오답: ② 경(驚, 기란) ③ 노(勞, 기모) ④ 비(悲, 기소) ⑤ 희(喜, 기완)."}, {"n": 9, "w": 1, "t": "mc", "q": "구기(九氣)의 구성으로 옳은 것은?", "o": ["감정 6 + 외감 2(寒(한)·炅(경)) + 노역 1(勞(노))", "감정 7 + 외감 2", "감정 5 + 외감 3 + 노역 1", "감정 9", "감정 6 + 외감 3"], "a": 0, "e": "구기(九氣)는 감정 목록이 아니라 <b>기기(氣機) 변화의 목록</b>이다. 감정 6가지(怒(노)·喜(희)·悲(비)·恐(공)·驚(경)·思(사)) + 외감 2가지(寒(한)·炅(경)) + 노역 1가지(勞(노)) = 9."}, {"n": 10, "w": 1, "t": "mc", "q": "칠정 중 사람을 가장 심하게 상한다고 한 감정과 그 이유로 옳은 것은?", "o": ["공(恐) — 정(精)이 물러난다", "노(怒) — 간목(肝木)이 비토(脾土)를 극해 비가 상하면 사장(四藏)이 함께 상한다", "비(悲) — 상초가 막힌다", "희(喜) — 심신(心神)이 흩어진다", "사(思) — 심비(心脾)가 함께 상한다"], "a": 1, "e": "七情傷人惟怒爲甚 蓋怒則肝木便克脾土 脾傷則四藏俱傷矣(칠정상인유노위심 개노칙간목변극비토 비상칙사장구상의) — 칠정 중 <b>노(怒)</b>가 가장 심하다. 간목이 비토를 극하고, 비가 상하면 나머지 사장(四藏)이 함께 상하기 때문."}, {"n": 11, "w": 1, "t": "mc", "q": "「思發於脾而成於(사발어비이성어) ○, 過節則二藏俱傷(과절즉이장구상)」 — 빈칸에 들어갈 장부는?", "o": ["腎(신)", "心(심)", "胃(위)", "肝(간)", "肺(폐)"], "a": 1, "e": "皇甫謐曰 思發於脾而成於心(황보밀왈 사발어비이성어심) — 사(思)는 비(脾)에서 일어나 <b>심(心)</b>에서 이루어지고, 지나치면 <b>심비(心脾) 두 장이 모두 상한다</b>. 초빈출 조문(♥ 8개)."}, {"n": 12, "w": 1, "t": "mc", "q": "오지상승(五志相勝)에서 「思傷脾者 以(사상비자 이) ○ 勝之 以喜解之(승지 이희해지)」의 빈칸은?", "o": ["悲(비)", "喜(희)", "恐(공)", "怒(노)", "憂(우)"], "a": 3, "e": "思傷脾者 以怒勝之 以喜解之(사상비자 이노승지 이희해지) — 사(思, 토(土))를 <b>노(怒, 목(木))</b>로 이기고 희(喜)로 풀어준다(목극토). 같은 원리로 담허(膽虛) 불면에 노(怒)를 일으켜 비의 사려를 꺾으면 잠든다는 치험이 있다.<br>참고: 悲勝怒(비승노) · 恐勝喜(공승희) · 怒勝思(노승사)."}, {"n": 13, "w": 1, "t": "ox", "q": "\"위(胃)에 열(熱)이 있으면 신기(腎氣)가 미약해져 공(恐)이 생긴다.\"", "o": ["O", "X"], "a": 0, "e": "腎在志爲恐 又曰胃爲恐 註曰胃熱則腎氣微弱故爲恐(신재지위공 우왈위위공 주왈위열즉신기미약고위공) — <b>위열 → 신기 미약 → 공(恐)</b>. 또 간담(肝膽)이 실하면 노(怒)·용감하고, 허하면 잘 무서워한다(善恐(선공))."}, {"n": 14, "w": 2, "t": "mc", "q": "『영추(靈樞)』 본신편(本神篇) 「因志而存變謂之(인지이존변위지) ○」의 빈칸은?", "o": ["神(신)", "慮(려)", "意(의)", "思(사)", "智(지)"], "a": 3, "e": "의(意) → 지(志) → <b>사(思)</b> → 려(慮) 4단계. 因志而存變謂之思(인지이존변위지사) — 지(志)에서 변화를 간직하는 것이 사(思)다(생각은 자동으로 떠오른다)."}, {"n": 15, "w": 2, "t": "mc", "q": "「因思而遠慕謂之(인사이원모위지) ○」의 빈칸은?", "o": ["思(사)", "意(의)", "志(지)", "慮(려)", "智(지)"], "a": 3, "e": "因思而遠慕謂之慮(인사이원모위지려) — 사(思)를 바탕으로 멀리 도모하는 것이 <b>려(慮)</b>. 의(意): 記而不忘(기이불망), 지(志): 意之所存 專意而不移(의지소존 전의이불이)."}, {"n": 16, "w": 2, "t": "mc", "q": "교수님이 \"생각의 차이는 결국 무엇의 차이\"라고 했는가?", "o": ["지(志) — 신(腎)의 선천 에너지", "의(意) — 비(脾)의 기억", "혼(魂) — 간(肝)의 왕래", "신(神) — 심(心)의 주재", "정(精) — 후천의 영양"], "a": 0, "e": "생각의 차이는 결국 <b>지(志)의 차이</b>, 즉 타고난 <b>신(腎)의 선천 에너지</b> 차이에서 온다. 지(志) = 의(意)가 머물러 옮기지 않는 신념·선천적 바탕."}, {"n": 17, "w": 2, "t": "mc", "q": "『의학입문(醫學入門)』 감별에서 방로사려(房勞思慮)로 심·신(心腎)이 상하면 생기는 것은?", "o": ["양기허(陽氣虛)", "식적(食積)", "기체(氣滯)", "담음(痰飮)", "음혈허(陰血虛)"], "a": 4, "e": "<b>방로사려 → 심·신 손상 → 음혈허(陰血虛)</b>: 허화(虛火)를 보음·보혈로 끈다.<br><b>기포노역(飢飽勞役) → 위기(胃氣) 손상 → 양기허(陽氣虛)</b>. 문진만으로 기를 상했는지 혈을 상했는지 가르는 핵심 2줄(♥ 10개)."}, {"n": 18, "w": 2, "t": "mc", "q": "기포노역(飢飽勞役)으로 생긴 양기허 중 허열(기허발열) 양상에 쓰는 처방은?", "o": ["이진탕(二陳湯)", "사물탕(四物湯)", "귀비탕(歸脾湯)", "보중익기탕(補中益氣湯)", "평위산(平胃散)"], "a": 3, "e": "기포노역 → 위기 손상 → 양기허는 두 양상: ① 허열(<b>기허발열</b>) → <b>보중익기탕</b> ② 한증(정체·부종·습담). 노(勞)에는 감정조절 실패(노불절(勞不節))까지 포함된다(이동원(李東垣))."}, {"n": 19, "w": 2, "t": "mc", "q": "사려(思慮) 과다로 생긴 건망(健忘)에 쓰는 대표 처방은?", "o": ["보명산(保命散)", "귀비탕(歸脾湯)", "승양순기탕(升陽順氣湯)", "용회환(龍薈丸)", "청신보혈탕(淸神補血湯)"], "a": 1, "e": "思慮過多 心傷則血耗散 神不守舍(사려과다 심상칙혈모산 신불수사) → <b>귀비탕</b>: 治憂思勞傷心脾 健忘怔忡(치우사로상심비 건망정충). 단순 기억력 저하가 아니라 <b>사려가 원인</b>인 건망에 쓴다.<br>승양순기탕은 사결불식(思結不食)에 쓴다."}, {"n": 20, "w": 2, "t": "mc", "q": "사려상(思慮傷) 경계(驚悸)에서 처방을 가르는 \"단 하나의 질문\"은?", "o": ["남자인가 여자인가", "식욕이 있는가", "한(寒)인가 열(熱)인가", "담음(痰飮)(오심·현훈·흉비)이 있는가", "맥이 실한가 허한가"], "a": 3, "e": "경계 처방의 갈림길은 <b>담음(痰飮) 유무</b>.<br>• 없음 → 혈 처방: 청신보혈탕(淸神補血湯)·양심탕(養心湯)(사물탕 계열)<br>• 있음 → 담 처방: 이진탕(二陳湯) 가미 계열(황련·치자 가능)."}, {"n": 21, "w": 2, "t": "mc", "q": "적백탁(赤白濁)에 대한 설명으로 옳은 것은?", "o": ["적탁은 신허유한, 백탁은 심허유열이다", "적탁은 비허(脾虛), 백탁은 간화(肝火)다", "적탁·백탁 모두 심허유열이다", "적탁(赤濁)은 심허유열(心虛有熱)로 사려에서 오고, 백탁(白濁)은 신허유한(腎虛有寒)이다", "적탁·백탁 모두 신허유한이다"], "a": 3, "e": "赤者心虛有熱 由思慮而得之 白者腎虛有寒(적자심허유열 유사려이득지 백자신허유한) — <b>적=심허유열(사려)</b>, <b>백=신허유한</b>. 서로 바꿔 내는 시험 단골 함정!"}, {"n": 22, "w": 2, "t": "mc", "q": "오경심조(五更心嘈, 새벽 공복에 속이 쓰림)는 무엇의 지표인가?", "o": ["식적(食積)", "위열(胃熱)", "담음(痰飮)", "혈허(血虛)", "양허(陽虛)"], "a": 3, "e": "五更心嘈者 思慮傷心 血虛也(오경심조자 사려상심 혈허야)(『회춘(回春)』) — <b>혈허</b> 지표 → 양혈사물탕(養血四物湯)·당귀보혈탕(當歸補血湯). 단, 입맛이 있어야 혈 처방을 쓸 수 있다는 \"혈의 딜레마\"에 주의."}, {"n": 23, "w": 2, "t": "mc", "q": "칠정동혈(七情動血) 「五志火動失血 熱者解鬱湯 虛者(오지화동실혈 열자해울탕 허자) ○」의 빈칸은?", "o": ["歸脾湯(귀비탕)", "四物湯(사물탕)", "補中益氣湯(보중익기탕)", "當歸補血湯(당귀보혈탕)", "保命散(보명산)"], "a": 4, "e": "오지(五志)의 화가 동해 출혈하면 <b>열증은 해울탕(解鬱湯), 허증은 보명산(保命散)</b>."}, {"n": 24, "w": 2, "t": "mc", "q": "귀비탕(歸脾湯)이 다스리는 병기로 옳은 것은?", "o": ["신양허(腎陽虛)", "심비울결(心脾鬱結)", "비위습열(脾胃濕熱)", "심비혈허(心脾血虛)", "간울화화(肝鬱化火)"], "a": 3, "e": "귀비탕은 심비울결이 아니라 <b>심비혈허(心脾血虛)</b>를 다스린다(사려상심비 후 울결로 생긴 화를 거친 상태). 체질을 가리지 않고 부작용이 적어 식욕부진·불면·건망·경계에 폭넓게 쓴다.<br>처방 감별 단서 3가지: ① 담음 유무 ② 입맛 유무 ③ 원인이 사려인지."}, {"n": 25, "w": 2, "t": "mc", "q": "태을진인칠금문(太乙眞人七禁文)의 일곱째 항목은?", "o": ["戒色慾 養精氣(계색욕 양정기)", "少思慮 養心氣(소사려 양심기)", "莫嗔怒 養肝氣(막진노 양간기)", "薄滋味 養血氣(박자미 양혈기)", "少言語 養內氣(소언어 양내기)"], "a": 1, "e": "칠금문: ① 소언어 양내기 ② 계색욕 양정기 ③ 박자미 양혈기 ④ 연정액 양장기 ⑤ 막진노 양간기 ⑥ 절음식 ⑦ <b>소사려 양심기(少思慮 養心氣)</b>. 마지막(일곱째)이 사려를 줄이는 것!"}, {"n": 26, "w": 3, "t": "mc", "q": "「人有七情 病生七氣(인유칠정 병생칠기) 氣結則生(기결즉생) ○, ○ 盛則氣愈結(성즉기유결)」의 빈칸은?", "o": ["濕(습)", "痰(담)", "食(식)", "瘀(어)", "火(화)"], "a": 1, "e": "人有七情 病生七氣 氣結則生痰 痰盛則氣愈結(인유칠정 병생칠기 기결즉생담 담성즉기유결) — 기가 맺히면 <b>담</b>이 생기고, 담이 성하면 기가 더 맺히는 <b>기결생담(氣結生痰)</b>의 악순환."}, {"n": 27, "w": 3, "t": "mc", "q": "조기필선활담(調氣必先豁痰)의 대표방과 군약은?", "o": ["사칠탕(四七湯) — 후박 주치", "육울탕(六鬱湯) — 창출 주치", "이진탕(二陳湯) — 진피 주치", "분심기음(分心氣飮) — 향부자 주치", "칠기탕(七氣湯) — 반하(半夏) 주치"], "a": 4, "e": "\"기를 고르게 하려면 먼저 담을 쳐라\" → <b>칠기탕(七氣湯)</b>, <b>반하(半夏)</b>가 주치이고 관계(官桂)가 돕는다. 담연이 솜·막 같고 심하면 매실씨처럼 인후에 걸린다(매핵기(梅核氣))."}, {"n": 28, "w": 3, "t": "mc", "q": "「治痰(치담) ○ 爲先 分導次之(위선 분도차지)」 — 담음 치료에서 가장 먼저 할 것은?", "o": ["補脾(보비)", "發汗(발한)", "溫中(온중)", "順氣(순기)", "攻下(공하)"], "a": 3, "e": "治痰 順氣爲先 分導次之(치담 순기위선 분도차지) — 담음은 먼저 <b>순기(順氣)</b>시키고 그다음 나누어 내린다(분도). 조기필선활담(기→담 순서)과 치담순기위선(담→기 순서)은 반드시 비교해서 외울 것."}, {"n": 29, "w": 3, "t": "mc", "q": "분심기음(分心氣飮)을 쓰는 핵심 목표는?", "o": ["안신정지(安神定志)", "발산풍한(發散風寒)", "보익심혈(補益心血)", "온중산한(溫中散寒)", "통리대소변(通利大小便)"], "a": 4, "e": "분심기음의 처방 목표는 <b>통리대소변</b> — 대소변에 문제가 있어야 분심기음을 쓴다."}, {"n": 30, "w": 3, "t": "mc", "q": "『의학정전(醫學正傳)』 육울(六鬱) 연쇄의 순서로 옳은 것은?", "o": ["기(氣) → 담(痰) → 습(濕) → 열(熱) → 혈(血) → 식(食)", "기(氣) → 습(濕) → 열(熱) → 담(痰) → 혈(血) → 식(食)", "기(氣) → 열(熱) → 습(濕) → 담(痰) → 식(食) → 혈(血)", "습(濕) → 기(氣) → 열(熱) → 담(痰) → 식(食) → 혈(血)", "기(氣) → 습(濕) → 담(痰) → 열(熱) → 혈(血) → 식(食)"], "a": 1, "e": "氣鬱而濕滯(기울이습체) → 濕滯而成熱(습체이성열) → 熱鬱而成痰(열울이성담) → 痰滯而血不行(담체이혈불행) → 血滯而食不消化(혈체이식불소화) → 痞塊(비괴). 기출 함정: 둘째를 \"성담(成痰)\"으로 바꾼 보기(정답은 <b>성열(成熱)</b>). 육울은 일방향이 아니라 상호 원인이므로 <b>주울(主鬱)</b>부터 친다."}, {"n": 31, "w": 3, "t": "mc", "q": "「蒼朮撫芎 總解諸鬱(창출무궁 총해제울)」에서 모든 울증을 푼다는 두 약재는?", "o": ["백출 + 천궁", "창출 + 향부자", "창출(蒼朮) + 천궁(川芎)", "반하 + 복령", "후박 + 진피"], "a": 2, "e": "蒼朮撫芎 總解諸鬱(창출무궁 총해제울) — 무궁(撫芎)=<b>천궁</b>. 창출+천궁이 모든 울을 푼다. 대표방: <b>육울탕(六鬱湯)·월국환(越鞠丸)</b>."}, {"n": 32, "w": 3, "t": "mc", "q": "「治鬱之法(치울지법) ○ 爲先(위선)」의 빈칸은?", "o": ["補氣(보기)", "活血(활혈)", "化痰(화담)", "順氣(순기)", "降火(강화)"], "a": 3, "e": "治鬱之法 順氣爲先(치울지법 순기위선) — 울증 치료는 <b>순기</b>가 먼저이고, 강화·화담·소적은 많고 적음에 따라 나누어 친다."}, {"n": 33, "w": 3, "t": "mc", "q": "중초 기체(복협자통(腹脇刺痛))에 쓰는 처방은?", "o": ["사마탕(四磨湯)", "길경지각탕(桔梗枳殼湯)", "지귤탕(枳橘湯)", "반총산(蟠蔥散)", "신보원(神保元)"], "a": 4, "e": "기통(氣痛) 삼초 배치:<br>• 상초(심흉비통): 지귤탕·길경지각탕·청격창사환<br>• <b>중초(복협자통): 신보원·목향파기산·당귀아위환</b><br>• 하초(요통·산가): 반총산·사마탕·목향순기환·목향빈랑환."}, {"n": 34, "w": 3, "t": "mc", "q": "기체통용이진탕(氣滯通用二陳湯)에서 하초기체(下焦氣滯)에 더하는 약은?", "o": ["지각(枳殼)·길경(桔梗)·향부자(香附子)·축사(縮砂)", "후박(厚朴)·지실(枳實)·삼릉(三稜)·봉출(蓬朮)", "청피(靑皮)·목향(木香)·빈랑(檳榔)", "오약(烏藥)·향부자(香附子)", "인삼(人蔘)·백출(白朮)·목향(木香)"], "a": 2, "e": "이진탕 기본 + 삼초 가감:<br>• 상초: 지각·길경·향부자·축사<br>• 중초: 후박·지실·삼릉·봉출<br>• <b>하초: 청피·목향·빈랑</b><br>• 기허: 인삼·백출·목향 / 기실: 오약·향부자."}, {"n": 35, "w": 3, "t": "mc", "q": "남녀 기병(氣病) 치료 원칙으로 옳은 것은?", "o": ["남녀 모두 혈을 조절해 기를 던다", "남자는 양(陽)이라 기병이 더 많다", "여자는 혈(血)을 조절해 기(氣)를 덜고, 남자는 기(氣)를 조절해 혈(血)을 기른다", "여자는 기를 조절해 혈을 기르고, 남자는 혈을 조절해 기를 던다", "남녀 모두 기를 조절해 혈을 기른다"], "a": 2, "e": "<b>여자: 조혈(調血)해 기를 덜고(사물탕(四物湯) 계열) / 남자: 조기(調氣)해 혈을 기른다.</b> 이유: 男子屬陽 得氣易散 女人屬陰 遇氣多鬱(남자속양 득기역산 여인속음 우기다울) — 여자의 기병이 더 많다. 여기서 기(氣)는 화(火)(기울화화)를 뜻한다. 주관식 단골!"}, {"n": 36, "w": 3, "t": "mc", "q": "기병에 기약(氣藥)을 써도 효과가 없을 때(氣病用氣藥而不效) 군약으로 쓰는 것은?", "o": ["인삼(人蔘)", "향부자(香附子)", "목향(木香)", "반하(半夏)", "숙지황(熟地黃)"], "a": 4, "e": "행기약은 기의 표(標)를 사할 뿐, <b>본(本)은 신(腎)</b>에 돌려보내는 것이다. 기가 저장되는 하원(下元)에 문제가 있으므로 <b>숙지황을 군약</b>으로 삼고 <b>파고지(破故紙)</b>를 써서 신의 저장 기능을 회복시킨다."}, {"n": 37, "w": 3, "t": "ox", "q": "\"'기에는 보법이 없다(氣無補法)'는 원칙에 따라 기병에는 보약을 쓰지 않는다.\"", "o": ["O", "X"], "a": 1, "e": "氣無補法 世俗之言也 不思正氣虛者 不能運行邪氣(기무보법 세속지언야 불사정기허자 불능운행사기) — \"기에 보법이 없다\"는 말은 <b>세속의 오해</b>다. 정기가 허하면 사기를 운행하지 못하므로 <b>허하면 보해야 한다</b>."}, {"n": 38, "w": 4, "t": "mc", "q": "매핵기(梅核氣)의 대표 처방은?", "o": ["평위산(平胃散)", "귀비탕(歸脾湯)", "사칠탕(四七湯, 반하후박탕(半夏厚朴湯))", "분심기음(分心氣飮)", "보중익기탕(補中益氣湯)"], "a": 2, "e": "목에 매실씨가 걸린 듯 뱉어도 안 나오고 삼켜도 안 넘어감 → <b>사칠탕(반하후박탕)</b>. RCT 근거가 쌓여 있다. 단, 연하곤란·연하통·체중감소가 있으면 즉시 내시경 의뢰."}, {"n": 39, "w": 4, "t": "mc", "q": "매핵기 환자에서 즉시 내시경 의뢰가 필요한 동반 증상이 아닌 것은?", "o": ["연하곤란", "인후 이물감만 있는 경우", "체중감소", "연하통"], "a": 1, "e": "인후 이물감 자체는 매핵기의 본증이다. <b>연하곤란·연하통·체중감소</b>가 동반되면 식도·위 기질 질환을 배제하기 위해 즉시 내시경을 의뢰한다."}, {"n": 40, "w": 4, "t": "ox", "q": "\"만성 정충(怔忡)·경계(驚悸)에 흉통이 더해지면 관상동맥 질환을 의심해 즉시 심혈관 검사를 의뢰한다.\"", "o": ["O", "X"], "a": 0, "e": "협진 의뢰 기준: 만성 정충·경계 + <b>흉통</b> → 관상동맥 질환 가능성 → 끌고 가지 말고 즉시 심장 CT 등 검사 의뢰."}, {"n": 41, "w": 4, "t": "mc", "q": "칠정과 화(火)의 분치에서 「적다(積多)」일 때 합방하는 처방은?", "o": ["이진탕(二陳湯)", "사물탕(四物湯)", "평위산(平胃散)", "황련해독탕(黃連解毒湯)", "육군자탕(六君子湯)"], "a": 2, "e": "氣陽也 動則爲火 故以降火化痰消積分治之(기양야 동칙위화 고이강화화담소적분치지)<br>• 화다(火多) → 황련해독탕 · 담다(痰多) → 이진탕 · <b>적다(積多) → 평위산</b>."}, {"n": 42, "w": 4, "t": "mc", "q": "「嘗貴後賤 名曰(상귀후천 명왈) ○」의 빈칸은?", "o": ["脫營(탈영)", "失精(실정)", "鬱症(울증)", "怔忡(정충)", "虛勞(허로)"], "a": 0, "e": "嘗貴後賤 名曰脫營 / 嘗富後貧 名曰失精(상귀후천 명왈탈영 / 상부후빈 명왈실정) — 귀했다 천해지면 <b>탈영</b>, 부유했다 가난해지면 <b>실정</b>. 지위·재산이 급격히 떨어진 뒤의 심신 소모 병증."}, {"n": 43, "w": 4, "t": "mc", "q": "내상 삼인(三因) 중 \"반드시 오식(惡食)\"하는 것은?", "o": ["칠정상(七情傷)", "어느 것도 아님", "노권상(勞倦傷)", "세 가지 모두", "음식상(飮食傷)"], "a": 4, "e": "<b>음식상</b>: 반드시 오식(음식 냄새도 싫음)·썩은 내 트림·급성. 노권상: 먹고 싶으나 적게 먹음·피로 누적. 칠정상: 배불러도 음식을 싫어하지 않음. 공통점: 맥으로는 못 가른다(七情動氣 脈與飮食無二(칠정동기 맥여음식무이))."}, {"n": 44, "w": 4, "t": "mc", "q": "「雖作飽 亦不惡食(수작포 역불악식)」 — 배가 불러도 음식을 싫어하지 않는 내상은?", "o": ["음식상(飮食傷)", "외감(外感)", "노권상(勞倦傷)", "칠정상(七情傷)", "주상(酒傷)"], "a": 3, "e": "雖作飽 亦不惡食(수작포 역불악식) → <b>칠정상</b>. 단, 칠정이 진행되어 습담·식적이 생기면 2차적으로 오식할 수 있다."}, {"n": 45, "w": 6, "t": "mc", "q": "식상증(傷食之證)이 외감(外感)과 구별되는 점은?", "o": ["두통이 없다", "두통·발열이 있어도 몸살(身痛(신통))이 없다", "맥이 부(浮)하다", "오한이 심하다", "발열이 없다"], "a": 1, "e": "傷食之證(상식지증) … 亦有頭痛身熱 但身不痛爲異耳(역유두통신열 단신불통위이이) — 음식상도 두통·발열이 있을 수 있지만 <b>신통(몸살)이 없다</b>는 점이 외감과 다르다. 교수님 강조(♥ 5개)."}, {"n": 46, "w": 6, "t": "mc", "q": "식상(食傷) 트림의 특징은?", "o": ["썩은 계란 냄새가 난다", "냄새 없이 잦다", "신물이 올라온다", "식사와 무관하게 수시로 난다", "트림 후 통증이 심해진다"], "a": 0, "e": "噫氣如敗卵氣臭(희기여패란기취) — 식상 트림은 <b>썩은 계란 냄새</b>. 칠정 트림은 냄새 없이 잦다(트림 문진 포인트)."}, {"n": 47, "w": 6, "t": "mc", "q": "식상증의 맥으로 옳은 것은?", "o": ["맥이 침세(沈細)하다", "맥이 결대(結代)하다", "인영맥(人迎脈)이 긴성하다", "맥이 부완(浮緩)하다", "기구맥(氣口脈)이 긴성(緊盛)하다"], "a": 4, "e": "傷食之證 氣口脈必緊盛 胸膈必痞塞(상식지증 기구맥필긴성 흉격필비색) — 식상은 <b>기구맥 긴성</b>, 흉격이 막힌다. (인영 긴성은 외감 쪽.)"}, {"n": 48, "w": 6, "t": "mc", "q": "「傷食則必惡食 胸中有物 宜導痰補脾(상식즉필오식 흉중유물 의도담보비) 二陳湯加(이진탕가) ○」에서 이진탕에 더하는 약은?", "o": ["오수유·황련", "인삼·황기·당귀·백출", "지각·길경·향부자", "백출(白朮)·산사(山楂)·천궁(川芎)·창출(蒼朮)", "황련·황금·치자"], "a": 3, "e": "傷食則必惡食(상식칙필오식) — 음식에 상하면 반드시 오식. 흉중유물(胸中有物)이 특징이고 도담보비(導痰補脾)한다 → <b>이진탕 加(가) 백출·산사·천궁·창출</b>."}, {"n": 49, "w": 6, "t": "mc", "q": "만성 소화불량 환자를 검사했을 때 기질적 원인이 없는 FD의 비율은?", "o": ["약 50%", "약 70%", "약 10%", "약 30%", "약 90%"], "a": 1, "e": "약 <b>70%가 기능성(FD)</b>, 30%가 기질적 원인(위궤양·십이지장궤양·조기 위암·역류성 식도염 등)."}, {"n": 50, "w": 6, "t": "mc", "q": "한국 기준 내시경 의뢰가 필요한 경고증상 연령은?", "o": ["40세 이상", "50세 이상", "60세 이상", "30세 이상", "55세 이상"], "a": 0, "e": "한국 기준 <b>40세 이상</b>(서구 기준보다 낮다 — 위암 유병률 때문). 경고증상이 있어도 한의 치료를 미룰 필요는 없다: \"<b>치료와 의뢰는 같은 날</b>\"."}, {"n": 51, "w": 6, "t": "mc", "q": "FD에서 내시경 의뢰가 필요한 경고증상이 아닌 것은?", "o": ["체중감소", "식후 만복감", "위암 가족력", "연하곤란", "흑변·토혈"], "a": 1, "e": "경고증상: 40세 이상, 체중감소, 흑변·토혈, 연하곤란·연하통, 지속 구토, 철결핍성 빈혈, 위암 가족력, 최근 NSAIDs·항혈전제 복용. <b>식후 만복감</b>은 PDS의 일반 증상이다."}, {"n": 52, "w": 6, "t": "mc", "q": "FD 아형 중 EPS(상복부통증증후군)의 특징은?", "o": ["명치 통증·작열감", "안 먹어서 생기는 체중감소", "식후 만복감", "식후 2시간이 지나도 배부름", "조기 포만감"], "a": 0, "e": "<b>EPS: 명치 통증·작열감</b>. PDS(식후고통증후군): 식후 만복감(2시간 지나도 배부름)·조기 포만감 → 안 먹어서 체중감소 가능."}, {"n": 53, "w": 6, "t": "mc", "q": "로마 V(2026.5)에서 불응성 FD의 정의는?", "o": ["8주 이상, 2가지 이상의 치료에 반응하지 않을 때", "12주 이상, 3가지 이상 치료 불응", "6개월 이상 증상 지속", "8주 이상 PPI 1가지에 불응", "4주 이상, 1가지 치료에 반응하지 않을 때"], "a": 0, "e": "로마 V는 \"기능성\"이라는 용어를 가능한 한 지우고 <b>장-뇌 상호작용 장애(DGBI)</b> 틀에서 기준을 완화했다. 불응성 FD = <b>8주 이상 + 2가지 이상 치료에 무반응</b>."}, {"n": 54, "w": 6, "t": "mc", "q": "위 배출(gastric emptying)에 대응하는 한의학 개념은?", "o": ["수납(受納) — 위주수납", "소마(消磨) — 비주소마", "화강(和降) — 위주강(胃主降)", "운화(運化) — 비주운화", "통조(通調) — 폐주통조"], "a": 2, "e": "위 생리 대응: 위 적응(accommodation) ↔ 수납(受納) / 분쇄·혼합 ↔ 소마(消磨) / <b>배출(emptying) ↔ 화강(和降)</b>. 위주강 장애는 이기(理氣)로 해결한다."}, {"n": 55, "w": 6, "t": "mc", "q": "「補脾胃藥內 必用心經藥 蓋火能生土故也(보비위약내 필용심경약 개화능생토고야)」 — 고방(古方)에서 이 뜻으로 쓴 약은?", "o": ["원지(遠志)", "익지인(益智仁)", "황련(黃連)", "용안육(龍眼肉)", "산조인(酸棗仁)"], "a": 1, "e": "비위를 보하는 약에는 반드시 심경(心經) 약을 쓴다 — <b>화생토(火生土)</b>. 古方用益智仁 正是此意(고방용익지인 정시차의) → <b>익지인</b>."}, {"n": 56, "w": 6, "t": "mc", "q": "현대 FD 연구의 중심 무대로 옮겨간 곳과 그 병리는?", "o": ["대장 — 장내 가스", "식도 — 역류", "소장 말단 — 담즙산 흡수장애", "십이지장 — 미세염증(호산구·비만세포 침윤)", "위저부 — 위산 과다"], "a": 3, "e": "현대 FD 연구의 중심은 <b>십이지장</b>. 장벽 투과성 증가 → <b>미세염증(호산구·비만세포)</b> → 미주신경·감각신경 자극 → 내장과민성·위 운동 장애. 한의학의 \"허한 바탕 위에 실이 쌓이는\" 병기와 포개진다."}, {"n": 57, "w": 9, "t": "mc", "q": "「七情動氣脈 與飮食無二(칠정동기맥 여음식무이)」의 의미로 옳은 것은?", "o": ["칠정은 기병이고 음식상은 혈병이다", "칠정과 음식상은 치료가 완전히 다르다", "칠정은 맥이 긴(緊)하고 음식상은 맥이 완(緩)하다", "칠정은 상초, 음식상은 하초를 막는다", "칠정과 음식상은 맥으로 구별되지 않고, 모두 삼초를 막아 구토·설사·비만을 만든다"], "a": 4, "e": "七情動氣脈 與飮食無二(칠정동기맥 여음식무이) 蓋飮食七情 俱能閉塞三焦 熏蒸肺胃淸道(개음식칠정 구능폐색삼초 훈증폐위청도) … 其證嘔泄痞滿(기증구설비만) — 맥으로는 구별되지 않고 <b>둘 다 삼초를 폐색</b>해 구토·설사·비만을 만든다(♥ 11개 초빈출)."}, {"n": 58, "w": 9, "t": "mc", "q": "사칙기결(思則氣結)에 대응하는 위 기능 장애는?", "o": ["위산 과다 분비", "위 적응 저하·배출 지연", "장 투과성 감소", "위 점막 위축", "식도 하부 괄약근 이완"], "a": 1, "e": "9주차 연결: <b>思則氣結(사즉기결) ⇄ 위 적응 저하·배출 지연</b> / 憂則氣閉塞(우칙기폐색) ⇄ 미주신경 긴장도 저하."}, {"n": 59, "w": 9, "t": "ox", "q": "\"기울(氣鬱)에 담습(痰濕)이 겹쳤을 때 이기(理氣)만 하면 담이 남고, 화담(化痰)만 하면 기가 다시 맺힌다.\"", "o": ["O", "X"], "a": 0, "e": "그래서 <b>이기와 화담을 함께</b> 해야 한다. 치법 핵심: 實脾土 燥脾濕 是治其本(실비토 조비습 시치기본) — 비토를 실하게 하고 비습을 말리는 것이 근본 치료."}, {"n": 60, "w": 9, "t": "mc", "q": "「實脾土 燥脾濕 是治其(실비토 조비습 시치기) ○」의 빈칸은?", "o": ["本(본)", "緩(완)", "先(선)", "急(급)", "標(표)"], "a": 0, "e": "實脾土 燥脾濕 是治其本(실비토 조비습 시치기본) — 비토를 실하게 하고 습을 말리는 것이 <b>근본(本)</b> 치료다."}, {"n": 61, "w": 9, "t": "mc", "q": "비(痞)의 어원에 대한 설명으로 옳은 것은?", "o": ["통증이 심한 상태를 뜻한다", "주역의 비(否) 괘 — 천지가 사귀지 못해 만물이 통하지 않고, 오래되면 창만이 된다", "열이 뭉친 결흉(結胸)과 같다", "하초가 막힌 상태를 뜻한다", "주역의 태(泰) 괘 — 천지가 사귀어 통한다"], "a": 1, "e": "痞者否也 如易所謂天地不交之否(비자부야 여역소위천지불교지부) … 故痞久則成脹滿(고비구칙성창만) — 비(痞)는 <b>否(비)</b>: 천지불교 → 만물불통, <b>오래되면 창만(脹滿)</b>."}, {"n": 62, "w": 9, "t": "ox", "q": "\"남자는 양(陽)에 속해 기를 만나면 쉽게 울체되므로 남자의 기병이 여자보다 많다.\"", "o": ["O", "X"], "a": 1, "e": "男子屬陽 得氣易散 女人屬陰 遇氣多鬱 是以男子之氣病常少 女人之氣病常多(남자속양 득기역산 여인속음 우기다울 시이남자지기병상소 여인지기병상다) — 남자는 기를 얻으면 <b>쉽게 흩어지고</b>, 여자는 기를 만나면 <b>많이 울체</b>된다 → <b>여자의 기병이 더 많다</b>. 寡婦師尼之病 異乎妻妾(과부사니지병 이호처첩)."}, {"n": 63, "w": 9, "t": "mc", "q": "FD에서 PDS(식후고통증후군) 우세일 때 양방에서 우선 쓰는 약은?", "o": ["항생제", "운동촉진제(prokinetics)", "P-CAB", "H2RA", "PPI"], "a": 1, "e": "양방 알고리즘: EPS 우세 → <b>위산억제제(PPI/H2RA/P-CAB)</b> 우선 / <b>PDS 우세 → 운동촉진제</b> 우선 / 불응 시 H. pylori 제균 고려·저용량 신경조절제(TCA 등)."}, {"n": 64, "w": 9, "t": "mc", "q": "반하사심탕(半夏瀉心湯)의 대표 적응증은?", "o": ["하초 습열", "한열착잡(寒熱錯雜)·심하비경(心下痞硬)", "위실(胃實) 습체", "심비혈허(心脾血虛)", "외감 풍한"], "a": 1, "e": "한의 CPG(2021): <b>반하사심탕 = 한열착잡·심하비경</b>의 대표방. 위실 습체는 평위산, 심비혈허는 귀비탕."}, {"n": 65, "w": 9, "t": "mc", "q": "육군자탕(六君子湯) 역번역 연구에서 밝혀진 작용은?", "o": ["5-HT4 작용 → 대장 운동 촉진", "프로톤 펌프 억제", "5-HT2B/2C 길항 → 그렐린(ghrelin) 분비 촉진·위 배출 개선", "도파민 D2 길항 → 구토 억제", "H2 수용체 차단 → 위산 억제"], "a": 2, "e": "진피(陳皮) 헤스페리딘·생강 진저롤 → 5-HT2C 길항 / 감초 이소리퀴리티게닌 → 5-HT2B 길항 → <b>그렐린 분비 촉진·위 배출 개선</b>."}, {"n": 66, "w": 10, "t": "mc", "q": "탄산(呑酸)·토산(吐酸)을 읽는 한의학 프레임은?", "o": ["본열표한(本熱標寒)·간울화화(肝鬱化火)", "상열하한(上熱下寒)", "표리구허(表裏俱虛)", "본한표열(本寒標熱)·비허(脾虛)", "외한내열(外寒內熱)"], "a": 0, "e": "탄산·토산은 <b>본열표한(本熱標寒)</b> 프레임과 <b>간울화화</b>로 읽는다(한열 논쟁). 식도외 증상(만성 기침·인후이물감·쉰목소리)도 포함한다."}, {"n": 67, "w": 10, "t": "mc", "q": "서울(아시아) 기준에서 GERD 확증의 AET(산노출시간) 기준은?", "o": ["8% 초과", "4% 이상", "10% 초과", "6% 초과", "2% 이상"], "a": 1, "e": "\"<b>리옹은 6, 서울은 4</b>\" — 리옹 2.0: AET > 6% 확증 / 아시아·서울: AET ≥ <b>4%</b> 확증."}, {"n": 68, "w": 10, "t": "mc", "q": "서울 기준의 MNBI(야간기저임피던스) 기준은?", "o": ["2167 Ω 미만", "1500 Ω 미만", "1000 Ω 미만", "2500 Ω 미만", "3000 Ω 미만"], "a": 0, "e": "MNBI: 리옹 < 1500 Ω vs <b>서울 < 2167 Ω</b>."}, {"n": 69, "w": 10, "t": "mc", "q": "\"입증된(proven) GERD\"의 내시경 확증 소견이 아닌 것은?", "o": ["LA A 단독", "소화성 협착", "LA C 식도염", "바렛식도(1cm 이상)", "LA B 이상 식도염"], "a": 0, "e": "LA B 이상·바렛식도(1cm↑)·협착 → 입증된 GERD. <b>LA A 단독은 확증이 아니다!</b>"}, {"n": 70, "w": 10, "t": "mc", "q": "표준 PPI를 8주 써도 불응하는 GERD 환자의 비율은?", "o": ["70% 이상", "5~10%", "5% 미만", "50~60%", "20~40%"], "a": 4, "e": "불응성 GERD는 <b>20~40%</b>에 달한다. 한방 처방은 병명이 아니라 <b>병기(病機)</b>에 건다(열증 축 좌금법 / 한증 축 온중)."}, {"n": 71, "w": 10, "t": "mc", "q": "좌금법(佐金法, 좌금환(左金丸))의 구성은?", "o": ["오수유(吳茱萸) + 황련(黃連)", "반하 + 생강", "계지 + 반하", "황금 + 황련", "진피 + 후박"], "a": 0, "e": "<b>오수유 + 황련</b> 배오: 소량의 신열(辛熱)한 오수유가 기기를 살리고 황련이 간화·열을 내린다 → GERD 열증 축."}, {"n": 72, "w": 10, "t": "mc", "q": "GERD 한증(寒證) 축에 쓰는 처방 계열은?", "o": ["황련해독탕 — 청열", "계지반하생강탕(桂枝半夏生薑湯) — 온중(溫中)", "귀비탕 — 보혈", "좌금환(左金丸) — 청간", "평위산 — 조습"], "a": 1, "e": "열증 축 = 좌금법(오수유+황련) / <b>한증 축 = 온중, 계지반하생강탕 계열</b>."}, {"n": 73, "w": 10, "t": "mc", "q": "식사와 상관없이 수시로 트림이 나는 기허애(氣虛噫)에 쓰는 처방은?", "o": ["반하사심탕(半夏瀉心湯)", "평위산(平胃散)", "육군자탕(六君子湯)", "이진탕 加(가) 창출·신곡·맥아·강초황련", "좌금환(左金丸)"], "a": 2, "e": "不因飮食常噫者虛也(불인음식상희자허야) → <b>기허애 = 육군자탕</b>. 食罷噫轉腐氣(식파희전부기, 밥 먹고 바로 썩은 냄새 트림) → 기실애(습열) = 이진탕 加(가) 창출·신곡·맥아·강초황련."}, {"n": 74, "w": 10, "t": "mc", "q": "다음 중 P-CAB이 아닌 것은?", "o": ["펙수프라잔(fexuprazan)", "보노프라잔(vonoprazan)", "테고프라잔(tegoprazan)", "오메프라졸(omeprazole)"], "a": 3, "e": "P-CAB: 테고프라잔·펙수프라잔·보노프라잔(~prazan) — 식전 복용 제약이 적고 위산을 빠르게 억제한다. <b>오메프라졸은 PPI</b>(~prazole)."}, {"n": 75, "w": 11, "t": "mc", "q": "습(濕)의 4대 성질이 아닌 것은?", "o": ["점체(粘滯)", "불각(不覺)", "염상(炎上)", "중탁(重濁)", "추하(趨下)"], "a": 2, "e": "습의 4대 성질: <b>중탁·점체·추하·불각</b>. 염상(炎上)은 화(火)의 성질."}, {"n": 76, "w": 11, "t": "mc", "q": "습의 성질 중 불각(不覺)의 의미는?", "o": ["습이 끈적여 잘 낫지 않는다", "피부에 습도 수용체가 없어 습 자체를 느끼지 못하고 병리 산물로 인지한다", "습이 아래로 내려간다", "습이 열로 변한다", "습이 무겁고 탁하다"], "a": 1, "e": "<b>불각</b>: 피부에 습도 수용체가 없어 습 자체를 느끼지 못하고, 병리적 산물을 통해서야 인지한다. 추하=아래로, 점체=끈적·오래감, 중탁=무겁고 탁함."}, {"n": 77, "w": 11, "t": "mc", "q": "습(濕)이 관절에 있을 때의 증상은?", "o": ["일신진통(一身盡痛)", "일포발열(日晡發熱)·비색(鼻塞)", "변신황여훈색(遍身黃如熏色)", "대변당설(大便溏泄)·소변반삽(小便反澀)", "복창만(腹脹滿)"], "a": 0, "e": "在經則日晡發熱鼻塞 在關節則一身盡痛 在藏府則清濁混而大便溏泄 小便反澀(재경즉일포발열비색 재관절즉일신진통 재장부즉청탁혼이대변당설 소변반삽)<br>• 경(經): 일포발열·비색 / <b>관절: 일신진통</b> / 장부: 당설·소변반삽·창만 / 습열: 전신 황색."}, {"n": 78, "w": 11, "t": "mc", "q": "외습(外濕) 침입에 쓰는 대표 처방은?", "o": ["보중익기탕·청조탕", "좌금환·계지반하생강탕", "평위산·위령탕", "귀비탕·양심탕", "구미강활탕(九味羌活湯)·곽향정기산(藿香正氣散)"], "a": 4, "e": "외습: 피부·손발·코·입으로 침입(自皮膚脚手入從口鼻入也(자피부각수입종구비입야)) → <b>구미강활탕·곽향정기산</b>. 내습: 생냉·술·면 → 비에 습이 생겨 울열 → 배가 붓고 권태·신중."}, {"n": 79, "w": 11, "t": "ox", "q": "\"습병은 스스로 생기지 않고 화열(火熱)이 울체되어 수액이 통하지 못해 생길 수 있다(화열생습(火熱生濕)).\"", "o": ["O", "X"], "a": 0, "e": "濕病本不自生 因於火熱怫鬱 水液不能宣通 停滯而生水濕也(습병본불자생 인어화열불울 수액불능선통 정체이생수습야) — <b>열은 습의 반대가 아니라 공범</b>이다. (동의보감 화열생습 vs 온병가 습울화열(濕鬱化熱).)"}, {"n": 80, "w": 11, "t": "mc", "q": "한습(寒濕)과 습열(濕熱)의 감별로 옳은 것은?", "o": ["둘 다 소변이 붉다", "한습은 뇨적유갈, 습열은 뇨청불갈", "둘 다 갈증이 없다", "한습은 뇨청불갈(尿淸不渴), 습열은 뇨적유갈(尿赤有渴)", "한습은 황달, 습열은 사지냉"], "a": 3, "e": "<b>한습: 뇨청불갈</b>(소변 맑고 갈증 없음)·사지냉 / <b>습열: 뇨적유갈</b>(소변 붉고 갈증 있음)·황달·발열."}, {"n": 81, "w": 11, "t": "mc", "q": "풍습(風濕)의 치법과 대표 처방은?", "o": ["온중 — 이중탕", "공하(攻下) — 대승기탕", "미미발한(微微發汗) — 방기황기탕(防己黃耆湯)", "이소변 — 오령산", "대한(大汗) — 마황탕"], "a": 2, "e": "풍습(骨節煩疼(골절번동)·掣痛(체통)·惡風(오풍)) → <b>미미발한·방기황기탕</b>. 風濕相搏 一身盡痛(풍습상박 일신진통)… 땀을 크게 내면 풍기만 가고 습기는 남아 낫지 않는다."}, {"n": 82, "w": 11, "t": "mc", "q": "습온(濕溫)에 대한 설명으로 옳은 것은?", "o": ["외습이므로 구미강활탕을 쓴다", "발한이 금기이다(醫殺之(의살지))", "하법으로 치료한다", "뜸이 주 치법이다", "발한이 주 치법이다"], "a": 1, "e": "습온은 <b>발한 금기</b> — 땀을 내면 \"의사가 죽인 것(醫殺之)\"이라 했다."}, {"n": 83, "w": 11, "t": "mc", "q": "「治濕之法(치습지법) ○ 爲上 益脾順氣次之(위상 익비순기차지)」의 빈칸은?", "o": ["發汗(발한)", "溫灸(온구)", "攻下(공하)", "通利小便(통리소변)", "淸熱(청열)"], "a": 3, "e": "治濕之法 通利小便爲上 益脾順氣次之(치습지법 통리소변위상 익비순기차지). 상하분소(上下分消): 상초는 가볍게 땀(미발한) / 중·하초는 <b>소변으로(이소변)</b> / 근본은 비를 세운다(익비순기)."}, {"n": 84, "w": 11, "t": "mc", "q": "습병 3대 금기가 아닌 것은?", "o": ["작애구(灼艾灸)", "대한(大汗)", "하법(下法)", "이소변(利小便)"], "a": 3, "e": "습병 3대 금기: <b>대한·하법·작애구</b>. 지나친 발한 → 치병(痓病), 하법 → 비(痞)·액상한출. <b>이소변은 습 치료의 으뜸 치법</b>이다."}, {"n": 85, "w": 12, "t": "mc", "q": "「怠惰嗜臥者 脾胃有濕也 宜(태타기와자 비위유습야 의) ○」의 빈칸은?", "o": ["二陳湯(이진탕)", "補中益氣湯(보중익기탕)", "平胃散(평위산)", "歸脾湯(귀비탕)", "五苓散(오령산)"], "a": 2, "e": "怠惰嗜臥者 脾胃有濕也 宜平胃散 身重者濕也(태타기와자 비위유습야 의평위산 신중자습야) — 나른하고 눕고 싶은 것은 비위에 습이 있기 때문 → <b>평위산</b>."}, {"n": 86, "w": 12, "t": "mc", "q": "주적잡병(酒積雜病)에 하법(下法)을 과하게 쓰면 생기는 것은?", "o": ["비(痞)", "수종(水腫)", "황달(黃疸)", "이질(痢疾)", "결흉(結胸)"], "a": 0, "e": "傷寒下之早 · 酒積雜病下之過 亦爲痞(상한하지조 · 주적잡병하지과 역위비) — <b>비증(痞證)</b>이 생긴다. 주관식 기출! 太陰濕土主壅塞 乃土來心下而爲痞(태음습토주옹색 내토래심하이위비)."}, {"n": 87, "w": 12, "t": "mc", "q": "습승즉유설(濕勝則濡泄) — 설사 치료의 \"시기 문법\" 순서는?", "o": ["분리(分利) → 승거(升擧) → 삽(澁)", "승거(升擧) → 삽(澁) → 분리(分利)", "삽(澁) → 분리(分利) → 승거(升擧)", "삽(澁) → 승거(升擧) → 분리(分利)", "분리(分利) → 삽(澁) → 승거(升擧)"], "a": 0, "e": "설사는 먼저 <b>분리</b>(소변으로 나눠 빼고) → <b>승거</b>(끌어올리고) → 마지막에 <b>삽</b>(수렴). 처음부터 삽하면 습이 갇힌다."}, {"n": 88, "w": 12, "t": "mc", "q": "외감에 내상습이 겹친 설사·구토의 대표방은?", "o": ["청조탕(淸燥湯)", "곽향정기산(藿香正氣散)", "방기황기탕(防己黃耆湯)", "평위산(平胃散)", "강활승습탕(羌活勝濕湯)"], "a": 1, "e": "<b>곽향정기산</b>: 외감 + 내상습의 설사·구토. 治傷寒陰證頭痛身疼如不分表裏(치상한음증두통신동여불분표리) → 곽향정기산 / 불환금정기산."}, {"n": 89, "w": 12, "t": "mc", "q": "황달 환자에서 의뢰 기준상 먼저 확인할 검사는?", "o": ["흉부 X선", "뇌 MRI", "위내시경", "복부 초음파(또는 조영 CT)", "심전도"], "a": 3, "e": "황달은 의뢰 기준표의 첫 행 — <b>복부 초음파/조영 CT</b>를 먼저 확인한다. 적색 신호: 황달·혈변·진행성 마비·열사병(냉각 최우선). 수종보다 고창 치료가 더 어렵다."}, {"n": 90, "w": 12, "t": "mc", "q": "식울(食鬱, 噫酸惡食·黃疸·鼓脹·痞塊(희산악식·황달·고창·비괴))에 쓰는 처방은?", "o": ["보중익기탕", "계지반하생강탕", "귀비탕·양심탕", "방기황기탕", "향사평위산(香砂平胃散)·산울탕(散鬱湯)"], "a": 4, "e": "식울: 噫酸惡食黃疸鼓脹痞塊 脈氣口緊盛(희산악식황달고창비괴 맥기구긴성) → <b>향사평위산·산울탕</b>."}, {"n": 91, "w": 12, "t": "ox", "q": "\"열(熱)은 근(筋)을 늘어지게(痿) 하고, 습(濕)은 근을 오그라들게(縮) 한다.\"", "o": ["O", "X"], "a": 1, "e": "濕勝筋痿 熱勝筋縮(습승근위 열승근축) — 반대다. <b>습은 늘어뜨리고(痿(위)), 열은 오그라뜨린다(縮(축))</b>."}, {"n": 92, "w": 12, "t": "mc", "q": "습열(濕熱)의 삼초 배치에서 중초에 쓰는 약은?", "o": ["대황(大黃)", "황금(黃芩)", "치자(梔子)", "황백(黃柏)", "황련(黃連)"], "a": 4, "e": "습열 삼초 배치: 상초 <b>황금</b> / 중초 <b>황련</b> / 하초 <b>황백</b>(하초 가감 방기·목통·활석 + 황백)."}, {"n": 93, "w": 12, "t": "mc", "q": "경항·요부 습병(배구루·요척 돌출)에 쓰는 처방은?", "o": ["청조탕(淸燥湯)", "강활승습탕(羌活勝濕湯)", "구미강활탕(九味羌活湯)", "곽향정기산(藿香正氣散)", "평위산(平胃散)"], "a": 1, "e": "太陽感風濕 爲頸項强痛(태양감풍습 위경항강통) · 배구루·요척 돌출 → <b>강활승습탕</b>. 청조탕은 습열 위증(보중익기탕 라인)."}, {"n": 94, "w": 13, "t": "mc", "q": "평위산(平胃散)의 구성 약물이 아닌 것은?", "o": ["후박(厚朴)", "인삼(人蔘)", "감초(甘草)", "진피(陳皮)", "창출(蒼朮)"], "a": 1, "e": "평위산 = <b>창출·후박·진피·감초</b> — <b>보약이 없다</b>. 단순 소화제가 아니라 위실(胃實)의 조습제(燥濕劑)다."}, {"n": 95, "w": 13, "t": "mc", "q": "평위산의 정체와 단계(丹溪)의 경고로 옳은 것은?", "o": ["혈허의 보혈제 — 불가상용", "외감의 발산제 — 땀이 나면 그친다", "위실(胃實)의 조습제 — 불가상용(不可常用)", "소화제 — 식후 상용", "비허의 보익제 — 장복해도 좋다"], "a": 2, "e": "평위산은 <b>위실(胃實)의 조습제</b>. 겹친 사기를 더해 쓰고 평정되면 그쳐야 한다 — 단계의 경고 <b>불가상용(不可常用)</b>. 면황(面黃)만 보고 쓰면 함정."}, {"n": 96, "w": 13, "t": "mc", "q": "비병(脾病)의 외증(外證)이 아닌 것은?", "o": ["당제동기(當臍動氣)", "선희(善噫)", "면황(面黃)", "선미(善味)", "선사(善思)"], "a": 0, "e": "비병 외증: <b>面黃·善噫·善思·善味(면황·선희·선사·선미)</b> / 비병 내증: <b>當臍動氣·腹脹滿·食不消·體重節痛(당제동기·복창만·식불소·체중절통)</b>."}, {"n": 97, "w": 13, "t": "mc", "q": "불사음식(不思飮食) 3갈래 중 \"급성·오식(惡食)·설태 후니·누르면 압통\"인 것은?", "o": ["혈허증", "비허증(노권상)", "기울증(칠정상)", "신양허증", "평위산증(위실·음식상)"], "a": 4, "e": "불사음식은 특이도가 낮아 누르고(복진)·오식을 묻고·설태를 본다.<br>• <b>평위산증</b>: 급성·상식칙필오식·설태 후니·압통<br>• 비허(노권상): 만성·먹고 싶으나 적게 먹음·피로<br>• 기울(칠정상): 雖作飽 亦不惡食(수작포 역불악식)·옆구리 답답·한숨."}, {"n": 98, "w": 13, "t": "mc", "q": "위령탕(胃苓湯)의 구성으로 옳은 것은?", "o": ["평위산 + 이중탕", "평위산 + 이진탕", "평위산 + 오령산(五苓散)", "사군자탕 + 오령산", "이진탕 + 오령산"], "a": 2, "e": "연계방 7축: <b>위령탕 = 평위산 + 오령산(습)</b> / 향사평위산(식·기) / 불환금정기산(외사·한습) / 평위산합이중탕(한) 등. 처방을 외우지 말고 \"평위산 + 겹친 사기\"로 분류한다."}, {"n": 99, "w": 13, "t": "mc", "q": "한의표준임상진료지침에서 FD에 대한 평위산 계열의 권고등급은?", "o": ["C", "B", "D", "GPP", "A"], "a": 4, "e": "진료지침: FD <b>권고등급 A</b>, 근거수준 Moderate (고전의 불가상용 경계와 대비). Rome IV(2016) → Rome V(2026)."}, {"n": 100, "w": 13, "t": "ox", "q": "\"평위산을 쓸 때는 본방보다 연계방(가감방)을 먼저 시도하는 것이 좋다.\"", "o": ["O", "X"], "a": 1, "e": "임상 팁: <b>연계방보다 본방(평위산)을 먼저</b> 시도하고 반응에 따라 가감한다. 경고증상이 있으면 즉시 내시경 의뢰."}];
 const KEY = "bigye_mock100_v1";
 const LIMIT = 30 * 60;
-const WEEKS = {1:"1주차 칠정 총론",2:"2주차 사(思) 각론",3:"3주차 칠기·육울",4:"4주차 담음·화",6:"6주차 FD 1",9:"9주차 FD 2",10:"10주차 GERD",11:"11주차 습병 총론",12:"12주차 습병 각론",13:"13주차 평위산"};
+const WEEKS = {1:"칠정 총론·칠신·구기",2:"사(思) 각론·귀비탕",3:"칠기·육울·기통",4:"담음·화·내상 삼인",6:"FD 1 · 식상증·로마 V",9:"FD 2 · 칠정상·비(痞)",10:"GERD · 좌금법·P-CAB",11:"습병 총론·3금기",12:"습병 각론·습열 삼초",13:"평위산·연계방"};
+const WKEYS = [1, 2, 3, 4, 6, 9, 10, 11, 12, 13];
 const NUMS = ["①","②","③","④","⑤"];
 const $ = id => document.getElementById(id);
 let S = load();
@@ -121,19 +186,17 @@ function fresh(order){ return {order: order || QS.map((_, i) => i), cur: 0, ans:
 function load(){ try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.order && s.order.length) { s.running = false; return s; } } catch (e) {} return fresh(); }
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 function shuffled(){ const a = QS.map((_, i) => i); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-function fmt(sec){ const neg = sec < 0; sec = Math.abs(sec); const m = Math.floor(sec / 60), s = sec % 60; return (neg ? "+" : "") + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0"); }
+function fmt(sec){ sec = Math.abs(sec); return String(Math.floor(sec / 60)).padStart(2, "0") + ":" + String(sec % 60).padStart(2, "0"); }
+function setHH(){ document.documentElement.style.setProperty("--hh", $("topHeader").offsetHeight + "px"); }
 
 function renderTimer(){
   const left = LIMIT - S.used, t = $("timer");
-  t.textContent = left >= 0 ? fmt(left) : fmt(-left) + " 초과";
+  t.textContent = left >= 0 ? fmt(left) : "+" + fmt(-left);
   t.className = "timer" + (left < 0 ? " over" : left <= 300 ? " low" : "");
   $("btnPause").textContent = S.running ? "⏸ 일시정지" : (S.began ? "▶ 계속" : "▶ 시작");
   const b = $("banner");
-  if (left < 0) {
-    const u = S.upAt || {done: 0, ok: 0};
-    b.textContent = "⏰ 30분 종료 — 종료 시점까지 " + u.done + "문항 풀이, 정답 " + u.ok + "개. 계속 풀어도 되며 초과 시간이 표시됩니다.";
-    b.classList.add("show");
-  } else b.classList.remove("show");
+  if (left < 0) { const u = S.upAt || {done: 0, ok: 0}; b.textContent = "⏰ 30분 종료 — 종료 시점까지 " + u.done + "문항 풀이, 정답 " + u.ok + "개. 계속 풀어도 되며 초과 시간이 표시됩니다."; b.classList.add("show"); }
+  else b.classList.remove("show");
 }
 function startTimer(){
   if (S.running) return;
@@ -146,7 +209,6 @@ function startTimer(){
   renderTimer(); save();
 }
 function pauseTimer(){ S.running = false; clearInterval(tick); tick = null; renderTimer(); save(); }
-
 function counts(){ let done = 0, ok = 0; for (const k in S.ans) { done++; if (S.ans[k] === QS[k].a) ok++; } return {done, ok}; }
 function renderStats(){
   const c = counts();
@@ -154,23 +216,32 @@ function renderStats(){
   $("sRate").textContent = c.done ? Math.round(c.ok * 100 / c.done) + "%" : "-";
   $("sBar").style.width = c.done + "%";
 }
-function renderGrid(){
-  const g = $("grid"); let h = "";
-  S.order.forEach((qi, pos) => {
-    const a = S.ans[qi]; let cls = "gcell";
-    if (a !== undefined) cls += a === QS[qi].a ? " ok" : " ng";
-    if (pos === S.cur) cls += " cur";
-    h += '<div class="' + cls + '" data-pos="' + pos + '">' + (pos + 1) + '</div>';
+function renderSide(){
+  const curW = $("qcard").style.display !== "none" ? QS[S.order[S.cur]].w : null;
+  let h = "";
+  WKEYS.forEach(w => {
+    const ps = []; S.order.forEach((qi, pos) => { if (QS[qi].w === w) ps.push(pos); });
+    if (!ps.length) return;
+    let ok = 0, ng = 0, cells = "";
+    ps.forEach(pos => {
+      const qi = S.order[pos], a = S.ans[qi]; let cls = "cell";
+      if (a !== undefined) { if (a === QS[qi].a) { ok++; cls += " ok"; } else { ng++; cls += " ng"; } }
+      if (pos === S.cur && curW !== null) cls += " at";
+      cells += '<div class="' + cls + '" data-pos="' + pos + '">' + (pos + 1) + '</div>';
+    });
+    const n = ps.length;
+    h += '<div class="ch' + (w === curW ? " cur" : "") + '"><button class="ch-btn" data-w="' + w + '" type="button"><span class="ch-num">' + w + '주</span><span class="ch-name">' + WEEKS[w] + '</span><span class="ch-cnt">' + (ok + ng) + '/' + n + '</span><span class="ch-bar"><i class="b-ok" style="width:' + (ok * 100 / n) + '%"></i><i class="b-ng" style="width:' + (ng * 100 / n) + '%"></i></span></button><div class="ch-cells">' + cells + '</div></div>';
   });
-  g.innerHTML = h;
+  $("chList").innerHTML = h;
 }
-function show(id){ ["intro", "qcard", "result"].forEach(x => $(x).style.display = x === id ? "" : "none"); }
+function show(id){ ["intro", "qcard", "result", "all"].forEach(x => $(x).style.display = x === id ? "" : "none"); }
+function closeSide(){ document.body.classList.remove("side-open"); }
 
 function renderQ(){
   show("qcard");
   const qi = S.order[S.cur], q = QS[qi], a = S.ans[qi], answered = a !== undefined;
-  let h = '<div class="qhead"><span class="qno">' + (S.cur + 1) + '번</span><span class="chip">' + WEEKS[q.w] + '</span>' + (q.t === "ox" ? '<span class="chip ox">O / X</span>' : '') + '<span class="chip">원번호 ' + q.n + '</span></div>';
-  h += '<div class="stem">' + q.q + '</div><div class="opts' + (q.t === "ox" ? " oxrow" : "") + '">';
+  let h = '<div class="card-header"><span class="qno"><b>' + (S.cur + 1) + '번</b> / ' + S.order.length + '</span><div class="tag-group"><span class="tag tag-week">' + q.w + '주차 · ' + WEEKS[q.w] + '</span>' + (q.t === "ox" ? '<span class="tag tag-ox">O / X</span>' : '') + '<span class="tag">원번호 ' + q.n + '</span></div></div>';
+  h += '<div class="card-body"><div class="stem">' + q.q + '</div><div class="opts' + (q.t === "ox" ? " oxrow" : "") + '">';
   q.o.forEach((o, i) => {
     let cls = "opt";
     if (answered) { if (i === q.a) cls += " right"; else if (i === a) cls += " wrong"; else cls += " dim"; }
@@ -178,22 +249,20 @@ function renderQ(){
   });
   h += '</div>';
   if (answered) {
-    const good = a === q.a;
-    const ansTxt = q.t === "ox" ? q.o[q.a] : NUMS[q.a] + " " + q.o[q.a];
-    h += '<div class="exp show' + (good ? "" : " bad") + '"><div class="verdict' + (good ? " okv" : "") + '">' + (good ? "⭕ 정답!" : "❌ 오답 — 정답: " + ansTxt) + '</div>' + q.e + '</div>';
+    const good = a === q.a, ansTxt = q.t === "ox" ? q.o[q.a] : NUMS[q.a] + " " + q.o[q.a];
+    h += '<div class="exp' + (good ? "" : " bad") + '"><div class="verdict">' + (good ? "⭕ 정답!" : "❌ 오답 — 정답: " + ansTxt) + '</div>' + q.e + '</div>';
   }
-  h += '<div class="nav"><button class="btn" id="prevBtn" type="button"' + (S.cur === 0 ? " disabled" : "") + '>← 이전</button>';
-  h += S.cur === S.order.length - 1 ? '<button class="btn pri" id="nextBtn" type="button">결과 보기</button>' : '<button class="btn pri" id="nextBtn" type="button">다음 →</button>';
-  h += '</div><div class="hint">1~5 · O/X 키로 선택 · Enter/→ 다음 · ← 이전</div>';
+  h += '</div><div class="nav"><button class="btn" id="prevBtn" type="button"' + (S.cur === 0 ? " disabled" : "") + '>← 이전</button>';
+  h += '<button class="btn pri" id="nextBtn" type="button">' + (S.cur === S.order.length - 1 ? "결과 보기" : "다음 →") + '</button></div>';
+  h += '<div class="hint">1~5 · O/X 키로 선택 · Enter/→ 다음 · ← 이전</div>';
   $("qcard").innerHTML = h;
-  renderGrid(); renderStats(); save();
+  renderSide(); renderStats(); save();
 }
 function choose(i){
   const qi = S.order[S.cur];
   if (S.ans[qi] !== undefined) return;
   if (!S.running) startTimer();
-  S.ans[qi] = i;
-  renderQ();
+  S.ans[qi] = i; renderQ();
 }
 function go(d){
   const n = S.cur + d;
@@ -201,50 +270,76 @@ function go(d){
   if (n >= S.order.length) { renderResult(); return; }
   S.cur = n; renderQ(); window.scrollTo({top: 0, behavior: "smooth"});
 }
+function jumpWeek(w){
+  const ps = []; S.order.forEach((qi, pos) => { if (QS[qi].w === w) ps.push(pos); });
+  if (!ps.length) return;
+  const un = ps.find(pos => S.ans[S.order[pos]] === undefined);
+  S.cur = un !== undefined ? un : ps[0];
+  renderQ(); closeSide(); window.scrollTo({top: 0, behavior: "smooth"});
+}
 function renderResult(){
   show("result");
   const c = counts(), per = {};
   QS.forEach((q, i) => { per[q.w] = per[q.w] || {n: 0, done: 0, ok: 0}; per[q.w].n++; if (S.ans[i] !== undefined) { per[q.w].done++; if (S.ans[i] === q.a) per[q.w].ok++; } });
-  let h = '<h2>결과</h2><div class="big">' + c.ok + ' / 100</div>';
-  h += '<div>푼 문제 ' + c.done + '개 · 정답률 ' + (c.done ? Math.round(c.ok * 100 / c.done) : 0) + '% · 사용 시간 ' + fmt(S.used) + '</div>';
-  if (S.upAt) h += '<div style="color:var(--ng);font-weight:700;margin-top:4px">30분 종료 시점: ' + S.upAt.done + '문항 풀이, 정답 ' + S.upAt.ok + '개</div>';
-  h += '<table class="rtbl"><tr><th>주차</th><th>문항</th><th>푼 수</th><th>정답</th><th>정답률</th></tr>';
-  Object.keys(WEEKS).forEach(w => { const p = per[w]; if (!p) return; h += '<tr><td>' + WEEKS[w] + '</td><td>' + p.n + '</td><td>' + p.done + '</td><td>' + p.ok + '</td><td>' + (p.done ? Math.round(p.ok * 100 / p.done) + "%" : "-") + '</td></tr>'; });
+  let h = '<div class="card-header"><span>📊 결과</span><div class="tag-group"><span class="tag">사용 시간 ' + fmt(S.used) + '</span></div></div><div class="card-body">';
+  h += '<div><div class="big">' + c.ok + ' / 100</div><div style="color:var(--text-muted);font-weight:600">푼 문제 ' + c.done + '개 · 정답률 ' + (c.done ? Math.round(c.ok * 100 / c.done) : 0) + '%</div>';
+  if (S.upAt) h += '<div style="color:var(--danger);font-weight:700;margin-top:.2rem">30분 종료 시점: ' + S.upAt.done + '문항 풀이, 정답 ' + S.upAt.ok + '개</div>';
+  h += '</div><table class="tbl"><tr><th>챕터</th><th>문항</th><th>푼 수</th><th>정답</th><th>정답률</th></tr>';
+  WKEYS.forEach(w => { const p = per[w]; if (!p) return; h += '<tr><td>' + w + '주차 · ' + WEEKS[w] + '</td><td>' + p.n + '</td><td>' + p.done + '</td><td>' + p.ok + '</td><td>' + (p.done ? Math.round(p.ok * 100 / p.done) + "%" : "-") + '</td></tr>'; });
   h += '</table>';
-  const wrong = S.order.map((qi, pos) => ({qi, pos})).filter(x => S.ans[x.qi] !== undefined && S.ans[x.qi] !== QS[x.qi].a);
-  const left = S.order.map((qi, pos) => ({qi, pos})).filter(x => S.ans[x.qi] === undefined);
-  h += '<div><b>오답 ' + wrong.length + '개</b> (눌러서 해설 다시 보기)</div><div class="wlist">' + wrong.map(x => '<div class="gcell ng" data-pos="' + x.pos + '">' + (x.pos + 1) + '</div>').join("") + '</div>';
-  if (left.length) h += '<div style="margin-top:10px"><b>안 푼 문제 ' + left.length + '개</b></div><div class="wlist">' + left.map(x => '<div class="gcell" data-pos="' + x.pos + '">' + (x.pos + 1) + '</div>').join("") + '</div>';
-  h += '<div class="nav"><button class="btn" id="backBtn" type="button">← 문제로 돌아가기</button>' + (wrong.length ? '<button class="btn pri" id="retryBtn" type="button">오답만 다시 풀기</button>' : '') + '</div>';
+  const list = S.order.map((qi, pos) => ({qi, pos}));
+  const wrong = list.filter(x => S.ans[x.qi] !== undefined && S.ans[x.qi] !== QS[x.qi].a), left = list.filter(x => S.ans[x.qi] === undefined);
+  h += '<div><b>오답 ' + wrong.length + '개</b> <span style="color:var(--text-muted);font-size:.82rem">(눌러서 해설 다시 보기)</span></div><div class="wlist">' + wrong.map(x => '<div class="cell ng" data-pos="' + x.pos + '">' + (x.pos + 1) + '</div>').join("") + '</div>';
+  if (left.length) h += '<div><b>안 푼 문제 ' + left.length + '개</b></div><div class="wlist">' + left.map(x => '<div class="cell" data-pos="' + x.pos + '">' + (x.pos + 1) + '</div>').join("") + '</div>';
+  h += '</div><div class="nav"><button class="btn" id="backBtn" type="button">← 문제로 돌아가기</button>' + (wrong.length ? '<button class="btn pri" id="retryBtn" type="button">오답만 다시 풀기</button>' : '') + '</div>';
   $("result").innerHTML = h;
-  renderGrid(); renderStats(); save();
+  renderSide(); renderStats(); save();
+}
+function renderAll(){
+  show("all");
+  let h = '<div class="all-top"><span class="ttl2">📖 해설 전체 보기 — 100문항 정답·해설</span><button class="btn pri" id="backBtn2" type="button">← 문제 풀기로</button></div>';
+  WKEYS.forEach(w => {
+    const qs = QS.map((q, i) => i).filter(i => QS[i].w === w);
+    h += '<div class="card all-ch" id="all-w' + w + '"><div class="card-header"><span><span class="ch-num">' + w + '주</span> ' + WEEKS[w] + '</span><div class="tag-group"><span class="tag">' + qs.length + '문항</span></div></div>';
+    qs.forEach(qi => {
+      const q = QS[qi], a = S.ans[qi], pos = S.order.indexOf(qi);
+      h += '<div class="all-q"><div class="tag-group"><span class="tag tag-week">원번호 ' + q.n + '</span>' + (pos >= 0 ? '<span class="tag">풀이 ' + (pos + 1) + '번</span>' : '') + (a === undefined ? '<span class="tag">안 푼 문제</span>' : a === q.a ? '<span class="tag" style="color:var(--green)">⭕ 맞힘</span>' : '<span class="tag" style="color:var(--danger)">❌ 틀림</span>') + '</div><div class="stem">' + q.q + '</div><div class="opts' + (q.t === "ox" ? " oxrow" : "") + '">';
+      q.o.forEach((o, i) => { let cls = "opt" + (i === q.a ? " right" : (i === a ? " mine" : " dim")); h += '<div class="' + cls + '">' + (q.t === "ox" ? o : '<span class="num">' + NUMS[i] + '</span><span>' + o + '</span>') + '</div>'; });
+      h += '</div><div class="exp">' + q.e + '</div></div>';
+    });
+    h += '</div>';
+  });
+  $("all").innerHTML = h;
+  renderSide(); window.scrollTo({top: 0});
 }
 function retryWrong(){
   const wrong = S.order.filter(qi => S.ans[qi] !== undefined && S.ans[qi] !== QS[qi].a);
   wrong.forEach(qi => delete S.ans[qi]);
-  S.order = wrong; S.cur = 0;
-  renderQ();
+  S.order = wrong; S.cur = 0; renderQ();
 }
-function begin(order){
-  if (order) { pauseTimer(); S = fresh(order); }
-  renderQ(); renderTimer();
-}
+function begin(order){ if (order) { pauseTimer(); S = fresh(order); } renderQ(); renderTimer(); }
+function doShuffle(){ if (Object.keys(S.ans).length && !confirm("기록을 지우고 순서를 섞어 새로 시작할까요?")) return; begin(shuffled()); closeSide(); }
 
 document.addEventListener("click", e => {
   const opt = e.target.closest(".opt"); if (opt && !opt.disabled) { choose(+opt.dataset.i); return; }
-  const cell = e.target.closest(".gcell"); if (cell && cell.dataset.pos !== undefined) { S.cur = +cell.dataset.pos; renderQ(); return; }
+  const cell = e.target.closest(".cell"); if (cell && cell.dataset.pos !== undefined) { S.cur = +cell.dataset.pos; renderQ(); closeSide(); return; }
+  const ch = e.target.closest(".ch-btn"); if (ch) { if ($("all").style.display !== "none") { const el = $("all-w" + ch.dataset.w); if (el) el.scrollIntoView({behavior: "smooth"}); closeSide(); } else jumpWeek(+ch.dataset.w); return; }
   const id = e.target.id;
   if (id === "prevBtn") go(-1);
   else if (id === "nextBtn") go(1);
-  else if (id === "backBtn") renderQ();
+  else if (id === "backBtn" || id === "backBtn2") renderQ();
   else if (id === "retryBtn") retryWrong();
+  else if (id === "scrim") closeSide();
 });
 $("btnStart").onclick = () => begin(Object.keys(S.ans).length || S.began ? null : QS.map((_, i) => i));
-$("btnShuffle").onclick = () => { if (Object.keys(S.ans).length && !confirm("기록을 지우고 순서를 섞어 새로 시작할까요?")) return; begin(shuffled()); };
+$("btnShuffle").onclick = doShuffle;
+$("btnShuffle2").onclick = doShuffle;
 $("btnPause").onclick = () => { if (S.running) pauseTimer(); else { if ($("intro").style.display !== "none") renderQ(); startTimer(); } };
-$("btnGrid").onclick = () => $("grid").classList.toggle("open");
 $("btnResult").onclick = () => renderResult();
-$("btnReset").onclick = () => { if (!confirm("풀이 기록과 타이머를 모두 초기화할까요?")) return; pauseTimer(); S = fresh(); save(); show("intro"); renderGrid(); renderStats(); renderTimer(); };
+$("btnAll").onclick = () => renderAll();
+$("btnSide").onclick = () => document.body.classList.toggle("side-open");
+$("btnTheme").onclick = () => { const d = document.documentElement.getAttribute("data-theme") === "dark"; if (d) document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", "dark"); try { localStorage.setItem("gan_theme", d ? "light" : "dark"); } catch (e) {} };
+$("btnReset").onclick = () => { if (!confirm("풀이 기록과 타이머를 모두 초기화할까요?")) return; pauseTimer(); S = fresh(); save(); show("intro"); renderSide(); renderStats(); renderTimer(); closeSide(); };
 document.addEventListener("keydown", e => {
   if ($("qcard").style.display === "none" || e.ctrlKey || e.metaKey || e.altKey) return;
   const q = QS[S.order[S.cur]], k = e.key.toLowerCase();
@@ -254,8 +349,9 @@ document.addEventListener("keydown", e => {
   else if (k === "arrowleft") { go(-1); e.preventDefault(); }
 });
 window.addEventListener("beforeunload", save);
-if (S.began || Object.keys(S.ans).length) { $("btnStart").textContent = "이어서 풀기"; }
-renderGrid(); renderStats(); renderTimer();
+window.addEventListener("resize", setHH);
+if (S.began || Object.keys(S.ans).length) $("btnStart").textContent = "이어서 풀기";
+setHH(); renderSide(); renderStats(); renderTimer();
 </script>
 </body>
 </html>
