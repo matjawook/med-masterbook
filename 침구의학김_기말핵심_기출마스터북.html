@@ -7010,6 +7010,10 @@ const FIG_DATA = {};
     };
   }
 
+  // 문제 파트(카드 앞면·목록의 문제)에서는 한자 뒤 한글 독음 "(…)"을 화면에서만 숨긴다 (원본 데이터·답 쪽은 독음 유지)
+var FC_RD_RE = /([\u3400-\u9FFF\uF900-\uFAFF][\u3400-\u9FFF\uF900-\uFAFF\s·]*)\s*\(([가-힣\s·,\/~\-]+)\)/g;
+function fcNoRd(s) { return String(s).replace(FC_RD_RE, "$1"); }
+
   function renderCard(c) {
     $("fc-card").classList.toggle("fl", flipped);
     const sup = c.sup ? '<span class="fc-sup">' + c.sup + '</span>' : "";
@@ -7017,7 +7021,7 @@ const FIG_DATA = {};
     const st = statusMap[c.k];
     const stb = st === "unk" ? '<span class="fc-stbadge unk">모르겠음</span>' : st === "knw" ? '<span class="fc-stbadge knw">알겠음</span>' : "";
     const labFront = c.hide ? (c.w + "주차") : (c.w + "주차 · " + c.cat);
-    $("fc-fr").innerHTML = '<div class="fc-lab">' + labFront + tag + sup + stb + '</div><div class="fc-sublab">상황 · 문제</div><div class="fc-qt">' + c.q + '</div><div class="fc-hint">카드를 탭하거나 Space 키로 뒤집기</div>';
+    $("fc-fr").innerHTML = '<div class="fc-lab">' + labFront + tag + sup + stb + '</div><div class="fc-sublab">상황 · 문제</div><div class="fc-qt">' + fcNoRd(c.q) + '</div><div class="fc-hint">카드를 탭하거나 Space 키로 뒤집기</div>';
 
     if (c.pt) {
       $("fc-bk").innerHTML = '<div class="fc-lab">' + c.w + "주차 · " + c.cat + tag + sup + stb + '</div><div class="fc-nm">' + c.nm + '</div><div class="fc-nk">' + (c.nk || "") + '</div>' + rowsHTML(c) + (c.tbl || "") + (c.note ? '<div class="fc-nt">' + c.note + '</div>' : "");
@@ -7061,7 +7065,7 @@ const FIG_DATA = {};
         : c.a;
       r.innerHTML = '<div class="fc-no">' + (idx + 1) + '<button type="button">' + (stars.has(c.k) ? "★" : "☆") + '</button></div>'
         + '<div><div class="fc-lab">' + labTop + tag + sup + '</div>'
-        + '<div class="fc-lq">' + c.q + '</div>'
+        + '<div class="fc-lq">' + fcNoRd(c.q) + '</div>'
         + '<div class="fc-la">' + ansBody + '</div>'
         + (c.note ? '<div class="fc-nt">' + c.note + '</div>' : "")
         + '<div class="fc-lj"><button type="button" class="fc-unk' + (statusMap[c.k] === "unk" ? " on" : "") + '" data-st="unk">모르겠음</button><button type="button" class="fc-knw' + (statusMap[c.k] === "knw" ? " on" : "") + '" data-st="knw">알겠음</button></div>'
