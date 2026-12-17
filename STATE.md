@@ -24,6 +24,7 @@
 5. **경량 편집 파이프라인**: 대용량 base64 HTML은 반드시 `gemini_sync.py pack` → 경량 HTML 편집 → `gemini_sync.py unpack` → `verify.py` → `gemini_sync.py deploy` 순으로 반영.
 
 ## 3. 최근 변경 이력
+- 2026-12-17 Claude Code: 비계 모의고사100 색상을 사이트 실제 테마(araseo 웜페이퍼·오렌지 #E4552A·2px 모서리·JetBrains Mono)로 재통일, 문풀 초기화(상단 전체·챕터별·결과화면) 추가
 - 2026-12-17 Claude Code: 비계 모의고사100 디자인을 마스터북 톤(네이비→틸 헤더·카드·gan_theme 다크모드)으로 통일, 좌측 주차별 챕터 사이드바(진행률·번호판, 모바일 드로어)와 '해설 전체 보기' 모드 추가
 - 2026-12-17 Claude Code: 비계내과학_모의고사100.html 신규(1~13주차 분량 비례 100문항, 30분 타이머·즉시 해설·주차별 결과·오답 재풀이, localStorage bigye_mock100_v1), 포털·비계 페이지 링크 추가 → verify 대상 23개
 - 2026-12-17 Claude Code: 비계내과학 페이지를 사용자 제공 '기말 마스터북 (1~13주차 전수 정리 · 기출 79문항)' HTML로 전면 교체(STORE_KEY 유지), 깨진 앵커 9개 재연결·한자 독음 보강
