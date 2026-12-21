@@ -556,6 +556,411 @@ table.ctbl tbody tr.mly-row td, table.ctbl tbody tr.mly-row:nth-child(even) td:n
   .quick-grid { font-size: 9.6px; line-height: 1.5; gap: 5px 16px; }
   .quick-item { padding-bottom: 4px; }
 }
+
+/* ===== Study markup toolbar ===== */
+:root { --border: var(--line-strong); --text: var(--fg); --mono: var(--font-mono); --kr: var(--font-sans); --danger-bg: var(--dnc-soft); }
+.main-content { position: relative; }
+#study-markup-bar:not(.dock-right) { width: max-content; }
+@media screen { .main-content { margin-bottom: 110px; } }
+#study-markup-bar {
+  position: fixed;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10040;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: var(--surface, #ffffff);
+  color: var(--text, #0f172a);
+  border: 1.5px solid var(--border, #cbd5e1);
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.16);
+  max-width: calc(100vw - 24px);
+  font-size: 0.82rem;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: box-shadow 0.15s ease;
+}
+#study-markup-bar.dock-right {
+  bottom: auto;
+  left: auto;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  flex-direction: column;
+  align-items: stretch;
+  width: 78px;
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
+  padding: 8px 6px;
+  gap: 5px;
+}
+#study-markup-bar.dock-right .sm-tools-body {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+}
+#study-markup-bar.dock-right .sm-sep {
+  width: 100%;
+  height: 1px;
+  margin: 2px 0;
+}
+#study-markup-bar.dock-right .sm-btn {
+  justify-content: center;
+  padding: 5px 4px;
+  font-size: 0.74rem;
+}
+#study-markup-bar.dock-right .sm-swatch-group {
+  display: grid;
+  grid-template-columns: repeat(3, 18px);
+  justify-content: center;
+  gap: 4px;
+}
+#study-markup-bar.dock-right .sm-swatch {
+  width: 18px;
+  height: 18px;
+}
+#study-markup-bar.dock-right .sm-width-sel {
+  width: 100%;
+  font-size: 0.73rem;
+  padding: 3px 2px;
+}
+#study-markup-bar.is-floating {
+  bottom: auto;
+  right: auto;
+  transform: none;
+}
+#study-markup-bar.is-dragging {
+  box-shadow: 0 16px 38px rgba(37, 99, 235, 0.28);
+  border-color: #2563eb;
+  cursor: grabbing;
+}
+[data-theme="dark"] #study-markup-bar {
+  background: rgba(30, 41, 59, 0.96);
+  border-color: #475569;
+  color: #f1f5f9;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+#study-markup-bar.minimized .sm-tools-body {
+  display: none;
+}
+#study-markup-bar.minimized.dock-right {
+  width: auto;
+}
+#sm-toggle-min {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+#study-markup-bar.is-dragging #sm-toggle-min {
+  cursor: grabbing;
+}
+.sm-tools-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.sm-sep {
+  width: 1px;
+  height: 20px;
+  background: var(--border, #cbd5e1);
+  margin: 0 2px;
+}
+.sm-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--border, #cbd5e1);
+  background: transparent;
+  color: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.12s, border-color 0.12s, transform 0.1s;
+}
+.sm-btn:hover {
+  background: rgba(37, 99, 235, 0.08);
+}
+.sm-btn.active {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+.sm-swatch-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.sm-swatch {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  padding: 0;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.18);
+  transition: transform 0.12s, border-color 0.12s;
+}
+.sm-swatch:hover { transform: scale(1.12); }
+.sm-swatch.active {
+  border-color: var(--text, #0f172a);
+  transform: scale(1.15);
+}
+[data-theme="dark"] .sm-swatch.active {
+  border-color: #ffffff;
+}
+.sm-width-sel {
+  padding: 4px 6px;
+  border-radius: 7px;
+  border: 1px solid var(--border, #cbd5e1);
+  background: var(--surface, #ffffff);
+  color: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+[data-theme="dark"] .sm-width-sel {
+  background: #0f172a;
+  border-color: #475569;
+}
+mark.sm-hl {
+  padding: 0 2px;
+  border-radius: 3px;
+  color: inherit;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+mark.sm-hl[data-hl="yellow"] { background: rgba(254, 240, 138, 0.85); }
+mark.sm-hl[data-hl="pink"]   { background: rgba(251, 207, 232, 0.82); }
+mark.sm-hl[data-hl="mint"]   { background: rgba(167, 243, 208, 0.78); }
+mark.sm-hl[data-hl="sky"]    { background: rgba(186, 230, 253, 0.85); }
+mark.sm-hl[data-hl="redpen"] {
+  background: transparent;
+  color: #dc2626 !important;
+  text-decoration: underline;
+  text-decoration-color: #ef4444;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 2px;
+  font-weight: 700;
+}
+[data-theme="dark"] mark.sm-hl[data-hl="yellow"] { background: rgba(234, 179, 8, 0.38); }
+[data-theme="dark"] mark.sm-hl[data-hl="pink"]   { background: rgba(236, 72, 153, 0.36); }
+[data-theme="dark"] mark.sm-hl[data-hl="mint"]   { background: rgba(16, 185, 129, 0.35); }
+[data-theme="dark"] mark.sm-hl[data-hl="sky"]    { background: rgba(14, 165, 233, 0.36); }
+[data-theme="dark"] mark.sm-hl[data-hl="redpen"] { color: #f87171 !important; text-decoration-color: #f87171; }
+body.sm-mode-erase mark.sm-hl {
+  cursor: pointer;
+  outline: 1.5px dashed #ef4444;
+}
+#sm-draw-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 40;
+  pointer-events: none;
+  overflow: visible;
+}
+body.sm-mode-pen #sm-draw-svg {
+  pointer-events: auto;
+  cursor: crosshair;
+  touch-action: none;
+}
+body.sm-mode-erase #sm-draw-svg path {
+  pointer-events: stroke;
+  cursor: pointer;
+}
+body.sm-mode-erase .main-content { touch-action: none; user-select: none; -webkit-user-select: none; }
+body.sm-mode-erase .sm-note { outline: 1.5px dashed #ef4444; }
+#sm-eraser-cursor {
+  position: fixed; z-index: 9999; width: 28px; height: 28px; margin: -14px 0 0 -14px;
+  border: 2px solid #ef4444; border-radius: 50%; background: rgba(239, 68, 68, 0.12);
+  pointer-events: none; display: none;
+}
+body.sm-mode-erase #sm-eraser-cursor.on { display: block; }
+body.sm-mode-erase #sm-draw-svg path:hover {
+  opacity: 0.45;
+}
+#sm-notes-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+}
+body.sm-mode-text .main-content {
+  cursor: text;
+}
+.sm-note {
+  position: absolute;
+  min-width: 120px;
+  max-width: 280px;
+  background: rgba(255, 251, 235, 0.96);
+  border: 1.5px solid #f59e0b;
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+  pointer-events: auto;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: #1e293b;
+}
+[data-theme="dark"] .sm-note {
+  background: rgba(30, 41, 59, 0.95);
+  color: #f8fafc;
+}
+.sm-note-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 2px 6px;
+  cursor: move;
+  user-select: none;
+  border-bottom: 1px dashed rgba(148, 163, 184, 0.4);
+  font-size: 0.72rem;
+  opacity: 0.85;
+}
+.sm-note-del {
+  border: none;
+  background: transparent;
+  color: #ef4444;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0 3px;
+  font-size: 0.85rem;
+}
+.sm-note-body {
+  padding: 6px 8px;
+  outline: none;
+  min-height: 24px;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+.sm-note-body:empty::before {
+  content: "메모 입력...";
+  opacity: 0.45;
+}
+#study-markup-bar {
+  background: color-mix(in srgb, var(--surface) 95%, transparent) !important;
+  border: 1px solid var(--line-strong) !important;
+  border-radius: 2px !important;
+  box-shadow: 0 12px 32px -18px rgba(20, 15, 10, 0.35) !important;
+  color: var(--fg) !important;
+}
+.sm-btn {
+  border-radius: 2px !important;
+  border: 1px solid var(--line) !important;
+}
+.sm-btn:hover {
+  background: var(--panel) !important;
+  border-color: var(--line-strong) !important;
+}
+.sm-btn.active {
+  background: var(--fg) !important;
+  color: var(--bg) !important;
+  border-color: var(--fg) !important;
+}
+#study-markup-bar.is-dragging {
+  border-color: var(--acc) !important;
+  box-shadow: 0 14px 32px -12px rgba(228, 85, 42, 0.28) !important;
+}
+.sm-sep { background: var(--line-strong) !important; }
+.sm-swatch { border-radius: 2px !important; }
+.sm-width-sel {
+  border-radius: 2px !important;
+  border: 1px solid var(--line-strong) !important;
+  background: var(--panel) !important;
+  color: var(--fg) !important;
+  font-family: var(--mono) !important;
+}
+.sm-note {
+  min-width: 172px !important;
+  max-width: 300px !important;
+  background: var(--surface) !important;
+  color: var(--fg) !important;
+  border: 1px solid var(--line-strong) !important;
+  border-left: 3px solid var(--acc) !important;
+  border-radius: 2px !important;
+  box-shadow: 0 10px 26px -14px rgba(20, 15, 10, 0.34) !important;
+  font-family: var(--kr) !important;
+  font-size: 0.83rem !important;
+  line-height: 1.55 !important;
+}
+[data-theme="dark"] .sm-note {
+  background: var(--surface) !important;
+  color: var(--fg) !important;
+  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.6) !important;
+}
+.sm-note:focus-within {
+  border-color: var(--fg) !important;
+  border-left-color: var(--acc) !important;
+}
+.sm-note-head {
+  background: var(--panel) !important;
+  border-bottom: 1px solid var(--line) !important;
+  padding: 4px 8px !important;
+  font-family: var(--mono) !important;
+  font-size: 0.7rem !important;
+  letter-spacing: 0.02em;
+  color: var(--mut) !important;
+  opacity: 1 !important;
+}
+.sm-note-head > span:first-child { color: var(--fg) !important; font-weight: 700 !important; }
+.sm-note-del {
+  color: var(--mut) !important;
+  border-radius: 2px !important;
+  padding: 1px 5px !important;
+  line-height: 1 !important;
+}
+.sm-note-del:hover {
+  color: var(--dnc) !important;
+  background: var(--danger-bg) !important;
+}
+.sm-note-body {
+  padding: 8px 10px !important;
+  min-height: 36px !important;
+  color: var(--text) !important;
+}
+.sm-note-body:empty::before { color: var(--mut) !important; opacity: 0.65 !important; }
+body.sm-mode-text {
+  cursor: text;
+}
+.main-content,
+#sm-notes-layer {
+  overflow: visible !important;
+}
+.sm-note {
+  display: flex !important;
+  flex-direction: column !important;
+  width: max-content;
+  min-width: 172px !important;
+  max-width: 92vw !important;
+  min-height: 68px !important;
+  resize: both !important;
+  overflow: auto !important;
+  box-sizing: border-box !important;
+}
+.sm-note-head {
+  flex: 0 0 auto !important;
+}
+.sm-note-body {
+  flex: 1 1 auto !important;
+  white-space: pre !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+  outline: none !important;
+}
+.sm-note.sm-resized .sm-note-body {
+  white-space: pre-wrap !important;
+  overflow-wrap: break-word !important;
+}
+@media print { #study-markup-bar, .sm-note-del, #sm-eraser-cursor { display: none !important; } .main-content { position: relative !important; } }
 </style>
 </head>
 <body>
@@ -574,7 +979,7 @@ table.ctbl tbody tr.mly-row td, table.ctbl tbody tr.mly-row:nth-child(even) td:n
   </div>
 </div>
 
-<main class="desk">
+<main class="desk main-content">
 
 <!-- ==================== PAGE 1 ==================== -->
 <section class="sheet" id="page-1">
@@ -1006,6 +1411,765 @@ table.ctbl tbody tr.mly-row td, table.ctbl tbody tr.mly-row:nth-child(even) td:n
     btnMly.textContent = off ? '🐴 말야마 보기' : '🐴 말야마 숨기기';
   });
 
+})();
+</script>
+<!-- STUDY_MARKUP_BAR_START -->
+<div aria-label="필기·형광펜·텍스트 툴바" id="study-markup-bar" role="toolbar">
+<button class="sm-btn" id="sm-toggle-min" title="클릭: 접기/펼치기 · 꾹 눌러 드래그: 위치 자유 이동" type="button">✥ 필기툴</button>
+<div class="sm-tools-body">
+<button class="sm-btn" id="sm-toggle-dock" title="하단 가로 배치 ↔ 오른쪽 세로 배치 전환" type="button">↔ 오른쪽</button>
+<span class="sm-sep"></span>
+<button class="sm-btn active" data-sm-mode="read" title="일반 읽기" type="button">👆 읽기</button>
+<button class="sm-btn" data-sm-mode="hl" title="글자 드래그 형광펜/빨간펜 밑줄" type="button">🖍️ 형광펜</button>
+<div class="sm-swatch-group" id="sm-hl-colors" title="형광펜 색상 선택">
+<button class="sm-swatch active" data-hl-color="yellow" style="background:#fef08a;" title="노랑 형광펜" type="button"></button>
+<button class="sm-swatch" data-hl-color="pink" style="background:#fbcfe8;" title="분홍 형광펜" type="button"></button>
+<button class="sm-swatch" data-hl-color="mint" style="background:#a7f3d0;" title="민트 형광펜" type="button"></button>
+<button class="sm-swatch" data-hl-color="sky" style="background:#bae6fd;" title="하늘 형광펜" type="button"></button>
+<button class="sm-swatch" data-hl-color="redpen" style="background:#ef4444;" title="빨간펜 밑줄·강조" type="button"></button>
+</div>
+<span class="sm-sep"></span>
+<button class="sm-btn" data-sm-mode="pen" title="화면 위 자유 펜 필기" type="button">🖊️ 펜</button>
+<div class="sm-swatch-group" id="sm-pen-colors" title="펜·텍스트 색상 5종">
+<button class="sm-swatch active" data-pen-color="#dc2626" style="background:#dc2626;" title="빨간펜" type="button"></button>
+<button class="sm-swatch" data-pen-color="#2563eb" style="background:#2563eb;" title="파란펜" type="button"></button>
+<button class="sm-swatch" data-pen-color="#111827" style="background:#111827;" title="검정펜" type="button"></button>
+<button class="sm-swatch" data-pen-color="#16a34a" style="background:#16a34a;" title="초록펜" type="button"></button>
+<button class="sm-swatch" data-pen-color="#9333ea" style="background:#9333ea;" title="보라펜" type="button"></button>
+</div>
+<select class="sm-width-sel" id="sm-pen-width" title="펜 굵기">
+<option value="2">얇게</option>
+<option selected="" value="3.5">보통</option>
+<option value="6">굵게</option>
+</select>
+<span class="sm-sep"></span>
+<button class="sm-btn" data-sm-mode="text" title="원하는 곳 클릭해 텍스트 메모 추가" type="button">🔤 텍스트</button>
+<button class="sm-btn" data-sm-mode="erase" title="문지르거나 클릭해서 형광펜·선·메모 지우기 (↩️로 되돌리기)" type="button">🧹 지우개</button>
+<button class="sm-btn" id="sm-undo" title="마지막 선 또는 지우개 실행취소" type="button">↩️</button>
+<button class="sm-btn" id="sm-clear-all" title="이 초정리본 필기 전체 지우기" type="button">🗑️</button>
+<button class="sm-btn" id="sm-export" title="필기 JSON 백업" type="button">💾</button>
+<button class="sm-btn" id="sm-import" title="필기 JSON 불러오기" type="button">📂</button>
+<input accept=".json" id="sm-import-file" spellcheck="false" style="display:none;" type="file"/>
+</div>
+</div>
+<!-- STUDY_MARKUP_BAR_END -->
+<script>
+(function () {
+  const STORE_KEY = "study_markup_v1_ent_cram";
+  const POS_KEY = "study_markup_pos_v1";
+  const main = document.querySelector(".main-content");
+  const bar = document.getElementById("study-markup-bar");
+  const handleBtn = document.getElementById("sm-toggle-min");
+  const dockBtn = document.getElementById("sm-toggle-dock");
+  if (!main || !bar) return;
+
+  // Create SVG drawing overlay + Notes layer inside .main-content
+  const svgNS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(svgNS, "svg");
+  svg.setAttribute("id", "sm-draw-svg");
+  main.appendChild(svg);
+
+  const notesLayer = document.createElement("div");
+  notesLayer.id = "sm-notes-layer";
+  main.appendChild(notesLayer);
+
+  let mode = "read"; // read | hl | pen | text | erase
+  let hlColor = "yellow";
+  let penColor = "#dc2626";
+  let penWidth = 3.5;
+
+  let state = { strokes: [], notes: [], highlights: [] };
+
+  function saveState() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  // Dock & Floating Position Persistence
+  function savePos(posObj) {
+    try { localStorage.setItem(POS_KEY, JSON.stringify(posObj)); } catch (e) {}
+  }
+
+  function applyDock(dock) {
+    bar.classList.remove("is-floating", "dock-right");
+    bar.style.left = "";
+    bar.style.top = "";
+    if (dock === "right") {
+      bar.classList.add("dock-right");
+      if (dockBtn) dockBtn.textContent = "↕ 아래로";
+    } else {
+      if (dockBtn) dockBtn.textContent = "↔ 오른쪽";
+    }
+    savePos({ dock: dock });
+  }
+
+  function applyFloating(x, y, keepRightLayout) {
+    const bw = bar.offsetWidth || 120;
+    const bh = bar.offsetHeight || 44;
+    const cx = Math.min(Math.max(8, x), Math.max(8, window.innerWidth - bw - 8));
+    const cy = Math.min(Math.max(8, y), Math.max(8, window.innerHeight - bh - 8));
+    bar.classList.add("is-floating");
+    bar.classList.toggle("dock-right", !!keepRightLayout);
+    bar.style.left = cx + "px";
+    bar.style.top = cy + "px";
+    savePos({ dock: keepRightLayout ? "right" : "bottom", floating: true, x: cx, y: cy });
+  }
+
+  // Restore saved dock/position
+  try {
+    const rawPos = localStorage.getItem(POS_KEY);
+    if (rawPos) {
+      const p = JSON.parse(rawPos);
+      if (p.floating && typeof p.x === "number" && typeof p.y === "number") {
+        applyDock(p.dock || "bottom");
+        applyFloating(p.x, p.y, p.dock === "right");
+      } else if (p.dock === "right") {
+        applyDock("right");
+      }
+    }
+  } catch (e) {}
+
+  if (dockBtn) {
+    dockBtn.addEventListener("click", () => {
+      const isRight = bar.classList.contains("dock-right");
+      applyDock(isRight ? "bottom" : "right");
+    });
+  }
+
+  // Press-and-drag on ✥ 필기툴 button to move toolbar freely; quick click toggles minimize
+  if (handleBtn) {
+    let pDown = false, didDrag = false, startX = 0, startY = 0, barStartX = 0, barStartY = 0, holdTimer = null;
+
+    handleBtn.addEventListener("pointerdown", (e) => {
+      pDown = true;
+      didDrag = false;
+      startX = e.clientX;
+      startY = e.clientY;
+      const rect = bar.getBoundingClientRect();
+      barStartX = rect.left;
+      barStartY = rect.top;
+      handleBtn.setPointerCapture(e.pointerId);
+      holdTimer = setTimeout(() => {
+        if (pDown) {
+          didDrag = true;
+          bar.classList.add("is-dragging");
+        }
+      }, 180);
+    });
+
+    handleBtn.addEventListener("pointermove", (e) => {
+      if (!pDown) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      if (!didDrag && Math.hypot(dx, dy) > 6) {
+        didDrag = true;
+        bar.classList.add("is-dragging");
+      }
+      if (didDrag) {
+        const keepRight = bar.classList.contains("dock-right");
+        applyFloating(barStartX + dx, barStartY + dy, keepRight);
+      }
+    });
+
+    function finishDrag() {
+      if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+      if (!pDown) return;
+      pDown = false;
+      bar.classList.remove("is-dragging");
+      if (!didDrag) {
+        bar.classList.toggle("minimized");
+      }
+    }
+    handleBtn.addEventListener("pointerup", finishDrag);
+    handleBtn.addEventListener("pointercancel", finishDrag);
+  }
+
+  function setMode(nextMode) {
+    mode = nextMode;
+    document.body.classList.remove("sm-mode-hl", "sm-mode-pen", "sm-mode-text", "sm-mode-erase");
+    if (mode !== "read") document.body.classList.add("sm-mode-" + mode);
+    document.querySelectorAll("#study-markup-bar [data-sm-mode]").forEach((b) => {
+      b.classList.toggle("active", b.getAttribute("data-sm-mode") === mode);
+    });
+  }
+
+  // Toolbar controls
+  document.querySelectorAll("#study-markup-bar [data-sm-mode]").forEach((b) => {
+    b.addEventListener("click", () => setMode(b.getAttribute("data-sm-mode")));
+  });
+  document.querySelectorAll("#sm-hl-colors .sm-swatch").forEach((s) => {
+    s.addEventListener("click", () => {
+      hlColor = s.getAttribute("data-hl-color");
+      document.querySelectorAll("#sm-hl-colors .sm-swatch").forEach((x) => x.classList.remove("active"));
+      s.classList.add("active");
+      setMode("hl");
+    });
+  });
+  document.querySelectorAll("#sm-pen-colors .sm-swatch").forEach((s) => {
+    s.addEventListener("click", () => {
+      penColor = s.getAttribute("data-pen-color");
+      document.querySelectorAll("#sm-pen-colors .sm-swatch").forEach((x) => x.classList.remove("active"));
+      s.classList.add("active");
+      if (mode !== "text") setMode("pen");
+    });
+  });
+  document.getElementById("sm-pen-width").addEventListener("change", (e) => {
+    penWidth = parseFloat(e.target.value) || 3.5;
+  });
+
+  // 1. Highlighter & Red-pen underline (text drag)
+  function getCardId(node) {
+    const el = node.nodeType === 1 ? node : node.parentElement;
+    const card = el && el.closest ? el.closest(".sheet") : null;
+    return card ? card.id : "";
+  }
+
+  function applyHighlightFromSelection() {
+    if (mode !== "hl") return;
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || !sel.rangeCount) return;
+    const range = sel.getRangeAt(0);
+    if (!main.contains(range.commonAncestorContainer)) return;
+    const txt = sel.toString();
+    if (!txt || !txt.trim()) return;
+
+    const hid = "h" + Date.now() + Math.floor(Math.random() * 999);
+    const nodes = hlTextNodes(range);
+    const marks = [];
+    nodes.forEach((n) => {
+      const s0 = n === range.startContainer ? range.startOffset : 0;
+      const e0 = n === range.endContainer ? range.endOffset : n.nodeValue.length;
+      if (e0 <= s0) return;
+      let t = n;
+      if (s0 > 0) t = t.splitText(s0);
+      if (e0 - s0 < t.nodeValue.length) t.splitText(e0 - s0);
+      if (!t.nodeValue.trim()) return;
+      const mk = document.createElement("mark");
+      mk.className = "sm-hl";
+      mk.setAttribute("data-hl", hlColor);
+      mk.setAttribute("data-hid", hid);
+      t.parentNode.insertBefore(mk, t);
+      mk.appendChild(t);
+      marks.push(mk);
+    });
+    sel.removeAllRanges();
+    if (!marks.length) return;
+
+    const cid = getCardId(marks[0]);
+    if (cid) {
+      state.highlights.push({ id: hid, cardId: cid, color: hlColor, text: txt.trim().slice(0, 120), segs: marks.map((m) => m.textContent).slice(0, 60), at: marks.map((m) => textPos(m, document.getElementById(cid))).slice(0, 60) });
+      saveState();
+    }
+  }
+
+  // hl-safe v1: highlight only text nodes, never move elements
+  function hlTextNodes(range) {
+    let root = range.commonAncestorContainer;
+    if (root.nodeType === 3) root = root.parentNode;
+    const out = [];
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let n;
+    while ((n = w.nextNode())) {
+      if (!range.intersectsNode(n) || !n.nodeValue.trim()) continue;
+      const p = n.parentElement;
+      if (!p || !main.contains(p)) continue;
+      if (p.closest("mark.sm-hl, #study-markup-bar, .sm-note, button, select, textarea, script, style")) continue;
+      if (/^(TABLE|TBODY|THEAD|TFOOT|TR|UL|OL|DL)$/.test(p.tagName)) continue;
+      out.push(n);
+    }
+    return out;
+  }
+
+  function unwrapHid(hid) {
+    main.querySelectorAll('mark.sm-hl[data-hid="' + hid + '"]').forEach((mk) => {
+      const p = mk.parentNode;
+      if (!p) return;
+      while (mk.firstChild) p.insertBefore(mk.firstChild, mk);
+      p.removeChild(mk);
+      p.normalize();
+    });
+  }
+
+  main.addEventListener("mouseup", () => {
+    if (mode === "hl") setTimeout(applyHighlightFromSelection, 10);
+  });
+  main.addEventListener("touchend", () => {
+    if (mode === "hl") setTimeout(applyHighlightFromSelection, 180);
+  });
+
+  main.addEventListener("click", (e) => {
+    if (mode === "erase") {
+      const mk = e.target.closest && e.target.closest("mark.sm-hl");
+      if (mk) {
+        e.preventDefault();
+        e.stopPropagation();
+        const hid = mk.getAttribute("data-hid");
+        unwrapHid(hid);
+        state.highlights = state.highlights.filter((h) => h.id !== hid);
+        saveState();
+        return;
+      }
+    }
+  });
+
+  // characters before el inside card: tells repeated words apart on restore
+  function textPos(el, card) {
+    const r = document.createRange();
+    r.setStart(card, 0);
+    r.setEndBefore(el);
+    return r.toString().length;
+  }
+
+  // the bottom summary card is filled in after page load: put its highlights back then
+  document.addEventListener("pv-sum-show", () => {
+    const all = state.highlights || [];
+    state.highlights = all.filter((h) => h.cardId === "pv-sum");
+    restoreHighlights();
+    state.highlights = all;
+  });
+
+  function restoreHighlights() {
+    (state.highlights || []).forEach((h) => {
+      const card = h.cardId ? document.getElementById(h.cardId) : null;
+      if (!card) return;
+      const segs = h.segs && h.segs.length ? h.segs : (h.text ? [h.text] : []);
+      segs.forEach((seg, si) => {
+        if (!seg || !seg.trim()) return;
+        const walker = document.createTreeWalker(card, NodeFilter.SHOW_TEXT);
+        const want = h.at && typeof h.at[si] === "number" ? h.at[si] : -1;
+        let node, best = null, pos = 0;
+        while ((node = walker.nextNode())) {
+          const base = pos;
+          pos += node.nodeValue.length;
+          if (node.parentElement && node.parentElement.closest("mark.sm-hl, .quiz-card, button")) continue;
+          for (let i = node.nodeValue.indexOf(seg); i !== -1; i = node.nodeValue.indexOf(seg, i + 1)) {
+            const d = want < 0 ? 0 : Math.abs(base + i - want);
+            if (!best || d < best.d) best = { node: node, idx: i, d: d };
+            if (want < 0) break;
+          }
+          if (best && (want < 0 || best.d === 0)) break;
+        }
+        if (best) {
+          const idx = best.idx;
+          let t = best.node;
+          if (idx > 0) t = t.splitText(idx);
+          if (seg.length < t.nodeValue.length) t.splitText(seg.length);
+          const mk = document.createElement("mark");
+          mk.className = "sm-hl";
+          mk.setAttribute("data-hl", h.color);
+          mk.setAttribute("data-hid", h.id);
+          t.parentNode.insertBefore(mk, t);
+          mk.appendChild(t);
+        }
+      });
+    });
+  }
+
+  // 2. Freehand SVG Pen Drawing
+  let drawing = false;
+  let curPts = [];
+  let curPathEl = null;
+
+  function relCoords(e) {
+    const rect = main.getBoundingClientRect();
+    return [Math.round((e.clientX - rect.left) * 10) / 10, Math.round((e.clientY - rect.top) * 10) / 10];
+  }
+
+  function ptsToD(pts) {
+    if (!pts.length) return "";
+    let d = "M " + pts[0][0] + " " + pts[0][1];
+    for (let i = 1; i < pts.length; i++) d += " L " + pts[i][0] + " " + pts[i][1];
+    return d;
+  }
+
+  function renderStroke(st) {
+    const path = document.createElementNS(svgNS, "path");
+    path.setAttribute("d", ptsToD(st.pts));
+    path.setAttribute("stroke", st.color);
+    path.setAttribute("stroke-width", String(st.width));
+    path.setAttribute("fill", "none");
+    path.setAttribute("stroke-linecap", "round");
+    path.setAttribute("stroke-linejoin", "round");
+    path.setAttribute("data-sid", st.id);
+    path.addEventListener("click", (e) => {
+      if (mode !== "erase") return;
+      e.stopPropagation();
+      path.remove();
+      state.strokes = state.strokes.filter((s) => s.id !== st.id);
+      saveState();
+    });
+    svg.appendChild(path);
+    return path;
+  }
+
+  svg.addEventListener("pointerdown", (e) => {
+    if (mode !== "pen") return;
+    e.preventDefault();
+    svg.setPointerCapture(e.pointerId);
+    drawing = true;
+    curPts = [relCoords(e)];
+    const st = { id: "s" + Date.now() + Math.floor(Math.random() * 999), color: penColor, width: penWidth, pts: curPts };
+    curPathEl = renderStroke(st);
+    curPathEl._strokeObj = st;
+  });
+
+  svg.addEventListener("pointermove", (e) => {
+    if (!drawing || !curPathEl) return;
+    const pt = relCoords(e);
+    const last = curPts[curPts.length - 1];
+    if (Math.hypot(pt[0] - last[0], pt[1] - last[1]) < 2.2) return;
+    curPts.push(pt);
+    curPathEl.setAttribute("d", ptsToD(curPts));
+  });
+
+  function endDraw() {
+    if (!drawing || !curPathEl) return;
+    drawing = false;
+    if (curPts.length >= 2) {
+      state.strokes.push(curPathEl._strokeObj);
+      saveState();
+    } else {
+      curPathEl.remove();
+    }
+    curPathEl = null;
+    curPts = [];
+  }
+  svg.addEventListener("pointerup", endDraw);
+  svg.addEventListener("pointercancel", endDraw);
+
+  // 3. Text Note Inserter (Global click + Resize + Enter-preserving)
+  function renderNote(nt, focusBody) {
+    const box = document.createElement("div");
+    box.className = "sm-note" + (nt.w ? " sm-resized" : "");
+    box.style.left = nt.x + "px";
+    box.style.top = nt.y + "px";
+    if (nt.w) box.style.width = nt.w + "px";
+    if (nt.h) box.style.height = nt.h + "px";
+    box.style.borderColor = nt.color || "#dc2626";
+    box.setAttribute("data-nid", nt.id);
+
+    const head = document.createElement("div");
+    head.className = "sm-note-head";
+    head.innerHTML = '<span style="color:' + (nt.color || "#dc2626") + ';font-weight:700;">● 메모 (드래그·크기조절)</span>';
+
+    const delBtn = document.createElement("button");
+    delBtn.type = "button";
+    delBtn.className = "sm-note-del";
+    delBtn.textContent = "×";
+    delBtn.title = "메모 삭제";
+    delBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      box.remove();
+      state.notes = state.notes.filter((n) => n.id !== nt.id);
+      saveState();
+    });
+    head.appendChild(delBtn);
+
+    const body = document.createElement("div");
+    body.className = "sm-note-body";
+    body.contentEditable = "true";
+    body.spellcheck = false;
+    body.setAttribute("spellcheck", "false");
+    body.style.color = nt.color || "#dc2626";
+    body.innerText = nt.text || "";
+    body.addEventListener("keydown", (e) => {
+      e.stopPropagation();
+    });
+    body.addEventListener("input", () => {
+      nt.text = body.innerText.replace(/\r\n/g, "\n");
+      saveState();
+    });
+
+    // Save custom width/height when user drags the resize handle
+    let resizeInit = true;
+    let lastW = nt.w || 0, lastH = nt.h || 0;
+    box.addEventListener("pointerup", () => {
+      if (box.style.width || box.style.height) {
+        const curW = Math.round(box.offsetWidth);
+        const curH = Math.round(box.offsetHeight);
+        if (curW !== lastW || curH !== lastH) {
+          nt.w = curW;
+          nt.h = curH;
+          lastW = curW;
+          lastH = curH;
+          box.classList.add("sm-resized");
+          saveState();
+        }
+      }
+    });
+    if (typeof ResizeObserver !== "undefined") {
+      let rTimer = null;
+      const ro = new ResizeObserver(() => {
+        if (resizeInit) { resizeInit = false; return; }
+        if (!box.style.width && !box.style.height) return;
+        clearTimeout(rTimer);
+        rTimer = setTimeout(() => {
+          const curW = Math.round(box.offsetWidth);
+          const curH = Math.round(box.offsetHeight);
+          if (curW !== lastW || curH !== lastH) {
+            nt.w = curW;
+            nt.h = curH;
+            lastW = curW;
+            lastH = curH;
+            box.classList.add("sm-resized");
+            saveState();
+          }
+        }, 120);
+      });
+      ro.observe(box);
+    }
+
+    let dragging = false, sx = 0, sy = 0, ox = nt.x, oy = nt.y;
+    head.addEventListener("pointerdown", (e) => {
+      if (e.target === delBtn) return;
+      dragging = true;
+      sx = e.clientX; sy = e.clientY;
+      ox = nt.x; oy = nt.y;
+      head.setPointerCapture(e.pointerId);
+    });
+    head.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const minX = -Math.round(main.getBoundingClientRect().left) + 4;
+      nt.x = Math.max(minX, Math.round(ox + (e.clientX - sx)));
+      nt.y = Math.max(0, Math.round(oy + (e.clientY - sy)));
+      box.style.left = nt.x + "px";
+      box.style.top = nt.y + "px";
+    });
+    head.addEventListener("pointerup", () => {
+      if (dragging) { dragging = false; saveState(); }
+    });
+
+    box.appendChild(head);
+    box.appendChild(body);
+    notesLayer.appendChild(box);
+    if (focusBody) setTimeout(() => body.focus(), 10);
+  }
+
+  document.addEventListener("click", (e) => {
+    if (mode !== "text") return;
+    if (e.target.closest && e.target.closest(".sm-note, #study-markup-bar, #hdr-collapse-fab, #tocDrawer, .toc-drawer-backdrop, .quick-nav, button, a, input, select, textarea")) return;
+    const [x, y] = relCoords(e);
+    const minX = -Math.round(main.getBoundingClientRect().left) + 8;
+    const nt = { id: "n" + Date.now() + Math.floor(Math.random() * 999), x: Math.max(minX, Math.round(x - 40)), y: Math.max(8, Math.round(y - 12)), color: penColor, text: "" };
+    state.notes.push(nt);
+    renderNote(nt, true);
+    saveState();
+  });
+
+  // 3-b. Rub eraser: drag over pen strokes, highlights and text notes to erase; undo restores
+  const ERASE_R = 14;
+  const eraseStack = [];
+  let lastPenAt = 0;
+  let erasing = false;
+  let eraseBatch = null;
+  const eraserCursor = document.createElement("div");
+  eraserCursor.id = "sm-eraser-cursor";
+  document.body.appendChild(eraserCursor);
+
+  svg.addEventListener("pointerup", () => { if (mode === "pen") lastPenAt = Date.now(); });
+
+  function segDist(px, py, ax, ay, bx, by) {
+    const dx = bx - ax, dy = by - ay;
+    const L = dx * dx + dy * dy;
+    let t = L ? ((px - ax) * dx + (py - ay) * dy) / L : 0;
+    t = Math.max(0, Math.min(1, t));
+    return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
+  }
+
+  function eraseAt(e) {
+    const [px, py] = relCoords(e);
+    state.strokes.slice().forEach((st) => {
+      const pts = st.pts || [];
+      const lim = ERASE_R + (st.width || 3) / 2;
+      let hit = false;
+      if (pts.length === 1) hit = Math.hypot(px - pts[0][0], py - pts[0][1]) <= lim;
+      for (let i = 1; i < pts.length && !hit; i++) {
+        if (segDist(px, py, pts[i - 1][0], pts[i - 1][1], pts[i][0], pts[i][1]) <= lim) hit = true;
+      }
+      if (!hit) return;
+      const el = svg.querySelector('path[data-sid="' + st.id + '"]');
+      if (el) el.remove();
+      state.strokes = state.strokes.filter((s) => s.id !== st.id);
+      eraseBatch.strokes.push(st);
+    });
+    const seen = new Set();
+    [[0, 0], [ERASE_R, 0], [-ERASE_R, 0], [0, ERASE_R], [0, -ERASE_R]].forEach(([ox, oy]) => {
+      (document.elementsFromPoint(e.clientX + ox, e.clientY + oy) || []).forEach((el) => {
+        if (seen.has(el)) return;
+        seen.add(el);
+        const note = el.closest && el.closest(".sm-note");
+        if (note && note.parentNode) {
+          const nid = note.getAttribute("data-nid");
+          const nt = state.notes.find((n) => n.id === nid);
+          note.remove();
+          if (nt) {
+            state.notes = state.notes.filter((n) => n.id !== nid);
+            eraseBatch.notes.push(nt);
+          }
+          return;
+        }
+        const mk = el.closest && el.closest("mark.sm-hl");
+        if (mk && mk.parentNode && main.contains(mk)) {
+          const hid = mk.getAttribute("data-hid");
+          const h = state.highlights.find((x) => x.id === hid);
+          unwrapHid(hid);
+          if (h) {
+            state.highlights = state.highlights.filter((x) => x.id !== hid);
+            eraseBatch.highlights.push(h);
+          }
+        }
+      });
+    });
+  }
+
+  function moveEraserCursor(e) {
+    eraserCursor.style.left = e.clientX + "px";
+    eraserCursor.style.top = e.clientY + "px";
+  }
+
+  main.addEventListener("pointerdown", (e) => {
+    if (mode !== "erase") return;
+    if (e.target.closest && e.target.closest("#study-markup-bar, .sm-note-del")) return;
+    e.preventDefault();
+    erasing = true;
+    eraseBatch = { t: 0, strokes: [], notes: [], highlights: [] };
+    try { main.setPointerCapture(e.pointerId); } catch (err) {}
+    moveEraserCursor(e);
+    eraserCursor.classList.add("on");
+    eraseAt(e);
+  });
+  main.addEventListener("pointermove", (e) => {
+    if (mode !== "erase") { eraserCursor.classList.remove("on"); return; }
+    moveEraserCursor(e);
+    if (e.pointerType === "mouse") eraserCursor.classList.add("on");
+    if (erasing) eraseAt(e);
+  });
+  main.addEventListener("pointerleave", () => { if (!erasing) eraserCursor.classList.remove("on"); });
+  function endErase(e) {
+    if (!erasing) return;
+    erasing = false;
+    if (!e || e.pointerType !== "mouse") eraserCursor.classList.remove("on");
+    const b = eraseBatch;
+    eraseBatch = null;
+    if (b && (b.strokes.length || b.notes.length || b.highlights.length)) {
+      b.t = Date.now();
+      eraseStack.push(b);
+      if (eraseStack.length > 30) eraseStack.shift();
+      saveState();
+    }
+  }
+  main.addEventListener("pointerup", endErase);
+  main.addEventListener("pointercancel", endErase);
+
+  function restoreEraseBatch(b) {
+    b.strokes.forEach((st) => { state.strokes.push(st); renderStroke(st); });
+    b.notes.forEach((nt) => { state.notes.push(nt); renderNote(nt, false); });
+    if (b.highlights.length) {
+      const keep = state.highlights;
+      state.highlights = b.highlights.slice();
+      restoreHighlights();
+      state.highlights = keep.concat(b.highlights);
+    }
+    saveState();
+  }
+
+  document.getElementById("sm-undo").addEventListener("click", (e) => {
+    const last = eraseStack[eraseStack.length - 1];
+    if (!last || last.t < lastPenAt) return;
+    e.stopImmediatePropagation();
+    eraseStack.pop();
+    restoreEraseBatch(last);
+  }, true);
+
+  // 4. Undo, Clear, Export, Import
+  document.getElementById("sm-undo").addEventListener("click", () => {
+    if (!state.strokes.length) return;
+    const last = state.strokes.pop();
+    const el = svg.querySelector('path[data-sid="' + last.id + '"]');
+    if (el) el.remove();
+    saveState();
+  });
+
+  let clearArm = false;
+  const btnClear = document.getElementById("sm-clear-all");
+  btnClear.addEventListener("click", () => {
+    if (!clearArm) {
+      clearArm = true;
+      btnClear.textContent = "확인!";
+      btnClear.style.background = "#dc2626";
+      btnClear.style.color = "#fff";
+      setTimeout(() => {
+        clearArm = false;
+        btnClear.textContent = "🗑️";
+        btnClear.style.background = "";
+        btnClear.style.color = "";
+      }, 2600);
+      return;
+    }
+    clearArm = false;
+    btnClear.textContent = "🗑️";
+    btnClear.style.background = "";
+    btnClear.style.color = "";
+    svg.innerHTML = "";
+    notesLayer.innerHTML = "";
+    main.querySelectorAll("mark.sm-hl").forEach((mk) => {
+      const p = mk.parentNode;
+      while (mk.firstChild) p.insertBefore(mk.firstChild, mk);
+      p.removeChild(mk);
+      p.normalize();
+    });
+    state = { strokes: [], notes: [], highlights: [] };
+    saveState();
+  });
+
+  document.getElementById("sm-export").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "study_markup_ent_cram.json";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+
+  const impInput = document.getElementById("sm-import-file");
+  document.getElementById("sm-import").addEventListener("click", () => impInput.click());
+  impInput.addEventListener("change", (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result || "{}"));
+        svg.innerHTML = "";
+        notesLayer.innerHTML = "";
+        state = {
+          strokes: Array.isArray(parsed.strokes) ? parsed.strokes : [],
+          notes: Array.isArray(parsed.notes) ? parsed.notes : [],
+          highlights: Array.isArray(parsed.highlights) ? parsed.highlights : []
+        };
+        state.strokes.forEach(renderStroke);
+        state.notes.forEach((n) => renderNote(n, false));
+        restoreHighlights();
+        saveState();
+      } catch (err) {}
+    };
+    reader.readAsText(f);
+    impInput.value = "";
+  });
+
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      state = {
+        strokes: Array.isArray(parsed.strokes) ? parsed.strokes : [],
+        notes: Array.isArray(parsed.notes) ? parsed.notes : [],
+        highlights: Array.isArray(parsed.highlights) ? parsed.highlights : []
+      };
+      state.strokes.forEach(renderStroke);
+      state.notes.forEach((n) => renderNote(n, false));
+      restoreHighlights();
+    }
+  } catch (e) {}
 })();
 </script>
 </body>
