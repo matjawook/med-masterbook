@@ -24,6 +24,7 @@
 5. **경량 편집 파이프라인**: 대용량 base64 HTML은 반드시 `gemini_sync.py pack` → 경량 HTML 편집 → `gemini_sync.py unpack` → `verify.py` → `gemini_sync.py deploy` 순으로 반영.
 
 ## 3. 최근 변경 이력
+2026-12-22 index.html DAY 07에 '안이비인후과학 기출 초정리본' 카드 추가
 2026-12-22 안이비: 말야마 메모 JSON 122문항분을 해당 보기 해설 칸에 삽입, 연도 중복 기출 통합(211→156카드, 출제 연도 배지·출제 이력, 별표 자동 이전) + 안이비인후과학_기출초정리본.html/pdf 게시(출제 연도·말야마 행 추가, A4 3쪽 유지) (25 PASS)
 2026-12-21 index.html DAY 07에 '재활의학 기출 통합해설집' 카드 추가(재활의학_기출선별_통합해설집.html 링크)
 2026-12-21 재활의학_기출선별_통합해설집.html 신규 게시: '3년 연속 반복 출제 TOP' 카드(29문항, Q번호 앵커 링크) 추가 + verify 통과용 한자 독음 병기·lightbox-img id·section id·CSS 클래스 정비 (24 PASS)
