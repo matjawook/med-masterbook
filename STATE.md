@@ -24,6 +24,7 @@
 5. **경량 편집 파이프라인**: 대용량 base64 HTML은 반드시 `gemini_sync.py pack` → 경량 HTML 편집 → `gemini_sync.py unpack` → `verify.py` → `gemini_sync.py deploy` 순으로 반영.
 
 ## 3. 최근 변경 이력
+2026-12-22 재활 통합해설집: 서술형·단답식 11문항을 문제 맨 앞으로 이동(모음 제목 추가), 필기툴(형광펜 등) 추가 STORE_KEY=study_markup_v1_rehab_sel
 2026-12-22 안이비 기출초정리본: 마스터북과 같은 필기툴(형광펜·펜·텍스트·지우개) 추가, STORE_KEY=study_markup_v1_ent_cram
 2026-12-22 안이비 기출초정리본: 표 여백·글자 크기 확대, 항목별 줄 분리, 말야마 2열 목록, 모바일 세로 배치 (PDF 3쪽→7쪽)
 2026-12-22 안이비 기출초정리본: 명조체 제거, 사이트 공통 Pretendard로 통일 (HTML/PDF)
