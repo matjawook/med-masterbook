@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>안이비인후과학 기출 초정리본 (3p 압축)</title>
+<title>안이비인후과학 기출 초정리본</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fastly.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
@@ -410,7 +410,7 @@ body.hide-rx .rx:hover {
   background: var(--upc-soft) !important;
 }
 
-/* Print Layout: Exact 3 A4 Pages */
+/* Print layout */
 @page {
   size: A4 portrait;
   margin: 6.5mm 7mm;
@@ -471,6 +471,91 @@ body.hide-rx .rx:hover {
   .quick-grid { font-size: 8.3px; line-height: 1.29; gap: 2px 8px; }
   tr { break-inside: avoid; page-break-inside: avoid; }
 }
+
+/* ===== Roomy layout: larger type, wider spacing, one point per line ===== */
+html, body { font-size: 14px; line-height: 1.65; letter-spacing: -0.01em; }
+.desk { max-width: 1120px; gap: 26px; }
+.sheet { padding: 24px 26px; }
+.mh-left h1 { font-size: 23px; line-height: 1.3; white-space: normal; }
+.mh-left .mh-kicker { font-size: 10.5px; }
+.masthead { padding-bottom: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+.stat-pill { font-size: 11px; padding: 3px 9px; }
+.sheet-bar { font-size: 11px; padding-bottom: 8px; margin-bottom: 14px; }
+.sheet-bar .sb-title { font-size: 13px; white-space: normal; }
+.sec-head { padding: 9px 13px; margin-top: 26px; }
+.sec-title { font-size: 15px; white-space: normal; }
+.sec-num { font-size: 13px; }
+.sec-meta { font-size: 11px; }
+table.ctbl thead th { font-size: 11.5px; padding: 7px 13px; }
+table.ctbl th, table.ctbl td { border-left: none; border-right: none; }
+table.ctbl td { padding: 13px; }
+table.ctbl tbody tr:nth-child(even) td:not(.trap-cell) { background: transparent; }
+table.ctbl tbody tr:not(.mly-row) td { border-top: 1px solid var(--line-strong); }
+.col-topic { width: 17%; }
+.col-core { width: 50%; }
+.col-trap { width: 33%; }
+.trap-cell { border-left: none !important; font-size: 0.94em; }
+.freq { font-size: 10px; padding: 1px 5px; }
+.fix { font-size: 10px; padding: 1px 5px; }
+.yr { font-size: 11px; line-height: 1.5; margin-top: 5px; letter-spacing: 0; }
+.ln { position: relative; padding-left: 11px; }
+.ln::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 4px; height: 4px; background: var(--line-strong); border-radius: 50%; }
+.ln.num { padding-left: 0; }
+.ln.num::before { display: none; }
+.ln + .ln { margin-top: 7px; }
+table.ctbl tbody tr.mly-row td, table.ctbl tbody tr.mly-row:nth-child(even) td:not(.trap-cell) { background: var(--warn-soft); font-size: 12.5px; line-height: 1.55; padding: 9px 13px 10px; border-top: none; border-bottom: none; }
+.mly-list { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 24px; }
+.mly-list.one { grid-template-columns: 1fr; }
+.mly-list > div { padding-left: 20px; text-indent: -20px; }
+.mly-tag { display: inline-block; width: 20px; margin: 0; text-indent: 0; font-size: 11px; }
+.quick-box { margin-top: 26px; padding: 14px 16px; }
+.quick-head { font-size: 14.5px; margin-bottom: 8px; white-space: normal; }
+.quick-grid { font-size: 13px; line-height: 1.6; gap: 8px 24px; }
+.quick-item { padding-bottom: 7px; }
+
+@media screen and (max-width: 720px) {
+  .desk { padding: 0 6px; }
+  .sheet { padding: 14px 10px; }
+  .sec-head { flex-wrap: wrap; gap: 4px; }
+  table.ctbl, table.ctbl tbody { display: block; }
+  table.ctbl thead { display: none; }
+  table.ctbl tr { display: block; }
+  table.ctbl td { display: block; width: 100%; padding: 10px 12px; }
+  table.ctbl td.col-core, table.ctbl tbody tr:not(.mly-row) td.trap-cell { border-top: none; }
+  .mly-list, .quick-grid { grid-template-columns: 1fr; }
+}
+
+@media print {
+  @page { margin: 10mm 10mm; }
+  .sheet { break-after: auto !important; page-break-after: auto !important; }
+  .sheet + .sheet { padding-top: 16px !important; }
+  .sheet-bar { break-after: avoid; }
+  html, body { font-size: 10.2px !important; line-height: 1.5 !important; letter-spacing: -0.01em !important; }
+  .mh-left h1 { font-size: 16px; white-space: nowrap; }
+  .mh-stats { flex-wrap: nowrap; }
+  .mh-left .mh-kicker { font-size: 8px; }
+  .stat-pill { font-size: 7.6px; padding: 2px 5px; }
+  .masthead { padding-bottom: 7px; margin-bottom: 9px; flex-wrap: nowrap; }
+  .sheet-bar { font-size: 8.5px; padding-bottom: 5px; margin-bottom: 9px; }
+  .sheet-bar .sb-title { font-size: 10.5px; }
+  .sec-head { padding: 6px 10px; margin-top: 14px; break-after: avoid; }
+  .sec-title { font-size: 12px; }
+  .sec-num { font-size: 10.5px; }
+  .sec-meta { font-size: 8.5px; }
+  table.ctbl thead th { font-size: 9px; padding: 4.5px 10px; }
+  table.ctbl td { padding: 6.5px 9px; }
+  .freq, .fix { font-size: 7.8px; padding: 0.5px 4px; }
+  .yr { font-size: 8.3px; margin-top: 3px; }
+  .ln + .ln { margin-top: 4px; }
+  table.ctbl tbody tr.mly-row td, table.ctbl tbody tr.mly-row:nth-child(even) td:not(.trap-cell) { font-size: 9.1px; line-height: 1.45; padding: 4.5px 9px 5.5px; }
+  .mly-list { gap: 3px 16px; }
+  .mly-list > div { padding-left: 15px; text-indent: -15px; }
+  .mly-tag { width: 15px; font-size: 8.5px; }
+  .quick-box { margin-top: 14px; padding: 9px 11px; break-inside: avoid; }
+  .quick-head { font-size: 11px; margin-bottom: 5px; }
+  .quick-grid { font-size: 9.6px; line-height: 1.5; gap: 5px 16px; }
+  .quick-item { padding-bottom: 4px; }
+}
 </style>
 </head>
 <body>
@@ -478,14 +563,14 @@ body.hide-rx .rx:hover {
 <div class="topbar">
   <div class="topbar-brand">
     <span class="topbar-title">안이비인후과학 기출 초정리본</span>
-    <span class="topbar-sub">19·20·21학번 기출 211문항 → 중복 통합 156문항 · 말야마 반영 · A4 3p</span>
+    <span class="topbar-sub">19·20·21학번 기출 211문항 → 중복 통합 156문항 · 말야마 반영</span>
   </div>
   <div class="topbar-actions">
     <button class="btn" id="btn-trap" type="button">⚠️ 오답 함정만 강조</button>
     <button class="btn" id="btn-rx" type="button">💊 처방 가리기 (암기)</button>
     <button class="btn" id="btn-mly" type="button">🐴 말야마 숨기기</button>
     <button class="btn" id="btn-theme" type="button">🌙 다크모드</button>
-    <button class="btn primary" onclick="window.print()" type="button">🖨️ A4 3p 인쇄 / PDF</button>
+    <button class="btn primary" onclick="window.print()" type="button">🖨️ A4 인쇄 / PDF</button>
   </div>
 </div>
 
@@ -495,7 +580,7 @@ body.hide-rx .rx:hover {
 <section class="sheet" id="page-1">
   <header class="masthead">
     <div class="mh-left">
-      <div class="mh-kicker">KMED 3-2 FINAL · ENT HIGH-YIELD CRAM SHEET · SHEET 01 / 03</div>
+      <div class="mh-kicker">KMED 3-2 FINAL · ENT HIGH-YIELD CRAM SHEET · PART 1 / 3</div>
       <h1>안이비인후과학 기출 초정리본 — 개념 · 치방 · 함정 · 말야마</h1>
     </div>
     <div class="mh-stats">
@@ -524,13 +609,13 @@ body.hide-rx .rx:hover {
         <td class="col-core">기상·특정자세 <strong>1~2분 회전성 현훈</strong>, 이명·난청 없음. <span class="kw">Dix-Hallpike 검사</span>(머리 45° 돌려 현수위) → 아래쪽 귀(우측) 향하는 회전안진 = <strong>우측 후반고리관</strong> 병변.</td>
         <td class="trap-cell"><span class="x">회전자극안진검사 X</span>, <span class="x">대상포진 원인 X</span>, <span class="x">난청·이명 동반 X</span>. 피로현상으로 <span class="o">보상 잘 됨</span>(<span class="x">"보상 어렵다" X</span>).</td>
       </tr>
-      <tr class="mly-row"><td colspan="3"><span class="mly-tag">🐴</span><b>BPPV</b> 아침에 어지럽게 삐비비빅</td></tr>
+      <tr class="mly-row"><td colspan="3"><div class="mly-list one"><div><span class="mly-tag">🐴</span><b>BPPV</b> 아침에 어지럽게 삐비비빅</div></div></td></tr>
       <tr>
         <td class="col-topic">전정신경염 vs 메니에르 <span class="freq hot">3회★</span><div class="yr">19중 23 / 20중 23 / 21중 39</div></td>
         <td class="col-core">가장 중요한 감별점 = <span class="kw">청력저하·이명 동반 여부</span> (전정신경염 = 이명·난청 <span class="x">없음</span> / 메니에르 = 변동성 난청·이명·이충만감).</td>
         <td class="trap-cell">현훈 강도·오심구토·안진 방향은 감별점 <span class="x">X</span>. 이구전색·외이도종양·고막염·이내이물은 모두 이명 <span class="o">가능</span>.</td>
       </tr>
-      <tr class="mly-row"><td colspan="3"><span class="mly-tag">🐴</span><b>전정신경염</b> 전정신경은 밸런스 담당이니까 (이명 없음)</td></tr>
+      <tr class="mly-row"><td colspan="3"><div class="mly-list one"><div><span class="mly-tag">🐴</span><b>전정신경염</b> 전정신경은 밸런스 담당이니까 (이명 없음)</div></div></td></tr>
       <tr>
         <td class="col-topic">돌발성 난청 <span class="freq">1회</span><div class="yr">20중 25</div></td>
         <td class="col-core">감기 후 갑작스런 편측 고도 난청(75dB) + 이명 + <span class="kw">고막 정상</span>.</td>
@@ -538,46 +623,46 @@ body.hide-rx .rx:hover {
       </tr>
       <tr>
         <td class="col-topic">어지럼·난청 치방 <span class="freq">2회</span><div class="yr">21중 33·41</div></td>
-        <td class="col-core">① 현훈+<strong>心下動悸(심하동계)·嘔吐淸水(구토청수)</strong>·수족냉·창백(陽虛水泛) → <span class="rx">眞武湯(진무탕)</span><br>② 노인 점진적 난청+이명·현훈+<strong>健忘(건망)·腰膝痠軟(요슬산연)</strong>(腎精虧損) → <span class="rx">耳聾左慈丸(이롱좌자환)</span></td>
+        <td class="col-core"><div class="ln num">① 현훈+<strong>心下動悸(심하동계)·嘔吐淸水(구토청수)</strong>·수족냉·창백(陽虛水泛) → <span class="rx">眞武湯(진무탕)</span></div><div class="ln num">② 노인 점진적 난청+이명·현훈+<strong>健忘(건망)·腰膝痠軟(요슬산연)</strong>(腎精虧損) → <span class="rx">耳聾左慈丸(이롱좌자환)</span></div></td>
         <td class="trap-cell"><span class="x">반하백출천마탕</span>=담탁 / <span class="x">귀비탕</span>=기혈허 / <span class="x">익기총명탕</span>=비기허(기출 오답 단골).</td>
       </tr>
-      <tr class="mly-row"><td colspan="3"><span class="mly-tag">🐴</span><b>진무탕</b> 차가우면 진무탕<span class="sep">|</span><b>이롱좌자환</b> 신정부족 → 좌자</td></tr>
+      <tr class="mly-row"><td colspan="3"><div class="mly-list"><div><span class="mly-tag">🐴</span><b>진무탕</b> 차가우면 진무탕</div><div><span class="mly-tag">🐴</span><b>이롱좌자환</b> 신정부족 → 좌자</div></div></td></tr>
       <tr>
         <td class="col-topic">미로누공 &amp; 미로염 <span class="freq hot">4회★</span><div class="yr">19중 37 / 20중 27 / 21중 35·40</div></td>
-        <td class="col-core">① 변연성 천공·만성중이염(진주종)+현훈 → <span class="kw">미로누공</span> 최우선 의심.<br>② 급성중이염 중 심한 현훈+급격 청력저하 → <strong>화농성 미로염</strong>.<br>③ 장액성 vs 화농성 최대 차이 = <span class="kw">치료 후 청력회복 가능성</span>(장액성 O / 화농성 영구 농).</td>
+        <td class="col-core"><div class="ln num">① 변연성 천공·만성중이염(진주종)+현훈 → <span class="kw">미로누공</span> 최우선 의심.</div><div class="ln num">② 급성중이염 중 심한 현훈+급격 청력저하 → <strong>화농성 미로염</strong>.</div><div class="ln num">③ 장액성 vs 화농성 최대 차이 = <span class="kw">치료 후 청력회복 가능성</span>(장액성 O / 화농성 영구 농).</div></td>
         <td class="trap-cell">두개내 합병증은 두통·발열·의식변화가 단서. 장액성 vs 화농성 차이에 <span class="x">"세균감염 여부"·"현훈 여부" X</span>.</td>
       </tr>
-      <tr class="mly-row"><td colspan="3"><span class="mly-tag">🐴</span><b>미로누공</b> 진주변녀 구멍뚫어버림 / 중이병 코난에 나오는 미란이누나 변녀<span class="sep">|</span><b>화농성 미로염</b> 내이로 바이러스·세균 침투 → 미로염. 세균 침투 → 이명·난청·현훈·안진·오심구토. 중이염이 원인일 수 있음<span class="sep">|</span><b>세균</b> 화농·미로 둘 다 세균이다<span class="sep">|</span><b>공통 증상</b> 난청·이명·현훈·안진은 미로염 종특<span class="sep">|</span><b>난청 종류</b> 둘 다 감각신경성 난청<span class="sep">|</span><b>발열</b> 발열도 가능<span class="sep">|</span><b>청력 회복</b> 장액성은 장애 안 생김</td></tr>
+      <tr class="mly-row"><td colspan="3"><div class="mly-list"><div><span class="mly-tag">🐴</span><b>미로누공</b> 진주변녀 구멍뚫어버림 / 중이병 코난에 나오는 미란이누나 변녀</div><div><span class="mly-tag">🐴</span><b>화농성 미로염</b> 내이로 바이러스·세균 침투 → 미로염. 세균 침투 → 이명·난청·현훈·안진·오심구토. 중이염이 원인일 수 있음</div><div><span class="mly-tag">🐴</span><b>세균</b> 화농·미로 둘 다 세균이다</div><div><span class="mly-tag">🐴</span><b>공통 증상</b> 난청·이명·현훈·안진은 미로염 종특</div><div><span class="mly-tag">🐴</span><b>난청 종류</b> 둘 다 감각신경성 난청</div><div><span class="mly-tag">🐴</span><b>발열</b> 발열도 가능</div><div><span class="mly-tag">🐴</span><b>청력 회복</b> 장액성은 장애 안 생김</div></div></td></tr>
       <tr>
         <td class="col-topic">이경화증 &amp; 이상청각 <span class="freq hot">3회★</span><div class="yr">20중 10·11 / 21중 37</div></td>
-        <td class="col-core">젊은 여성 사춘기 이후 시작, <strong>출산 후 악화</strong>, <span class="kw">Willis 착청</span>(소음 하 더 잘 들림), 진행성 전음성(혼합성) 난청, 고막 정상, 2kHz Carhart notch.<br>이상청각 정답 짝: <strong>이충만감–외이도 이구</strong>.</td>
+        <td class="col-core"><div class="ln">젊은 여성 사춘기 이후 시작, <strong>출산 후 악화</strong>, <span class="kw">Willis 착청</span>(소음 하 더 잘 들림), 진행성 전음성(혼합성) 난청, 고막 정상, 2kHz Carhart notch.</div><div class="ln">이상청각 정답 짝: <strong>이충만감–외이도 이구</strong>.</div></td>
         <td class="trap-cell"><span class="x">"돌발 감음성 난청" X</span>, <span class="x">Willis 착청–만성중이염 X</span>. 자성강청=이관개방증, 청각과민=안면마비.</td>
       </tr>
-      <tr class="mly-row"><td colspan="3"><span class="mly-tag">🐴</span><b>이석증</b> 자세 따라가는 건 이석증<span class="sep">|</span><b>이경화증</b> 이경호 서서히 진행하는 스타일 / 이경호 귀가 얇아 고막이 얇아짐 / 초기 전음성, 후기 혼합성 난청<span class="sep">|</span><b>이명·현훈</b> 이재명 지지, 어지러운 말 많이 함</td></tr>
+      <tr class="mly-row"><td colspan="3"><div class="mly-list"><div><span class="mly-tag">🐴</span><b>이석증</b> 자세 따라가는 건 이석증</div><div><span class="mly-tag">🐴</span><b>이경화증</b> 이경호 서서히 진행하는 스타일 / 이경호 귀가 얇아 고막이 얇아짐 / 초기 전음성, 후기 혼합성 난청</div><div><span class="mly-tag">🐴</span><b>이명·현훈</b> 이재명 지지, 어지러운 말 많이 함</div></div></td></tr>
       <tr>
         <td class="col-topic">안면마비 중추 vs 말초 <span class="freq">2회</span><div class="yr">19중 39·42</div></td>
-        <td class="col-core"><strong>중추성</strong> = <span class="kw">반대측</span> 하안면만 마비(<strong>이마 주름 O, 눈 감기 O</strong>).<br><strong>말초성</strong> = <span class="kw">동측</span> 전체 마비(이마·눈·입 모두 불가).</td>
+        <td class="col-core"><div class="ln"><strong>중추성</strong> = <span class="kw">반대측</span> 하안면만 마비(<strong>이마 주름 O, 눈 감기 O</strong>).</div><div class="ln"><strong>말초성</strong> = <span class="kw">동측</span> 전체 마비(이마·눈·입 모두 불가).</div></td>
         <td class="trap-cell">윙크·휘파람은 둘 다 불가. <strong>사진 문항은 이마 주름</strong> 유무부터 바로 확인!</td>
       </tr>
-      <tr class="mly-row"><td colspan="3"><span class="mly-tag">🐴</span><b>병변 쪽 찾기</b> 주름 없는 쪽이 병변, 당겨진 쪽이 정상<span class="sep">|</span><b>중추</b> 중추는 대측<span class="sep">|</span><b>중추에서 되는 것</b> 찡그리기·이마주름·눈감기는 중추는 다 된다<span class="sep">|</span><b>윙크·휘파람</b> 준호 행동이라 둘 다 안 됨</td></tr>
+      <tr class="mly-row"><td colspan="3"><div class="mly-list"><div><span class="mly-tag">🐴</span><b>병변 쪽 찾기</b> 주름 없는 쪽이 병변, 당겨진 쪽이 정상</div><div><span class="mly-tag">🐴</span><b>중추</b> 중추는 대측</div><div><span class="mly-tag">🐴</span><b>중추에서 되는 것</b> 찡그리기·이마주름·눈감기는 중추는 다 된다</div><div><span class="mly-tag">🐴</span><b>윙크·휘파람</b> 준호 행동이라 둘 다 안 됨</div></div></td></tr>
       <tr>
         <td class="col-topic">House-Brackmann <span class="freq hot">3회★</span><div class="yr">19중 40 / 20중 28 / 21중 42</div></td>
         <td class="col-core">안면마비 <strong>총체적 평가법</strong> 1위. <strong>I</strong>=정상 / <strong>II</strong>=경도(I·II 회복 만족) / <strong>III</strong>=중등도(이마 양호·<span class="kw">눈 완전히 감김</span>·입 최대 시 약간 비대칭) / <strong>IV</strong>=중등고도(<span class="kw">눈 못 감음</span>) / <strong>V</strong>=고도(<strong>정지 시 비대칭 시작</strong>) / <strong>VI</strong>=완전마비.</td>
         <td class="trap-cell"><span class="x">"III에서 눈 못 감음" X</span> / <span class="x">"IV·V 모두 정지 시 비대칭" X</span> (정지 시 좌우대칭은 <strong>IV까지 유지</strong>, V부터 붕괴!).</td>
       </tr>
-      <tr class="mly-row"><td colspan="3"><span class="mly-tag">🐴</span><b>2단계</b> 경도마비 이이경. 좌우대칭·긴장 정상, 존나 티도 안 나는 게 2등급 (1단계는 정상)<span class="sep">|</span><b>3단계</b> 중등도 중3. 최대 운동 시 입 약간 비대칭<span class="sep">|</span><b>4단계</b> 눈 안 감기면 4단계. 눈·이마 다 맛 감<span class="sep">|</span><b>2단계</b> 입술 미세 비대칭<span class="sep">|</span><b>3단계</b> 입 최대 운동 시 약간 비대칭 / 이마·눈감기는 3단계까지<span class="sep">|</span><b>4단계</b> 최대 운동 시 비대칭 / 정지 시 대칭은 4단계까지<span class="sep">|</span><b>5·6단계</b> 5단계 약간 움직, 6단계 이마·눈·입 다 마비<span class="sep">|</span><b>House-Brackmann</b> 하우스브레이크 해서 총체검사</td></tr>
+      <tr class="mly-row"><td colspan="3"><div class="mly-list"><div><span class="mly-tag">🐴</span><b>2단계</b> 경도마비 이이경. 좌우대칭·긴장 정상, 존나 티도 안 나는 게 2등급 (1단계는 정상)</div><div><span class="mly-tag">🐴</span><b>3단계</b> 중등도 중3. 최대 운동 시 입 약간 비대칭</div><div><span class="mly-tag">🐴</span><b>4단계</b> 눈 안 감기면 4단계. 눈·이마 다 맛 감</div><div><span class="mly-tag">🐴</span><b>2단계</b> 입술 미세 비대칭</div><div><span class="mly-tag">🐴</span><b>3단계</b> 입 최대 운동 시 약간 비대칭 / 이마·눈감기는 3단계까지</div><div><span class="mly-tag">🐴</span><b>4단계</b> 최대 운동 시 비대칭 / 정지 시 대칭은 4단계까지</div><div><span class="mly-tag">🐴</span><b>5·6단계</b> 5단계 약간 움직, 6단계 이마·눈·입 다 마비</div><div><span class="mly-tag">🐴</span><b>House-Brackmann</b> 하우스브레이크 해서 총체검사</div></div></td></tr>
       <tr>
         <td class="col-topic">안면신경 국소진단 <span class="freq hot">4회★</span><div class="yr">19중 17·41 / 20중 29 / 21중 44</div></td>
-        <td class="col-core">① <strong>대천추체신경</strong> 기능 = <span class="kw">누액분비검사(Schirmer)</span> (등골반사=등골신경, 미각·타액=고색신경).<br>② <strong>소뇌교각</strong> = 안면마비+난청·현훈+<strong>각막반사 소실(CN V)</strong>.<br>③ <strong>슬상신경절 이상</strong> = <span class="kw">이성대상포진(Ramsay Hunt)</span>(VZV, 극심한 이통+귀 수포+눈물·타액·미각 저하). ④ 경유돌공 = 운동마비만.</td>
+        <td class="col-core"><div class="ln num">① <strong>대천추체신경</strong> 기능 = <span class="kw">누액분비검사(Schirmer)</span> (등골반사=등골신경, 미각·타액=고색신경).</div><div class="ln num">② <strong>소뇌교각</strong> = 안면마비+난청·현훈+<strong>각막반사 소실(CN V)</strong>.</div><div class="ln num">③ <strong>슬상신경절 이상</strong> = <span class="kw">이성대상포진(Ramsay Hunt)</span>(VZV, 극심한 이통+귀 수포+눈물·타액·미각 저하). ④ 경유돌공 = 운동마비만.</div></td>
         <td class="trap-cell">Ramsay Hunt는 <strong>편측성·계절성 X</strong>. 고색신경 이하 병변 = 눈물 정상. 뇌교 = 동측 외전마비+반대측 편마비.</td>
       </tr>
-      <tr class="mly-row"><td colspan="3"><span class="mly-tag">🐴</span><b>경유돌공</b> 유양돌기, 안면마비 원툴<span class="sep">|</span><b>고색신경</b> 고색~슬상 사이는 슨상님 증상 그대로 (밥맛 떨어지고 듣기 싫고 눈물도 안 남) / 고색신경 말초-색시고딩 안마 원툴<span class="sep">|</span><b>슬상신경절</b> 슨상님 듣기도 싫고 눈물도 안 남, 밥맛 떨어짐<span class="sep">|</span><b>소뇌교각</b> 소뇌는 어지럼증, 각막반사 소실은 각막 소각당함<span class="sep">|</span><b>뇌교</b> 반대쪽 다리 보려고 바깥 곁눈질하다가 마비<span class="sep">|</span><b>슬상신경절</b> 술상에서 슨상님 헌팅 다니는 거 듣기도 싫고 밥맛 떨어지고 눈물도 안 나<span class="sep">|</span><b>대천추체신경</b> 대전충청사는 누나 (대천추체 → 누액)</td></tr>
+      <tr class="mly-row"><td colspan="3"><div class="mly-list"><div><span class="mly-tag">🐴</span><b>경유돌공</b> 유양돌기, 안면마비 원툴</div><div><span class="mly-tag">🐴</span><b>고색신경</b> 고색~슬상 사이는 슨상님 증상 그대로 (밥맛 떨어지고 듣기 싫고 눈물도 안 남) / 고색신경 말초-색시고딩 안마 원툴</div><div><span class="mly-tag">🐴</span><b>슬상신경절</b> 슨상님 듣기도 싫고 눈물도 안 남, 밥맛 떨어짐</div><div><span class="mly-tag">🐴</span><b>소뇌교각</b> 소뇌는 어지럼증, 각막반사 소실은 각막 소각당함</div><div><span class="mly-tag">🐴</span><b>뇌교</b> 반대쪽 다리 보려고 바깥 곁눈질하다가 마비</div><div><span class="mly-tag">🐴</span><b>슬상신경절</b> 술상에서 슨상님 헌팅 다니는 거 듣기도 싫고 밥맛 떨어지고 눈물도 안 나</div><div><span class="mly-tag">🐴</span><b>대천추체신경</b> 대전충청사는 누나 (대천추체 → 누액)</div></div></td></tr>
       <tr>
         <td class="col-topic">원인·특수증후군·치방 <span class="freq hot">3회★</span><div class="yr">19중 38 / 21중 43·45</div></td>
-        <td class="col-core">① 만성중이염+황색 농+변연부 천공+안면마비 → <strong>진주종 신경침범</strong>.<br>② <strong>Melkersson-Rosenthal</strong> = 재발성 구강안면부종+재발성 안면마비+<strong>균열설</strong>.<br>③ 추위 노출+발열·오한 감기+구안와사(風邪外襲) → <span class="rx">牽正散(견정산)</span>.</td>
+        <td class="col-core"><div class="ln num">① 만성중이염+황색 농+변연부 천공+안면마비 → <strong>진주종 신경침범</strong>.</div><div class="ln num">② <strong>Melkersson-Rosenthal</strong> = 재발성 구강안면부종+재발성 안면마비+<strong>균열설</strong>.</div><div class="ln num">③ 추위 노출+발열·오한 감기+구안와사(風邪外襲) → <span class="rx">牽正散(견정산)</span>.</div></td>
         <td class="trap-cell">Gradenigo 증후군 = 추체첨부염(안면마비 아닌 외전신경마비·안와통).</td>
       </tr>
-      <tr class="mly-row"><td colspan="3"><span class="mly-tag">🐴</span><b>견정산</b> 추워서 입 돌아가면 견정산, 한의원에서 견적 내<span class="sep">|</span><b>벨마비</b> 원인 잘 몰라, 다른 질환 배제 후<span class="sep">|</span><b>램지헌트</b> 귀에 수포·통증<span class="sep">|</span><b>진주종</b> 진주변녀의 침공<span class="sep">|</span><b>Melkersson-Rosenthal</b> 아키로제의 균열</td></tr>
+      <tr class="mly-row"><td colspan="3"><div class="mly-list"><div><span class="mly-tag">🐴</span><b>견정산</b> 추워서 입 돌아가면 견정산, 한의원에서 견적 내</div><div><span class="mly-tag">🐴</span><b>벨마비</b> 원인 잘 몰라, 다른 질환 배제 후</div><div><span class="mly-tag">🐴</span><b>램지헌트</b> 귀에 수포·통증</div><div><span class="mly-tag">🐴</span><b>진주종</b> 진주변녀의 침공</div><div><span class="mly-tag">🐴</span><b>Melkersson-Rosenthal</b> 아키로제의 균열</div></div></td></tr>
     </tbody>
   </table>
 
@@ -597,40 +682,40 @@ body.hide-rx .rx:hover {
     <tbody>
       <tr>
         <td class="col-topic">비도 개구부 <span class="freq hot">5회★</span><div class="yr">19중 44·45 / 20중 31 / 21중 50 / 21기 20</div></td>
-        <td class="col-core">• <strong>상비도</strong> = <span class="kw">후사골동 · 접형동</span> (3회 연속 출제)<br>• <strong>중비도</strong> = <span class="kw">상악동 · 전두동 · 전사골동</span> (비내시경 화농성 비루 확인 부위)<br>• <strong>하비도</strong> = <span class="kw">비루관</span> (가장 큰 비도)</td>
+        <td class="col-core"><div class="ln"><strong>상비도</strong> = <span class="kw">후사골동 · 접형동</span> (3회 연속 출제)</div><div class="ln"><strong>중비도</strong> = <span class="kw">상악동 · 전두동 · 전사골동</span> (비내시경 화농성 비루 확인 부위)</div><div class="ln"><strong>하비도</strong> = <span class="kw">비루관</span> (가장 큰 비도)</div></td>
         <td class="trap-cell">중비도는 좁아 <strong>육안 관찰 어려움</strong>. 상비도에 전사골동·상악동 섞는 함정 주의.</td>
       </tr>
-      <tr class="mly-row"><td colspan="3"><span class="mly-tag">🐴</span><b>후사골동·접형동 → 상비도</b> 후사노프 국가대표 상비군<span class="sep">|</span><b>하비도 = 비루관</b> 하비는 나마비루 마시기, 눈물 나면 코끝 찡<span class="sep">|</span>후사노프 저평가된 국가대표 상비군<span class="sep">|</span><b>중비도 개구</b> 상전전사 중화비빔밥 (상악동·전두동·전사골동 → 중비도)</td></tr>
+      <tr class="mly-row"><td colspan="3"><div class="mly-list"><div><span class="mly-tag">🐴</span><b>후사골동·접형동 → 상비도</b> 후사노프 국가대표 상비군</div><div><span class="mly-tag">🐴</span><b>하비도 = 비루관</b> 하비는 나마비루 마시기, 눈물 나면 코끝 찡</div><div><span class="mly-tag">🐴</span>후사노프 저평가된 국가대표 상비군</div><div><span class="mly-tag">🐴</span><b>중비도 개구</b> 상전전사 중화비빔밥 (상악동·전두동·전사골동 → 중비도)</div></div></td></tr>
       <tr>
         <td class="col-topic">부비동 해부 <span class="freq hot">5회★</span><div class="yr">19중 43 / 20중 30·32 / 21중 48 / 21기 18</div></td>
-        <td class="col-core">• <strong>상악동</strong> = 가장 큰 동공(15mL) + 부비동염 호발(3회).<br>• <strong>전두동</strong> = 출생 시 없고 <span class="kw">20세 이후 완성</span>(2회), 후벽·저면 얇아 두개/안와 파급 용이.<br>• <strong>사골동</strong> = 안와 내측 파급(안와합병증 최다).</td>
+        <td class="col-core"><div class="ln"><strong>상악동</strong> = 가장 큰 동공(15mL) + 부비동염 호발(3회).</div><div class="ln"><strong>전두동</strong> = 출생 시 없고 <span class="kw">20세 이후 완성</span>(2회), 후벽·저면 얇아 두개/안와 파급 용이.</div><div class="ln"><strong>사골동</strong> = 안와 내측 파급(안와합병증 최다).</div></td>
         <td class="trap-cell"><span class="x">"전두동 후벽·저면이 두텁다" X</span> / <span class="x">"안와 내측 파급 = 상악동" X</span>(사골동!).</td>
       </tr>
-      <tr class="mly-row"><td colspan="3"><span class="mly-tag">🐴</span><b>전두동</b> 전두환 대통령 20세부터 육사에서 완성된 사나이<span class="sep">|</span><b>후각</b> 냄새 맡는 건 상부의 원순이가 얇은 블라우스 킁킁 (상비갑개·얇은 점막)<span class="sep">|</span><b>상악동</b> 청학동 제일 큰 동네<span class="sep">|</span><b>전두동 내벽</b> 전두환 대통령 후반 저력이 약해 잘 뚫린다<span class="sep">|</span><b>부비동 발육</b> 부비부비는 남녀칠세부동석, 7세부터<span class="sep">|</span><b>상악동</b> 청학동 존나 큰 동네<span class="sep">|</span><b>부비동염 호발</b> 청학동에서 시골동네에서 전두통이 잡혀서 부비부비 / 시골동네 아무도 안와 (※ 가장 드문 곳은 접형동)<span class="sep">|</span><b>상악동</b> 청학동 제일 큰 동네<span class="sep">|</span><b>완성 시기</b> 부비부비 남녀칠세부동석이라 안 되고 사춘기 때부터 됨</td></tr>
+      <tr class="mly-row"><td colspan="3"><div class="mly-list"><div><span class="mly-tag">🐴</span><b>전두동</b> 전두환 대통령 20세부터 육사에서 완성된 사나이</div><div><span class="mly-tag">🐴</span><b>후각</b> 냄새 맡는 건 상부의 원순이가 얇은 블라우스 킁킁 (상비갑개·얇은 점막)</div><div><span class="mly-tag">🐴</span><b>상악동</b> 청학동 제일 큰 동네</div><div><span class="mly-tag">🐴</span><b>전두동 내벽</b> 전두환 대통령 후반 저력이 약해 잘 뚫린다</div><div><span class="mly-tag">🐴</span><b>부비동 발육</b> 부비부비는 남녀칠세부동석, 7세부터</div><div><span class="mly-tag">🐴</span><b>상악동</b> 청학동 존나 큰 동네</div><div><span class="mly-tag">🐴</span><b>부비동염 호발</b> 청학동에서 시골동네에서 전두통이 잡혀서 부비부비 / 시골동네 아무도 안와 (※ 가장 드문 곳은 접형동)</div><div><span class="mly-tag">🐴</span><b>상악동</b> 청학동 제일 큰 동네</div><div><span class="mly-tag">🐴</span><b>완성 시기</b> 부비부비 남녀칠세부동석이라 안 되고 사춘기 때부터 됨</div></div></td></tr>
       <tr>
         <td class="col-topic">비갑개·비중격·후각부 <span class="freq hot">3회★</span><div class="yr">19중 47·49 / 21중 47</div></td>
-        <td class="col-core">• <strong>하비갑개</strong> = 점막 두껍고 혈관 풍부 발기조직, 온습도 조절.<br>• <strong>후각부</strong> = <span class="kw">상비갑개 대부분 + 비중격 상부 1/3</span>.<br>• 외상성 비출혈 호발 = <span class="kw">비중격 전하방</span>(Kiesselbach). 좌우 비강 중간판 = <strong>비중격</strong>.</td>
+        <td class="col-core"><div class="ln"><strong>하비갑개</strong> = 점막 두껍고 혈관 풍부 발기조직, 온습도 조절.</div><div class="ln"><strong>후각부</strong> = <span class="kw">상비갑개 대부분 + 비중격 상부 1/3</span>.</div><div class="ln">외상성 비출혈 호발 = <span class="kw">비중격 전하방</span>(Kiesselbach). 좌우 비강 중간판 = <strong>비중격</strong>.</div></td>
         <td class="trap-cell"><span class="x">"후각부 = 하비갑개" X</span> / <span class="x">"비출혈 = 비중격 전상방" X</span>(전하방!) / <span class="x">"중간판 = 비강상벽" X</span>.</td>
       </tr>
-      <tr class="mly-row"><td colspan="3"><span class="mly-tag">🐴</span><b>후각 부위</b> 비중격도 3분의 1의 비중<span class="sep">|</span><b>비출혈 호발</b> 비중격 전하방 Kiesselbach plexus<span class="sep">|</span><b>하비갑개</b> 아래쪽이 발기 (발기조직)</td></tr>
+      <tr class="mly-row"><td colspan="3"><div class="mly-list"><div><span class="mly-tag">🐴</span><b>후각 부위</b> 비중격도 3분의 1의 비중</div><div><span class="mly-tag">🐴</span><b>비출혈 호발</b> 비중격 전하방 Kiesselbach plexus</div><div><span class="mly-tag">🐴</span><b>하비갑개</b> 아래쪽이 발기 (발기조직)</div></div></td></tr>
       <tr>
         <td class="col-topic">비주기 (Nasal cycle) <span class="freq">2회</span><div class="yr">19중 46 / 21중 49</div></td>
         <td class="col-core">양측 비강 저항의 <strong>교대성 변화</strong>, <strong>4~12시간 주기</strong>, 무의식적 <span class="kw">정상 생리현상</span>.</td>
         <td class="trap-cell"><span class="x">"병리상태" X</span>, <span class="x">"양측 동시 증감" X</span>, <span class="x">"1시간 주기" X</span>.</td>
       </tr>
-      <tr class="mly-row"><td colspan="3"><span class="mly-tag">🐴</span><b>비주기</b> 로켓단 비주기 의식 못해<span class="sep">|</span><b>저항 교대</b> 확 올라갔다가 다른 놈 내려갔다가<span class="sep">|</span><b>정상</b> 로켓단의 정상이다</td></tr>
+      <tr class="mly-row"><td colspan="3"><div class="mly-list"><div><span class="mly-tag">🐴</span><b>비주기</b> 로켓단 비주기 의식 못해</div><div><span class="mly-tag">🐴</span><b>저항 교대</b> 확 올라갔다가 다른 놈 내려갔다가</div><div><span class="mly-tag">🐴</span><b>정상</b> 로켓단의 정상이다</div></div></td></tr>
       <tr>
         <td class="col-topic">부비동 X-ray <span class="freq hot">3회★</span><div class="yr">19중 48 / 20중 33 / 21기 2</div></td>
-        <td class="col-core">• <strong>Water's view</strong>(후두비부) = <span class="kw">상악동</span><br>• <strong>Caldwell's view</strong>(후두전두) = <span class="kw">전두동</span> · 사골동 (2회)<br>• Lateral = 전두동 깊이·접형동(필수 X). 저류액(air-fluid level) 확인 O, 염증 부위 = <strong>희게(불투과)</strong>.</td>
+        <td class="col-core"><div class="ln"><strong>Water's view</strong>(후두비부) = <span class="kw">상악동</span></div><div class="ln"><strong>Caldwell's view</strong>(후두전두) = <span class="kw">전두동</span> · 사골동 (2회)</div><div class="ln">Lateral = 전두동 깊이·접형동(필수 X). 저류액(air-fluid level) 확인 O, 염증 부위 = <strong>희게(불투과)</strong>.</div></td>
         <td class="trap-cell"><span class="x">"염증 부위가 검게 보인다" X</span>(공기=검게, 염증/액체=희게!).</td>
       </tr>
-      <tr class="mly-row"><td colspan="3"><span class="mly-tag">🐴</span><b>Water's</b> 물 좋은 청학동 (상악동)<span class="sep">|</span><b>Caldwell = 전두동</b> 전두환 대통령 칼 들어 = 후드 전두환. 후드 시절부터 전두환을 명확하게 관찰<span class="sep">|</span><b>Lateral</b> 래터럴은 나태해서 겹쳐 보여 확진 안 됨<span class="sep">|</span><b>촬영 방향</b> 후두에서 전두는 후드 전두환 칼 들어 (Caldwell) / 청학동 전사는 물 좋은 곳에서 후두려 패가며 길러 (Water)<span class="sep">|</span>나태한 뷰</td></tr>
+      <tr class="mly-row"><td colspan="3"><div class="mly-list"><div><span class="mly-tag">🐴</span><b>Water's</b> 물 좋은 청학동 (상악동)</div><div><span class="mly-tag">🐴</span><b>Caldwell = 전두동</b> 전두환 대통령 칼 들어 = 후드 전두환. 후드 시절부터 전두환을 명확하게 관찰</div><div><span class="mly-tag">🐴</span><b>Lateral</b> 래터럴은 나태해서 겹쳐 보여 확진 안 됨</div><div><span class="mly-tag">🐴</span><b>촬영 방향</b> 후두에서 전두는 후드 전두환 칼 들어 (Caldwell) / 청학동 전사는 물 좋은 곳에서 후두려 패가며 길러 (Water)</div><div><span class="mly-tag">🐴</span>나태한 뷰</div></div></td></tr>
       <tr>
         <td class="col-topic">비경·내시경 <span class="freq">1회</span><div class="yr">19중 50</div></td>
         <td class="col-core"><span class="fix">교정</span> <strong>후비경검사</strong> = 액면요대경+설압자, <span class="kw">상·중·하비도 모두 관찰</span>(해설지 정답 ②). <strong>경성 내시경</strong> = 기구 동시 삽입 가능.</td>
         <td class="trap-cell"><span class="x">"경성 내시경은 팁이 연성" X</span>. 후비경 관찰 범위 문항 교정정답 주의.</td>
       </tr>
-      <tr class="mly-row"><td colspan="3"><span class="mly-tag">🐴</span><b>후비경</b> 상중하비도 후비고 / 혀누르고 거울로 뒤에서 음침하게 다 구경함<span class="sep">|</span><b>전비경</b> 전민경 코벌려서<span class="sep">|</span><b>경성 vs 연성</b> 경성대학교 규원이 동시에 삽입 / 연성은 인후까지 부드럽게 들어가</td></tr>
+      <tr class="mly-row"><td colspan="3"><div class="mly-list"><div><span class="mly-tag">🐴</span><b>후비경</b> 상중하비도 후비고 / 혀누르고 거울로 뒤에서 음침하게 다 구경함</div><div><span class="mly-tag">🐴</span><b>전비경</b> 전민경 코벌려서</div><div><span class="mly-tag">🐴</span><b>경성 vs 연성</b> 경성대학교 규원이 동시에 삽입 / 연성은 인후까지 부드럽게 들어가</div></div></td></tr>
     </tbody>
   </table>
 </section>
@@ -639,7 +724,7 @@ body.hide-rx .rx:hover {
 <section class="sheet" id="page-2">
   <div class="sheet-bar">
     <span class="sb-title">안이비인후과학 기출 초정리본 — 03~05. 비과 각론 · 06-A. 인후과 해부/호흡곤란</span>
-    <span class="sb-pg">SHEET 02 / 03</span>
+    <span class="sb-pg">PART 2 / 3</span>
   </div>
 
   <!-- 03. 비질환 일반증상·외치법·외비/비중격 -->
@@ -658,28 +743,28 @@ body.hide-rx .rx:hover {
     <tbody>
       <tr>
         <td class="col-topic">비폐색 &amp; 비루 <span class="freq hot">6회★</span><div class="yr">19기 1·2·3·6 / 20중 34 / 21기 3</div></td>
-        <td class="col-core">• <span class="fix">교정</span> <strong>좌우교대 심한 비폐색</strong> = <span class="kw">비중격만곡</span>(급성=일시적, 만성·용종·종양=지속적). 오래되고 호전·악화 반복 = <strong>肺氣虛弱(폐기허약)</strong>.<br>• 비루 분비 부족 = <strong>급성 비염 초기</strong>(2회). 淸涕(청체) X = 만성 비염. 악취성 비루 X = <span class="kw">비 디프테리아</span>.</td>
+        <td class="col-core"><div class="ln"><span class="fix">교정</span> <strong>좌우교대 심한 비폐색</strong> = <span class="kw">비중격만곡</span>(급성=일시적, 만성·용종·종양=지속적). 오래되고 호전·악화 반복 = <strong>肺氣虛弱(폐기허약)</strong>.</div><div class="ln">비루 분비 부족 = <strong>급성 비염 초기</strong>(2회). 淸涕(청체) X = 만성 비염. 악취성 비루 X = <span class="kw">비 디프테리아</span>.</div></td>
         <td class="trap-cell">상악암·치성 상악동염·비강이물·취비증 = 모두 악취성 비루 <span class="o">O</span>. 감기초기·알레르기·혈관운동성 = 淸涕(청체) <span class="o">O</span>.</td>
       </tr>
-      <tr class="mly-row"><td colspan="3"><span class="mly-tag">🐴</span><b>비중격만곡</b> 비중격 좌우무빙<span class="sep">|</span><b>비 디프테리아</b> 비-테리아니까 not 테리아라서 냄새 안 남<span class="sep">|</span><b>청체 아닌 것</b> 만삭비제이풍자 청초하지못해<span class="sep">|</span><b>재채기</b> 재채기는 알러지<span class="sep">|</span><b>수양성 = 청체</b> 감기, 알러지, 급성비염 초기, 혈관운동성 비염<span class="sep">|</span><b>농성 비루 = 탁체</b> 만성비염, 급성비염 말기<span class="sep">|</span><b>비루 분비 부족</b> 급성비염 초기, 급성감염, 기생충감염, 당뇨·신장염 / 급성감염이 콧물 다 막아버려</td></tr>
+      <tr class="mly-row"><td colspan="3"><div class="mly-list"><div><span class="mly-tag">🐴</span><b>비중격만곡</b> 비중격 좌우무빙</div><div><span class="mly-tag">🐴</span><b>비 디프테리아</b> 비-테리아니까 not 테리아라서 냄새 안 남</div><div><span class="mly-tag">🐴</span><b>청체 아닌 것</b> 만삭비제이풍자 청초하지못해</div><div><span class="mly-tag">🐴</span><b>재채기</b> 재채기는 알러지</div><div><span class="mly-tag">🐴</span><b>수양성 = 청체</b> 감기, 알러지, 급성비염 초기, 혈관운동성 비염</div><div><span class="mly-tag">🐴</span><b>농성 비루 = 탁체</b> 만성비염, 급성비염 말기</div><div><span class="mly-tag">🐴</span><b>비루 분비 부족</b> 급성비염 초기, 급성감염, 기생충감염, 당뇨·신장염 / 급성감염이 콧물 다 막아버려</div></div></td></tr>
       <tr>
         <td class="col-topic">재채기·후각·부비동 통증 <span class="freq hot">7회★</span><div class="yr">19기 4·18·23 / 20중 38·49 / 21기 5·6</div></td>
-        <td class="col-core">• 噴嚏(재채기) = <strong>鼻鼽(비구)</strong>. 후각장애 <span class="x">없는</span> 질환 = <span class="kw">鼻瘡(비창)</span>(3회 연속★).<br>• 통증 위치: <strong>내안각·미간</strong> = <span class="kw">전두동염</span>(3회) / 뺨·어금니 = 상악동염 / <strong>코→눈+안구운동 악화</strong> = <strong>사골동염</strong>(2회) / 두정·후두 = 접형동염.</td>
+        <td class="col-core"><div class="ln">噴嚏(재채기) = <strong>鼻鼽(비구)</strong>. 후각장애 <span class="x">없는</span> 질환 = <span class="kw">鼻瘡(비창)</span>(3회 연속★).</div><div class="ln">통증 위치: <strong>내안각·미간</strong> = <span class="kw">전두동염</span>(3회) / 뺨·어금니 = 상악동염 / <strong>코→눈+안구운동 악화</strong> = <strong>사골동염</strong>(2회) / 두정·후두 = 접형동염.</div></td>
         <td class="trap-cell">鼻痔(비치)·鼻鼽(비구)·鼻癰(비옹)·鼻淵(비연)은 모두 후각장애 <span class="o">O</span>. 내안각·미간=전두동염 vs 안구운동 악화(Gruenwald)=사골동염 구분!</td>
       </tr>
-      <tr class="mly-row"><td colspan="3"><span class="mly-tag">🐴</span><b>분체</b> 비구 → 급성비염 → 재채기<span class="sep">|</span><b>비치</b> 코에 치질-비용종 비치년 후각장애일으킴<span class="sep">|</span><b>비구</b> 코가 갑자기 막힘 → 급성비염 (※ 비구 = 알레르기 비염)<span class="sep">|</span><b>비옹</b> 비옹-지옹 만성비염<span class="sep">|</span><b>비창</b> 코에 창 나도 냄새는 나겠지<span class="sep">|</span><b>전두동</b> 전두환 이마가 넓어<span class="sep">|</span><b>사골동</b> 외국 시골동네 가면 안으로 눈 찢기<span class="sep">|</span><b>접형동</b> 정평동은 시골동네 밑<span class="sep">|</span><b>상악동</b> 청학동 코 양옆 ㅈㄴ 큰 거</td></tr>
+      <tr class="mly-row"><td colspan="3"><div class="mly-list"><div><span class="mly-tag">🐴</span><b>분체</b> 비구 → 급성비염 → 재채기</div><div><span class="mly-tag">🐴</span><b>비치</b> 코에 치질-비용종 비치년 후각장애일으킴</div><div><span class="mly-tag">🐴</span><b>비구</b> 코가 갑자기 막힘 → 급성비염 (※ 비구 = 알레르기 비염)</div><div><span class="mly-tag">🐴</span><b>비옹</b> 비옹-지옹 만성비염</div><div><span class="mly-tag">🐴</span><b>비창</b> 코에 창 나도 냄새는 나겠지</div><div><span class="mly-tag">🐴</span><b>전두동</b> 전두환 이마가 넓어</div><div><span class="mly-tag">🐴</span><b>사골동</b> 외국 시골동네 가면 안으로 눈 찢기</div><div><span class="mly-tag">🐴</span><b>접형동</b> 정평동은 시골동네 밑</div><div><span class="mly-tag">🐴</span><b>상악동</b> 청학동 코 양옆 ㅈㄴ 큰 거</div></div></td></tr>
       <tr>
         <td class="col-topic">비과 외치법 <span class="freq hot">3회★</span><div class="yr">19기 5 / 20중 35 / 21기 4</div></td>
-        <td class="col-core">• <span class="fix">교정</span> 鼻塞(비색)·후각장애·鼻涕淸稀(비체청희)·콧물 많음 → <span class="kw">吹藥法(취약법)</span>.<br>• <strong>塗敷法(도부법)</strong> – <span class="kw">외비종양</span>(2회, 주사비도 도부법 / 비출혈=塞鼻法(색비법)).</td>
+        <td class="col-core"><div class="ln"><span class="fix">교정</span> 鼻塞(비색)·후각장애·鼻涕淸稀(비체청희)·콧물 많음 → <span class="kw">吹藥法(취약법)</span>.</div><div class="ln"><strong>塗敷法(도부법)</strong> – <span class="kw">외비종양</span>(2회, 주사비도 도부법 / 비출혈=塞鼻法(색비법)).</div></td>
         <td class="trap-cell"><span class="x">증기흡입법</span> 오답 주의(해설지 교정 = 취약법!).</td>
       </tr>
-      <tr class="mly-row"><td colspan="3"><span class="mly-tag">🐴</span><b>취약법</b> 콧구멍으로 약 넣어 뚫기<span class="sep">|</span><b>적비법</b> 코에 고름딱지 → 코에 약 떨어뜨리는 적비법<span class="sep">|</span><b>색비법</b> 색비는 코피 막아<span class="sep">|</span><b>도부법</b> 코 창 나서 약 발라<span class="sep">|</span><b>취약법</b> 코 ㅈㄴ 막혔을 때<span class="sep">|</span><b>증기흡입법</b> 콧물에 농이 있어 냄새날 때</td></tr>
+      <tr class="mly-row"><td colspan="3"><div class="mly-list"><div><span class="mly-tag">🐴</span><b>취약법</b> 콧구멍으로 약 넣어 뚫기</div><div><span class="mly-tag">🐴</span><b>적비법</b> 코에 고름딱지 → 코에 약 떨어뜨리는 적비법</div><div><span class="mly-tag">🐴</span><b>색비법</b> 색비는 코피 막아</div><div><span class="mly-tag">🐴</span><b>도부법</b> 코 창 나서 약 발라</div><div><span class="mly-tag">🐴</span><b>취약법</b> 코 ㅈㄴ 막혔을 때</div><div><span class="mly-tag">🐴</span><b>증기흡입법</b> 콧물에 농이 있어 냄새날 때</div></div></td></tr>
       <tr>
         <td class="col-topic">외비·비중격 질환 <span class="freq hot">10회★</span><div class="yr">19기 7·8·9·10 / 20중 36·37·39 / 21기 7·8·9</div></td>
-        <td class="col-core">• 만성 비전정피부염(가피·태선화·건조·열감, 血虛風燥(혈허풍조)) → <span class="rx">四物消風飮(사물소풍음)</span>(3회★).<br>• <span class="fix">교정</span> 콧등 열감·통증→미란·궤양이 콧방울까지 = <span class="kw">鼻疽(비저)</span>(외비종양).<br>• <strong>酒齄鼻(주사비) = 肺風瘡(폐풍창)</strong>(2회): 鼻準(비준)→관골 발적·구진·농포+油膩(유니).<br>• <strong>비중격 궤양 원인</strong>(3회): <span class="kw">복수정답 = 鼻疳(건성전비염) + 楊梅瘡(매독)</span>.<br>• 건성전비염 vs 위축성 비염 감별 = <span class="kw">악취 유무</span>.</td>
+        <td class="col-core"><div class="ln">만성 비전정피부염(가피·태선화·건조·열감, 血虛風燥(혈허풍조)) → <span class="rx">四物消風飮(사물소풍음)</span>(3회★).</div><div class="ln"><span class="fix">교정</span> 콧등 열감·통증→미란·궤양이 콧방울까지 = <span class="kw">鼻疽(비저)</span>(외비종양).</div><div class="ln"><strong>酒齄鼻(주사비) = 肺風瘡(폐풍창)</strong>(2회): 鼻準(비준)→관골 발적·구진·농포+油膩(유니).</div><div class="ln"><strong>비중격 궤양 원인</strong>(3회): <span class="kw">복수정답 = 鼻疳(건성전비염) + 楊梅瘡(매독)</span>.</div><div class="ln">건성전비염 vs 위축성 비염 감별 = <span class="kw">악취 유무</span>.</div></td>
         <td class="trap-cell">제습탕=습열형. <span class="x">鼻瘡(비창)</span> 혼동 주의(외비종양 궤양 = <strong>鼻疽(비저)</strong>!). 비중격 궤양 원인에서 <span class="x">비내 용종 X</span>(나병·루푸스·화학약품 O). 가피·건조는 둘 다 O.</td>
       </tr>
-      <tr class="mly-row"><td colspan="3"><span class="mly-tag">🐴</span><b>비중격 궤양 원인</b> 나루토(나병·루푸스)가 매독 치료하려고 화학약품 흡입<span class="sep">|</span><b>건성전비염 = 비감</b> 건설장비 비감. 건설장비의 바깥에만 있고 냄새는 안 남<span class="sep">|</span><b>위축성비염</b> 위축된 애들은 안 씻어서 냄새남<span class="sep">|</span><b>비저</b> 핫한 비제이<span class="sep">|</span><b>비감·양매창</b> 충격적인 귀여움의 비감 암매장<span class="sep">|</span><b>주사비 = 폐풍창</b> 주차하다가 폐차<span class="sep">|</span><b>사물소풍음</b> 태진아 소풍 가서 사물놀이 (태선화)</td></tr>
+      <tr class="mly-row"><td colspan="3"><div class="mly-list"><div><span class="mly-tag">🐴</span><b>비중격 궤양 원인</b> 나루토(나병·루푸스)가 매독 치료하려고 화학약품 흡입</div><div><span class="mly-tag">🐴</span><b>건성전비염 = 비감</b> 건설장비 비감. 건설장비의 바깥에만 있고 냄새는 안 남</div><div><span class="mly-tag">🐴</span><b>위축성비염</b> 위축된 애들은 안 씻어서 냄새남</div><div><span class="mly-tag">🐴</span><b>비저</b> 핫한 비제이</div><div><span class="mly-tag">🐴</span><b>비감·양매창</b> 충격적인 귀여움의 비감 암매장</div><div><span class="mly-tag">🐴</span><b>주사비 = 폐풍창</b> 주차하다가 폐차</div><div><span class="mly-tag">🐴</span><b>사물소풍음</b> 태진아 소풍 가서 사물놀이 (태선화)</div></div></td></tr>
     </tbody>
   </table>
 
@@ -702,31 +787,31 @@ body.hide-rx .rx:hover {
         <td class="col-core"><strong>鼻痔(비치) = 鼻瘜肉(비식육) = 비용종</strong>. 호발 = <span class="kw">상악동 개구부(중비도)</span>, 원인 = <strong>비강·부비동 만성 염증</strong>(2회), 기본 배합방 = <span class="rx">蒼耳子散(창이자산)</span>.</td>
         <td class="trap-cell"><span class="x">비전정 호발 X</span>, <span class="x">급격 진행 X</span>, <span class="x">개방성 비성 X</span>(<strong>폐쇄성 비성</strong>!).</td>
       </tr>
-      <tr class="mly-row"><td colspan="3"><span class="mly-tag">🐴</span><b>비식육 = 상악동 개구부</b> 청학동에서는 식육식당 못 가<span class="sep">|</span><b>창이자산</b> 비치면 창이자나<span class="sep">|</span><b>비치</b> 비치녀 꼴통<span class="sep">|</span><b>진행 속도</b> 급격한 건 아니다<span class="sep">|</span><b>비성</b> 폐색성 비성<span class="sep">|</span><b>용종 색</b> 담홍색 → 암홍·회백 → 식육식당</td></tr>
+      <tr class="mly-row"><td colspan="3"><div class="mly-list"><div><span class="mly-tag">🐴</span><b>비식육 = 상악동 개구부</b> 청학동에서는 식육식당 못 가</div><div><span class="mly-tag">🐴</span><b>창이자산</b> 비치면 창이자나</div><div><span class="mly-tag">🐴</span><b>비치</b> 비치녀 꼴통</div><div><span class="mly-tag">🐴</span><b>진행 속도</b> 급격한 건 아니다</div><div><span class="mly-tag">🐴</span><b>비성</b> 폐색성 비성</div><div><span class="mly-tag">🐴</span><b>용종 색</b> 담홍색 → 암홍·회백 → 식육식당</div></div></td></tr>
       <tr>
         <td class="col-topic">鼻疔(비정) &amp; 비출혈 <span class="freq hot">4회★</span><div class="yr">19기 12·13 / 20중 41 / 21기 10</div></td>
-        <td class="col-core">• 코털 뽑은 부위 종기+당뇨 → <span class="rx">洗肺散(세폐산)</span>. 콧망울 통증·부종+극렬 두통+뺨 부종 = <strong>鼻疔(비정)</strong>(위험삼각 압출 금기).<br>• 고혈압+반복 선홍색 코피+얼굴 붉음·구고·불면(肝火上逆) → <span class="rx">龍膽瀉肝湯(용담사간탕)</span>(2회).</td>
+        <td class="col-core"><div class="ln">코털 뽑은 부위 종기+당뇨 → <span class="rx">洗肺散(세폐산)</span>. 콧망울 통증·부종+극렬 두통+뺨 부종 = <strong>鼻疔(비정)</strong>(위험삼각 압출 금기).</div><div class="ln">고혈압+반복 선홍색 코피+얼굴 붉음·구고·불면(肝火上逆) → <span class="rx">龍膽瀉肝湯(용담사간탕)</span>(2회).</div></td>
         <td class="trap-cell">비출혈 肝火上逆(간화상역)에서 <span class="x">瀉心湯(사심탕) 오답 주의</span>!</td>
       </tr>
-      <tr class="mly-row"><td colspan="3"><span class="mly-tag">🐴</span><b>세폐산</b> 코털 뽑다 감염되면 세페핌<span class="sep">|</span><b>용담사간탕</b> 코피 뛸 때까지 뛰는 황선홍 용사 (선홍색 코피)<span class="sep">|</span><b>비정</b> 비정하게 머리를 잡아당겨</td></tr>
+      <tr class="mly-row"><td colspan="3"><div class="mly-list"><div><span class="mly-tag">🐴</span><b>세폐산</b> 코털 뽑다 감염되면 세페핌</div><div><span class="mly-tag">🐴</span><b>용담사간탕</b> 코피 뛸 때까지 뛰는 황선홍 용사 (선홍색 코피)</div><div><span class="mly-tag">🐴</span><b>비정</b> 비정하게 머리를 잡아당겨</div></div></td></tr>
       <tr>
         <td class="col-topic">알레르기 vs 급성 비염 <span class="freq hot">10회★</span><div class="yr">19기 15·16·17·19·21 / 20중 42·43 / 21기 11·13·15</div></td>
-        <td class="col-core">• <strong>알레르기 비염</strong> = 비갑개 <span class="kw">회홍색(창백) 부종성 종창</span>(2회), 소아 <strong>allergic salute+콧등 가로주름</strong>(2회).<br>• <strong>급성 비염</strong> = 3일 전 재채기·맑은 콧물 + <strong>미열(37.5~37.6℃)·점막 발적·부종</strong>(2회).<br>• <span class="fix">교정</span> 재채기·맑은 콧물+창백·피로/식소·변당(肺脾氣虛) → <span class="rx">補中益氣湯(보중익기탕)</span>(2회) / 희고 끈끈·후비루+추울 때 악화(肺氣虛寒) → <span class="rx">溫肺止流丹(온폐지류단)</span>.</td>
+        <td class="col-core"><div class="ln"><strong>알레르기 비염</strong> = 비갑개 <span class="kw">회홍색(창백) 부종성 종창</span>(2회), 소아 <strong>allergic salute+콧등 가로주름</strong>(2회).</div><div class="ln"><strong>급성 비염</strong> = 3일 전 재채기·맑은 콧물 + <strong>미열(37.5~37.6℃)·점막 발적·부종</strong>(2회).</div><div class="ln"><span class="fix">교정</span> 재채기·맑은 콧물+창백·피로/식소·변당(肺脾氣虛) → <span class="rx">補中益氣湯(보중익기탕)</span>(2회) / 희고 끈끈·후비루+추울 때 악화(肺氣虛寒) → <span class="rx">溫肺止流丹(온폐지류단)</span>.</div></td>
         <td class="trap-cell">鼻鼽(비구) 증상 X = <span class="x">鼻準(비준) 홍조</span>(주사비). 19기말 15번 교정: <span class="x">여택통기탕 X</span> → <strong>보중익기탕</strong>!</td>
       </tr>
-      <tr class="mly-row"><td colspan="3"><span class="mly-tag">🐴</span><b>회홍색 부종</b> 부어서 그런 거지<span class="sep">|</span><b>비구</b> 급성비염 (※ 비구 = 알레르기 비염)<span class="sep">|</span><b>알레르기</b> 살룻 알레르기 (allergic salute)<span class="sep">|</span><b>온폐지류단</b> 추워서 지류지폐 꺼내서 코막힘</td></tr>
+      <tr class="mly-row"><td colspan="3"><div class="mly-list"><div><span class="mly-tag">🐴</span><b>회홍색 부종</b> 부어서 그런 거지</div><div><span class="mly-tag">🐴</span><b>비구</b> 급성비염 (※ 비구 = 알레르기 비염)</div><div><span class="mly-tag">🐴</span><b>알레르기</b> 살룻 알레르기 (allergic salute)</div><div><span class="mly-tag">🐴</span><b>온폐지류단</b> 추워서 지류지폐 꺼내서 코막힘</div></div></td></tr>
       <tr>
         <td class="col-topic">만성 비후성 vs 위축성 <span class="freq hot">7회★</span><div class="yr">19기 20·22 / 20중 44·45 / 21기 1·12·16</div></td>
-        <td class="col-core">• <strong>비후성</strong>: 좌우교대·밤/누우면 악화+아침 기침가래; 점막 <strong>紫暗色·桑椹子(상심자)</strong> = <strong>氣滯血瘀(기체혈어)</strong>; <span class="fix">교정</span> 밤 코막힘+끈끈 다량 콧물+어둡고 딱딱한 비갑개 → <span class="rx">當歸芍藥湯(당귀작약탕/산)</span>(2회).<br>• <strong>위축성</strong>: 젊은 여성(16세) <strong>악취·건조·월경 후 악화</strong>; 비강 넓어짐+심한 비폐색+쉰 목소리(肺腎陰虛) → <span class="rx">百合固金湯(백합고금탕)</span>(2회).</td>
+        <td class="col-core"><div class="ln"><strong>비후성</strong>: 좌우교대·밤/누우면 악화+아침 기침가래; 점막 <strong>紫暗色·桑椹子(상심자)</strong> = <strong>氣滯血瘀(기체혈어)</strong>; <span class="fix">교정</span> 밤 코막힘+끈끈 다량 콧물+어둡고 딱딱한 비갑개 → <span class="rx">當歸芍藥湯(당귀작약탕/산)</span>(2회).</div><div class="ln"><strong>위축성</strong>: 젊은 여성(16세) <strong>악취·건조·월경 후 악화</strong>; 비강 넓어짐+심한 비폐색+쉰 목소리(肺腎陰虛) → <span class="rx">百合固金湯(백합고금탕)</span>(2회).</div></td>
         <td class="trap-cell">비후성 邪毒久留(사독구류) 교정정답: <span class="x">신이청폐음 X</span> → <strong>당귀작약탕(산)</strong>! 위축성 비염은 비강이 넓은데도 가피·감각저하로 비폐색 심함.</td>
       </tr>
-      <tr class="mly-row"><td colspan="3"><span class="mly-tag">🐴</span><b>당귀작약산</b> 밤에 야식이 당기잖아~<span class="sep">|</span><b>백합고금탕</b> 건조하면 백합<span class="sep">|</span><b>위축성 비염</b> 코 안에서 냄새나니까 위축돼 있음, 월경하니까 더더욱<span class="sep">|</span><b>비후성</b> 비중격의 비후 (※ 실제로는 비갑개)</td></tr>
+      <tr class="mly-row"><td colspan="3"><div class="mly-list"><div><span class="mly-tag">🐴</span><b>당귀작약산</b> 밤에 야식이 당기잖아~</div><div><span class="mly-tag">🐴</span><b>백합고금탕</b> 건조하면 백합</div><div><span class="mly-tag">🐴</span><b>위축성 비염</b> 코 안에서 냄새나니까 위축돼 있음, 월경하니까 더더욱</div><div><span class="mly-tag">🐴</span><b>비후성</b> 비중격의 비후 (※ 실제로는 비갑개)</div></div></td></tr>
       <tr>
         <td class="col-topic">부비동염 &amp; 악성종양 <span class="freq hot">11회★</span><div class="yr">19기 24·25·26 / 20중 46·47·48·50 / 21기 17·19·21·22</div></td>
-        <td class="col-core">• <strong>급성 사골동염</strong> = <span class="kw">Gruenwald's point</span> 통증 + 안구운동 악화(2회).<br>• <strong>부비동 악성종양(鼻菌)</strong>(4회★): 중년(40대+) <span class="kw">편측 비폐색+비출혈+악취</span>(상악동 최다, 초기 무증상) → <span class="rx">仙方活命飮(선방활명음)</span>.<br>• 치방: 3일 누런 콧물·발열·舌紅脈浮數(설홍맥부삭)(風熱) → <span class="rx">銀翹散 合 蒼耳子散(은교산 합 창이자산)</span> / <span class="fix">교정</span> 뺨·어금니 통증+누런 콧물+<strong>쉽게 짜증</strong>(肝膽火熱) → <span class="rx">黃連通聖散(황련통성산)</span>.</td>
+        <td class="col-core"><div class="ln"><strong>급성 사골동염</strong> = <span class="kw">Gruenwald's point</span> 통증 + 안구운동 악화(2회).</div><div class="ln"><strong>부비동 악성종양(鼻菌)</strong>(4회★): 중년(40대+) <span class="kw">편측 비폐색+비출혈+악취</span>(상악동 최다, 초기 무증상) → <span class="rx">仙方活命飮(선방활명음)</span>.</div><div class="ln">치방: 3일 누런 콧물·발열·舌紅脈浮數(설홍맥부삭)(風熱) → <span class="rx">銀翹散 合 蒼耳子散(은교산 합 창이자산)</span> / <span class="fix">교정</span> 뺨·어금니 통증+누런 콧물+<strong>쉽게 짜증</strong>(肝膽火熱) → <span class="rx">黃連通聖散(황련통성산)</span>.</div></td>
         <td class="trap-cell">양성종양 최다=골종, 완전절제=유두종, 상/하악골=섬유이형성증. 肝膽火熱(간담화열) 교정정답: <span class="x">형개연교탕 X</span> → <strong>황련통성산</strong>!</td>
       </tr>
-      <tr class="mly-row"><td colspan="3"><span class="mly-tag">🐴</span><b>사골동</b> 눈 굴리면서 놀리는 그린월드 시골동네 (Gruenwald)<span class="sep">|</span><b>전두동</b> 미간 찌푸리는 전두환<span class="sep">|</span><b>접형동</b> 시골동네 위에 있는 정평동, 나태한 분이 정평동 전두환 (Lateral view)<span class="sep">|</span><b>상악동</b> 물 좋은 청학동이 제일 넓다<span class="sep">|</span><b>악성 종양</b> 부비동 악성은 청학동에서 제일 많음<span class="sep">|</span><b>양성 종양</b> 꼴 좋은 양아치 (골종)<span class="sep">|</span><b>섬유이형성증</b> 두개안면은 범어동 사는 준경이 (범발성) / 국수나 먹는 청학동 시골 애들 (국소성 = 상악골·사골동)<span class="sep">|</span><b>유두종</b> 유대종 파급력이 빨라 완전 절제<span class="sep">|</span><b>악성 의심</b> 중년이 편의점 뷔페 먹으면 악성 고객 (중년·편측·비폐색)<span class="sep">|</span><b>황련통성산</b> 황련 짜증나면 어금니 악물고 통성명함<span class="sep">|</span><b>은교산</b> 누렇고 뜨거운 은교<span class="sep">|</span><b>선방활명음</b> 선빵 쳐서 코피 나고 코 안에 종괴 생김</td></tr>
+      <tr class="mly-row"><td colspan="3"><div class="mly-list"><div><span class="mly-tag">🐴</span><b>사골동</b> 눈 굴리면서 놀리는 그린월드 시골동네 (Gruenwald)</div><div><span class="mly-tag">🐴</span><b>전두동</b> 미간 찌푸리는 전두환</div><div><span class="mly-tag">🐴</span><b>접형동</b> 시골동네 위에 있는 정평동, 나태한 분이 정평동 전두환 (Lateral view)</div><div><span class="mly-tag">🐴</span><b>상악동</b> 물 좋은 청학동이 제일 넓다</div><div><span class="mly-tag">🐴</span><b>악성 종양</b> 부비동 악성은 청학동에서 제일 많음</div><div><span class="mly-tag">🐴</span><b>양성 종양</b> 꼴 좋은 양아치 (골종)</div><div><span class="mly-tag">🐴</span><b>섬유이형성증</b> 두개안면은 범어동 사는 준경이 (범발성) / 국수나 먹는 청학동 시골 애들 (국소성 = 상악골·사골동)</div><div><span class="mly-tag">🐴</span><b>유두종</b> 유대종 파급력이 빨라 완전 절제</div><div><span class="mly-tag">🐴</span><b>악성 의심</b> 중년이 편의점 뷔페 먹으면 악성 고객 (중년·편측·비폐색)</div><div><span class="mly-tag">🐴</span><b>황련통성산</b> 황련 짜증나면 어금니 악물고 통성명함</div><div><span class="mly-tag">🐴</span><b>은교산</b> 누렇고 뜨거운 은교</div><div><span class="mly-tag">🐴</span><b>선방활명음</b> 선빵 쳐서 코피 나고 코 안에 종괴 생김</div></div></td></tr>
     </tbody>
   </table>
 
@@ -746,22 +831,22 @@ body.hide-rx .rx:hover {
     <tbody>
       <tr>
         <td class="col-topic">후두·편도·성대 <span class="freq hot">13회★</span><div class="yr">19기 27·32·34 / 20기 1·3·9·13 / 21기 23·25·28·30·33·39</div></td>
-        <td class="col-core">• <strong>후두 기능</strong> = 호흡·방어·발성 + <span class="kw">연하작용 기계적 보조</span>(3회★).<br>• <strong>비인두</strong> = 아데노이드·이관 개구부. 5세 구호흡·코골이·잦은 중이염 = <strong>아데노이드(인두편도) 비대증</strong>(2회). 편도염 최다 = <strong>구개편도</strong>(2회).<br>• <strong>성대결절</strong> = <span class="kw">성대 전방 1/3</span>(2회), 폴립과 공통 = <strong>嗄聲(사성)</strong>. 간접후두경 = <strong>"이~" 발성</strong>.</td>
+        <td class="col-core"><div class="ln"><strong>후두 기능</strong> = 호흡·방어·발성 + <span class="kw">연하작용 기계적 보조</span>(3회★).</div><div class="ln"><strong>비인두</strong> = 아데노이드·이관 개구부. 5세 구호흡·코골이·잦은 중이염 = <strong>아데노이드(인두편도) 비대증</strong>(2회). 편도염 최다 = <strong>구개편도</strong>(2회).</div><div class="ln"><strong>성대결절</strong> = <span class="kw">성대 전방 1/3</span>(2회), 폴립과 공통 = <strong>嗄聲(사성)</strong>. 간접후두경 = <strong>"이~" 발성</strong>.</div></td>
         <td class="trap-cell">온습도 조절 = 비강(<span class="x">후두 X</span>). 편도 최대 크기 = 소아기(사춘기 전). 간접후두경 시 혀 앞 2/3 가볍게 압박, 하인두=후두경.</td>
       </tr>
-      <tr class="mly-row"><td colspan="3"><span class="mly-tag">🐴</span><b>후두</b> 후두에서 호흡·발성, 연하녀 만나겠지, 방어전<span class="sep">|</span><b>인두</b> 인도에서 온습도 조절, 기침해야 됨<span class="sep">|</span><b>편도</b> 편도는 사춘기 때 퇴화<span class="sep">|</span><b>인두편도 비대</b> 인두편도 비대 = 아데노이드, 공기가 코 호흡 막아버림<span class="sep">|</span><b>성대 전방 1/3</b> 성대가 전적대인 이유, 결정했으니까<span class="sep">|</span><b>구개편도</b> 침 삼킬 때 아픈 곳이 구개편도임<span class="sep">|</span><b>애성</b> 노래 많이 가서 목쉬지<span class="sep">|</span><b>비경</b> 비경은 상인두까지만</td></tr>
+      <tr class="mly-row"><td colspan="3"><div class="mly-list"><div><span class="mly-tag">🐴</span><b>후두</b> 후두에서 호흡·발성, 연하녀 만나겠지, 방어전</div><div><span class="mly-tag">🐴</span><b>인두</b> 인도에서 온습도 조절, 기침해야 됨</div><div><span class="mly-tag">🐴</span><b>편도</b> 편도는 사춘기 때 퇴화</div><div><span class="mly-tag">🐴</span><b>인두편도 비대</b> 인두편도 비대 = 아데노이드, 공기가 코 호흡 막아버림</div><div><span class="mly-tag">🐴</span><b>성대 전방 1/3</b> 성대가 전적대인 이유, 결정했으니까</div><div><span class="mly-tag">🐴</span><b>구개편도</b> 침 삼킬 때 아픈 곳이 구개편도임</div><div><span class="mly-tag">🐴</span><b>애성</b> 노래 많이 가서 목쉬지</div><div><span class="mly-tag">🐴</span><b>비경</b> 비경은 상인두까지만</div></div></td></tr>
       <tr>
         <td class="col-topic">호흡곤란 감별 <span class="freq hot">9회★</span><div class="yr">19기 28·30·36·39 / 20기 2·6·23 / 21기 24·27</div></td>
-        <td class="col-core">• 인후 최중증 응급 = <strong>호흡장애</strong>. <strong>후두성 호흡곤란</strong> = <span class="kw">흡기성</span>(3회★), 음성변화·흡기 시 후두 하강·흉골상하와 함몰·<strong>후굴</strong>(인두성 = 호기성·전굴·후두하강 X).<br>• <strong>양측성 성대마비</strong> = <span class="kw">호흡곤란</span>(2회; 편측=사성).</td>
+        <td class="col-core"><div class="ln">인후 최중증 응급 = <strong>호흡장애</strong>. <strong>후두성 호흡곤란</strong> = <span class="kw">흡기성</span>(3회★), 음성변화·흡기 시 후두 하강·흉골상하와 함몰·<strong>후굴</strong>(인두성 = 호기성·전굴·후두하강 X).</div><div class="ln"><strong>양측성 성대마비</strong> = <span class="kw">호흡곤란</span>(2회; 편측=사성).</div></td>
         <td class="trap-cell"><span class="x">"후두성 = 호기성" X</span>. 호흡장애 원인 <span class="x">아닌 것</span> = <strong>연구개마비</strong>(2회, 연하장애·비강역류), <strong>만성 단순성 후두염</strong>.</td>
       </tr>
-      <tr class="mly-row"><td colspan="3"><span class="mly-tag">🐴</span><b>후두성</b> 인·후 순서로 호·흡 장애 나타남 (인두 = 호기, 후두 = 흡기)<span class="sep">|</span><b>후두 = 호흡</b> 후두에서 호흡 역할 하니까 호흡장애 생김<span class="sep">|</span><b>연구개마비</b> 연하남 연구 (연하장애)<span class="sep">|</span><b>만성 단순성</b> 단순한 후드 애들은 호흡곤란 안 됨<span class="sep">|</span><b>양측성 성대마비</b> 지웅이 성대에서 양아치 만나서 호흡곤란<span class="sep">|</span><b>흉골상하와 함몰</b> 우상하 후두려 맞아서 함몰</td></tr>
+      <tr class="mly-row"><td colspan="3"><div class="mly-list"><div><span class="mly-tag">🐴</span><b>후두성</b> 인·후 순서로 호·흡 장애 나타남 (인두 = 호기, 후두 = 흡기)</div><div><span class="mly-tag">🐴</span><b>후두 = 호흡</b> 후두에서 호흡 역할 하니까 호흡장애 생김</div><div><span class="mly-tag">🐴</span><b>연구개마비</b> 연하남 연구 (연하장애)</div><div><span class="mly-tag">🐴</span><b>만성 단순성</b> 단순한 후드 애들은 호흡곤란 안 됨</div><div><span class="mly-tag">🐴</span><b>양측성 성대마비</b> 지웅이 성대에서 양아치 만나서 호흡곤란</div><div><span class="mly-tag">🐴</span><b>흉골상하와 함몰</b> 우상하 후두려 맞아서 함몰</div></div></td></tr>
       <tr>
         <td class="col-topic">객담 &amp; 귀 연관통 <span class="freq hot">3회★</span><div class="yr">19기 29 / 21기 26·29</div></td>
-        <td class="col-core">• <strong>후두 농양 객담</strong> = <span class="kw">농성</span>(2회; 결핵=백혈구↑, 악성=혈성, 괴저=악취).<br>• 인후통+귀 연관통 최다 = <strong>급성 편도염</strong>(설인·미주신경).</td>
+        <td class="col-core"><div class="ln"><strong>후두 농양 객담</strong> = <span class="kw">농성</span>(2회; 결핵=백혈구↑, 악성=혈성, 괴저=악취).</div><div class="ln">인후통+귀 연관통 최다 = <strong>급성 편도염</strong>(설인·미주신경).</div></td>
         <td class="trap-cell"><span class="x">"후두 농양 객담 = 장액성" X</span>.</td>
       </tr>
-      <tr class="mly-row"><td colspan="3"><span class="mly-tag">🐴</span><b>농양</b> 농양은 농성이지<span class="sep">|</span><b>연관통</b> 귀의 통증은 급성 편도염</td></tr>
+      <tr class="mly-row"><td colspan="3"><div class="mly-list"><div><span class="mly-tag">🐴</span><b>농양</b> 농양은 농성이지</div><div><span class="mly-tag">🐴</span><b>연관통</b> 귀의 통증은 급성 편도염</div></div></td></tr>
     </tbody>
   </table>
 </section>
@@ -770,7 +855,7 @@ body.hide-rx .rx:hover {
 <section class="sheet" id="page-3">
   <div class="sheet-bar">
     <span class="sb-title">안이비인후과학 기출 초정리본 — 06-B. 인후과 각론/치방 · 07. 타액선·脣(순)·舌(설)·구강·구취</span>
-    <span class="sb-pg">SHEET 03 / 03</span>
+    <span class="sb-pg">PART 3 / 3</span>
   </div>
 
   <!-- 06-B. 인후과 각론·치방 -->
@@ -789,22 +874,22 @@ body.hide-rx .rx:hover {
     <tbody>
       <tr>
         <td class="col-topic">편도·인두 병증 <span class="freq hot">13회★</span><div class="yr">19기 31·33 / 20기 4·5·7·8·10·11·12·14·21 / 21기 31·32</div></td>
-        <td class="col-core">• <strong>乳蛾(유아)</strong> = 인후 양측 蠶蛾(잠아)·栗(율)·棗狀(조상) 종창, 급성 편도염(4회, 사진: 양측 대칭 비대+황백 삼출물).<br>• <strong>편도주위농양(喉癰)</strong> = 급성 편도염 직후 편측 인두·귀 통증+고열+<span class="kw">환측 사경</span>+악취(2회).<br>• <strong>喉疳(후감)</strong> = 궤란·부식→가피. <span class="fix">교정</span> 급성 인두염→후두 파급 사성 = <span class="kw">傷寒咽痛(상한인통)</span>. <strong>走馬喉痺(주마후비)</strong> = 猛痺(맹비)·急喉痺(급후비)·急喉閉(급후폐).<br>• <strong>만성 인두염</strong> = 건조·이물·소양·미통. <strong>虛火咽痛(허화인통)</strong> = 붉지만 안 부음+<strong>식사 시 완화</strong>(2회).</td>
+        <td class="col-core"><div class="ln"><strong>乳蛾(유아)</strong> = 인후 양측 蠶蛾(잠아)·栗(율)·棗狀(조상) 종창, 급성 편도염(4회, 사진: 양측 대칭 비대+황백 삼출물).</div><div class="ln"><strong>편도주위농양(喉癰)</strong> = 급성 편도염 직후 편측 인두·귀 통증+고열+<span class="kw">환측 사경</span>+악취(2회).</div><div class="ln"><strong>喉疳(후감)</strong> = 궤란·부식→가피. <span class="fix">교정</span> 급성 인두염→후두 파급 사성 = <span class="kw">傷寒咽痛(상한인통)</span>. <strong>走馬喉痺(주마후비)</strong> = 猛痺(맹비)·急喉痺(급후비)·急喉閉(급후폐).</div><div class="ln"><strong>만성 인두염</strong> = 건조·이물·소양·미통. <strong>虛火咽痛(허화인통)</strong> = 붉지만 안 부음+<strong>식사 시 완화</strong>(2회).</div></td>
         <td class="trap-cell">傷寒咽痛(상한인통) 교정: <span class="x">급후풍 X</span>(급후풍=급성 후두개염, 연주아=편도주위농양, 백색후비=디프테리아). 만성 인두염은 <span class="x">연하곤란 X</span>.</td>
       </tr>
-      <tr class="mly-row"><td colspan="3"><span class="mly-tag">🐴</span><b>유아</b> 유아인의 편도 부으면 대추<span class="sep">|</span><b>편도주위농양</b> 썩어서 농양<span class="sep">|</span><b>후감</b> 궤란·부식된 거 먹고 훅 감<span class="sep">|</span><b>후옹</b> 귀밑에 뭐 있고 빨간 옹이<span class="sep">|</span><b>허화인통</b> 허환, 걍 밥 먹어서 기분 좋아짐<span class="sep">|</span><b>상한인통</b> 급성 인두염이 상한론<span class="sep">|</span><b>급성 편도염</b> 침 삼킬 때 아픈 건 걍 편도염<span class="sep">|</span><b>주마후비</b> 주마등</td></tr>
+      <tr class="mly-row"><td colspan="3"><div class="mly-list"><div><span class="mly-tag">🐴</span><b>유아</b> 유아인의 편도 부으면 대추</div><div><span class="mly-tag">🐴</span><b>편도주위농양</b> 썩어서 농양</div><div><span class="mly-tag">🐴</span><b>후감</b> 궤란·부식된 거 먹고 훅 감</div><div><span class="mly-tag">🐴</span><b>후옹</b> 귀밑에 뭐 있고 빨간 옹이</div><div><span class="mly-tag">🐴</span><b>허화인통</b> 허환, 걍 밥 먹어서 기분 좋아짐</div><div><span class="mly-tag">🐴</span><b>상한인통</b> 급성 인두염이 상한론</div><div><span class="mly-tag">🐴</span><b>급성 편도염</b> 침 삼킬 때 아픈 건 걍 편도염</div><div><span class="mly-tag">🐴</span><b>주마후비</b> 주마등</div></div></td></tr>
       <tr>
         <td class="col-topic">후두개염·크루프·위축성 <span class="freq hot">7회★</span><div class="yr">19기 37·38 / 20기 16·20·22 / 21기 35·38</div></td>
-        <td class="col-core">• <strong>급성 후두개염</strong> = 6~7세↓, Hib/연쇄상구균, 고열·연하/호흡장애, <span class="kw">일중 변동 없음</span>.<br>• <strong>크루프</strong> = <strong>급성 후두기관지염</strong>(2회). <strong>慢音啞(만음아)</strong> = 수년 목 과용+음성장애·무열.<br>• <strong>위축성 후두염</strong>(3회) = 건조·<span class="kw">피열간부 가피</span>·혈담·<strong>쇼그렌 증후군</strong> 연관·가벼운 기침+구취.</td>
+        <td class="col-core"><div class="ln"><strong>급성 후두개염</strong> = 6~7세↓, Hib/연쇄상구균, 고열·연하/호흡장애, <span class="kw">일중 변동 없음</span>.</div><div class="ln"><strong>크루프</strong> = <strong>급성 후두기관지염</strong>(2회). <strong>慢音啞(만음아)</strong> = 수년 목 과용+음성장애·무열.</div><div class="ln"><strong>위축성 후두염</strong>(3회) = 건조·<span class="kw">피열간부 가피</span>·혈담·<strong>쇼그렌 증후군</strong> 연관·가벼운 기침+구취.</div></td>
         <td class="trap-cell"><span class="x">"급성 후두개염 = 야간 악화·낮 호전" X</span> (그건 급성 경련성 후두염/크루프 특징!).</td>
       </tr>
-      <tr class="mly-row"><td colspan="3"><span class="mly-tag">🐴</span><b>후두개염</b> 후드는 낮저밤이 따위 없다<span class="sep">|</span><b>위축성 후두염 + 쇼그렌</b> 쇼메이커 요즘 못해서 위축<span class="sep">|</span><b>크루프</b> 폐계에서 봤으니까 기관지<span class="sep">|</span><b>만음아</b> 음아가 목 쉰 거</td></tr>
+      <tr class="mly-row"><td colspan="3"><div class="mly-list"><div><span class="mly-tag">🐴</span><b>후두개염</b> 후드는 낮저밤이 따위 없다</div><div><span class="mly-tag">🐴</span><b>위축성 후두염 + 쇼그렌</b> 쇼메이커 요즘 못해서 위축</div><div><span class="mly-tag">🐴</span><b>크루프</b> 폐계에서 봤으니까 기관지</div><div><span class="mly-tag">🐴</span><b>만음아</b> 음아가 목 쉰 거</div></div></td></tr>
       <tr>
         <td class="col-topic">인후과 핵심 치방 6선 <span class="freq hot">8회★</span><div class="yr">19기 35·40 / 20기 15·17·18·19 / 21기 34·36</div></td>
-        <td class="col-core">• 반복 편도염+오후~밤 악화+얼굴 열감+<strong>발 참</strong>(腎陽虛) → <span class="rx">八味地黃湯(팔미지황탕)</span><br>• 만성 인후통+밤 악화+열감·연하곤란(陰虛) → <span class="rx">養陰淸肺湯(양음청폐탕)</span><br>• <span class="fix">교정</span> <strong>교사 8시간 수업 후</strong> 건조·가려움+야간 물 마시면 완화(陽虛咽痛) → <span class="rx">人蔘養營湯(인삼양영탕)</span>(2회)<br>• 음주 후 인후·안면 홍종+연하곤란(酒毒喉痺) → <span class="rx">鼠粘子湯(서점자탕)</span><br>• 10년 강사 쉰 목소리+무기력(氣陰兩虛) → <span class="rx">人蔘固本丸(인삼고본환)</span> / 따뜻한 실내 기침+만성비염 → <span class="rx">百合固金湯(백합고금탕)</span>(2회)</td>
+        <td class="col-core"><div class="ln">반복 편도염+오후~밤 악화+얼굴 열감+<strong>발 참</strong>(腎陽虛) → <span class="rx">八味地黃湯(팔미지황탕)</span></div><div class="ln">만성 인후통+밤 악화+열감·연하곤란(陰虛) → <span class="rx">養陰淸肺湯(양음청폐탕)</span></div><div class="ln"><span class="fix">교정</span> <strong>교사 8시간 수업 후</strong> 건조·가려움+야간 물 마시면 완화(陽虛咽痛) → <span class="rx">人蔘養營湯(인삼양영탕)</span>(2회)</div><div class="ln">음주 후 인후·안면 홍종+연하곤란(酒毒喉痺) → <span class="rx">鼠粘子湯(서점자탕)</span></div><div class="ln">10년 강사 쉰 목소리+무기력(氣陰兩虛) → <span class="rx">人蔘固本丸(인삼고본환)</span> / 따뜻한 실내 기침+만성비염 → <span class="rx">百合固金湯(백합고금탕)</span>(2회)</div></td>
         <td class="trap-cell">교사 야간 물 완화 교정: <span class="x">육미지황탕 X</span> → <strong>인삼양영탕</strong>! 음주 후 홍종 = 서점자탕 / 10년 쉰목소리+무기력 = 인삼고본환.</td>
       </tr>
-      <tr class="mly-row"><td colspan="3"><span class="mly-tag">🐴</span><b>밤에 심해짐</b> 밤에 심해지는 백합고금탕 (※ 이 문제 정답은 양음청폐탕)<span class="sep">|</span><b>인삼양영탕</b> 목 너무 많이 써서 인삼 먹이는 거<span class="sep">|</span><b>서점자탕</b> 술 먹고 서정적으로 변한 거<span class="sep">|</span><b>인삼고본환</b> 힘들 때 인삼 먼저 먹여라</td></tr>
+      <tr class="mly-row"><td colspan="3"><div class="mly-list"><div><span class="mly-tag">🐴</span><b>밤에 심해짐</b> 밤에 심해지는 백합고금탕 (※ 이 문제 정답은 양음청폐탕)</div><div><span class="mly-tag">🐴</span><b>인삼양영탕</b> 목 너무 많이 써서 인삼 먹이는 거</div><div><span class="mly-tag">🐴</span><b>서점자탕</b> 술 먹고 서정적으로 변한 거</div><div><span class="mly-tag">🐴</span><b>인삼고본환</b> 힘들 때 인삼 먼저 먹여라</div></div></td></tr>
     </tbody>
   </table>
 
@@ -824,40 +909,40 @@ body.hide-rx .rx:hover {
     <tbody>
       <tr>
         <td class="col-topic">타액선 &amp; 볼거리 <span class="freq hot">9회★</span><div class="yr">19기 41·48 / 20기 37·38·39·47 / 21기 40·45·49</div></td>
-        <td class="col-core">• <strong>악하선</strong> = <span class="kw">Wharton's duct</span>(2회), <strong>타석증 호발(80~90%)</strong>(2회). 이하선 = 최대·<strong>장액선</strong>·Stensen관(상악 제2대구치). 설하선 = 점액선.<br>• <strong>유행성 이하선염(痄腮/含腮瘡)</strong>(3회) = 6세 감기 2~3일 후 뺨 아래 종창·개구장애, 원인 = <span class="kw">파라믹소바이러스</span>; 13세 편측 종창+미열·오한 → <span class="rx">四順淸凉飮(사순청량음)</span>.</td>
+        <td class="col-core"><div class="ln"><strong>악하선</strong> = <span class="kw">Wharton's duct</span>(2회), <strong>타석증 호발(80~90%)</strong>(2회). 이하선 = 최대·<strong>장액선</strong>·Stensen관(상악 제2대구치). 설하선 = 점액선.</div><div class="ln"><strong>유행성 이하선염(痄腮/含腮瘡)</strong>(3회) = 6세 감기 2~3일 후 뺨 아래 종창·개구장애, 원인 = <span class="kw">파라믹소바이러스</span>; 13세 편측 종창+미열·오한 → <span class="rx">四順淸凉飮(사순청량음)</span>.</div></td>
         <td class="trap-cell">볼거리 원인에 <span class="x">분비관 이물·세균 침입 X</span>. 주타액선 = 이·악·설하선.</td>
       </tr>
-      <tr class="mly-row"><td colspan="3"><span class="mly-tag">🐴</span><b>악하선 = Wharton</b> 아카자 월트디즈니 진출<span class="sep">|</span><b>협부점막</b> 협부점막은 소타액선<span class="sep">|</span><b>유행성 이하선염</b> 우사기 청양고추 먹고 뺨 아래 붉게 돼서 이하~ 유행임. 세균이 아니고 바이러스다<span class="sep">|</span><b>타석증 = 악하선</b> 아카자 타석</td></tr>
+      <tr class="mly-row"><td colspan="3"><div class="mly-list"><div><span class="mly-tag">🐴</span><b>악하선 = Wharton</b> 아카자 월트디즈니 진출</div><div><span class="mly-tag">🐴</span><b>협부점막</b> 협부점막은 소타액선</div><div><span class="mly-tag">🐴</span><b>유행성 이하선염</b> 우사기 청양고추 먹고 뺨 아래 붉게 돼서 이하~ 유행임. 세균이 아니고 바이러스다</div><div><span class="mly-tag">🐴</span><b>타석증 = 악하선</b> 아카자 타석</div></div></td></tr>
       <tr>
         <td class="col-topic">脣(순) 질환 <span class="freq hot">6회★</span><div class="yr">19기 50 / 20기 40·41·42·43 / 21기 44</div></td>
-        <td class="col-core">• 아랫입술 급성 홍종·가려움·삼출·떨림+변비·黃膩苔(황니태)(脣風 胃經風熱) → <span class="rx">雙解通聖散(쌍해통성산)</span>(2회).<br>• 입술 붉게 부음+감각 둔함(脣腫) → <span class="rx">薏苡湯(의이탕)</span>.<br>• 소아 입 주위 수포→회갈색 딱지+변비(脣瘡 脾胃積熱) → <span class="rx">瀉胃湯(사위탕)</span>(2회).</td>
+        <td class="col-core"><div class="ln">아랫입술 급성 홍종·가려움·삼출·떨림+변비·黃膩苔(황니태)(脣風 胃經風熱) → <span class="rx">雙解通聖散(쌍해통성산)</span>(2회).</div><div class="ln">입술 붉게 부음+감각 둔함(脣腫) → <span class="rx">薏苡湯(의이탕)</span>.</div><div class="ln">소아 입 주위 수포→회갈색 딱지+변비(脣瘡 脾胃積熱) → <span class="rx">瀉胃湯(사위탕)</span>(2회).</div></td>
         <td class="trap-cell">脣風(만성·박탈성 순염) 이명 X = <span class="x">脣風腫(순풍종)</span>(=입술부종; 脣風(순풍)·脣瞤(순윤)·魚口風(어구풍)·驢嘴風(여취풍)은 O). 脣瘡(순창) 기출 선지 <span class="x">'사백산'은 복기 오류</span>(사위탕!). 脾經血燥(비경혈조)=사물소풍음.</td>
       </tr>
-      <tr class="mly-row"><td colspan="3"><span class="mly-tag">🐴</span><b>쌍해통성산</b> 입술 씰룩, 상해에서 통성명하고 싶음<span class="sep">|</span><b>사백산</b> 입 주위 수포 터지고 입냄새, 회딱지~ 싸위 자는 거냐<span class="sep">|</span><b>박탈성 순염 이명</b> 여취풍 · 순풍 · 어구풍 · 순윤<span class="sep">|</span><b>의이탕</b> 입술 부종에 촉감놀이 못하는 이의현</td></tr>
+      <tr class="mly-row"><td colspan="3"><div class="mly-list"><div><span class="mly-tag">🐴</span><b>쌍해통성산</b> 입술 씰룩, 상해에서 통성명하고 싶음</div><div><span class="mly-tag">🐴</span><b>사백산</b> 입 주위 수포 터지고 입냄새, 회딱지~ 싸위 자는 거냐</div><div><span class="mly-tag">🐴</span><b>박탈성 순염 이명</b> 여취풍 · 순풍 · 어구풍 · 순윤</div><div><span class="mly-tag">🐴</span><b>의이탕</b> 입술 부종에 촉감놀이 못하는 이의현</div></div></td></tr>
       <tr>
         <td class="col-topic">舌(설) 질환 <span class="freq hot">13회★</span><div class="yr">19기 46·47·49 / 20기 30·44·45·46·48·49·50 / 21기 41·46·50</div></td>
-        <td class="col-core">• 소아 혀 돌출·요동+유식 곤란 = <strong>舌風(설풍)</strong>(弄舌·疳病) / 혀 부어 연하+호흡장애 = <strong>木舌(목설)</strong>(설하 봉와직염) / 혀 운동·연하 곤란 = <strong>舌謇(설건)=舌瘖(설음)</strong>(선지 '건설').<br>• <strong>전암 병변</strong>(3회★) = <span class="kw">적색반 · 백반증</span>(40대+ 남·흡연·의치, 자연치유 X, 설암 36.4%).<br>• <strong>Moeller 설염</strong> = 상피 박탈 O, <span class="kw">궤양·균열 X</span>(식사 시 작열통). <strong>흑색설</strong> = 정상 세균총 변화.<br>• 9세 혀 가려움·열감+까끄라기 = <strong>낙설성 표재성 설염(芒刺舌)</strong>(2회).</td>
+        <td class="col-core"><div class="ln">소아 혀 돌출·요동+유식 곤란 = <strong>舌風(설풍)</strong>(弄舌·疳病) / 혀 부어 연하+호흡장애 = <strong>木舌(목설)</strong>(설하 봉와직염) / 혀 운동·연하 곤란 = <strong>舌謇(설건)=舌瘖(설음)</strong>(선지 '건설').</div><div class="ln"><strong>전암 병변</strong>(3회★) = <span class="kw">적색반 · 백반증</span>(40대+ 남·흡연·의치, 자연치유 X, 설암 36.4%).</div><div class="ln"><strong>Moeller 설염</strong> = 상피 박탈 O, <span class="kw">궤양·균열 X</span>(식사 시 작열통). <strong>흑색설</strong> = 정상 세균총 변화.</div><div class="ln">9세 혀 가려움·열감+까끄라기 = <strong>낙설성 표재성 설염(芒刺舌)</strong>(2회).</div></td>
         <td class="trap-cell">전암 병변 <span class="x">아닌 것</span>: <strong>Fordyce반</strong>(정상 피지선), 천포창, 다형홍반, 포이츠예거. 가장 흔한 설염=카타르성. 重舌(중설)=Wharton관, 舌衄(설뉵)=악성종양.</td>
       </tr>
-      <tr class="mly-row"><td colspan="3"><span class="mly-tag">🐴</span><b>경과</b> 백반은 평생 먹어야지<span class="sep">|</span><b>유발 요인</b> 술친구<span class="sep">|</span><b>전암성 병변</b> 전람성 백반·적색반<span class="sep">|</span><b>카타르성</b> 카리나 천재 백태<span class="sep">|</span><b>아프타성</b> 아프타 타원형<span class="sep">|</span><b>Moeller 동통</b> 몰러는 자각 가능<span class="sep">|</span><b>Moeller 균열</b> 균열 없음<span class="sep">|</span><b>건설</b> 변녀설서현 조건<span class="sep">|</span><b>목설</b> 혀가 부어오르는 거, 목신을 떠올려<span class="sep">|</span><b>매독</b> 부드러운 연성하감, 매독이다 (※ 매독은 경성하감)<span class="sep">|</span><b>까끄라기 = 낙설성</b> 카츠라기 설서현<span class="sep">|</span><b>설육</b> 악성은 살육<span class="sep">|</span><b>흑색설</b> 흑화 설서현은 정상적인 변화다 (정상 세균총)</td></tr>
+      <tr class="mly-row"><td colspan="3"><div class="mly-list"><div><span class="mly-tag">🐴</span><b>경과</b> 백반은 평생 먹어야지</div><div><span class="mly-tag">🐴</span><b>유발 요인</b> 술친구</div><div><span class="mly-tag">🐴</span><b>전암성 병변</b> 전람성 백반·적색반</div><div><span class="mly-tag">🐴</span><b>카타르성</b> 카리나 천재 백태</div><div><span class="mly-tag">🐴</span><b>아프타성</b> 아프타 타원형</div><div><span class="mly-tag">🐴</span><b>Moeller 동통</b> 몰러는 자각 가능</div><div><span class="mly-tag">🐴</span><b>Moeller 균열</b> 균열 없음</div><div><span class="mly-tag">🐴</span><b>건설</b> 변녀설서현 조건</div><div><span class="mly-tag">🐴</span><b>목설</b> 혀가 부어오르는 거, 목신을 떠올려</div><div><span class="mly-tag">🐴</span><b>매독</b> 부드러운 연성하감, 매독이다 (※ 매독은 경성하감)</div><div><span class="mly-tag">🐴</span><b>까끄라기 = 낙설성</b> 카츠라기 설서현</div><div><span class="mly-tag">🐴</span><b>설육</b> 악성은 살육</div><div><span class="mly-tag">🐴</span><b>흑색설</b> 흑화 설서현은 정상적인 변화다 (정상 세균총)</div></div></td></tr>
       <tr>
         <td class="col-topic">미각 &amp; 구강기초 <span class="freq hot">5회★</span><div class="yr">20기 24·25·26·36 / 21기 37</div></td>
-        <td class="col-core">• 감기 후 미각 소실+피로·변당(脾胃虛弱 口淡無味) → <span class="rx">香砂六君子湯(향사육군자탕)</span>.<br>• <strong>순홍부</strong> = 털·한선 X, <span class="kw">피지선 많음</span>. <strong>Stensen관 마사지 농즙</strong> = <strong>화농성 이하선염</strong>. 치아병변 없는 치통 = 삼차신경통.</td>
+        <td class="col-core"><div class="ln">감기 후 미각 소실+피로·변당(脾胃虛弱 口淡無味) → <span class="rx">香砂六君子湯(향사육군자탕)</span>.</div><div class="ln"><strong>순홍부</strong> = 털·한선 X, <span class="kw">피지선 많음</span>. <strong>Stensen관 마사지 농즙</strong> = <strong>화농성 이하선염</strong>. 치아병변 없는 치통 = 삼차신경통.</div></td>
         <td class="trap-cell"><span class="x">"순홍부에 한선 많다" X</span> / <span class="x">"Stensen 농즙 = 상악암" X</span>. 구강 기능 8개(저작·소화·연하·미각·공명·조음/구음·방어·호흡) → 기출 2문항 <strong>선지 오류(정답 없음)</strong>.</td>
       </tr>
-      <tr class="mly-row"><td colspan="3"><span class="mly-tag">🐴</span><b>향사육군자탕</b> 맛을 못 느끼고 못 움직이는 거, 비위허약 육군<span class="sep">|</span><b>홍순(순홍부)</b> 홍순영 털 없고 땀 안 남, 핑지 (피지선만 있음)<span class="sep">|</span><b>악하선관 = 설하소구</b> 서울대 아카라카<span class="sep">|</span><b>이하선관</b> 제2대구 상부 임양선(이하선) 유두<span class="sep">|</span><b>아프타</b> 타원형 성 라퓨타<span class="sep">|</span><b>Stensen's = 이하선</b> 스텔스 임양선(이하선)</td></tr>
+      <tr class="mly-row"><td colspan="3"><div class="mly-list"><div><span class="mly-tag">🐴</span><b>향사육군자탕</b> 맛을 못 느끼고 못 움직이는 거, 비위허약 육군</div><div><span class="mly-tag">🐴</span><b>홍순(순홍부)</b> 홍순영 털 없고 땀 안 남, 핑지 (피지선만 있음)</div><div><span class="mly-tag">🐴</span><b>악하선관 = 설하소구</b> 서울대 아카라카</div><div><span class="mly-tag">🐴</span><b>이하선관</b> 제2대구 상부 임양선(이하선) 유두</div><div><span class="mly-tag">🐴</span><b>아프타</b> 타원형 성 라퓨타</div><div><span class="mly-tag">🐴</span><b>Stensen's = 이하선</b> 스텔스 임양선(이하선)</div></div></td></tr>
       <tr>
         <td class="col-topic">구내염 &amp; 베체트 <span class="freq hot">12회★</span><div class="yr">19기 42·43·45 / 20기 27·28·29·31·32·33 / 21기 42·43·48</div></td>
-        <td class="col-core">• <strong>아프타성</strong>: 큰 궤양·발적대·황백 위막+구갈(心脾積熱) → <span class="rx">黃連解毒湯(황련해독탕)</span>(2회). 옳은 것 = <strong>전구기 무증상·경미 발열</strong>(2회).<br>• <strong>바이러스성</strong>(2회): <strong>대상포진은 반드시 편측성</strong>(수족구=콕사키 A).<br>• <strong>아구창(칸디다)</strong>(4회★): 영아/중풍 노인 흰 반점+제거 시 출혈 → <span class="kw">KOH 염색</span>(2회).<br>• <strong>베체트</strong>(구강·외음부 궤양+시력저하) → <strong>Needle prick test</strong>. <strong>구각구순염</strong> = 입꼬리 물집·출혈.</td>
+        <td class="col-core"><div class="ln"><strong>아프타성</strong>: 큰 궤양·발적대·황백 위막+구갈(心脾積熱) → <span class="rx">黃連解毒湯(황련해독탕)</span>(2회). 옳은 것 = <strong>전구기 무증상·경미 발열</strong>(2회).</div><div class="ln"><strong>바이러스성</strong>(2회): <strong>대상포진은 반드시 편측성</strong>(수족구=콕사키 A).</div><div class="ln"><strong>아구창(칸디다)</strong>(4회★): 영아/중풍 노인 흰 반점+제거 시 출혈 → <span class="kw">KOH 염색</span>(2회).</div><div class="ln"><strong>베체트</strong>(구강·외음부 궤양+시력저하) → <strong>Needle prick test</strong>. <strong>구각구순염</strong> = 입꼬리 물집·출혈.</div></td>
         <td class="trap-cell">아프타 오답: <span class="x">대아프타 빈도 높음 X</span>, <span class="x">두터운 위막 X</span>(엷은 위막), <span class="x">포진형 반흔 X</span>, <span class="x">소아프타 경계 불분명 X</span>. <span class="x">"대상포진 양측성" X</span>(단순포진만 양측). 구각유연=침 흘림. 오답 단골: <span class="x">천포창·다형홍반</span>.</td>
       </tr>
-      <tr class="mly-row"><td colspan="3"><span class="mly-tag">🐴</span><b>황련해독탕</b> 열증상이니까 황련, 물 마시는 타원형<span class="sep">|</span><b>베체트 검사</b> 홍은채 니플<span class="sep">|</span><b>포진형</b> 진포 넣으면 반흔 남지<span class="sep">|</span><b>소아프타성</b> 소아는 경계해야지<span class="sep">|</span><b>대상포진</b> 대포는 일측성, 단포가 양측성<span class="sep">|</span><b>KOH</b> 흰밥 먹고 아구창 KO당한 거</td></tr>
+      <tr class="mly-row"><td colspan="3"><div class="mly-list"><div><span class="mly-tag">🐴</span><b>황련해독탕</b> 열증상이니까 황련, 물 마시는 타원형</div><div><span class="mly-tag">🐴</span><b>베체트 검사</b> 홍은채 니플</div><div><span class="mly-tag">🐴</span><b>포진형</b> 진포 넣으면 반흔 남지</div><div><span class="mly-tag">🐴</span><b>소아프타성</b> 소아는 경계해야지</div><div><span class="mly-tag">🐴</span><b>대상포진</b> 대포는 일측성, 단포가 양측성</div><div><span class="mly-tag">🐴</span><b>KOH</b> 흰밥 먹고 아구창 KO당한 거</div></div></td></tr>
       <tr>
         <td class="col-topic">구취 (VSC) <span class="freq hot">4회★</span><div class="yr">19기 44 / 20기 34·35 / 21기 47</div></td>
-        <td class="col-core">• 썩은 트림+신물(腸胃食積) → <span class="rx">枳實導滯丸(지실도체환)</span>(2회) / <span class="rx">保和丸(보화환)</span>(1회).<br>• 전신질환 구취: <span class="kw">썩은 계란 = 간부전</span> (요독증=암모니아, 투석=생선비린내, 당뇨=아세톤/과일향).</td>
+        <td class="col-core"><div class="ln">썩은 트림+신물(腸胃食積) → <span class="rx">枳實導滯丸(지실도체환)</span>(2회) / <span class="rx">保和丸(보화환)</span>(1회).</div><div class="ln">전신질환 구취: <span class="kw">썩은 계란 = 간부전</span> (요독증=암모니아, 투석=생선비린내, 당뇨=아세톤/과일향).</div></td>
         <td class="trap-cell"><span class="x">청위산</span>=위열 / <span class="x">사백산</span>=폐열. 구취 측정 = 구강 내 <strong>휘발성 황화합물(VSC)</strong> 농도.</td>
       </tr>
-      <tr class="mly-row"><td colspan="3"><span class="mly-tag">🐴</span><b>지실도체환</b> 초전도체 먹고 트름하는 서윤이 간부한테 찍혀씀</td></tr>
+      <tr class="mly-row"><td colspan="3"><div class="mly-list one"><div><span class="mly-tag">🐴</span><b>지실도체환</b> 초전도체 먹고 트름하는 서윤이 간부한테 찍혀씀</div></div></td></tr>
     </tbody>
   </table>
 
