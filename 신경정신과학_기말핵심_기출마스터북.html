@@ -727,7 +727,8 @@ body[data-qkind="n"] .quiz-card:not([data-kind="n"]) { display: none !important;
   border: 1.5px solid var(--border-color, #cbd5e1);
   background: var(--card-bg, #fff); color: inherit; cursor: pointer; font-family: inherit;
 }
-.quiz-btn.primary { background: var(--sub-accent); border-color: var(--sub-accent); color: #fff; }
+.quiz-card[data-type="mcq"][data-max="1"] .btn-grade-one { display: none !important; }
+    .quiz-btn.primary { background: var(--sub-accent); border-color: var(--sub-accent); color: #fff; }
 .quiz-btn.primary:hover { background: var(--sub-accent-dark); }
 
 .quiz-feedback {
@@ -3554,6 +3555,7 @@ const FIG_DATA = {};
         if (maxN === 1) {
           opts.forEach((o) => o.classList.remove("selected"));
           opt.classList.add("selected");
+          gradeOne(card);
         } else {
           opt.classList.toggle("selected");
         }
