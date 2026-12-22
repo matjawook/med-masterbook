@@ -2360,6 +2360,10 @@ td.has-sub-tbl:has(> :not(table.sub-tbl)) > table.sub-tbl { height: auto !import
 .sa-gap{display:inline-block;min-width:5.5em;margin:0 3px;border-bottom:2px solid var(--acc,var(--accent));vertical-align:-2px;}
 @media (max-width:640px){.sa-src{margin-left:0;width:100%;}.sa-item{padding:12px 12px 10px;}}
 </style>
+<style>
+/* figure-only view: keep only question cards and sections that contain an image */
+body[data-fig-only] .quiz-card:not(:has(img)), body[data-fig-only] .section-block:not(:has(img)) { display: none !important; }
+</style>
 </head>
 <body spellcheck="false">
 <!-- Lightbox Modal for Click-to-Zoom Figures -->
@@ -5356,6 +5360,7 @@ const FIG_DATA = {};
 
   // 3. Search & View Mode filter
   window.handleSearch = function (q) {
+    document.body.removeAttribute("data-fig-only");
     const term = (q || "").trim().toLowerCase();
     document.querySelectorAll(".card").forEach((c) => {
       if (!term) { c.style.display = ""; return; }
@@ -5365,6 +5370,7 @@ const FIG_DATA = {};
   };
 
   window.setViewMode = function (mode, btn) {
+    document.body.toggleAttribute("data-fig-only", mode === "fig");
     document.querySelectorAll(".mode-btn").forEach((b) => b.classList.remove("active"));
     if (btn) btn.classList.add("active");
     const stat = document.getElementById("modeStatText");
@@ -5380,7 +5386,7 @@ const FIG_DATA = {};
       if (mode === "all") card.style.display = "";
       else if (mode === "exam") card.style.display = card.getAttribute("data-exam") === "true" ? "" : "none";
       else if (mode === "rx") card.style.display = card.getAttribute("data-rx") === "true" ? "" : "none";
-      else if (mode === "fig") card.style.display = card.getAttribute("data-fig-card") === "true" ? "" : "none";
+      else if (mode === "fig") card.style.display = card.querySelector("img") ? "" : "none";
       else if (mode === "quiz") card.style.display = card.classList.contains("chapter-quiz-card") ? "" : "none";
     });
   };
